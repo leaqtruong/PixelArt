@@ -34,13 +34,13 @@ Set `PIXELLAB_TOKEN` in `.env`.
 
 Pipeline guidance this project follows:
 
-- Generate at 1024 px, then run `finish_pixel_art` (`backend/engine/postprocess.py`):
+- Generate at 1024 px, then run `finish_pixel_art` (`web/engine/postprocess.py`):
   canvases ≥384 px snap to a **2px pixel grid** with nearest upscaling, and colours are
   quantized without dithering (20–32 flat colours) so edges stay hard and crisp.
 - LoRA strength 1.0.
 - Standard sampling (default): 20 steps, guidance scale 6.5 for the sharpest pixel-art detail.
 - Optional fast mode (`PX_USE_LCM=1`): LCM-LoRA at 8 steps, guidance scale 1.5 (softer detail).
-- Prompt framing in `backend/server/services/generation-modes.js` appends crisp-edge cues
+- Prompt framing in `web/server/services/generation-modes.js` appends crisp-edge cues
   (`crisp pixel art, sharp pixel edges, hard edges, no anti-aliasing`) and negatives
   (`soft edges, anti-alias, mixed pixels`), which measurably raises sprite sharpness.
 - No trigger word required; simple prompts work best.
@@ -70,7 +70,7 @@ Fits comfortably on an RTX 3060 12 GB in fp16.
 | Retro Diffusion | - | hosted | Separate commercial service, not used here |
 
 To switch LoRAs, set `PX_LORA_REPO` and `PX_LORA_WEIGHT` in the engine environment and
-restart. See `backend/engine/README.md`.
+restart. See `web/engine/README.md`.
 
 ## Licenses
 

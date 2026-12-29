@@ -14,8 +14,8 @@ $venvPython = Join-Path $root ".venv\Scripts\python.exe"
 Write-Host "Installing CUDA build of PyTorch (cu124)..."
 & $venvPython -m pip install torch --index-url https://download.pytorch.org/whl/cu124
 Write-Host "Installing engine requirements..."
-& $venvPython -m pip install -r backend/engine/requirements.txt
+& $venvPython -m pip install -r web/engine/requirements.txt
 
 Write-Host ""
 Write-Host "Engine installed." -ForegroundColor Green
-Write-Host "Start it with:  .\.venv\Scripts\python.exe backend/engine/server.py --preload"
+Write-Host "Start it with:  .\.venv\Scripts\python.exe web/engine/server.py --preload"

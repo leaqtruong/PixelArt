@@ -116,7 +116,7 @@ Guidelines learned from the v2/v3 runs:
 - Save every 300 steps and compare **every checkpoint** against the current champion.
 - Append explicit crispness cues to captions so the LoRA learns hard pixel edges and
   pairs with the studio's generation prompt (`crisp pixels`, negative `blurry, anti-aliasing`).
-- Serve outputs through `backend/engine/postprocess.py` (`finish_pixel_art`), which snaps
+- Serve outputs through `web/engine/postprocess.py` (`finish_pixel_art`), which snaps
   large canvases to a 2px pixel grid and quantizes to 20–32 flat colours.
 
 Output: `training/output/lora_real/` with `pytorch_lora_weights.safetensors` (~93 MB)
@@ -198,11 +198,11 @@ The bigger crispness win came from inference framing: appending
 `soft edges, anti-alias, mixed pixels` to the negative prompt (plus the 2px-grid
 `finish_pixel_art` post-process). On v2 this lifted mean sharpness across wizard /
 skeleton / cat-mage prompts from 7.4 to 8.4 and improved edge density without changing
-the LoRA. That framing lives in `backend/server/services/generation-modes.js`.
+the LoRA. That framing lives in `web/server/services/generation-modes.js`.
 
 Dedicated `item` and `icon` generation modes were added for the studio (simple-object
 prompt framing and negatives), and all showcase art is regenerated through the local
-engine with curated seeds before being copied into `frontend/assets/`.
+engine with curated seeds before being copied into `web/frontend/assets/`.
 
 ## 7. Register it in the studio
 

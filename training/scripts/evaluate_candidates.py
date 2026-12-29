@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 from diffusers import StableDiffusionXLPipeline
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "backend" / "engine"))
+sys.path.insert(0, str(ROOT / "web" / "engine"))
 from postprocess import finish_pixel_art  # noqa: E402
 
 CHARACTER_SUFFIX = (

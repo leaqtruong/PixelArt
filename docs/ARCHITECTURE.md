@@ -1,11 +1,11 @@
 # Architecture
 
 ```
-Cloudflare Pages (frontend/)
+Cloudflare Pages (web/frontend/)
    │  static HTML pages + ES modules
    │  _worker.js proxies /api/* and /outputs/* to API_ORIGIN
    ▼
-Express API (backend/server/)
+Express API (web/server/)
    │
    ├─ routes/            health, models, generate, tools, jobs, gallery, civitai, download
    ├─ services/
@@ -23,12 +23,12 @@ Express API (backend/server/)
    │   ├─ job-store.js            in-memory job state (1 h TTL)
    │   ├─ gallery-store.js        JSON metadata index
    │   └─ output-store.js         guarded file IO under data/outputs
-   └─ engine/                     Python FastAPI + Diffusers (backend/engine/)
+   └─ engine/                     Python FastAPI + Diffusers (web/engine/)
 ```
 
 ## Frontend structure (multi-page)
 
-Each page is a separate HTML file in `frontend/` with its own metadata and static markup:
+Each page is a separate HTML file in `web/frontend/` with its own metadata and static markup:
 
 | Page | Purpose |
 | --- | --- |
@@ -97,13 +97,13 @@ Cloud-only operations live in `providers/pixellab.js` as exported functions
 `reduceColors`, `pollJob`, `base64FromJson`). `tools-service` orchestrates them.
 
 The frontend reads `/api/models`, mounts the page's tool from
-`frontend/js/tools/registry.js`, and renders its form from the field schema
-(`frontend/js/form.js`). Adding a tool means one module, a registry entry, and an HTML page
+`web/frontend/js/tools/registry.js`, and renders its form from the field schema
+(`web/frontend/js/form.js`). Adding a tool means one module, a registry entry, and an HTML page
 or link; adding a provider means one adapter plus a registry entry.
 
 ## Cloudflare Pages boundary
 
-`frontend/_worker.js` handles only two proxy prefixes (`/api/*`, `/outputs/*`) and forwards
+`web/frontend/_worker.js` handles only two proxy prefixes (`/api/*`, `/outputs/*`) and forwards
 them to `env.API_ORIGIN`; everything else is served with `env.ASSETS.fetch`. This keeps the
 frontend origin-only and avoids CORS in production. See `docs/DEPLOY_CLOUDFLARE.md`.
 

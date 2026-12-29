@@ -118,6 +118,7 @@ async function runGeneration(jobId, request) {
       await addGalleryItem({
         id: randomUUID(),
         jobId,
+        userId: request.userId || null,
         file: relativePath,
         url: image.url,
         mode: request.kind,

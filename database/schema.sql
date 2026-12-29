@@ -532,6 +532,45 @@ CREATE TABLE IF NOT EXISTS studio.generation_feedback (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS studio.gallery_items (
+  id TEXT PRIMARY KEY,
+  job_id TEXT,
+  user_id BIGINT REFERENCES identity.users(id) ON DELETE SET NULL,
+  file TEXT,
+  url TEXT NOT NULL,
+  mode TEXT,
+  kind TEXT,
+  prompt TEXT,
+  provider TEXT,
+  model TEXT,
+  width INT,
+  height INT,
+  size JSONB,
+  palette TEXT,
+  seed BIGINT,
+  frames JSONB,
+  tool TEXT,
+  meta JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_gallery_items_created ON studio.gallery_items(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS studio.tools (
+  id BIGSERIAL PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  file TEXT NOT NULL,
+  icon TEXT,
+  description TEXT NOT NULL,
+  dock_name TEXT,
+  dock_sub TEXT,
+  dock_image TEXT,
+  dock_featured BOOLEAN NOT NULL DEFAULT false,
+  sort_order INT NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- ============================================================
 -- training
 -- ============================================================
@@ -1049,16 +1088,43 @@ INSERT INTO studio.palettes (slug, name, colors, is_builtin) VALUES
   ('gameboy', 'Game Boy', '["#0f380f","#306230","#8bac0f","#9bbc0f"]'::jsonb, true),
   ('pico8', 'PICO-8', '["#000000","#1d2b53","#7e2553","#008751","#ab5236","#5f574f","#c2c3c7","#fff1e8","#ff004d","#ffa300","#ffec27","#00e436","#29adff","#83769c","#ff77a8","#ffccaa"]'::jsonb, true),
   ('sweetie16', 'Sweetie 16', '["#1a1c2c","#5d275d","#b13e53","#ef7d57","#ffcd75","#a7f070","#38b764","#257179","#29366f","#3b5dc9","#41a6f6","#73eff7","#f4f4f4","#94b0c2","#566c86","#333c57"]'::jsonb, true),
-  ('endesga32', 'Endesga 32', '["#be4a2f","#d77643","#ead4aa","#e4a672","#b86f50","#733e39","#3e2731","#a22633","#e43b44","#f77622","#feae34","#fee761","#63c74d","#3e8948","#265c42","#193c3e","#124e89","#0099db","#2ce8f5","#ffffff","#c0cbdc","#8b9bb4","#5a6988","#3a4466","#262b44","#181425","#ff0044","#68386c","#b55088","#f6757a","#e8b796","#c28569"]'::jsonb, true)
-ON CONFLICT (slug) DO NOTHING;
+  ('endesga32', 'Endesga 32', '["#be4a2f","#d77643","#ead4aa","#e4a672","#b86f50","#733e39","#3e2731","#a22633","#e43b44","#f77622","#feae34","#fee761","#63c74d","#3e8948","#265c42","#193c3e","#124e89","#0099db","#2ce8f5","#ffffff","#c0cbdc","#8b9bb4","#5a6988","#3a4466","#262b44","#181425","#ff0044","#68386c","#b55088","#f6757a","#e8b796","#c28569"]'::jsonb, true),
+  ('nes', 'NES', '["#000000","#fcfcfc","#f83800","#0058f8"]'::jsonb, true)
+ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, colors = EXCLUDED.colors;
 
-INSERT INTO studio.style_presets (slug, name, prompt, palette_slug) VALUES
-  ('rpg', '16-bit RPG', '16-bit SNES pixel art, rich shading, crisp pixels', NULL),
-  ('gameboy', 'Game Boy', 'Game Boy handheld pixel art, 4-color green palette, chunky pixels', 'gameboy'),
-  ('pico8', 'PICO-8', 'PICO-8 fantasy console pixel art, limited palette, chunky pixels', 'pico8'),
-  ('nes', 'NES', 'NES 8-bit pixel art, limited palette, crisp blocky pixels', NULL),
-  ('dark', 'Dark fantasy', 'dark fantasy pixel art, moody lighting, rich shadows, detailed shading', NULL)
-ON CONFLICT (slug) DO NOTHING;
+INSERT INTO studio.style_presets (slug, name, prompt, palette_slug, preview_url) VALUES
+  ('rpg', '16-bit RPG', '16-bit SNES pixel art, rich shading, crisp pixels', 'sweetie16', '/assets/showcase/styles/rpg.png'),
+  ('gameboy', 'Game Boy', 'Game Boy handheld pixel art, 4-color green palette, chunky pixels', 'gameboy', '/assets/showcase/styles/gameboy.png'),
+  ('pico8', 'PICO-8', 'PICO-8 fantasy console pixel art, limited palette, chunky pixels', 'pico8', '/assets/showcase/styles/pico8.png'),
+  ('nes', 'NES', 'NES 8-bit pixel art, limited palette, crisp blocky pixels', 'nes', '/assets/showcase/styles/nes.png'),
+  ('dark', 'Dark fantasy', 'dark fantasy pixel art, moody lighting, rich shadows, detailed shading', NULL, NULL)
+ON CONFLICT (slug) DO UPDATE SET
+  name = EXCLUDED.name,
+  prompt = EXCLUDED.prompt,
+  palette_slug = EXCLUDED.palette_slug,
+  preview_url = EXCLUDED.preview_url;
+
+INSERT INTO studio.tools (slug, name, file, icon, description, dock_name, dock_sub, dock_image, dock_featured, sort_order) VALUES
+  ('character', 'Character', 'character.html', '/assets/icons/character.png', 'Text prompt to transparent character sprite, 16 to 128 px, with palettes and style controls.', 'Character sprites', 'Prompt to sprite', '/assets/showcase/wizard.png', true, 1),
+  ('background', 'Background', 'background.html', '/assets/icons/background.png', 'Full-frame pixel environments and scenery on square, 16:9 and 3:2 canvases.', 'Game backgrounds', 'Full-frame worlds', '/assets/showcase/forest.png', true, 2),
+  ('rotations', 'Rotations', 'rotations.html', '/assets/icons/compass.png', '8-direction character views for top-down games, with an optional reference sprite.', '8-way rotations', 'Top-down views', '/assets/icons/compass.png', true, 3),
+  ('civitai', 'Civitai', 'civitai.html', '/assets/icons/civitai.png', 'Search, download and apply SDXL checkpoints and style LoRAs from Civitai.', NULL, NULL, NULL, false, 4),
+  ('animate', 'Animate', 'animate.html', '/assets/icons/animate.png', 'Turn one frame into a short looped action sequence.', 'Sprite animation', 'One frame to motion', '/assets/icons/animate.png', true, 5),
+  ('tileset', 'Tileset', 'tileset.html', '/assets/icons/tileset.png', 'Two terrains become a connected Wang tileset, ready for maps.', 'Tilesets', 'Connected terrain', '/assets/icons/tileset.png', true, 6),
+  ('edit', 'Edit', 'edit.html', '/assets/icons/edit.png', 'Change an existing sprite with a plain text instruction.', NULL, NULL, NULL, false, 7),
+  ('convert', 'Convert', 'convert.html', '/assets/icons/convert.png', 'Photo or illustration to crisp pixel art, with palette and dither controls.', 'Image to pixels', 'Photo to sprite', '/assets/icons/convert.png', true, 8),
+  ('utility', 'Utility', 'utility.html', '/assets/icons/utility.png', 'Reduce colors onto a palette or remove a background from an asset.', NULL, NULL, NULL, false, 9)
+ON CONFLICT (slug) DO UPDATE SET
+  name = EXCLUDED.name,
+  file = EXCLUDED.file,
+  icon = EXCLUDED.icon,
+  description = EXCLUDED.description,
+  dock_name = EXCLUDED.dock_name,
+  dock_sub = EXCLUDED.dock_sub,
+  dock_image = EXCLUDED.dock_image,
+  dock_featured = EXCLUDED.dock_featured,
+  sort_order = EXCLUDED.sort_order,
+  active = true;
 
 INSERT INTO ai.providers (slug, name, kind, base_url, docs_url) VALUES
   ('openai', 'OpenAI', 'openai', 'https://api.openai.com/v1', 'https://platform.openai.com/docs'),
@@ -1078,17 +1144,26 @@ ON CONFLICT (key) DO NOTHING;
 INSERT INTO support.settings (key, value, description) VALUES
   ('site.name', '"PixelForge"'::jsonb, 'Public product name'),
   ('site.tagline', '"Pixel art that looks hand-crafted. Made in seconds."'::jsonb, 'Homepage tagline'),
+  ('home.hero_title', '"Pixel art that looks hand-crafted."'::jsonb, 'Homepage hero line one'),
+  ('home.hero_accent', '"Made in seconds."'::jsonb, 'Homepage hero accent line'),
+  ('home.hero_subtitle', '"Generate crisp characters, vivid worlds, items and icons from one prompt. Game-ready sprites powered by SDXL and our 6,079-asset pixel LoRA."'::jsonb, 'Homepage hero subtitle'),
+  ('home.hero_note', '"Free plan includes 50 credits · No credit card required"'::jsonb, 'Homepage hero note'),
+  ('home.pricing_intro', '"Every plan includes the full studio. Generation requires a signed-in account and uses one credit per image."'::jsonb, 'Homepage pricing intro'),
+  ('home.pricing_note', '"Prices in USD. Paid plans are shown for comparison: this studio build does not process payments yet. Credits are enforced from your account plan, and the Starter plan includes 50 credits every month."'::jsonb, 'Homepage pricing note'),
   ('studio.default_provider', '"local"'::jsonb, 'Default generation provider'),
   ('studio.default_steps', '20'::jsonb, 'Default sampler steps'),
   ('studio.default_guidance', '6.5'::jsonb, 'Default CFG'),
   ('studio.max_gallery_items', '300'::jsonb, 'Max gallery entries per user'),
   ('billing.currency', '"USD"'::jsonb, 'Default currency')
-ON CONFLICT (key) DO NOTHING;
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, description = EXCLUDED.description;
 
 INSERT INTO support.faq_entries (category, question, answer, sort_order) VALUES
-  ('Account', 'How do I create a PixelForge account?', 'Use the Create account tab on the Account page. You will get 50 free credits on sign-up.', 1),
-  ('Billing', 'Can I cancel my plan at any time?', 'Yes. Paid plans renew monthly and can be canceled from your Account dashboard.', 2),
-  ('Studio', 'Where are my generated assets stored?', 'Every generation is saved to your private asset library and appears in the Studio asset shelf.', 3)
+  ('Studio', 'Do I need a powerful GPU?', 'No. Connect PixelLab Cloud with your own API key and generate from any browser, or run the PixelForge Engine on your own NVIDIA GPU when you want to use your hardware directly.', 1),
+  ('Studio', 'Are sprites ready for my game?', 'Yes. Characters export as transparent PNGs with crisp pixel edges and flat colors at sizes from 16 to 128 px, and backgrounds export as full-frame PNG or JPG files.', 2),
+  ('Models', 'Can I use my own Civitai models?', 'Yes. Search Civitai from the Civitai tab, save SDXL checkpoints and style LoRAs to your studio, then choose them in Character or Background.', 3),
+  ('Account', 'How do web and desktop sync work?', 'Create a free account, open Device Sync from your account page and pair the PixelForge Desktop app with a one-time pairing code. Linked devices can pull provider keys, conversations and workspaces.', 4),
+  ('Billing', 'Can I change my plan?', 'Paid plans are comparison tiers in this build and no payment checkout is enabled. Your account plan and credit limit are enforced from the database; contact the studio admin to change plans.', 5),
+  ('Art', 'Who owns the art I make?', 'You keep the assets you create and can export them at any time. If you use a third-party Civitai model, that model license also applies.', 6)
 ON CONFLICT (question) DO UPDATE SET
   category = EXCLUDED.category,
   answer = EXCLUDED.answer,

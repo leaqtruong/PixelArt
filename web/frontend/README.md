@@ -1,10 +1,12 @@
-# Frontend
+# PixelForge Web Frontend
 
-Static multi-page site, ready for Cloudflare Pages.
+Static multi-page site, ready for Cloudflare Pages. No business data is embedded in the pages:
+`index.html` exposes empty containers and `js/pages/home.js` renders hero copy, plans, FAQs, dock
+shortcuts, showcase characters/worlds, styles, items and tools from `GET /api/content` (PostgreSQL).
 
 ```
-frontend/
-  index.html          landing page
+web/frontend/
+  index.html          landing page (data rendered from /api/content)
   studio.html         asset shelf and tool launcher
   character.html      character sprite generator
   background.html     background generator

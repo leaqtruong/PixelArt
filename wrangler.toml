@@ -1,6 +1,6 @@
 name = "pixelforge-studio"
 compatibility_date = "2026-12-27"
-pages_build_output_dir = "frontend"
+pages_build_output_dir = "web/frontend"
 
 # Set the backend URL for the Pages worker proxy:
 #   Dashboard: Workers & Pages -> your project -> Settings -> Variables and Secrets -> API_ORIGIN

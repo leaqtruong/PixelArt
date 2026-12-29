@@ -8,4 +8,4 @@ if (-not (Test-Path $python)) {
 }
 
 Write-Host "Starting the PixelForge engine on http://127.0.0.1:8310 (preloading model)..."
-& $python backend/engine/server.py --preload
+& $python web/engine/server.py --preload

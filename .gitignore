@@ -20,12 +20,13 @@ training/output/
 
 # Compiled desktop distributable and build outputs
 tools/
-client/PixelForgeDesktop/
-client/pixelforge-desktop/**/bin/
-client/pixelforge-desktop/**/obj/
-client/pixelforge-desktop/**/publish/
-client/pixelforge-desktop/**/.vs/
-client/pixelforge-desktop/**/TestResults/
+app/dist/
+app/src/**/bin/
+app/src/**/obj/
+app/src/**/publish/
+app/src/**/.vs/
+app/src/**/TestResults/
+app/.build/
 *.zip
 pgsql/
 pixelforge-pgdata/

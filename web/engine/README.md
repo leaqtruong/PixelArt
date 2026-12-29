@@ -21,7 +21,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install torch --index-url https://download.pytorch.org/whl/cu124
-pip install -r backend/engine/requirements.txt
+pip install -r web/engine/requirements.txt
 ```
 
 > On this machine `python` may be the Microsoft Store alias; use `py` to create the venv.
@@ -37,9 +37,9 @@ powershell -ExecutionPolicy Bypass -File scripts/setup-engine.ps1
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-python backend/engine/server.py
+python web/engine/server.py
 # optionally preload the model so the first web request is fast:
-python backend/engine/server.py --preload
+python web/engine/server.py --preload
 ```
 
 Health check: <http://127.0.0.1:8310/health>

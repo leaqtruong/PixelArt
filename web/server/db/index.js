@@ -178,7 +178,6 @@ async function seedShowcase(client) {
     ['Mountain valley', 'Background', 'worlds', '/assets/showcase/valley.png', 11],
     ['Desert oasis', 'Background', 'worlds', '/assets/showcase/oasis.png', 12],
     ['Snow village', 'Background', 'worlds', '/assets/showcase/snow-village.png', 13],
-    ['Tavern', 'Background', 'worlds', '/assets/showcase/tavern.png', 14],
     ['Treasure chest', 'Item', 'items', '/assets/showcase/chest.png', 15],
     ['Healing potion', 'Item', 'items', '/assets/showcase/potion.png', 16],
     ['Ruby ring', 'Item', 'items', '/assets/showcase/ring.png', 17],

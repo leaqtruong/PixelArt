@@ -1,14 +1,14 @@
 # PixelForge database
 
-PixelForge uses a PostgreSQL schema with **8 schemas, 87 tables, 109 foreign keys and 442
-check constraints**. The same `database/schema.sql` runs on a production PostgreSQL service
+PixelForge uses a PostgreSQL schema with **8 schemas, 89 tables, 110 foreign keys, 714 columns
+and 442 check constraints**. The same `database/schema.sql` runs on a production PostgreSQL service
 (Neon, Supabase, RDS, Railway) and on the embedded **PGlite** engine used for zero-setup local runs.
 
 | Schema | Tables | Domain |
 | --- | ---: | --- |
 | `identity` | 14 | Users, roles, sessions, profiles, preferences, API keys, OAuth, devices, pairings, audit, notifications |
 | `billing` | 10 | Plans, subscriptions, invoices, payments, credits, coupons, usage |
-| `studio` | 19 | Projects, folders, assets, tags, collections, favorites, generations, model registry, palettes, style presets, showcase |
+| `studio` | 21 | Projects, folders, assets, tags, collections, favorites, generations, gallery items, tools catalog, model registry, palettes, style presets, showcase |
 | `training` | 8 | Datasets, dataset items/sources, runs, checkpoints, metrics, evaluations, downloads |
 | `ai` | 13 | Providers, encrypted credentials, models, conversations, messages, tool calls, agent runs, workspaces, permissions, approvals |
 | `community` | 10 | Follows, likes, blog, announcements, contests, badges |
@@ -34,7 +34,7 @@ npm run db:audit     # verify tables, columns, FKs, orphan rows and reference da
 
 The audit fails if any table/column is missing, a foreign key is missing or different, an `_id`
 column has no relationship, an orphan row exists, or reference seed data is missing. The expected
-state is 87 tables, 109 foreign keys, 104/104 relational id columns linked, 0 orphans and 0 drift.
+state is 89 tables, 110 foreign keys, 105/105 relational id columns linked, 0 orphans and 0 drift.
 
 ## Local development
 

@@ -1,15 +1,17 @@
-import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(here, '../..');
-export const FRONTEND_DIR = path.join(ROOT_DIR, 'frontend');
+export const FRONTEND_DIR = path.resolve(here, '..', 'frontend');
 export const DATA_DIR = path.join(ROOT_DIR, 'data');
 export const OUTPUTS_DIR = path.join(DATA_DIR, 'outputs');
 export const MODELS_DIR = path.join(DATA_DIR, 'models');
 export const CIVITAI_REGISTRY_FILE = path.join(MODELS_DIR, 'installed.json');
 export const GALLERY_FILE = path.join(DATA_DIR, 'gallery.json');
+
+dotenv.config({ path: path.join(ROOT_DIR, '.env') });
 
 function int(value, fallback) {
   const n = Number.parseInt(value, 10);

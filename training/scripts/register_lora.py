@@ -41,7 +41,7 @@ def main() -> None:
     env_path.write_text("\n".join(kept).strip() + "\n", encoding="utf-8")
 
     print(f"Registered {lora_dir} in {env_path}")
-    print("Restart the engine (Build.exe or python backend/engine/server.py) to load it.")
+    print("Restart the engine (Build.exe or python web/engine/server.py) to load it.")
 
 
 if __name__ == "__main__":

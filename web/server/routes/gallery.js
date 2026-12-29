@@ -5,8 +5,12 @@ import { AppError } from '../utils/errors.js';
 
 export const galleryRouter = Router();
 
-galleryRouter.get('/gallery', (_req, res) => {
-  res.json({ items: listGallery() });
+galleryRouter.get('/gallery', async (_req, res, next) => {
+  try {
+    res.json({ items: await listGallery() });
+  } catch (error) {
+    next(error);
+  }
 });
 
 galleryRouter.delete('/gallery/:id', async (req, res) => {

@@ -12,31 +12,45 @@ and does not copy their brand, assets, or source.
 
 ## Double-click start
 
-Press **`Build.exe`** in this folder.
-
-It will:
+Press **`Build.exe`** in this folder. It turns on the whole PixelForge system:
 
 1. Install Node dependencies on the first run (`npm install`).
 2. Start PostgreSQL 16 on `127.0.0.1:5433` if it is not already running and create the
    `pixelforge` database when missing. Binaries default to `C:\Users\Dat\pgsql\bin` and the
    cluster to `C:\Users\Dat\pixelforge-pgdata`; override with `PIXELFORGE_PG_BIN` and
    `PIXELFORGE_PG_DATA`.
-3. Start the web server on `http://127.0.0.1:4310` and verify through `/api/health` that it is
-   connected to PostgreSQL with the full schema. If `DATABASE_URL` is set but PostgreSQL is
-   unreachable, the API fails fast instead of silently switching to another database.
-4. Start the PixelForge engine if `.venv` exists.
-5. Open the studio in **your existing Chrome window** (a tab, not a new window; a new window
-   only if Chrome isn't running). Press Enter in the launcher window to stop the server,
-   engine and the PostgreSQL process it started.
+3. Start the web API from `web/server/index.js` on `http://127.0.0.1:4310` and verify through
+   `/api/health` that it is connected to PostgreSQL with the full schema. If `DATABASE_URL` is
+   set but PostgreSQL is unreachable, the API fails fast instead of silently switching databases.
+4. Start the PixelForge engine from `web/engine/server.py` if `.venv` exists.
+5. Launch the desktop client `app\dist\PixelForge.exe` when it has been built, and open the web
+   studio in Chrome. Press Enter in the launcher window to stop the desktop app, engine, web server
+   and the PostgreSQL process it started.
 
-If Chrome is not installed it falls back to your default browser. Logs go to `logs/`.
+Two per-folder builds:
 
-Run the built-in self-test any time (starts everything from cold, verifies PostgreSQL tables,
-foreign keys and the engine, then shuts down):
+- `web\Build.exe`: web-only launcher (PostgreSQL + API + engine + browser).
+  `web\Build.exe --check` runs a cold self-test and prints `WEB_BUILD_CHECK_OK`.
+- `app\Build.exe`: builds `app\src` into `app\dist` and launches `PixelForge.exe`.
+  `app\Build.exe --build-only` builds only; `app\Build.exe --check` verifies the binary.
+
+Self-test of both together:
 
 ```powershell
 .\Build.exe --check
 ```
+
+It starts PostgreSQL, the API, the engine and the desktop app, verifies `/api/health` (PostgreSQL
+engine, tables and foreign keys) and the PixelForge window title, prints `BUILD_CHECK_OK`, then
+stops everything.
+
+**Data ownership:** PostgreSQL is the single source of truth. The homepage reads hero and pricing
+copy, plans, FAQs, dock shortcuts, showcase characters/worlds, styles, items and tools from
+`GET /api/content`; gallery metadata lives in `studio.gallery_items`; accounts, credits, device
+sync and encrypted provider keys live in the database. The web folder and desktop app do not embed
+business data. Full mapping: [`docs/DATA_OWNERSHIP.md`](docs/DATA_OWNERSHIP.md).
+
+If Chrome is not installed it falls back to your default browser. Logs go to `logs/`.
 
 ### Database commands
 
@@ -46,14 +60,14 @@ npm run db:sync      # add any foreign keys defined in schema.sql that the live 
 npm run db:audit     # verify tables, columns, all foreign keys, orphan rows and seed data
 ```
 
-The audit expects 87 tables across 8 schemas, 109 foreign keys, 0 orphan rows and 0 unlinked
+The audit expects 89 tables across 8 schemas, 110 foreign keys, 0 orphan rows and 0 unlinked
 id columns. `Build.exe` was compiled from `launcher/Build.cs` with the .NET Framework `csc.exe`.
 
 ### Manual start
 
 ```powershell
 npm start                              # web studio / API (PostgreSQL must already be running)
-py backend/engine/server.py            # optional engine, separate terminal
+py web/engine/server.py          # optional engine, separate terminal, separate terminal
 ```
 
 Open <http://127.0.0.1:4310>. The server binds to loopback only, on non-standard
@@ -238,82 +252,45 @@ On a 12 GB RTX 3060: rank-32 attention LoRA, 512 px, batch 1, BF16, ~1.8 s per s
 
 ```
 AI Pixel Art Creator/
-├── Build.exe                  ← double-click launcher
+├── Build.exe                  root launcher: PostgreSQL + web + engine + desktop app
 ├── package.json / .env.example
-├── wrangler.toml              Cloudflare Pages config (output: frontend/)
-├── frontend/                  static multi-page site (Cloudflare Pages output)
-│   ├── index.html             home / landing
-│   ├── studio.html            asset shelf + tool launcher
-│   ├── character.html         Character generator
-│   ├── background.html        Background generator
-│   ├── rotations.html         Rotations (PixelLab)
-│   ├── civitai.html           Civitai models & styles
-│   ├── animate.html           Animate
-│   ├── tileset.html           Tileset
-│   ├── edit.html              Edit
-│   ├── convert.html           Convert
-│   ├── utility.html           Utility
-│   ├── config.js              optional runtime API base
-│   ├── _worker.js             Pages worker: proxies /api + /outputs to API_ORIGIN
-│   ├── _headers               cache headers for assets and fonts
-│   ├── css/                   base.css, hero.css, layout.css, components.css, pages.css,
-│   │                          pixel.css, account.css, redesign.css
-│   ├── js/
-│   │   ├── api.js / site.js / state.js / ui.js / dom.js / toast.js / url-state.js
-│   │   ├── form.js            schema-driven form renderer
-│   │   ├── runner.js / preview.js / gallery.js / civitai-cards.js
-│   │   ├── pages/             home.js, studio.js, tool-page.js
-│   │   └── tools/             create, background, character, civitai, animate,
-│   │                          tileset, edit, convert, utilities, model-fields, registry
-│   ├── assets/                hero art + showcase sprites, worlds and items
-│   ├── account.html           customer account, login and API keys
-│   ├── sync.html              Vue 3 device sync page
-│   ├── admin.html             admin dashboard
-│   └── fonts/                 Outfit + Pixelify Sans (OFL) + licenses
-├── backend/
+├── wrangler.toml              Cloudflare Pages config (output: web/frontend/)
+├── web/
+│   ├── Build.exe              web-only launcher (PostgreSQL + API + engine + browser)
+│   ├── build.mjs              web build check (pages, refs, server syntax)
 │   ├── README.md
-│   ├── server/                Express API
-│   │   ├── index.js / app.js / config.js / logger.js
-│   │   ├── middleware/error-handler.js
-│   │   ├── routes/            health, models, generate, tools, jobs, gallery, civitai, download
-│   │   ├── services/
-│   │   │   ├── generation-service.js / generation-modes.js
-│   │   │   ├── tools-service.js / conversion-service.js / result-service.js
-│   │   │   ├── job-store.js / gallery-store.js / output-store.js
-│   │   │   ├── civitai/       client.js, registry.js, install-service.js
-│   │   │   ├── providers/     pixellab.js, local.js (PixelForge Engine), index.js
-│   │   │   └── imaging/       pixelate.js, palettes.js, base64.js
-│   │   └── utils/             errors.js, http.js, validate.js
-│   └── engine/                Python FastAPI + Diffusers
-│       ├── server.py / pipeline.py / postprocess.py / config.py
-│       └── requirements.txt / README.md
-├── launcher/
-│   └── Build.cs               one-click launcher source (compiled with csc)
+│   ├── frontend/              static site: index, studio, tools, account, sync, admin, CSS, JS, assets, fonts
+│   └── server/                Express API
+│       ├── index.js / app.js / config.js / logger.js
+│       ├── db/                PostgreSQL/Drizzle schema, seeds, credentials validation
+│       ├── routes/            health, content, auth, account, admin, generate, tools, jobs, gallery, sync, client, civitai, download
+│       ├── services/          billing, generation, gallery-store (DB), tools, sync, civitai, providers, imaging
+│       └── utils/
+│   ├── engine/                Python FastAPI + Diffusers (server.py, pipeline.py, postprocess.py, config.py)
+│   └── frontend/              homepage renders all catalog data from /api/content
+├── app/
+│   ├── Build.exe              builds app/src into app/dist and launches the desktop app
+│   ├── Start-PixelForge.cmd
+│   ├── README.md
+│   ├── src/                   WinUI 3 desktop source (PixelForge.exe, backend, CLI; MIT attribution preserved)
+│   └── dist/                  compiled app (gitignored)
 ├── database/
-│   ├── schema.sql             87 tables across 8 schemas, 109 foreign keys
+│   ├── schema.sql             89 tables across 8 schemas, 110 foreign keys
 │   ├── apply.mjs              apply schema + sync foreign keys
 │   ├── sync-constraints.mjs   idempotent foreign-key sync
-│   └── audit.mjs              database integrity audit
-├── data/                      runtime storage
-│   ├── outputs/               generated PNGs
-│   ├── models/                installed Civitai checkpoints/LoRAs
-│   └── gallery.json           metadata index
-├── docs/
-│   ├── DEPLOY_CLOUDFLARE.md
-│   ├── ARCHITECTURE.md
-│   └── MODELS.md
-├── training/                  custom LoRA pipeline
-│   ├── prompts/style_prompts.txt
-│   ├── scripts/               fetch_cc0_packs, prepare_dataset, train_lora_sdxl,
-│   │                          evaluate_lora, register_lora
-│   └── dataset/ output/       generated (gitignored)
+│   ├── audit.mjs              database integrity audit
+│   └── README.md
+├── launcher/                  Build.cs, WebBuild.cs, AppBuild.cs
+├── data/                      binary files only: outputs/ (PNGs), models/
+├── docs/                      DATA_OWNERSHIP.md, DEPLOY_CLOUDFLARE.md, ARCHITECTURE.md, MODELS.md
+├── training/                  custom LoRA pipeline (dataset/ and output/ gitignored)
 ├── scripts/                   setup-engine.ps1, start-engine.ps1, start/stop-postgres.ps1
-└── logs/                      created by the launcher (gitignored)
+└── logs/                      created by launchers (gitignored)
 ```
 
 ### Cloudflare Pages
 
-`frontend/` is a static multi-page bundle. `frontend/_worker.js` forwards `/api/*` and
+`web/frontend/` is a static multi-page bundle. `web/frontend/_worker.js` forwards `/api/*` and
 `/outputs/*` to the backend URL in the `API_ORIGIN` Pages environment variable, so the
 browser stays on one origin. Deploy the API separately (Node + persistent `data/` volume,
 with the engine alongside for generation), then deploy the frontend with
@@ -368,7 +345,7 @@ Cloud-only tools show an amber dot and a clear message until `PIXELLAB_TOKEN` is
 | `Build.exe` says server did not start | Check `logs/server.log`; run `npm install` manually |
 | Launcher error about PostgreSQL | Check `logs/postgres.log`, or set `PIXELFORGE_PG_BIN` / `PIXELFORGE_PG_DATA` |
 | `npm run db:audit` fails | Run `npm run db:apply` to add missing foreign keys, then re-run the audit |
-| PixelForge Engine is not ready | Start `.\.venv\Scripts\python.exe backend/engine/server.py`, or rerun `Build.exe` |
+| PixelForge Engine is not ready | Start `.\.venv\Scripts\python.exe web/engine/server.py`, or rerun `Build.exe` |
 | First engine generation is slow | Model download/load; watch `logs/engine.log` |
 | CUDA out of memory | `PX_CPU_OFFLOAD=1`, lower `PX_WORK_RESOLUTION` to 768, or close other GPU apps |
 | PixelLab tool says not configured | Add `PIXELLAB_TOKEN` to `.env` and restart |

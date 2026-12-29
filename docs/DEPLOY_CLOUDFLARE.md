@@ -3,14 +3,14 @@
 The repository is split into two deployables:
 
 ```
-frontend/    static multi-page site (13 HTML pages incl. Account + Admin, CSS, ES modules, assets, fonts)
+web/frontend/    static multi-page site (13 HTML pages incl. Account + Admin, CSS, ES modules, assets, fonts)
 backend/     Express API + Diffusers engine
-database/    PostgreSQL schema (8 schemas, 86 tables), migration/validation script, docs
+database/    PostgreSQL schema (8 schemas, 89 tables), migration/validation script, docs
 client/      PixelForge desktop client source (based on Ru-Agent, MIT)
-frontend/_worker.js   Cloudflare Pages worker that proxies /api and /outputs to the API
+web/frontend/_worker.js   Cloudflare Pages worker that proxies /api and /outputs to the API
 ```
 
-Cloudflare Pages serves `frontend/` and runs `frontend/_worker.js` at the edge. When `API_ORIGIN` is set, requests to `/api/*` and `/outputs/*` are forwarded to your running backend, so the browser only talks to one origin.
+Cloudflare Pages serves `web/frontend/` and runs `web/frontend/_worker.js` at the edge. When `API_ORIGIN` is set, requests to `/api/*` and `/outputs/*` are forwarded to your running backend, so the browser only talks to one origin.
 
 ## 0. Database, accounts and admin (production)
 
@@ -32,11 +32,11 @@ PixelForge ships with an 8-schema, 86-table PostgreSQL database (`database/schem
 
 Customer pages: `/account.html` (register, sign in, profile, preferences, generations, API keys, encrypted AI provider keys, credits). Admin dashboard: `/admin.html` (overview charts, users/roles/suspension, generations, model registry, feature flags, support tickets, audit log, database schema map).
 
-Auth uses an HTTP-only `pf_session` cookie (SameSite=Lax; `Secure` when `NODE_ENV=production` or behind HTTPS). Through the Cloudflare Pages worker, `/api/*` is same-origin so cookies work without extra CORS setup. For direct cross-origin API calls, the backend echoes the request origin with `Access-Control-Allow-Credentials: true` - set `window.PIXELFORGE_API_BASE` in `frontend/config.js` only when using HTTPS on both origins.
+Auth uses an HTTP-only `pf_session` cookie (SameSite=Lax; `Secure` when `NODE_ENV=production` or behind HTTPS). Through the Cloudflare Pages worker, `/api/*` is same-origin so cookies work without extra CORS setup. For direct cross-origin API calls, the backend echoes the request origin with `Access-Control-Allow-Credentials: true` - set `window.PIXELFORGE_API_BASE` in `web/frontend/config.js` only when using HTTPS on both origins.
 
 ## 1. Deploy the backend
 
-The API is a normal Node 18+ service. It needs a persistent disk for `data/` (SQLite-style PGlite DB when `DATABASE_URL` is omitted, generated outputs, gallery, installed models) and, for AI generation, the Python engine from `backend/engine/` with CUDA/CPU and model files available.
+The API is a normal Node 18+ service. It needs a persistent disk for `data/` (SQLite-style PGlite DB when `DATABASE_URL` is omitted, generated outputs, gallery, installed models) and, for AI generation, the Python engine from `web/engine/` with CUDA/CPU and model files available.
 
 ```bash
 npm install
@@ -47,8 +47,8 @@ npm start                       # listens on HOST/PORT (default 127.0.0.1:4310; 
 Run the engine next to it when GPU generation is needed:
 
 ```bash
-.venv/Scripts/python.exe backend/engine/server.py      # Windows
-.venv/bin/python backend/engine/server.py              # Linux/macOS
+.venv/Scripts/python.exe web/engine/server.py      # Windows
+.venv/bin/python web/engine/server.py              # Linux/macOS
 ```
 
 Set any provider secrets on the backend environment (for example `PIXELLAB_TOKEN`, `CIVITAI_TOKEN`). CORS is enabled, so the frontend can also call this API directly if you prefer.
@@ -85,13 +85,13 @@ Connect the repository in Cloudflare Pages:
 
 ### Option C - Call the API directly
 
-If you are not using the `/api` proxy, edit `frontend/config.js`:
+If you are not using the `/api` proxy, edit `web/frontend/config.js`:
 
 ```js
 window.PIXELFORGE_API_BASE = "https://your-backend.example.com";
 ```
 
-The API sends CORS headers, and image URLs are rewritten automatically by `frontend/js/api.js`.
+The API sends CORS headers, and image URLs are rewritten automatically by `web/frontend/js/api.js`.
 
 ## Local verification of the Pages bundle
 
@@ -106,4 +106,4 @@ If `API_ORIGIN` is missing, the worker returns a JSON 503 with a clear message a
 
 ## Caching
 
-`frontend/_headers` sets long-lived immutable caching for `/assets/*` and `/fonts/*`. All other files revalidate so new HTML/JS/CSS is picked up immediately.
+`web/frontend/_headers` sets long-lived immutable caching for `/assets/*` and `/fonts/*`. All other files revalidate so new HTML/JS/CSS is picked up immediately.

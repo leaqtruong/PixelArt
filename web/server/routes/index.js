@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { healthRouter } from './health.js';
+import { contentRouter } from './content.js';
 import { modelsRouter } from './models.js';
 import { generateRouter } from './generate.js';
 import { jobsRouter } from './jobs.js';
@@ -21,6 +22,7 @@ apiRouter.use(authRouter);
 apiRouter.use(accountRouter);
 apiRouter.use(adminRouter);
 apiRouter.use(healthRouter);
+apiRouter.use(contentRouter);
 apiRouter.use(modelsRouter);
 apiRouter.use(generateRouter);
 apiRouter.use(civitaiRouter);

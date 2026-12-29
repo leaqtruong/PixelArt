@@ -1,20 +1,22 @@
 {
   "name": "ai-pixel-art-creator",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Pixel art studio with a multi-page frontend, Express API, and Diffusers engine.",
-  "main": "backend/server/index.js",
+  "description": "PixelForge pixel art studio: web app, API, engine, database and desktop client.",
+  "main": "web/server/index.js",
   "scripts": {
-    "start": "node backend/server/index.js",
-    "dev": "node --watch backend/server/index.js",
+    "start": "node web/server/index.js",
+    "dev": "node --watch web/server/index.js",
     "db:apply": "node database/apply.mjs",
     "db:sync": "node database/sync-constraints.mjs",
     "db:audit": "node database/audit.mjs",
-    "engine": "py backend/engine/server.py",
+    "engine": "py web/engine/server.py",
     "engine:install": "powershell -ExecutionPolicy Bypass -File scripts/setup-engine.ps1",
-    "pages:dev": "npx wrangler pages dev frontend",
-    "deploy:pages": "npx wrangler pages deploy frontend"
+    "pages:dev": "npx wrangler pages dev web/frontend",
+    "deploy:pages": "npx wrangler pages deploy web/frontend",
+    "web:build": "node web/build.mjs",
+    "web:check": "node web/build.mjs --check"
   },
   "engines": {
     "node": ">=18"
