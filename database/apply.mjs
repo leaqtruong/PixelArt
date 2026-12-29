@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import pg from 'pg';
+import { loadExpected, syncConstraints } from './sync-constraints.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(here, 'schema.sql');
@@ -36,6 +37,13 @@ if (url.startsWith('postgres://') || url.startsWith('postgresql://')) {
 
 try {
   await client.exec(sql);
+  const expected = await loadExpected();
+  const synced = await syncConstraints(client, expected, { log: (line) => console.log('  ' + line) });
+  if (synced.added.length) console.log(`Synced ${synced.added.length} missing foreign key(s) onto existing tables.`);
+  if (synced.failed.length) {
+    console.error('Failed to add foreign keys:\n  ' + synced.failed.join('\n  '));
+    process.exitCode = 1;
+  }
   const result = await client.query(
     `SELECT table_schema AS schema, count(*)::int AS tables
      FROM information_schema.tables

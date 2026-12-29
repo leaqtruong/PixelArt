@@ -31,6 +31,8 @@ export const DEMO_CREDENTIALS = {
   customer: { email: DEFAULT_DEMO.email, password: DEFAULT_DEMO.password },
 };
 
+const DB_SCHEMAS = ['identity', 'billing', 'studio', 'training', 'ai', 'community', 'support', 'analytics'];
+
 let dbPromise = null;
 let dbKind = 'pglite';
 
@@ -67,15 +69,14 @@ function createPgliteClient() {
 async function createClientWithFallback() {
   const url = String(process.env.DATABASE_URL || '').trim();
   const wantsPostgres = url.startsWith('postgres://') || url.startsWith('postgresql://');
-  if (!wantsPostgres) return createClient();
+  if (!wantsPostgres) return createPgliteClient();
   const client = createClient();
   try {
     await client.query('SELECT 1');
     return client;
   } catch (error) {
-    log.warn(`PostgreSQL unreachable (${error.message}); falling back to embedded PGlite. Run scripts/start-postgres.ps1 to start the local PostgreSQL server.`);
     try { await client.close(); } catch { /* ignore */ }
-    return createPgliteClient();
+    throw new Error(`PostgreSQL is configured in DATABASE_URL but unreachable (${error.message}). Start it with Build.exe or scripts/start-postgres.ps1.`);
   }
 }
 
@@ -128,10 +129,10 @@ async function ensureSeedUser(client, spec, credits = 50) {
 
 async function seedModels(client) {
   const models = [
-    ['PixelForge Pixel LoRA', 'v5', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v5', true, 'Trained on 6,774 CC0 assets (sprites, backgrounds, UI, icons).'],
+    ['PixelForge Pixel LoRA', 'v5', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v5', true, 'Trained on 6,079 CC0 assets (sprites, backgrounds, UI, icons).'],
     ['PixelForge Pixel LoRA', 'v2', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v2', false, 'Former champion; 5,034 sprites.'],
     ['PixelForge Pixel LoRA', 'v4', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v4', false, 'Crisp-caption experiment; not promoted.'],
-    ['PixelForge Pixel LoRA', 'v6', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v6', false, 'Min-SNR + noise-offset run on 6,774 assets.'],
+    ['PixelForge Pixel LoRA', 'v6', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v6', false, 'Min-SNR + noise-offset run on 6,774 assets, 1,500 steps.'],
   ];
   for (const [name, version, kind, base, filePath, active, notes] of models) {
     const exists = await client.query(
@@ -261,7 +262,19 @@ export async function dbInfo() {
      GROUP BY table_schema ORDER BY table_schema`,
   );
   const total = tables.rows.reduce((sum, row) => sum + Number(row.tables), 0);
-  return { engine: dbKind, totalTables: total, schemas: tables.rows.map((r) => ({ schema: r.schema, tables: Number(r.tables) })) };
+  const foreignKeys = await client.query(
+    `SELECT count(*)::int AS count
+     FROM pg_constraint con
+     JOIN pg_namespace n ON n.oid = con.connamespace
+     WHERE con.contype = 'f' AND n.nspname = ANY($1::text[])`,
+    [DB_SCHEMAS],
+  );
+  return {
+    engine: dbKind,
+    totalTables: total,
+    foreignKeys: Number(foreignKeys.rows[0]?.count || 0),
+    schemas: tables.rows.map((r) => ({ schema: r.schema, tables: Number(r.tables) })),
+  };
 }
 
 export async function closeDb() {

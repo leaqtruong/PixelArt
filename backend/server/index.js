@@ -20,7 +20,7 @@ async function boot() {
   const app = createApp();
   const server = app.listen(config.port, config.host, () => {
     log.info(`PixelForge running at http://${config.host}:${config.port}`);
-    log.info(`Database: ${info.engine} - ${info.totalTables} tables across ${info.schemas.length} schemas`);
+    log.info(`Database: ${info.engine} - ${info.totalTables} tables, ${info.foreignKeys} foreign keys across ${info.schemas.length} schemas`);
     log.info(`Admin login: ${DEMO_CREDENTIALS.admin.email} (change ADMIN_PASSWORD in production)`);
     log.info(`PixelLab token: ${config.pixellab.token ? 'configured' : 'not configured'}`);
     log.info(`Engine endpoint: ${config.local.engineUrl}`);

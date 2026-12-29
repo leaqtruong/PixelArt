@@ -1,12 +1,12 @@
 # PixelForge database
 
-PixelForge uses a PostgreSQL schema with **8 schemas and 86 tables**. The same
-`database/schema.sql` runs on a production PostgreSQL service (Neon, Supabase, RDS,
-Railway) and on the embedded **PGlite** engine used for zero-setup local runs.
+PixelForge uses a PostgreSQL schema with **8 schemas, 87 tables, 109 foreign keys and 442
+check constraints**. The same `database/schema.sql` runs on a production PostgreSQL service
+(Neon, Supabase, RDS, Railway) and on the embedded **PGlite** engine used for zero-setup local runs.
 
 | Schema | Tables | Domain |
 | --- | ---: | --- |
-| `identity` | 13 | Users, roles, sessions, profiles, preferences, API keys, OAuth, devices, audit, notifications |
+| `identity` | 14 | Users, roles, sessions, profiles, preferences, API keys, OAuth, devices, pairings, audit, notifications |
 | `billing` | 10 | Plans, subscriptions, invoices, payments, credits, coupons, usage |
 | `studio` | 19 | Projects, folders, assets, tags, collections, favorites, generations, model registry, palettes, style presets, showcase |
 | `training` | 8 | Datasets, dataset items/sources, runs, checkpoints, metrics, evaluations, downloads |
@@ -22,10 +22,26 @@ export DATABASE_URL="postgres://user:password@host:5432/pixelforge?sslmode=requi
 npm run db:apply
 ```
 
-`npm run db:apply` executes `database/schema.sql` (idempotent `IF NOT EXISTS` DDL) and
-prints the table count per schema. You can also run `psql "$DATABASE_URL" -f database/schema.sql`.
+`npm run db:apply` executes `database/schema.sql` (idempotent DDL and seeds), then syncs any
+foreign keys defined in the schema that an older live database is missing. `sync-constraints.mjs`
+compares the live database against a fresh in-memory schema and adds only the missing constraints.
+You can also run `psql "$DATABASE_URL" -f database/schema.sql`.
+
+```bash
+npm run db:sync      # only sync missing foreign keys
+npm run db:audit     # verify tables, columns, FKs, orphan rows and reference data
+```
+
+The audit fails if any table/column is missing, a foreign key is missing or different, an `_id`
+column has no relationship, an orphan row exists, or reference seed data is missing. The expected
+state is 87 tables, 109 foreign keys, 104/104 relational id columns linked, 0 orphans and 0 drift.
 
 ## Local development
+
+`Build.exe` starts the local PostgreSQL 16 cluster on `127.0.0.1:5433` and creates the
+`pixelforge` database when missing, then launches the API and verifies `/api/health` reports
+`postgres` before opening the browser. If `DATABASE_URL` is set and PostgreSQL is unreachable,
+the server fails fast with an actionable error instead of silently switching to another database.
 
 Without `DATABASE_URL`, the server opens a file-backed PGlite database at
 `data/pixelforge-db/`, applies the schema on first boot, and seeds:
@@ -45,3 +61,10 @@ Without `DATABASE_URL`, the server opens a file-backed PGlite database at
 - Generations: queued/completed/failed jobs are recorded in `studio.generations`, with
   completed assets in `studio.assets`, credit transactions, usage events and analytics.
 - Roles: `customer`, `creator`, `support`, `admin`.
+- Sync: desktop pairing codes, device tokens, synced conversations/messages, workspaces and
+  AES-256-GCM encrypted provider credentials all hang off `identity.users` through foreign-key
+  constraints, so deleting a user or device cascades or nulls every dependent row predictably.
+- Integrity: `studio.generation_batches` and `studio.generation_feedback` reference
+  `studio.generations(id)`; `studio.style_presets.palette_slug` references `studio.palettes(slug)`.
+- Seed idempotency: `support.faq_entries` has a unique question index, `db:apply` updates FAQ
+  answers in place, and announcement seeding is guarded, so repeated applies do not duplicate rows.

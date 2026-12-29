@@ -9,6 +9,8 @@
     "start": "node backend/server/index.js",
     "dev": "node --watch backend/server/index.js",
     "db:apply": "node database/apply.mjs",
+    "db:sync": "node database/sync-constraints.mjs",
+    "db:audit": "node database/audit.mjs",
     "engine": "py backend/engine/server.py",
     "engine:install": "powershell -ExecutionPolicy Bypass -File scripts/setup-engine.ps1",
     "pages:dev": "npx wrangler pages dev frontend",

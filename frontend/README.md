@@ -26,7 +26,7 @@ frontend/
     tools/            one module per tool + registry
     ...
   assets/             hero art, showcase/ pixel art (characters, worlds, styles, items) and icons/ tool icons
-  fonts/              bundled OFL fonts (Bricolage Grotesque, Pixelify Sans) + licenses
+  fonts/              bundled OFL fonts (Outfit, Pixelify Sans) + licenses
 ```
 
 Every page loads `/config.js` and its page module with `<script type="module">`. Shared UI code lives in `js/`; page markup lives in the individual HTML files.

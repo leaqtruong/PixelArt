@@ -26,7 +26,6 @@ client/pixelforge-desktop/**/obj/
 client/pixelforge-desktop/**/publish/
 client/pixelforge-desktop/**/.vs/
 client/pixelforge-desktop/**/TestResults/
-Build.exe
 *.zip
 pgsql/
 pixelforge-pgdata/

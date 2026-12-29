@@ -1,6 +1,6 @@
 # PixelForge - AI Pixel Art Studio
 
-A pixel-art studio for generating game-ready assets. One click starts the Node API,
+A pixel-art studio for generating game-ready assets. One click starts PostgreSQL, the Node API,
 the Python Diffusers engine (if installed), and opens Chrome. The frontend is a static
 multi-page site ready for Cloudflare Pages; the backend is a separate Express API + engine.
 
@@ -17,18 +17,42 @@ Press **`Build.exe`** in this folder.
 It will:
 
 1. Install Node dependencies on the first run (`npm install`).
-2. Start the web server on `http://127.0.0.1:4310`.
-3. Start the PixelForge engine if `.venv` exists.
-4. Wait for the server and open the studio in **your existing Chrome window** (a tab, not
-   a new window; a new window only if Chrome isn't running).
-5. Stop both processes when you press Enter in the launcher window.
+2. Start PostgreSQL 16 on `127.0.0.1:5433` if it is not already running and create the
+   `pixelforge` database when missing. Binaries default to `C:\Users\Dat\pgsql\bin` and the
+   cluster to `C:\Users\Dat\pixelforge-pgdata`; override with `PIXELFORGE_PG_BIN` and
+   `PIXELFORGE_PG_DATA`.
+3. Start the web server on `http://127.0.0.1:4310` and verify through `/api/health` that it is
+   connected to PostgreSQL with the full schema. If `DATABASE_URL` is set but PostgreSQL is
+   unreachable, the API fails fast instead of silently switching to another database.
+4. Start the PixelForge engine if `.venv` exists.
+5. Open the studio in **your existing Chrome window** (a tab, not a new window; a new window
+   only if Chrome isn't running). Press Enter in the launcher window to stop the server,
+   engine and the PostgreSQL process it started.
 
 If Chrome is not installed it falls back to your default browser. Logs go to `logs/`.
+
+Run the built-in self-test any time (starts everything from cold, verifies PostgreSQL tables,
+foreign keys and the engine, then shuts down):
+
+```powershell
+.\Build.exe --check
+```
+
+### Database commands
+
+```powershell
+npm run db:apply     # apply schema.sql (idempotent) + sync missing foreign keys
+npm run db:sync      # add any foreign keys defined in schema.sql that the live DB lacks
+npm run db:audit     # verify tables, columns, all foreign keys, orphan rows and seed data
+```
+
+The audit expects 87 tables across 8 schemas, 109 foreign keys, 0 orphan rows and 0 unlinked
+id columns. `Build.exe` was compiled from `launcher/Build.cs` with the .NET Framework `csc.exe`.
 
 ### Manual start
 
 ```powershell
-npm start                              # web studio / API
+npm start                              # web studio / API (PostgreSQL must already be running)
 py backend/engine/server.py            # optional engine, separate terminal
 ```
 
@@ -134,6 +158,9 @@ HOST=127.0.0.1
 PORT=4310
 DEFAULT_PROVIDER=            # empty = auto (pixellab → local → demo)
 
+DATABASE_URL=postgres://postgres@127.0.0.1:5433/pixelforge
+APP_SECRET=                  # long random value for encrypting provider keys
+
 PIXELLAB_TOKEN=
 PIXELLAB_BASE_URL=https://api.pixellab.ai/v2
 
@@ -153,18 +180,24 @@ The studio can train a **custom SDXL LoRA** on this machine and then use it as i
 model. Full guide: [`training/README.md`](training/README.md).
 
 ```powershell
-# 1. fetch real, human-made CC0 sprites only (DCSS, Kenney, Lostgarden)
+# 1. fetch CC0 pixel art (sprites, backgrounds, UI, icons)
 .\.venv\Scripts\python.exe training\scripts\fetch_cc0_packs.py
 
-# 2. make 512px training images (5,034 real sprites)
+# 2. make 512px training images (6,079 base + 695 extra = 6,774)
 .\.venv\Scripts\python.exe training\scripts\prepare_dataset.py `
-  --raw training\dataset\real `
-  --out training\dataset\train_real\10_style --resolution 512
+  --raw training\dataset\real_expanded `
+  --out training\dataset\train_expanded\10_style --resolution 512
+.\.venv\Scripts\python.exe training\scripts\prepare_dataset.py `
+  --raw training\dataset\real_extra `
+  --out training\dataset\train_extra\10_style --resolution 512
 
 # 3. stop the studio + engine, then train (or --resume an existing kohya LoRA)
 .\.venv\Scripts\python.exe training\scripts\train_lora_sdxl.py `
-  --dataset training\dataset\train_real\10_style `
-  --steps 1200 --rank 32 --output training\output\lora_real
+  --dataset training\dataset\train_expanded\10_style `
+  --extra-dataset training\dataset\train_extra\10_style `
+  --steps 1500 --rank 32 --alpha 32 --lr 1e-5 `
+  --caption-suffix "crisp pixel art, sharp pixel edges, hard edges, no anti-aliasing" `
+  --min-snr-gamma 5 --noise-offset 0.05 --output training\output\lora_real_v6
 
 # 4. (optional) convert an older PEFT-format LoRA to kohya format
 #    The current trainer writes kohya weights directly; this is only for the initial lora_real output.
@@ -184,8 +217,9 @@ model. Full guide: [`training/README.md`](training/README.md).
 On a 12 GB RTX 3060: rank-32 attention LoRA, 512 px, batch 1, BF16, ~1.8 s per step.
 
 > The training set is **real, non-AI CC0 art** only - DCSS, Kenney, Lostgarden, Pixel-boy,
-> Pixel Frog and small effect packs (5,034 sprites). The synthetic HF sets and
-> self-generated sprites are excluded from this run (see `training/dataset/SOURCES.md`).
+> Pixel Frog and small effect packs (6,774 images: sprites, backgrounds, UI, icons). The
+> synthetic HF sets and self-generated sprites are excluded (see `training/dataset/SOURCES.md`).
+> Active LoRA v5 was trained on 6,079 images; v6 extends the same recipe to 6,774 images.
 
 ## Project structure
 
@@ -209,7 +243,8 @@ AI Pixel Art Creator/
 │   ├── config.js              optional runtime API base
 │   ├── _worker.js             Pages worker: proxies /api + /outputs to API_ORIGIN
 │   ├── _headers               cache headers for assets and fonts
-│   ├── css/                   base.css, hero.css, layout.css, components.css, pages.css
+│   ├── css/                   base.css, hero.css, layout.css, components.css, pages.css,
+│   │                          pixel.css, account.css, redesign.css
 │   ├── js/
 │   │   ├── api.js / site.js / state.js / ui.js / dom.js / toast.js / url-state.js
 │   │   ├── form.js            schema-driven form renderer
@@ -217,8 +252,11 @@ AI Pixel Art Creator/
 │   │   ├── pages/             home.js, studio.js, tool-page.js
 │   │   └── tools/             create, background, character, civitai, animate,
 │   │                          tileset, edit, convert, utilities, model-fields, registry
-│   ├── assets/                hero art
-│   └── fonts/                 bundled OFL fonts + licenses
+│   ├── assets/                hero art + showcase sprites, worlds and items
+│   ├── account.html           customer account, login and API keys
+│   ├── sync.html              Vue 3 device sync page
+│   ├── admin.html             admin dashboard
+│   └── fonts/                 Outfit + Pixelify Sans (OFL) + licenses
 ├── backend/
 │   ├── README.md
 │   ├── server/                Express API
@@ -237,7 +275,12 @@ AI Pixel Art Creator/
 │       ├── server.py / pipeline.py / postprocess.py / config.py
 │       └── requirements.txt / README.md
 ├── launcher/
-│   └── Build.cs               launcher source (compiled with csc)
+│   └── Build.cs               one-click launcher source (compiled with csc)
+├── database/
+│   ├── schema.sql             87 tables across 8 schemas, 109 foreign keys
+│   ├── apply.mjs              apply schema + sync foreign keys
+│   ├── sync-constraints.mjs   idempotent foreign-key sync
+│   └── audit.mjs              database integrity audit
 ├── data/                      runtime storage
 │   ├── outputs/               generated PNGs
 │   ├── models/                installed Civitai checkpoints/LoRAs
@@ -251,7 +294,7 @@ AI Pixel Art Creator/
 │   ├── scripts/               fetch_cc0_packs, prepare_dataset, train_lora_sdxl,
 │   │                          evaluate_lora, register_lora
 │   └── dataset/ output/       generated (gitignored)
-├── scripts/                   setup-engine.ps1, start-engine.ps1, start-all.ps1
+├── scripts/                   setup-engine.ps1, start-engine.ps1, start/stop-postgres.ps1
 └── logs/                      created by the launcher (gitignored)
 ```
 
@@ -270,7 +313,7 @@ with the engine alongside for generation), then deploy the frontend with
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/health` | Server + provider availability |
+| `GET` | `/api/health` | Server, provider and database status (engine, tables, foreign keys) |
 | `GET` | `/api/models` | Providers, models, chosen default |
 | `GET` | `/api/palettes` | Palette definitions (hex) |
 | `POST` | `/api/generate` | Character or background job (`kind`) |
@@ -310,6 +353,8 @@ Cloud-only tools show an amber dot and a clear message until `PIXELLAB_TOKEN` is
 | Symptom | Fix |
 | --- | --- |
 | `Build.exe` says server did not start | Check `logs/server.log`; run `npm install` manually |
+| Launcher error about PostgreSQL | Check `logs/postgres.log`, or set `PIXELFORGE_PG_BIN` / `PIXELFORGE_PG_DATA` |
+| `npm run db:audit` fails | Run `npm run db:apply` to add missing foreign keys, then re-run the audit |
 | PixelForge Engine is not ready | Start `.\.venv\Scripts\python.exe backend/engine/server.py`, or rerun `Build.exe` |
 | First engine generation is slow | Model download/load; watch `logs/engine.log` |
 | CUDA out of memory | `PX_CPU_OFFLOAD=1`, lower `PX_WORK_RESOLUTION` to 768, or close other GPU apps |
@@ -327,6 +372,7 @@ Cloud-only tools show an amber dot and a clear message until `PIXELLAB_TOKEN` is
 - **One pipeline**: palette mapping, storage, gallery metadata and job polling are shared by
   every tool and provider.
 - **Graceful degradation**: missing token or engine gives an actionable status/error; pages
-  still render and the asset shelf keeps working.
+  still render and the asset shelf keeps working. A configured database is never swapped
+  silently: the server fails fast if its PostgreSQL URL is unreachable.
 - **Multi-page frontend**: each tool is its own HTML page with a shared bootstrap module,
   so the browser loads only the page it needs.

@@ -450,7 +450,7 @@ CREATE INDEX IF NOT EXISTS idx_generations_status ON studio.generations(status);
 CREATE TABLE IF NOT EXISTS studio.generation_batches (
   id BIGSERIAL PRIMARY KEY,
   user_id BIGINT REFERENCES identity.users(id) ON DELETE SET NULL,
-  generation_id TEXT,
+  generation_id TEXT REFERENCES studio.generations(id) ON DELETE SET NULL,
   count INT NOT NULL DEFAULT 1,
   status TEXT NOT NULL DEFAULT 'queued',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -504,7 +504,7 @@ CREATE TABLE IF NOT EXISTS studio.style_presets (
   slug TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
   prompt TEXT NOT NULL,
-  palette_slug TEXT,
+  palette_slug TEXT REFERENCES studio.palettes(slug) ON UPDATE CASCADE ON DELETE SET NULL,
   preview_url TEXT,
   is_public BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -525,7 +525,7 @@ CREATE TABLE IF NOT EXISTS studio.showcase_items (
 
 CREATE TABLE IF NOT EXISTS studio.generation_feedback (
   id BIGSERIAL PRIMARY KEY,
-  generation_id TEXT,
+  generation_id TEXT REFERENCES studio.generations(id) ON DELETE SET NULL,
   user_id BIGINT REFERENCES identity.users(id) ON DELETE SET NULL,
   rating INT CHECK (rating BETWEEN 1 AND 5),
   comment TEXT,
@@ -848,6 +848,9 @@ CREATE TABLE IF NOT EXISTS community.announcements (
   ends_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+DELETE FROM community.announcements a
+  USING community.announcements b
+  WHERE a.title = b.title AND a.id > b.id;
 
 CREATE TABLE IF NOT EXISTS community.contests (
   id BIGSERIAL PRIMARY KEY,
@@ -917,6 +920,10 @@ CREATE TABLE IF NOT EXISTS support.faq_entries (
   published BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+DELETE FROM support.faq_entries a
+  USING support.faq_entries b
+  WHERE a.question = b.question AND a.id > b.id;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_support_faq_entries_question ON support.faq_entries(question);
 
 CREATE TABLE IF NOT EXISTS support.contact_messages (
   id BIGSERIAL PRIMARY KEY,
@@ -1026,9 +1033,9 @@ INSERT INTO identity.roles (name, description) VALUES
 ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO billing.plans (code, name, description, price_cents, generation_quota, max_loras, max_resolution, features) VALUES
-  ('free', 'Starter', 'Local studio access with core tools', 0, 50, 1, 512, '["All studio tools","Community LoRAs","PNG exports"]'::jsonb),
-  ('pro', 'Pro', 'Higher quotas, larger canvases and priority engine', 1900, 1000, 10, 1024, '["1,000 generations/mo","1024px canvases","Civitai LoRA stacking","Priority queue"]'::jsonb),
-  ('studio', 'Studio', 'For teams shipping commercial games', 4900, 5000, 50, 1536, '["5,000 generations/mo","Team seats","Commercial license","API access"]'::jsonb)
+  ('free', 'Starter', 'Studio access with core tools', 0, 50, 1, 512, '["All 9 studio tools","Built-in styles and palettes","PNG and JPG export"]'::jsonb),
+  ('pro', 'Pro', 'Higher quotas, larger canvases and priority engine', 1900, 1000, 10, 512, '["1,000 credits every month","Priority generation queue","Civitai checkpoints and LoRA presets","Web and desktop Device Sync"]'::jsonb),
+  ('studio', 'Studio', 'For teams shipping commercial games', 4900, 5000, 50, 512, '["5,000 credits every month","Three team seats included","Shared team workspaces","API keys for scripts and pipelines"]'::jsonb)
 ON CONFLICT (code) DO NOTHING;
 
 INSERT INTO studio.palettes (slug, name, colors, is_builtin) VALUES
@@ -1063,7 +1070,7 @@ ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO support.settings (key, value, description) VALUES
   ('site.name', '"PixelForge"'::jsonb, 'Public product name'),
-  ('site.tagline', '"Make game-ready pixel art."'::jsonb, 'Homepage tagline'),
+  ('site.tagline', '"Pixel art that looks hand-crafted. Made in seconds."'::jsonb, 'Homepage tagline'),
   ('studio.default_provider', '"local"'::jsonb, 'Default generation provider'),
   ('studio.default_steps', '20'::jsonb, 'Default sampler steps'),
   ('studio.default_guidance', '6.5'::jsonb, 'Default CFG'),
@@ -1074,8 +1081,12 @@ ON CONFLICT (key) DO NOTHING;
 INSERT INTO support.faq_entries (category, question, answer, sort_order) VALUES
   ('Account', 'How do I create a PixelForge account?', 'Use the Create account tab on the Account page. You will get 50 free credits on sign-up.', 1),
   ('Billing', 'Can I cancel my plan at any time?', 'Yes. Paid plans renew monthly and can be canceled from your Account dashboard.', 2),
-  ('Studio', 'Where are my generated assets stored?', 'Every generation is saved to your private asset library and appears in Recent work.', 3)
-ON CONFLICT DO NOTHING;
+  ('Studio', 'Where are my generated assets stored?', 'Every generation is saved to your private asset library and appears in the Studio asset shelf.', 3)
+ON CONFLICT (question) DO UPDATE SET
+  category = EXCLUDED.category,
+  answer = EXCLUDED.answer,
+  sort_order = EXCLUDED.sort_order,
+  published = true;
 
 INSERT INTO community.badges (slug, name, description) VALUES
   ('founding-artist', 'Founding Artist', 'Joined during the PixelForge launch'),
@@ -1083,5 +1094,6 @@ INSERT INTO community.badges (slug, name, description) VALUES
   ('world-builder', 'World Builder', 'Created 50 backgrounds')
 ON CONFLICT (slug) DO NOTHING;
 
-INSERT INTO community.announcements (title, body, level) VALUES
-  ('PixelForge launch', 'Accounts, cloud sync and the PixelForge desktop client are now available.', 'info');
+INSERT INTO community.announcements (title, body, level)
+SELECT 'PixelForge launch', 'Accounts, cloud sync and the PixelForge desktop client are now available.', 'info'
+WHERE NOT EXISTS (SELECT 1 FROM community.announcements WHERE title = 'PixelForge launch');

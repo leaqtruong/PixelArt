@@ -2,18 +2,35 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
+using System.Net.Sockets;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 internal static class Program
 {
+    private const int PgPort = 5433;
+    private const string PgDatabase = "pixelforge";
+
     private static string appDir;
+    private static string pgBinDir;
+    private static string pgDataDir;
+    private static Process postgresProcess;
     private static Process serverProcess;
     private static Process engineProcess;
+    private static bool postgresWasStarted;
+    private static bool checkMode;
+    private static bool noBrowser;
     private static readonly object logLock = new object();
 
-    private static void Main(string[] args)
+    private static int Main(string[] args)
     {
+        foreach (string arg in args)
+        {
+            if (arg == "--check") checkMode = true;
+            else if (arg == "--no-browser") noBrowser = true;
+        }
+
         try { Console.OutputEncoding = Encoding.UTF8; } catch { }
 
         appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
@@ -26,15 +43,10 @@ internal static class Program
 
         try
         {
-            if (!Directory.Exists(Path.Combine(appDir, "node_modules")))
-            {
-                Console.WriteLine("Installing Node dependencies (first run, this can take a minute)...");
-                RunBlocking("cmd.exe", "/c npm install --no-audit --no-fund");
-                Console.WriteLine();
-            }
+            EnsureNodeModules();
+            EnsurePostgres();
 
-            bool serverWasUp = IsServerUp();
-            if (!serverWasUp)
+            if (!IsServerUp())
             {
                 StartServer();
             }
@@ -48,8 +60,8 @@ internal static class Program
                 StartEngineIfAvailable();
                 if (engineProcess != null)
                 {
-                    Console.Write("Waiting for the local engine");
-                    if (!WaitForEngine(20))
+                    Console.Write("Waiting for the PixelForge engine");
+                    if (!WaitForEngine(60))
                     {
                         Console.WriteLine();
                         Console.WriteLine("The engine is still starting; it will appear in the studio shortly.");
@@ -62,47 +74,207 @@ internal static class Program
             }
             else
             {
-                Console.WriteLine("Local engine is already running on port 8310.");
+                Console.WriteLine("PixelForge engine is already running on port 8310.");
             }
 
-            if (!serverWasUp && !WaitForServer(90))
+            if (!WaitForServer(90))
             {
-                Console.WriteLine();
-                Console.WriteLine("The web server did not start.");
-                Console.WriteLine("Check logs\\server.log for details.");
-                Console.WriteLine("Press Enter to close.");
-                Console.ReadLine();
-                return;
+                throw new Exception("The web server did not start. Check logs\\server.log for details.");
             }
 
-            OpenChrome("http://127.0.0.1:4310/");
+            string health = Fetch("http://127.0.0.1:4310/api/health");
+            bool usesPostgres = health.IndexOf("\"engine\":\"postgres\"", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (!usesPostgres)
+            {
+                throw new Exception("The web server is not using PostgreSQL. Check DATABASE_URL in .env and make sure PostgreSQL is running. Health: " + health);
+            }
+
+            int tables = ReadInt(health, "tables");
+            int foreignKeys = ReadInt(health, "foreignKeys");
+            Console.WriteLine("Database ready: PostgreSQL, " + tables + " tables, " + foreignKeys + " foreign keys.");
+
+            if (checkMode)
+            {
+                bool engineReady = IsEngineUp();
+                Console.WriteLine("Engine: " + (engineReady ? "ready" : "not ready"));
+                if (!engineReady) throw new Exception("The PixelForge engine did not become ready.");
+                Console.WriteLine("BUILD_CHECK_OK");
+                return 0;
+            }
+
+            if (!noBrowser) OpenBrowser("http://127.0.0.1:4310/");
 
             Console.WriteLine();
             Console.WriteLine("Studio ready: http://127.0.0.1:4310/");
             Console.WriteLine("Press Enter to stop the servers and close this window.");
             Console.ReadLine();
+            return 0;
         }
         catch (Exception error)
         {
             Console.WriteLine();
             Console.WriteLine("Launcher error: " + error.Message);
+            if (checkMode)
+            {
+                Console.WriteLine("BUILD_CHECK_FAILED");
+                return 1;
+            }
             Console.WriteLine("Press Enter to close.");
             Console.ReadLine();
+            return 1;
         }
         finally
         {
             StopChild(engineProcess);
             StopChild(serverProcess);
+            StopPostgres();
         }
+    }
+
+    private static void EnsureNodeModules()
+    {
+        if (Directory.Exists(Path.Combine(appDir, "node_modules"))) return;
+        Console.WriteLine("Installing Node dependencies (first run, this can take a minute)...");
+        RunBlocking("cmd.exe", "/c npm install --no-audit --no-fund");
+        Console.WriteLine();
+    }
+
+    private static string FindPostgresBin()
+    {
+        string env = Environment.GetEnvironmentVariable("PIXELFORGE_PG_BIN");
+        string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        string[] candidates = new string[]
+        {
+            env,
+            profile == null ? null : Path.Combine(profile, "pgsql", "bin"),
+            Path.Combine(appDir, "tools", "pgsql", "pgsql", "bin"),
+            Path.Combine(appDir, "tools", "pgsql", "bin")
+        };
+        foreach (string candidate in candidates)
+        {
+            if (!string.IsNullOrWhiteSpace(candidate) && File.Exists(Path.Combine(candidate, "postgres.exe")))
+            {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static void EnsurePostgres()
+    {
+        if (TcpOpen("127.0.0.1", PgPort))
+        {
+            Console.WriteLine("PostgreSQL is already running on port " + PgPort + ".");
+            return;
+        }
+
+        pgBinDir = FindPostgresBin();
+        if (pgBinDir == null)
+        {
+            throw new Exception("PostgreSQL binaries were not found. Expected C:\\Users\\Dat\\pgsql\\bin or tools\\pgsql\\pgsql\\bin (or set PIXELFORGE_PG_BIN).");
+        }
+
+        string envData = Environment.GetEnvironmentVariable("PIXELFORGE_PG_DATA");
+        string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (!string.IsNullOrWhiteSpace(envData)) pgDataDir = envData;
+        else if (profile != null) pgDataDir = Path.Combine(profile, "pixelforge-pgdata");
+        else pgDataDir = Path.Combine(appDir, "pixelforge-pgdata");
+
+        if (!File.Exists(Path.Combine(pgDataDir, "PG_VERSION")))
+        {
+            Console.WriteLine("Initializing the PixelForge PostgreSQL cluster...");
+            Directory.CreateDirectory(pgDataDir);
+            RunBlocking(Path.Combine(pgBinDir, "initdb.exe"), "-D \"" + pgDataDir + "\" -U postgres -A trust -E UTF8 --locale=C");
+        }
+
+        string logPath = Path.Combine(appDir, "logs", "postgres.log");
+        Console.WriteLine("Starting PostgreSQL on 127.0.0.1:" + PgPort + "...");
+        postgresProcess = StartHidden(Path.Combine(pgBinDir, "postgres.exe"), "-D \"" + pgDataDir + "\" -p " + PgPort + " -c listen_addresses=127.0.0.1", logPath);
+        postgresWasStarted = true;
+
+        bool ready = false;
+        for (int i = 0; i < 160; i++)
+        {
+            if (TcpOpen("127.0.0.1", PgPort))
+            {
+                ready = true;
+                break;
+            }
+            if (postgresProcess.HasExited)
+            {
+                throw new Exception("PostgreSQL exited during startup. See logs\\postgres.log.");
+            }
+            Thread.Sleep(250);
+        }
+        if (!ready) throw new Exception("PostgreSQL did not start listening on port " + PgPort + ". See logs\\postgres.log.");
+
+        EnsureDatabase();
+        Console.WriteLine("PostgreSQL ready on 127.0.0.1:" + PgPort + " (database: " + PgDatabase + ").");
+    }
+
+    private static void EnsureDatabase()
+    {
+        string psql = Path.Combine(pgBinDir, "psql.exe");
+        string createdb = Path.Combine(pgBinDir, "createdb.exe");
+        if (!File.Exists(psql) || !File.Exists(createdb)) return;
+
+        string query = "-h 127.0.0.1 -p " + PgPort + " -U postgres -d postgres -tAc \"SELECT 1 FROM pg_database WHERE datname='" + PgDatabase + "'\"";
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            string output;
+            int code = RunCapture(psql, query, out output);
+            if (code == 0)
+            {
+                if (output.Trim() != "1")
+                {
+                    RunBlocking(createdb, "-h 127.0.0.1 -p " + PgPort + " -U postgres " + PgDatabase);
+                    Console.WriteLine("Created PostgreSQL database " + PgDatabase + ".");
+                }
+                return;
+            }
+            Thread.Sleep(500);
+        }
+        throw new Exception("Could not connect to PostgreSQL with psql.exe after startup.");
+    }
+
+    private static void StopPostgres()
+    {
+        if (!postgresWasStarted) return;
+        postgresWasStarted = false;
+        if (pgBinDir != null)
+        {
+            string pgCtl = Path.Combine(pgBinDir, "pg_ctl.exe");
+            if (File.Exists(pgCtl) && pgDataDir != null)
+            {
+                try
+                {
+                    string output;
+                    RunCapture(pgCtl, "stop -D \"" + pgDataDir + "\" -m fast -w -t 10", out output);
+                    return;
+                }
+                catch { }
+            }
+        }
+        StopChild(postgresProcess);
     }
 
     private static bool IsServerUp()
     {
+        return HttpOk("http://127.0.0.1:4310/api/health", 1500);
+    }
+
+    private static bool IsEngineUp()
+    {
+        return HttpOk("http://127.0.0.1:8310/health", 1200);
+    }
+
+    private static bool HttpOk(string url, int timeoutMs)
+    {
         try
         {
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:4310/api/health");
-            request.Timeout = 1500;
-            request.ReadWriteTimeout = 1500;
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Timeout = timeoutMs;
+            request.ReadWriteTimeout = timeoutMs;
             using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
             {
                 return (int)response.StatusCode == 200;
@@ -114,16 +286,37 @@ internal static class Program
         }
     }
 
-    private static bool IsEngineUp()
+    private static string Fetch(string url)
+    {
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+        request.Timeout = 5000;
+        request.ReadWriteTimeout = 5000;
+        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+        using (StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8))
+        {
+            return reader.ReadToEnd();
+        }
+    }
+
+    private static int ReadInt(string json, string key)
+    {
+        Match match = Regex.Match(json, "\"" + Regex.Escape(key) + "\"\\s*:\\s*(\\d+)");
+        if (!match.Success) return 0;
+        int value;
+        return int.TryParse(match.Groups[1].Value, out value) ? value : 0;
+    }
+
+    private static bool TcpOpen(string host, int port)
     {
         try
         {
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:8310/health");
-            request.Timeout = 1000;
-            request.ReadWriteTimeout = 1000;
-            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (TcpClient client = new TcpClient())
             {
-                return (int)response.StatusCode == 200;
+                IAsyncResult result = client.BeginConnect(host, port, null, null);
+                bool connected = result.AsyncWaitHandle.WaitOne(600);
+                if (!connected || !client.Connected) return false;
+                client.EndConnect(result);
+                return true;
             }
         }
         catch
@@ -139,6 +332,17 @@ internal static class Program
         {
             if (IsEngineUp()) return true;
             Console.Write(".");
+            Thread.Sleep(250);
+        }
+        return false;
+    }
+
+    private static bool WaitForServer(int seconds)
+    {
+        int attempts = seconds * 4;
+        for (int i = 0; i < attempts; i++)
+        {
+            if (IsServerUp()) return true;
             Thread.Sleep(250);
         }
         return false;
@@ -219,18 +423,7 @@ internal static class Program
         }
     }
 
-    private static bool WaitForServer(int seconds)
-    {
-        int attempts = seconds * 4;
-        for (int i = 0; i < attempts; i++)
-        {
-            if (IsServerUp()) return true;
-            Thread.Sleep(250);
-        }
-        return false;
-    }
-
-    private static void OpenChrome(string url)
+    private static void OpenBrowser(string url)
     {
         string programFiles = Environment.GetEnvironmentVariable("ProgramFiles");
         string programFilesX86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)");
@@ -264,11 +457,30 @@ internal static class Program
         info.Arguments = arguments;
         info.WorkingDirectory = appDir;
         info.UseShellExecute = false;
+        info.CreateNoWindow = true;
         Process process = Process.Start(info);
         process.WaitForExit();
         if (process.ExitCode != 0)
         {
             throw new Exception(file + " exited with code " + process.ExitCode);
+        }
+    }
+
+    private static int RunCapture(string file, string arguments, out string output)
+    {
+        ProcessStartInfo info = new ProcessStartInfo();
+        info.FileName = file;
+        info.Arguments = arguments;
+        info.WorkingDirectory = appDir;
+        info.UseShellExecute = false;
+        info.CreateNoWindow = true;
+        info.RedirectStandardOutput = true;
+        info.RedirectStandardError = true;
+        using (Process process = Process.Start(info))
+        {
+            output = process.StandardOutput.ReadToEnd();
+            process.WaitForExit(15000);
+            return process.ExitCode;
         }
     }
 
