@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>What a collapsed run of consecutive completed rows reads as.</summary>
 internal enum AgentActivityFeedGroupKind
@@ -692,13 +692,13 @@ public sealed partial class AgentActivityItem : INotifyPropertyChanged
         _ => "Completed",
     };
 
-    public string WaitingText => RuApp.Services.AgentWaitPresentation.Headline(Kind == AgentActivityKind.Status, SafeCode);
+    public string WaitingText => PixelForgeApp.Services.AgentWaitPresentation.Headline(Kind == AgentActivityKind.Status, SafeCode);
 
     /// <summary>
     /// The row label's tooltip. A waiting row whose headline explains its code keeps the
     /// code here, where a bug report can still find it.
     /// </summary>
-    public string DisplayTooltip => State == AgentActivityState.Waiting && RuApp.Services.AgentWaitPresentation.IsExplained(SafeCode)
+    public string DisplayTooltip => State == AgentActivityState.Waiting && PixelForgeApp.Services.AgentWaitPresentation.IsExplained(SafeCode)
         ? $"{DisplayText} ({SafeCode})"
         : DisplayText;
 
@@ -833,7 +833,7 @@ public sealed partial class AgentActivityItem : INotifyPropertyChanged
             // carries it instead.
             if (State == AgentActivityState.Waiting
                 && !string.IsNullOrWhiteSpace(SafeCode)
-                && !RuApp.Services.AgentWaitPresentation.IsExplained(SafeCode))
+                && !PixelForgeApp.Services.AgentWaitPresentation.IsExplained(SafeCode))
             {
                 parts.Add(SafeCode);
             }

@@ -10,5 +10,5 @@
   <rect x="140" y="164" width="660" height="42" rx="8" fill="#1a201d"/>
   <rect x="140" y="164" width="627" height="42" rx="8" fill="#2fbf71"/>
   <text x="708" y="192" fill="#06130c" font-size="19" font-weight="600">95%</text>
-  <text x="40" y="262" fill="#8b9691" font-size="14">One measured four-turn session on Ru 0.1.7. Not a benchmark: provider, model and task change the result.</text>
+  <text x="40" y="262" fill="#8b9691" font-size="14">One measured four-turn session on PixelForge 0.1.7. Not a benchmark: provider, model and task change the result.</text>
 </svg>

@@ -1,7 +1,7 @@
-<UserControl x:Class="RuApp.Views.SubagentTreeView"
+<UserControl x:Class="PixelForgeApp.Views.SubagentTreeView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:RuApp.Controls" xmlns:services="using:RuApp.Services" xmlns:local="using:RuApp.Views"
+    xmlns:controls="using:PixelForgeApp.Controls" xmlns:services="using:PixelForgeApp.Services" xmlns:local="using:PixelForgeApp.Views"
     HorizontalAlignment="Stretch" VerticalAlignment="Stretch" KeyDown="OnBrowserKeyDown">
     <UserControl.Resources>
         <services:SubagentStateBrushConverter x:Key="StateBrush" />
@@ -15,70 +15,70 @@
         <DataTemplate x:Key="TaskRowTemplate" x:DataType="services:SubagentRow">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4"
                   AutomationProperties.Name="{x:Bind AutomationLabel, Mode=OneWay}">
-                <FontIcon Grid.RowSpan="2" Glyph="{x:Bind StateGlyph}" FontSize="{StaticResource RuFontSize14}" Width="16" VerticalAlignment="Center"
+                <FontIcon Grid.RowSpan="2" Glyph="{x:Bind StateGlyph}" FontSize="{StaticResource PfFontSize14}" Width="16" VerticalAlignment="Center"
                           Foreground="{x:Bind StateTone, Converter={StaticResource StateBrush}}"
                           AutomationProperties.AccessibilityView="Raw" />
-                <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13}"
-                           FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="2" Text="{x:Bind Elapsed, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}" VerticalAlignment="Center"
-                           Foreground="{StaticResource RuMutedBrush}" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" FontSize="{StaticResource RuFontSize11}"
-                           Foreground="{StaticResource RuMutedBrush}" TextTrimming="CharacterEllipsis">
+                <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13}"
+                           FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="2" Text="{x:Bind Elapsed, Mode=OneWay}" FontSize="{StaticResource PfFontSize11}" VerticalAlignment="Center"
+                           Foreground="{StaticResource PfMutedBrush}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" FontSize="{StaticResource PfFontSize11}"
+                           Foreground="{StaticResource PfMutedBrush}" TextTrimming="CharacterEllipsis">
                     <Run Text="{x:Bind Highlight}" Foreground="{x:Bind HighlightTone, Converter={StaticResource StateBrush}}" /><Run Text="{x:Bind Detail, Mode=OneWay}" />
                 </TextBlock>
                 <!-- Its own target: the row itself still opens the detail here in the panel. -->
                 <Button Grid.Column="3" Grid.RowSpan="2" Tag="{x:Bind AgentId}" Click="OnRowOpenInMainView"
                         Width="24" Height="24" Padding="0" VerticalAlignment="Center"
-                        Style="{StaticResource RuToolbarButtonStyle}"
+                        Style="{StaticResource PfToolbarButtonStyle}"
                         ToolTipService.ToolTip="Open in main view"
                         AutomationProperties.Name="Open in main view">
-                    <FontIcon Glyph="&#xE8A7;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                    <FontIcon Glyph="&#xE8A7;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                 </Button>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
     <Grid RowDefinitions="Auto,*">
-        <TextBlock x:Name="Feedback" Margin="8,0,8,10" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuWarningBrush}"
+        <TextBlock x:Name="Feedback" Margin="8,0,8,10" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfWarningBrush}"
                    TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
         <Grid Grid.Row="1">
             <ScrollViewer x:Name="ListBody" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <StackPanel Padding="2,0,2,24" Spacing="8">
-                    <Button Click="OnRefresh" Style="{StaticResource RuToolbarButtonStyle}" HorizontalAlignment="Right"
+                    <Button Click="OnRefresh" Style="{StaticResource PfToolbarButtonStyle}" HorizontalAlignment="Right"
                             AutomationProperties.Name="Refresh subagents">
-                        <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource RuFontSize14}" />
+                        <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource PfFontSize14}" />
                     </Button>
                     <StackPanel x:Name="EmptyState" Margin="8,28,8,0" Spacing="8">
                         <controls:SubagentGlyph AgentId="empty" HorizontalAlignment="Left" Opacity="0.65" />
-                        <TextBlock x:Name="EmptyTitle" Text="No delegated work yet" FontSize="{StaticResource RuFontSize14}" FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
+                        <TextBlock x:Name="EmptyTitle" Text="No delegated work yet" FontSize="{StaticResource PfFontSize14}" FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
                         <TextBlock x:Name="EmptyDescription" Text="Subagent tasks appear here when PixelForge delegates work."
-                                   FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                   FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel x:Name="TaskGroups" Visibility="Collapsed" Spacing="16">
                         <StackPanel x:Name="WorkingGroup" Spacing="4" Visibility="Collapsed">
-                            <TextBlock Text="Working" Margin="8,0,0,4" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuMutedBrush}" />
+                            <TextBlock Text="Working" Margin="8,0,0,4" FontSize="{StaticResource PfFontSize12}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PfMutedBrush}" />
                             <ListView x:Name="WorkingList" ItemsSource="{x:Bind Working, Mode=OneWay}" SelectionMode="None" IsItemClickEnabled="True"
                                       ItemClick="OnTaskClick" ItemContainerStyle="{StaticResource TaskItemStyle}" ItemTemplate="{StaticResource TaskRowTemplate}"
                                       AutomationProperties.Name="Working subagents" />
                         </StackPanel>
                         <StackPanel x:Name="AttentionGroup" Spacing="4" Visibility="Collapsed">
-                            <TextBlock Text="Needs attention" Margin="8,0,0,4" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuMutedBrush}" />
+                            <TextBlock Text="Needs attention" Margin="8,0,0,4" FontSize="{StaticResource PfFontSize12}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PfMutedBrush}" />
                             <ListView x:Name="AttentionList" ItemsSource="{x:Bind Attention, Mode=OneWay}" SelectionMode="None" IsItemClickEnabled="True"
                                       ItemClick="OnTaskClick" ItemContainerStyle="{StaticResource TaskItemStyle}" ItemTemplate="{StaticResource TaskRowTemplate}"
                                       AutomationProperties.Name="Subagents needing attention" />
                         </StackPanel>
                         <StackPanel x:Name="FinishedGroup" Spacing="4" Visibility="Collapsed">
-                            <TextBlock Text="Finished" Margin="8,0,0,4" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuMutedBrush}" />
+                            <TextBlock Text="Finished" Margin="8,0,0,4" FontSize="{StaticResource PfFontSize12}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PfMutedBrush}" />
                             <ListView x:Name="FinishedList" ItemsSource="{x:Bind Finished, Mode=OneWay}" SelectionMode="None" IsItemClickEnabled="True"
                                       ItemClick="OnTaskClick" ItemContainerStyle="{StaticResource TaskItemStyle}" ItemTemplate="{StaticResource TaskRowTemplate}"
                                       AutomationProperties.Name="Finished subagents" />
                         </StackPanel>
                     </StackPanel>
-                    <TextBlock x:Name="PreparationStatus" Margin="8,8" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="PreparationStatus" Margin="8,8" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                     <!-- Why a .ru/subagents.json profile was ignored; read-only, from the Host. -->
-                    <TextBlock x:Name="ProfileIssues" Margin="8,0,8,8" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuWarningBrush}"
+                    <TextBlock x:Name="ProfileIssues" Margin="8,0,8,8" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfWarningBrush}"
                                TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
                 </StackPanel>
             </ScrollViewer>
@@ -87,33 +87,33 @@
                       ColumnSpacing="8" RowSpacing="4" Margin="2,2,2,0">
                     <Button x:Name="BackButton" Grid.RowSpan="2" Click="OnBack"
                             Width="28" Height="32" VerticalAlignment="Top"
-                            Style="{StaticResource RuToolbarButtonStyle}"
+                            Style="{StaticResource PfToolbarButtonStyle}"
                             AutomationProperties.Name="Back to subagent list">
-                        <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource RuFontSize14}" />
+                        <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource PfFontSize14}" />
                     </Button>
-                    <TextBlock x:Name="SelectedTitle" Grid.Column="1" FontSize="{StaticResource RuFontSize13}" FontWeight="SemiBold"
-                               Foreground="{StaticResource RuInkBrush}" TextWrapping="Wrap" MaxLines="2"
+                    <TextBlock x:Name="SelectedTitle" Grid.Column="1" FontSize="{StaticResource PfFontSize13}" FontWeight="SemiBold"
+                               Foreground="{StaticResource PfInkBrush}" TextWrapping="Wrap" MaxLines="2"
                                TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                     <Grid Grid.Column="1" Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
                         <ComboBox x:Name="ResultVersions" Grid.Column="1" MaxWidth="136" MinWidth="0" MinHeight="24"
-                                  FontSize="{StaticResource RuFontSize11}" Padding="8,0,24,0" Background="Transparent" BorderThickness="0"
-                                  Foreground="{StaticResource RuMutedBrush}" DisplayMemberPath="Label" Visibility="Collapsed"
+                                  FontSize="{StaticResource PfFontSize11}" Padding="8,0,24,0" Background="Transparent" BorderThickness="0"
+                                  Foreground="{StaticResource PfMutedBrush}" DisplayMemberPath="Label" Visibility="Collapsed"
                                   SelectionChanged="OnResultVersionChanged" AutomationProperties.Name="Subagent result version" />
                     </Grid>
                     <Button x:Name="OpenInMainViewButton" Grid.Column="2" Grid.RowSpan="2" Width="28" Height="32"
-                            VerticalAlignment="Top" Style="{StaticResource RuToolbarButtonStyle}" Click="OnDetailOpenInMainView"
+                            VerticalAlignment="Top" Style="{StaticResource PfToolbarButtonStyle}" Click="OnDetailOpenInMainView"
                             AutomationProperties.Name="Open in main view" ToolTipService.ToolTip="Open in main view">
-                        <FontIcon Glyph="&#xE8A7;" FontSize="{StaticResource RuFontSize14}" />
+                        <FontIcon Glyph="&#xE8A7;" FontSize="{StaticResource PfFontSize14}" />
                     </Button>
                     <Button x:Name="DetailActionsButton" Grid.Column="3" Grid.RowSpan="2" Width="28" Height="32"
-                            VerticalAlignment="Top" Style="{StaticResource RuToolbarButtonStyle}"
+                            VerticalAlignment="Top" Style="{StaticResource PfToolbarButtonStyle}"
                             AutomationProperties.Name="Subagent task details and export" ToolTipService.ToolTip="Task details and export">
-                        <FontIcon Glyph="&#xE712;" FontSize="{StaticResource RuFontSize14}" />
+                        <FontIcon Glyph="&#xE712;" FontSize="{StaticResource PfFontSize14}" />
                         <Button.Flyout>
                             <Flyout Placement="BottomEdgeAlignedRight">
                                 <Flyout.FlyoutPresenterStyle>
                                     <Style TargetType="FlyoutPresenter">
-                                        <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                        <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                                         <Setter Property="BorderThickness" Value="0" />
                                         <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                                         <Setter Property="Padding" Value="16" />
@@ -121,23 +121,23 @@
                                     </Style>
                                 </Flyout.FlyoutPresenterStyle>
                                 <StackPanel Width="280" Spacing="12">
-                                    <TextBlock Text="Task details" FontSize="{StaticResource RuFontSize14}" FontWeight="SemiBold"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                    <TextBlock Text="Task details" FontSize="{StaticResource PfFontSize14}" FontWeight="SemiBold"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                     <ScrollViewer MaxHeight="360" HorizontalScrollBarVisibility="Disabled"
                                                   VerticalScrollBarVisibility="Auto">
                                         <StackPanel Spacing="16">
                                             <StackPanel Spacing="6">
-                                                <TextBlock Text="Run details" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                                                <TextBlock x:Name="RunDetails" FontSize="{StaticResource RuFontSize12}" TextWrapping="Wrap"
-                                                           IsTextSelectionEnabled="True" Foreground="{StaticResource RuInkBrush}" />
+                                                <TextBlock Text="Run details" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                                                <TextBlock x:Name="RunDetails" FontSize="{StaticResource PfFontSize12}" TextWrapping="Wrap"
+                                                           IsTextSelectionEnabled="True" Foreground="{StaticResource PfInkBrush}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </ScrollViewer>
                                     <Button x:Name="ExportButton" Click="OnExportResult" HorizontalAlignment="Left"
-                                            Style="{StaticResource RuToolbarButtonStyle}" AutomationProperties.Name="Export subagent result">
+                                            Style="{StaticResource PfToolbarButtonStyle}" AutomationProperties.Name="Export subagent result">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon Glyph="&#xE896;" FontSize="{StaticResource RuFontSize12}" />
-                                            <TextBlock Text="Export result" FontSize="{StaticResource RuFontSize12}" />
+                                            <FontIcon Glyph="&#xE896;" FontSize="{StaticResource PfFontSize12}" />
+                                            <TextBlock Text="Export result" FontSize="{StaticResource PfFontSize12}" />
                                         </StackPanel>
                                     </Button>
                                 </StackPanel>
@@ -161,17 +161,17 @@
                             </ItemsControl.ItemsPanel>
                         </ItemsControl>
                         <TextBlock x:Name="PendingResult" Text="Working on this task."
-                                   FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                   FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                         <!-- The published text, shown only when the reply above holds no words. -->
                         <StackPanel x:Name="ResultTextPanel" Spacing="12">
-                            <TextBlock x:Name="ResultLoading" Text="Loading result…" Visibility="Collapsed" FontSize="{StaticResource RuFontSize12}"
-                                       Foreground="{StaticResource RuMutedBrush}" AutomationProperties.LiveSetting="Polite" />
-                            <controls:MarkdownBlock x:Name="ResultBody" MarkdownText="" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuInkBrush}"
+                            <TextBlock x:Name="ResultLoading" Text="Loading result…" Visibility="Collapsed" FontSize="{StaticResource PfFontSize12}"
+                                       Foreground="{StaticResource PfMutedBrush}" AutomationProperties.LiveSetting="Polite" />
+                            <controls:MarkdownBlock x:Name="ResultBody" MarkdownText="" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfInkBrush}"
                                                     AutomationProperties.Name="Subagent result" />
                             <Button x:Name="MoreButton" Content="Read more" Visibility="Collapsed" Click="OnNextPage"
-                                    Style="{StaticResource RuToolbarButtonStyle}" HorizontalAlignment="Left"
+                                    Style="{StaticResource PfToolbarButtonStyle}" HorizontalAlignment="Left"
                                     AutomationProperties.Name="Read more subagent result" />
-                            <TextBlock x:Name="PreviewNotice" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+                            <TextBlock x:Name="PreviewNotice" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
@@ -187,7 +187,7 @@
                           PointerCaptureLost="OnWidthHandlePointerCanceled">
                         <Border x:Name="WidthGripLeft" Width="2" Height="64" Margin="0,0,2,0" HorizontalAlignment="Right"
                                 VerticalAlignment="Center" CornerRadius="{StaticResource AppControlCornerRadius}"
-                                Background="{StaticResource RuLineBrush}" Opacity="0" IsHitTestVisible="False" />
+                                Background="{StaticResource PfLineBrush}" Opacity="0" IsHitTestVisible="False" />
                     </Grid>
                     <Grid x:Name="WidthHandleRight" Width="32" HorizontalAlignment="Right" Background="Transparent"
                           AutomationProperties.Name="Resize subagent conversation from the right"
@@ -197,7 +197,7 @@
                           PointerCaptureLost="OnWidthHandlePointerCanceled">
                         <Border x:Name="WidthGripRight" Width="2" Height="64" Margin="2,0,0,0" HorizontalAlignment="Left"
                                 VerticalAlignment="Center" CornerRadius="{StaticResource AppControlCornerRadius}"
-                                Background="{StaticResource RuLineBrush}" Opacity="0" IsHitTestVisible="False" />
+                                Background="{StaticResource PfLineBrush}" Opacity="0" IsHitTestVisible="False" />
                     </Grid>
                 </Grid>
                 <!--
@@ -208,16 +208,16 @@
                   (ADR 0022 amendment); the running attempt keeps its own.
                 -->
                 <Border x:Name="SubagentComposer" Grid.Row="2" Margin="16,8,16,24" MaxWidth="{x:Bind WidthState.ComposerWidth, Mode=OneWay}"
-                        Background="{StaticResource RuBackdropSurfaceBrush}"
+                        Background="{StaticResource PfBackdropSurfaceBrush}"
                         BorderBrush="Transparent"
                         BorderThickness="1"
                         CornerRadius="{StaticResource AppModalCornerRadius}"
                         Translation="0,0,6"
-                        Shadow="{StaticResource RuRestShadow}"
+                        Shadow="{StaticResource PfRestShadow}"
                         Padding="12,10,12,8"
                         AutomationProperties.Name="Subagent composer">
                     <Grid RowDefinitions="Auto,Auto">
-                        <TextBox x:Name="SubagentComposerInput" services:RuTextMenu.Enabled="False"
+                        <TextBox x:Name="SubagentComposerInput" services:PfTextMenu.Enabled="False"
                                  IsReadOnly="True"
                                  IsSpellCheckEnabled="False"
                                  IsTabStop="False"
@@ -232,17 +232,17 @@
                                  VerticalAlignment="Stretch"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 FontFamily="{StaticResource RuUiFontFamily}"
+                                 FontFamily="{StaticResource PfUiFontFamily}"
                                  Padding="4,2,4,6"
-                                 Foreground="{StaticResource RuInkBrush}">
+                                 Foreground="{StaticResource PfInkBrush}">
                             <TextBox.Resources>
                                 <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
                                 <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
                                 <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
                                 <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
-                                <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource RuMutedColor}" />
-                                <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
-                                <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
+                                <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource PfMutedColor}" />
+                                <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource PfMutedColor}" />
+                                <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource PfMutedColor}" />
                                 <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
                             </TextBox.Resources>
                         </TextBox>
@@ -252,10 +252,10 @@
                                     Width="30" Height="30" Padding="0"
                                     HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                                    Style="{StaticResource RuQuietButtonStyle}"
+                                    Style="{StaticResource PfQuietButtonStyle}"
                                     BorderThickness="0" VerticalAlignment="Center" Margin="0"
                                     AutomationProperties.Name="Attach files or images, unavailable for a subagent">
-                                <FontIcon Glyph="&#xE710;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE710;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
 
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
@@ -263,18 +263,18 @@
                                         AutomationProperties.Name="Subagent model for its next run"
                                         Padding="6,4" Margin="0"
                                         CornerRadius="{StaticResource AppControlCornerRadius}"
-                                        Style="{StaticResource RuToolbarButtonStyle}"
+                                        Style="{StaticResource PfToolbarButtonStyle}"
                                         VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                         <TextBlock x:Name="SubagentModelLabel" Text="Model"
-                                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize12}"
-                                                   Foreground="{StaticResource RuInkBrush}"
+                                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize12}"
+                                                   Foreground="{StaticResource PfInkBrush}"
                                                    MaxWidth="160"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center" />
-                                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize9}"
-                                                  Foreground="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
+                                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize9}"
+                                                  Foreground="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <Button.Flyout>
                                         <Flyout x:Name="SubagentModelFlyout" Placement="Top" AreOpenCloseAnimationsEnabled="False"
@@ -282,7 +282,7 @@
                                             <Flyout.FlyoutPresenterStyle>
                                                 <Style TargetType="FlyoutPresenter">
                                                     <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
-                                                    <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                    <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                                                     <Setter Property="BorderThickness" Value="0" />
                                                     <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                                                     <Setter Property="Padding" Value="4" />
@@ -303,24 +303,24 @@
                                     </Button.Flyout>
                                 </Button>
 
-                                <Border Width="1" Height="14" Background="{StaticResource RuHairlineBrush}" Margin="2,0" VerticalAlignment="Center" />
+                                <Border Width="1" Height="14" Background="{StaticResource PfHairlineBrush}" Margin="2,0" VerticalAlignment="Center" />
 
                                 <Button x:Name="SubagentReasoningButton"
                                         AutomationProperties.Name="Subagent reasoning effort for its next run"
                                         Padding="6,4" Margin="0"
                                         CornerRadius="{StaticResource AppControlCornerRadius}"
-                                        Style="{StaticResource RuToolbarButtonStyle}"
+                                        Style="{StaticResource PfToolbarButtonStyle}"
                                         VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                         <TextBlock x:Name="SubagentReasoningLabel" Text="Reasoning"
-                                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize12}"
-                                                   Foreground="{StaticResource RuInkBrush}"
+                                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize12}"
+                                                   Foreground="{StaticResource PfInkBrush}"
                                                    MaxWidth="100"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center" />
-                                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize9}"
-                                                  Foreground="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
+                                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize9}"
+                                                  Foreground="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <Button.Flyout>
                                         <Flyout x:Name="SubagentReasoningFlyout" Placement="Top" AreOpenCloseAnimationsEnabled="False"
@@ -328,7 +328,7 @@
                                             <Flyout.FlyoutPresenterStyle>
                                                 <Style TargetType="FlyoutPresenter">
                                                     <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
-                                                    <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                    <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                                                     <Setter Property="BorderThickness" Value="0" />
                                                     <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                                                     <Setter Property="Padding" Value="12" />
@@ -353,20 +353,20 @@
                                         AutomationProperties.Name="View subagent context window"
                                         Width="28" Height="28" Padding="0"
                                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                                        Style="{StaticResource RuToolbarButtonStyle}"
+                                        Style="{StaticResource PfToolbarButtonStyle}"
                                         CornerRadius="{StaticResource AppPillCornerRadius}"
                                         VerticalAlignment="Center">
                                     <ProgressRing x:Name="SubagentContextRing"
                                                   IsIndeterminate="False" Value="0" Minimum="0" Maximum="100"
                                                   Width="20" Height="20" MinWidth="0" MinHeight="0"
-                                                  Foreground="{StaticResource RuAccentBrush}"
-                                                  Background="{StaticResource RuLineBrush}" />
+                                                  Foreground="{StaticResource PfAccentBrush}"
+                                                  Background="{StaticResource PfLineBrush}" />
                                     <Button.Flyout>
                                         <Flyout Placement="Top" Opened="OnSubagentContextFlyoutOpened">
                                             <Flyout.FlyoutPresenterStyle>
                                                 <Style TargetType="FlyoutPresenter">
-                                                    <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
-                                                    <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+                                                    <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource PfHairlineBrush}" />
                                                     <Setter Property="BorderThickness" Value="1" />
                                                     <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
                                                     <Setter Property="Padding" Value="12,10" />
@@ -380,46 +380,46 @@
                                             <StackPanel Spacing="12" Width="276">
                                                 <StackPanel.Resources>
                                                     <Style TargetType="TextBlock">
-                                                        <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
-                                                        <Setter Property="FontSize" Value="{StaticResource RuFontSize11_5}" />
+                                                        <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
+                                                        <Setter Property="FontSize" Value="{StaticResource PfFontSize11_5}" />
                                                         <Setter Property="VerticalAlignment" Value="Center" />
                                                     </Style>
                                                 </StackPanel.Resources>
                                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                                                     <TextBlock x:Name="SubagentContextHeadline" Text="No context reading yet"
-                                                               Foreground="{StaticResource RuInkBrush}" />
+                                                               Foreground="{StaticResource PfInkBrush}" />
                                                     <TextBlock x:Name="SubagentContextUsed" Grid.Column="1"
-                                                               FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
+                                                               FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
                                                 </Grid>
                                                 <Grid x:Name="SubagentContextBar" Height="4" ColumnDefinitions="0*,1*"
-                                                      Background="{StaticResource RuLineBrush}">
+                                                      Background="{StaticResource PfLineBrush}">
                                                     <Border x:Name="SubagentContextFill" Grid.Column="0" Visibility="Collapsed">
                                                         <Grid x:Name="SubagentContextSegments" ColumnDefinitions="0*,0*,1*">
-                                                            <Border Grid.Column="0" Background="{StaticResource RuMutedBrush}" />
-                                                            <Border Grid.Column="1" Background="{StaticResource RuVioletBrush}" />
-                                                            <Border Grid.Column="2" Background="{StaticResource RuInfoBrush}" />
+                                                            <Border Grid.Column="0" Background="{StaticResource PfMutedBrush}" />
+                                                            <Border Grid.Column="1" Background="{StaticResource PfVioletBrush}" />
+                                                            <Border Grid.Column="2" Background="{StaticResource PfInfoBrush}" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
                                                 <StackPanel Spacing="8">
                                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
-                                                        <TextBlock Grid.Column="1" Text="System prompt" Foreground="{StaticResource RuInkBrush}" />
-                                                        <TextBlock x:Name="SubagentContextSystem" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Text="System prompt" Foreground="{StaticResource PfInkBrush}" />
+                                                        <TextBlock x:Name="SubagentContextSystem" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                     </Grid>
                                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuVioletBrush}" VerticalAlignment="Center" />
-                                                        <TextBlock Grid.Column="1" Text="Tool definitions" Foreground="{StaticResource RuInkBrush}" />
-                                                        <TextBlock x:Name="SubagentContextTools" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfVioletBrush}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Text="Tool definitions" Foreground="{StaticResource PfInkBrush}" />
+                                                        <TextBlock x:Name="SubagentContextTools" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                     </Grid>
                                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuInfoBrush}" VerticalAlignment="Center" />
-                                                        <TextBlock Grid.Column="1" Text="Messages" Foreground="{StaticResource RuInkBrush}" />
-                                                        <TextBlock x:Name="SubagentContextMessages" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                        <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfInfoBrush}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Text="Messages" Foreground="{StaticResource PfInkBrush}" />
+                                                        <TextBlock x:Name="SubagentContextMessages" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                     </Grid>
                                                 </StackPanel>
                                                 <TextBlock x:Name="SubagentContextNote" Text="Available after this subagent's first model request"
-                                                           FontSize="{StaticResource RuFontSize10_5}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                                           FontSize="{StaticResource PfFontSize10_5}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                                             </StackPanel>
                                         </Flyout>
                                     </Button.Flyout>
@@ -430,9 +430,9 @@
                                         AutomationProperties.Name="Send, unavailable for a subagent"
                                         Width="32" Height="32" Padding="0"
                                         CornerRadius="{StaticResource AppControlCornerRadius}"
-                                        Style="{StaticResource RuPrimaryButtonStyle}"
+                                        Style="{StaticResource PfPrimaryButtonStyle}"
                                         VerticalAlignment="Center">
-                                    <FontIcon x:Name="SubagentSendIcon" Glyph="&#xE725;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuOnAccentBrush}" Margin="-1,1,0,0" />
+                                    <FontIcon x:Name="SubagentSendIcon" Glyph="&#xE725;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfOnAccentBrush}" Margin="-1,1,0,0" />
                                 </Button>
                             </StackPanel>
                         </Grid>

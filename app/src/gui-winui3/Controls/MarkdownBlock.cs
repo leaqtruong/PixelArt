@@ -5,7 +5,7 @@ using Markdig.Extensions.Mathematics;
 using Markdig.Extensions.Tables;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -14,7 +14,7 @@ using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI.Text;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     public sealed partial class MarkdownBlock : UserControl
     {
@@ -720,7 +720,7 @@ namespace RuApp.Controls
             }
 
             private Brush MutedOrDefault() =>
-                Application.Current?.Resources.TryGetValue("RuMutedBrush", out object? muted) == true && muted is Brush brush
+                Application.Current?.Resources.TryGetValue("PfMutedBrush", out object? muted) == true && muted is Brush brush
                     ? brush
                     : foreground ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 157, 163, 174));
 
@@ -803,7 +803,7 @@ namespace RuApp.Controls
             }
 
             /// <summary>The info colour: a link differs from the ink around it by hue and by its underline.</summary>
-            private static Brush LinkBrush() => ThemeBrush("RuInfoBrush", 56, 189, 248);
+            private static Brush LinkBrush() => ThemeBrush("PfInfoBrush", 56, 189, 248);
 
             private void AddAutolink(InlineCollection target, AutolinkInline auto, double size, FontWeight? weight, FontFamily fontFamily)
             {
@@ -964,7 +964,7 @@ namespace RuApp.Controls
             private void AddSessionReferenceLink(InlineCollection target, string label, string sessionId,
                 double size, FontWeight? weight, FontFamily fontFamily)
             {
-                var linkColor = ThemeBrush("RuInfoBrush", 7, 89, 133);
+                var linkColor = ThemeBrush("PfInfoBrush", 7, 89, 133);
                 var hyperlink = new Hyperlink
                 {
                     Foreground = linkColor,

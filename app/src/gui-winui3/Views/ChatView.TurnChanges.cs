@@ -1,7 +1,7 @@
-using RuApp.Controls;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {

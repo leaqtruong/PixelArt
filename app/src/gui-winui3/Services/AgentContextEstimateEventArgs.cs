@@ -1,5 +1,5 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed record AgentContextEstimateEventArgs(string RunId, string SessionId, AgentUsageEstimateModel Estimate);

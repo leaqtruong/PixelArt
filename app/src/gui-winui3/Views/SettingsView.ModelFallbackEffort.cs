@@ -7,10 +7,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The reasoning effort of each fallback model (ADR 0066). A fallback run uses the level its
@@ -44,8 +44,8 @@ public sealed partial class SettingsView
     {
         var resources = Application.Current.Resources;
         var presenter = new Style(typeof(FlyoutPresenter));
-        presenter.Setters.Add(new Setter(Control.BackgroundProperty, resources["RuSurfaceBrush"]));
-        presenter.Setters.Add(new Setter(Control.BorderBrushProperty, resources["RuHairlineBrush"]));
+        presenter.Setters.Add(new Setter(Control.BackgroundProperty, resources["PfSurfaceBrush"]));
+        presenter.Setters.Add(new Setter(Control.BorderBrushProperty, resources["PfHairlineBrush"]));
         presenter.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(1)));
         presenter.Setters.Add(new Setter(Control.CornerRadiusProperty, resources["AppFlyoutCornerRadius"]));
         presenter.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(4)));
@@ -121,9 +121,9 @@ public sealed partial class SettingsView
         _modelFallbackEffortShown = shown;
 
         var resources = Application.Current.Resources;
-        var muted = (Brush)resources["RuMutedBrush"];
-        var ink = (Brush)resources["RuInkBrush"];
-        var rowStyle = (Style)resources["RuDropdownItemButtonStyle"];
+        var muted = (Brush)resources["PfMutedBrush"];
+        var ink = (Brush)resources["PfInkBrush"];
+        var rowStyle = (Style)resources["PfDropdownItemButtonStyle"];
         panel.Children.Clear();
         foreach (var option in options)
         {

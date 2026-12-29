@@ -1,15 +1,15 @@
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class UserMessageAttachmentLayoutTests
 {
     [Fact]
     public void Attachment_only_messages_show_no_empty_text_bubble_and_caption_changes_notify_the_view()
     {
-        var message = new RuApp.Models.ChatMessageItem();
-        message.Attachments.Add(new RuApp.Models.ImageAttachmentItem { FileName = "photo.png" });
+        var message = new PixelForgeApp.Models.ChatMessageItem();
+        message.Attachments.Add(new PixelForgeApp.Models.ImageAttachmentItem { FileName = "photo.png" });
         Assert.True(message.HasAttachments);
         Assert.False(message.HasText);
         var changed = new List<string?>();
@@ -26,35 +26,35 @@ public sealed class UserMessageAttachmentLayoutTests
     [Fact]
     public void Hydrating_attachments_after_the_row_is_bound_notifies_the_view()
     {
-        var message = new RuApp.Models.ChatMessageItem();
+        var message = new PixelForgeApp.Models.ChatMessageItem();
         var changed = new List<string?>();
         message.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
         Assert.False(message.HasAttachments);
 
         // Reopened chats add the loaded thumbnail to the existing collection once the
         // restored row is already on screen, so the flag derived from its count must change.
-        message.Attachments.Add(new RuApp.Models.ImageAttachmentItem { FileName = "photo.png" });
+        message.Attachments.Add(new PixelForgeApp.Models.ImageAttachmentItem { FileName = "photo.png" });
         Assert.True(message.HasAttachments);
-        Assert.Contains(nameof(RuApp.Models.ChatMessageItem.HasAttachments), changed);
+        Assert.Contains(nameof(PixelForgeApp.Models.ChatMessageItem.HasAttachments), changed);
 
         changed.Clear();
         message.Attachments.Clear();
         Assert.False(message.HasAttachments);
-        Assert.Contains(nameof(RuApp.Models.ChatMessageItem.HasAttachments), changed);
+        Assert.Contains(nameof(PixelForgeApp.Models.ChatMessageItem.HasAttachments), changed);
 
         changed.Clear();
-        message.Attachments = new System.Collections.ObjectModel.ObservableCollection<RuApp.Models.ImageAttachmentItem>
+        message.Attachments = new System.Collections.ObjectModel.ObservableCollection<PixelForgeApp.Models.ImageAttachmentItem>
         {
             new() { FileName = "other.png" }
         };
         Assert.True(message.HasAttachments);
-        Assert.Contains(nameof(RuApp.Models.ChatMessageItem.HasAttachments), changed);
+        Assert.Contains(nameof(PixelForgeApp.Models.ChatMessageItem.HasAttachments), changed);
     }
 
     [Fact]
     public void A_long_message_bubble_leaves_a_fifth_of_the_column_free_and_follows_its_width()
     {
-        var message = new RuApp.Models.ChatMessageItem { ContentWidth = 1000 };
+        var message = new PixelForgeApp.Models.ChatMessageItem { ContentWidth = 1000 };
         Assert.Equal(800, message.UserBubbleMaxWidth);
         var changed = new List<string?>();
         message.PropertyChanged += (_, args) => changed.Add(args.PropertyName);

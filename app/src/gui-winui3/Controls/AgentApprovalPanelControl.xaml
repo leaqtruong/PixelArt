@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UserControl
-    x:Class="RuApp.Controls.AgentApprovalPanelControl"
+    x:Class="PixelForgeApp.Controls.AgentApprovalPanelControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     mc:Ignorable="d"
@@ -9,7 +9,7 @@
 
     <Border x:Name="Panel"
             Visibility="Collapsed"
-            Background="{StaticResource RuBackdropSurfaceBrush}"
+            Background="{StaticResource PfBackdropSurfaceBrush}"
             CornerRadius="{StaticResource AppModalCornerRadius}"
             Padding="12,10"
             Margin="0,0,0,4"
@@ -17,47 +17,47 @@
             AutomationProperties.AutomationId="AgentApprovalPanel">
         <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
             <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <FontIcon Glyph="&#xE7BA;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuWarningBrush}" VerticalAlignment="Center" />
+                <FontIcon Glyph="&#xE7BA;" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfWarningBrush}" VerticalAlignment="Center" />
                 <TextBlock Text="Permission required"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           FontSize="{StaticResource RuFontSize13}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           FontSize="{StaticResource PfFontSize13}"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource RuInkBrush}"
+                           Foreground="{StaticResource PfInkBrush}"
                            VerticalAlignment="Center" />
             </StackPanel>
             <TextBlock x:Name="SummaryText"
                        Grid.Row="1"
                        TextWrapping="Wrap"
                        MaxLines="3"
-                       FontFamily="{StaticResource RuUiFontFamily}"
-                       FontSize="{StaticResource RuFontSize13}"
+                       FontFamily="{StaticResource PfUiFontFamily}"
+                       FontSize="{StaticResource PfFontSize13}"
                        LineHeight="18"
-                       Foreground="{StaticResource RuInkBrush}"
+                       Foreground="{StaticResource PfInkBrush}"
                        AutomationProperties.AutomationId="AgentApprovalSummaryText"
                        AutomationProperties.LiveSetting="Polite" />
             <Border x:Name="CommandContainer"
                     Grid.Row="2"
                     Visibility="Collapsed"
-                    Background="{StaticResource RuBackdropInsetBrush}"
+                    Background="{StaticResource PfBackdropInsetBrush}"
                     CornerRadius="{StaticResource AppInsetCornerRadius}"
                     Padding="8,6">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                     <TextBlock Grid.Column="0"
                                Text="$"
-                               FontFamily="{StaticResource RuMonoFontFamily}"
-                               FontSize="{StaticResource RuFontSize12}"
+                               FontFamily="{StaticResource PfMonoFontFamily}"
+                               FontSize="{StaticResource PfFontSize12}"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource RuAccentBrush}"
+                               Foreground="{StaticResource PfAccentBrush}"
                                VerticalAlignment="Top" />
                     <ScrollViewer Grid.Column="1"
                                   MaxHeight="96"
                                   HorizontalScrollBarVisibility="Disabled"
                                   VerticalScrollBarVisibility="Auto">
                         <TextBlock x:Name="CommandText"
-                                   FontFamily="{StaticResource RuMonoFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
+                                   FontFamily="{StaticResource PfMonoFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
                                    LineHeight="17"
-                                   Foreground="{StaticResource RuInkBrush}"
+                                   Foreground="{StaticResource PfInkBrush}"
                                    TextWrapping="Wrap"
                                    IsTextSelectionEnabled="True"
                                    AutomationProperties.AutomationId="AgentApprovalCommandText"
@@ -70,20 +70,20 @@
                         Click="OnApproveClick"
                         AutomationProperties.AutomationId="AgentApproveButton"
                         AutomationProperties.Name="Allow and remember for this chat session"
-                        Background="{StaticResource RuAccentBrush}"
-                        Foreground="{StaticResource RuSurfaceBrush}"
+                        Background="{StaticResource PfAccentBrush}"
+                        Foreground="{StaticResource PfSurfaceBrush}"
                         BorderThickness="0"
                         CornerRadius="{StaticResource AppControlCornerRadius}"
                         Padding="12,5"
                         Height="30">
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuSurfaceBrush}" />
+                        <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfSurfaceBrush}" />
                         <TextBlock x:Name="ApproveButtonLabel"
                                    Text="Allow (remember for session)"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuSurfaceBrush}"
+                                   Foreground="{StaticResource PfSurfaceBrush}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -92,20 +92,20 @@
                          Visibility="Collapsed"
                          AutomationProperties.AutomationId="AgentRememberButton"
                          AutomationProperties.Name="Always allow and remember this action as a project rule"
-                         Background="{StaticResource RuBackdropBubbleBrush}"
-                         Foreground="{StaticResource RuInkBrush}"
+                         Background="{StaticResource PfBackdropBubbleBrush}"
+                         Foreground="{StaticResource PfInkBrush}"
                          BorderThickness="0"
                          CornerRadius="{StaticResource AppControlCornerRadius}"
                          Padding="12,5"
                          Height="30">
                      <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                         <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                         <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                          <TextBlock x:Name="RememberButtonLabel"
                                     Text="Always allow"
-                                    FontFamily="{StaticResource RuUiFontFamily}"
-                                    FontSize="{StaticResource RuFontSize12}"
+                                    FontFamily="{StaticResource PfUiFontFamily}"
+                                    FontSize="{StaticResource PfFontSize12}"
                                     FontWeight="Medium"
-                                    Foreground="{StaticResource RuInkBrush}"
+                                    Foreground="{StaticResource PfInkBrush}"
                                     VerticalAlignment="Center" />
                      </StackPanel>
                  </Button>
@@ -113,19 +113,19 @@
                         Click="OnDenyClick"
                         AutomationProperties.AutomationId="AgentDenyButton"
                         AutomationProperties.Name="Deny agent action"
-                        Background="{StaticResource RuBackdropBubbleBrush}"
-                        Foreground="{StaticResource RuInkBrush}"
+                        Background="{StaticResource PfBackdropBubbleBrush}"
+                        Foreground="{StaticResource PfInkBrush}"
                         BorderThickness="0"
                         CornerRadius="{StaticResource AppControlCornerRadius}"
                         Padding="12,5"
                         Height="30">
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                        <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                         <TextBlock Text="Deny"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
                                    FontWeight="Medium"
-                                   Foreground="{StaticResource RuInkBrush}"
+                                   Foreground="{StaticResource PfInkBrush}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -136,10 +136,10 @@
                        Text="Opens only this path's folder (not its parents) for reading and writing, for this chat session."
                        TextWrapping="Wrap"
                        MaxLines="2"
-                       FontFamily="{StaticResource RuUiFontFamily}"
-                       FontSize="{StaticResource RuFontSize10_5}"
+                       FontFamily="{StaticResource PfUiFontFamily}"
+                       FontSize="{StaticResource PfFontSize10_5}"
                        LineHeight="14"
-                       Foreground="{StaticResource RuMutedBrush}"
+                       Foreground="{StaticResource PfMutedBrush}"
                        AutomationProperties.AutomationId="AgentApprovalScopeHint" />
         </Grid>
     </Border>

@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 // Authored layout and native lifecycle guards. These do not replace native
 // acceptance for transition frames, focus scrolling or OS preference delivery.

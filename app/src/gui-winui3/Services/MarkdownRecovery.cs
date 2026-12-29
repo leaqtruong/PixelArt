@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Recovers paragraph breaks collapsed before they reached the transcript.

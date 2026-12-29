@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Microsoft.UI.Xaml.Shapes;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>The side of a block a stroke starts from.</summary>
 internal enum MarkStroke { Up, Right, Down }
@@ -112,7 +112,7 @@ public sealed partial class WelcomeOverlay
     /// <summary>Brand green, or grey after an error.</summary>
     private void ApplyMarkTheme()
     {
-        var brush = ThemeBrush(_hasError ? "RuMutedBrush" : "RuBrandGreenBrush");
+        var brush = ThemeBrush(_hasError ? "PfMutedBrush" : "PfBrandGreenBrush");
         foreach (var block in _blocks) block.Fill = brush;
     }
 }

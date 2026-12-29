@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Remembers the display identity hash last approved for a workspace path.

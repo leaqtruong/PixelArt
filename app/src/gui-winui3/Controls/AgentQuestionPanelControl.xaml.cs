@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>The answer the user submitted for a pending question.</summary>
     public sealed class AgentQuestionAnsweredEventArgs : EventArgs
@@ -40,7 +40,7 @@ namespace RuApp.Controls
             AnswerTextBox.MaxLength = AgentQuestionPresentation.MaximumAnswerLength;
         }
 
-        public bool IsShown => Panel.Visibility == Visibility.Visible && !RuApp.Services.UiMotion.IsLeaving(Panel);
+        public bool IsShown => Panel.Visibility == Visibility.Visible && !PixelForgeApp.Services.UiMotion.IsLeaving(Panel);
 
         public bool IsSubmitEnabled => SubmitButton.IsEnabled;
 
@@ -80,7 +80,7 @@ namespace RuApp.Controls
                 OptionsList.Visibility = Visibility.Collapsed;
             }
 
-            RuApp.Services.UiMotion.SetVisible(Panel, true);
+            PixelForgeApp.Services.UiMotion.SetVisible(Panel, true);
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace RuApp.Controls
             _options = Array.Empty<string>();
             _inputId = null;
             // The content stays while the card fades, so it does not leave as an empty box.
-            RuApp.Services.UiMotion.SetVisible(Panel, false, animateExit: !handOff, gone: ClearPrompt);
+            PixelForgeApp.Services.UiMotion.SetVisible(Panel, false, animateExit: !handOff, gone: ClearPrompt);
         }
 
         private void ClearPrompt()

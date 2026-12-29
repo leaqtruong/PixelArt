@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Providers;
+using PixelForge.Protocol.Providers;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// What the quota card describes (ADR 0064). A new <see cref="Key"/> is the only thing that

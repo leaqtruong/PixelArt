@@ -1,7 +1,7 @@
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Feed presentation policy applied in place after every activity mutation:

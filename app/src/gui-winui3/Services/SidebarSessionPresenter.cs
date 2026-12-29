@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal sealed record SidebarSessionProjection(IReadOnlyList<WorkspaceGroup> Groups, IReadOnlyList<object> Rows);
 

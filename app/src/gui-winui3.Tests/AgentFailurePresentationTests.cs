@@ -1,8 +1,8 @@
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentFailurePresentationTests
 {
@@ -30,7 +30,7 @@ public sealed class AgentFailurePresentationTests
             "failed",
             "repeated_tool_call"));
         Assert.Equal(
-            "Ru repeated the same action instead of answering, so the run was stopped. Please rephrase your request and send it again.",
+            "PixelForge repeated the same action instead of answering, so the run was stopped. Please rephrase your request and send it again.",
             AgentFailurePresentation.Render("repeated_tool_call"));
     }
 
@@ -52,7 +52,7 @@ public sealed class AgentFailurePresentationTests
             "failed",
             "invalid_selection"));
         Assert.Equal(
-            "Ru produced an action the host could not run, so the run was stopped. Please rephrase your request and send it again.",
+            "PixelForge produced an action the host could not run, so the run was stopped. Please rephrase your request and send it again.",
             AgentFailurePresentation.Render("invalid_selection"));
     }
 
@@ -65,7 +65,7 @@ public sealed class AgentFailurePresentationTests
             "failed",
             "invalid_request"));
         Assert.Equal(
-            "Ru could not assemble the model request, so the run was stopped. Please send the request again — if it keeps happening, start a new chat.",
+            "PixelForge could not assemble the model request, so the run was stopped. Please send the request again — if it keeps happening, start a new chat.",
             AgentFailurePresentation.Render("invalid_request"));
     }
 
@@ -253,7 +253,7 @@ public sealed class AgentFailurePresentationTests
     [Fact]
     public void A_scratch_workspace_failure_shows_the_hosts_actionable_sentence()
     {
-        string copy = "Ru can no longer confirm that this chat owns its workspace folder, because its .ru-scratch.json marker was changed outside Ru. Rename or delete that folder and send again.";
+        string copy = "PixelForge can no longer confirm that this chat owns its workspace folder, because its .ru-scratch.json marker was changed outside PixelForge. Rename or delete that folder and send again.";
 
         string rendered = AgentFailurePresentation.RenderStartFailure("scratch_workspace_unavailable", copy);
 
@@ -273,11 +273,11 @@ public sealed class AgentFailurePresentationTests
     {
         // The API client carries the failed response body as the exception message;
         // the raw envelope reported in the field was exactly this shape.
-        const string body = "{\"error_code\":\"scratch_workspace_unavailable\",\"message\":\"Ru could not prepare a workspace for this chat.\"}";
+        const string body = "{\"error_code\":\"scratch_workspace_unavailable\",\"message\":\"PixelForge could not prepare a workspace for this chat.\"}";
 
         string rendered = AgentFailurePresentation.RenderStartFailure("scratch_workspace_unavailable", body);
 
-        Assert.Equal("Ru could not prepare a workspace for this chat.", rendered);
+        Assert.Equal("PixelForge could not prepare a workspace for this chat.", rendered);
         Assert.DoesNotContain("{", rendered, StringComparison.Ordinal);
 
         // A body with nothing readable in it adds nothing instead of leaking JSON.

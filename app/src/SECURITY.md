@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report privately through GitHub's
-[security advisories](https://github.com/OniAntou/Ru-Agent/security/advisories/new)
+[security advisories](https://github.com/leaqtruong/PixelArt/security/advisories/new)
 rather than a public issue. Include the version or commit, the platform, and a
 minimal reproduction if you can. Expect an acknowledgement within a few days;
 this is a volunteer-run project, so there is no paid response window.
@@ -29,7 +29,7 @@ not authorize, or turns a bounded tool result into unbounded execution or output
   network sandbox (see the Full Access warning in the README); a command you
   approve can do anything your account can do. That is the documented design.
 - **The local surface is not hardened against your own user account.** Anything
-  that can read `%LOCALAPPDATA%\Ru\runtime_descriptor.json` can talk to the
+  that can read `%LOCALAPPDATA%\PixelForge\runtime_descriptor.json` can talk to the
   Host; the boundary is the bearer token in an owner-only descriptor.
   That includes the agent's own terminal children: a command launched in
   `standard` or `full_access` runs as you, so it can read the descriptor and

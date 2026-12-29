@@ -1,8 +1,8 @@
 /*
- * THE COVER of the Ru Agent site (docs-site/DESIGN.md, "The cover: plain").
+ * THE COVER of the PixelForge site (docs-site/DESIGN.md, "The cover: plain").
  *
- * THESIS: say what Ru is, show the app, say what it costs and where it stops, give the download.
- * One sans family, white ground, ink text, Ru green only on the download action and Ru's own marks.
+ * THESIS: say what PixelForge is, show the app, say what it costs and where it stops, give the download.
+ * One sans family, white ground, ink text, PixelForge green only on the download action and PixelForge's own marks.
  * No serif, italics, pills, glow, tint bands or dark decorative blocks: the product is the picture.
  */
 
@@ -838,7 +838,7 @@ html[data-ru-theme="dark"] .theme-switch .i-sun {
 /* ------------------------------------------------------------------ bench */
 
 /* Measured footprint against other terminal agents: small multiples, one scale per metric.
-   Ru's bar is the only green mark; the others stay neutral and are named on every row. */
+   PixelForge's bar is the only green mark; the others stay neutral and are named on every row. */
 .bench__lede {
   max-width: 46ch;
   margin: 1.2rem 0 0;

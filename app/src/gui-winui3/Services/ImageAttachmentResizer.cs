@@ -4,12 +4,12 @@ using System.Threading.Tasks;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public static class ImageAttachmentResizer
 {
     public const int DefaultMaxDimension = 2576;
-    public const int DefaultMaxBytes = (int)RuAgent.Protocol.Harness.AgentRunLimits.MaxImageBytes; // backend decoded limit
+    public const int DefaultMaxBytes = (int)PixelForge.Protocol.Harness.AgentRunLimits.MaxImageBytes; // backend decoded limit
 
     /// <summary>
     /// Largest source file one image attachment may carry. This bounds the client read
@@ -77,10 +77,10 @@ public static class ImageAttachmentResizer
             // An image that needs no resize still loses its EXIF/XMP/text metadata (GPS,
             // camera serial). A JPEG the EXIF rotates is re-encoded upright below instead:
             // dropping only the tag would turn it on its side.
-            if (!(RuAgent.Client.Attachments.ImageMetadata.IsJpeg(original)
-                && RuAgent.Client.Attachments.ImageMetadata.JpegOrientation(original) != 1))
+            if (!(PixelForge.Client.Attachments.ImageMetadata.IsJpeg(original)
+                && PixelForge.Client.Attachments.ImageMetadata.JpegOrientation(original) != 1))
             {
-                return (RuAgent.Client.Attachments.ImageMetadata.Strip(original), mimeType, origWidth, origHeight);
+                return (PixelForge.Client.Attachments.ImageMetadata.Strip(original), mimeType, origWidth, origHeight);
             }
         }
 

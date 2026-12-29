@@ -13,63 +13,63 @@
 #   seo_name     short human name for structured data when the page title alone is unclear
 
 README.md:
-  seo_title: "Ru Agent Overview — A Coding Agent Built for Windows"
-  description: "Ru Agent is a local-first coding agent for Windows. Pick your AI provider, bring your own API key, and work in the native desktop app or terminal."
+  seo_title: "PixelForge Overview — A Coding Agent Built for Windows"
+  description: "PixelForge is a local-first coding agent for Windows. Pick your AI provider, bring your own API key, and work in the native desktop app or terminal."
   seo_schema: WebPage
 
 docs/README.md:
-  seo_title: "Ru Agent Documentation — Guides, Reference & Architecture"
-  seo_name: "Ru Agent documentation"
-  description: "Read the Ru Agent manual: install and first-task guides, permissions, terminal UI, subagents, configuration, architecture and SDK reference."
+  seo_title: "PixelForge Documentation — Guides, Reference & Architecture"
+  seo_name: "PixelForge documentation"
+  description: "Read the PixelForge manual: install and first-task guides, permissions, terminal UI, subagents, configuration, architecture and SDK reference."
   seo_schema: CollectionPage
 
 docs/privacy.md:
-  seo_title: "Website Privacy Policy — Ru Agent"
-  description: "What the Ru Agent website collects, which third parties it loads, including Google Fonts and blog ads, and how to opt out of personalized ads."
+  seo_title: "Website Privacy Policy — PixelForge"
+  description: "What the PixelForge website collects, which third parties it loads, including Google Fonts and blog ads, and how to opt out of personalized ads."
   seo_schema: WebPage
 
 docs/architecture.md:
-  seo_title: "Ru Agent Architecture — Native Windows Coding Agent"
-  description: "How Ru Agent is built: a native Windows desktop app and terminal UI share one local Host, a durable Harness and a single Broker for tool execution."
+  seo_title: "PixelForge Architecture — Native Windows Coding Agent"
+  description: "How PixelForge is built: a native Windows desktop app and terminal UI share one local Host, a durable Harness and a single Broker for tool execution."
 
 docs/guide/install.md:
-  seo_title: "Install Ru Agent on Windows — Desktop App & CLI"
-  description: "Install Ru Agent on 64-bit Windows 10 or newer: download the native desktop app or terminal UI, or install the CLI with one PowerShell command."
+  seo_title: "Install PixelForge on Windows — Desktop App & CLI"
+  description: "Install PixelForge on 64-bit Windows 10 or newer: download the native desktop app or terminal UI, or install the CLI with one PowerShell command."
 
 docs/guide/first-task.md:
-  seo_title: "Connect an AI Provider and Run Your First Task in Ru Agent"
-  description: "Run your first task in Ru Agent: choose an AI provider, add your own API key, open a project, choose what to trust and ask for a change."
+  seo_title: "Connect an AI Provider and Run Your First Task in PixelForge"
+  description: "Run your first task in PixelForge: choose an AI provider, add your own API key, open a project, choose what to trust and ask for a change."
 
 docs/guide/permissions.md:
-  seo_title: "Ru Agent Permissions: Plan, Standard and Full Access"
-  description: "Understand Ru Agent's Plan, Standard and Full Access modes, folder trust and approvals, and where they stop. Ru has no operating-system sandbox."
+  seo_title: "PixelForge Permissions: Plan, Standard and Full Access"
+  description: "Understand PixelForge's Plan, Standard and Full Access modes, folder trust and approvals, and where they stop. PixelForge has no operating-system sandbox."
 
 docs/guide/terminal-ui.md:
-  seo_title: "Ru Agent Terminal UI — A Coding Agent in Your Terminal"
-  description: "Use Ru Agent's full-screen terminal UI: start a chat, switch providers and models, attach files, reopen sessions and control a running task from your keyboard."
+  seo_title: "PixelForge Terminal UI — A Coding Agent in Your Terminal"
+  description: "Use PixelForge's full-screen terminal UI: start a chat, switch providers and models, attach files, reopen sessions and control a running task from your keyboard."
 
-docs/guide/teach-ru.md:
-  seo_title: "Teach Ru Agent Your Project: AGENTS.md, Skills and Hooks"
-  description: "Stop repeating project rules to your coding agent. Use AGENTS.md, skills, plugins, custom commands and hooks to teach Ru Agent how your project works."
+docs/guide/teach-pixelforge.md:
+  seo_title: "Teach PixelForge Your Project: AGENTS.md, Skills and Hooks"
+  description: "Stop repeating project rules to your coding agent. Use AGENTS.md, skills, plugins, custom commands and hooks to teach PixelForge how your project works."
 
 docs/guide/subagents.md:
-  seo_title: "Ru Agent Subagents — Delegate Work to AI Helpers"
-  description: "For big tasks, Ru Agent can hand work to a subagent on a private copy of your project. See what it can do, how to follow its progress and its limits."
+  seo_title: "PixelForge Subagents — Delegate Work to AI Helpers"
+  description: "For big tasks, PixelForge can hand work to a subagent on a private copy of your project. See what it can do, how to follow its progress and its limits."
 
 docs/guide/troubleshooting.md:
-  seo_title: "Ru Agent Troubleshooting — Common Errors and Fixes"
-  description: "Fix common Ru Agent problems: tasks that will not start, providers out of quota, models that do not answer, updates and terminal display issues."
+  seo_title: "PixelForge Troubleshooting — Common Errors and Fixes"
+  description: "Fix common PixelForge problems: tasks that will not start, providers out of quota, models that do not answer, updates and terminal display issues."
 
 docs/blog/README.md:
-  seo_title: "Ru Agent Blog — AI Coding Agents, Local Models and Windows"
-  seo_name: "Ru Agent Blog"
-  description: "Practical notes on coding with AI agents, running models locally on Windows, managing context and cost, and building Ru Agent."
+  seo_title: "PixelForge Blog — AI Coding Agents, Local Models and Windows"
+  seo_name: "PixelForge Blog"
+  description: "Practical notes on coding with AI agents, running models locally on Windows, managing context and cost, and building PixelForge."
   seo_schema: Blog
 
-backend-dotnet/RuAgent.Cli/README.md:
-  seo_title: "Ru Agent Terminal UI Reference — Commands and Shortcuts"
-  description: "Reference for Ru Agent's terminal UI and CLI: chat commands, slash commands, keyboard shortcuts, saved sessions, updates and the headless run interface."
+backend-dotnet/PixelForge.Cli/README.md:
+  seo_title: "PixelForge Terminal UI Reference — Commands and Shortcuts"
+  description: "Reference for PixelForge's terminal UI and CLI: chat commands, slash commands, keyboard shortcuts, saved sessions, updates and the headless run interface."
 
-sdk/ru-agent/README.md:
-  seo_title: "Ru Agent TypeScript SDK — Build on the JSON-RPC Bridge"
-  description: "Use the Ru Agent TypeScript SDK to control sessions, runs, policies and subagents through the stdio JSON-RPC bridge, with typed handles and streaming events."
+sdk/pixelforge/README.md:
+  seo_title: "PixelForge TypeScript SDK — Build on the JSON-RPC Bridge"
+  description: "Use the PixelForge TypeScript SDK to control sessions, runs, policies and subagents through the stdio JSON-RPC bridge, with typed handles and streaming events."

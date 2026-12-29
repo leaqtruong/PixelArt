@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// One interactive console for the Terminal tab: a real Windows pseudo console
@@ -223,7 +223,7 @@ public sealed class ConPtyTerminalSession : IDisposable
         _readThread = new Thread(ReadLoop)
         {
             IsBackground = true,
-            Name = "RuTerminalRead",
+            Name = "PfTerminalRead",
         };
         _readThread.Start();
     }

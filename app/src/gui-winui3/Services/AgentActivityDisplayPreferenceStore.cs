@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Device-local transcript presentation, independent of backend settings.</summary>
 public sealed class AgentActivityDisplayPreferenceStore

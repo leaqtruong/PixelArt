@@ -29,7 +29,7 @@ It tracks only the panel's content rectangle, has no taskbar entry, and is not
 activated by positioning or refresh. The GUI hides this HWND for other tabs,
 other foreground applications and modal/approval surfaces, and
 releases the handler and read handle on selection/session/workspace changes.
-Windows owns its registered renderer's process hosting. Ru neither bundles
+Windows owns its registered renderer's process hosting. PixelForge neither bundles
 Office nor terminates unrelated Office/preview-host processes. A stalled COM
 call can defer worker cleanup; this feature does not promise process-tree,
 filesystem or network confinement for installed third-party preview handlers.

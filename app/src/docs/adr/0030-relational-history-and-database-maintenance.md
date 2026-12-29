@@ -5,7 +5,7 @@ date: 2026-10-26
 
 # Relational conversation history and explicit database maintenance
 
-Ru retains one authoritative SQLite database and the existing Harness event,
+PixelForge retains one authoritative SQLite database and the existing Harness event,
 payload and outbox commit boundaries. The conversation JSON document introduced
 in ADR0013 is replaced by indexed message rows and separate source-receipt rows.
 Session metadata and summaries remain small. Model context and UI windows are

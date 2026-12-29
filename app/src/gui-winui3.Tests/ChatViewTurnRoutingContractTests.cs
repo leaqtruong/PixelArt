@@ -1,9 +1,9 @@
 using System.Text.Json;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Text turns travel one way only: an authenticated Agent run whose output arrives
@@ -83,8 +83,8 @@ public sealed class ChatViewTurnRoutingContractTests
         var assembly = typeof(AgentRunController).Assembly;
         foreach (var name in new[] { "ChatTurnPresenter", "ChatWebSocketClient", "ChatTurnQueue" })
         {
-            Assert.Null(assembly.GetType("RuApp.Services." + name));
-            Assert.Null(assembly.GetType("RuApp.Views." + name));
+            Assert.Null(assembly.GetType("PixelForgeApp.Services." + name));
+            Assert.Null(assembly.GetType("PixelForgeApp.Views." + name));
         }
 
         Assert.Null(typeof(AgentRunController).GetMethod("OnWsFrameReceived", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public));

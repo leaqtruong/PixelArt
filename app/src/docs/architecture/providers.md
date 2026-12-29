@@ -81,7 +81,7 @@ uses `anthropic_api_key` with fixed official endpoints `https://api.openai.com/v
 and `https://api.anthropic.com/v1`. A `models.dev:<provider-id>` backend reads
 `<provider-id>_api_key` and resolves its base URL from the Models.dev catalog.
 Keys that builds before 0.1.6 stored under other accounts (the Python build's
-`mini_gpt` service, the pre-models.dev `Ru` accounts) are no longer read: 0.1.6 moved
+`mini_gpt` service, the pre-models.dev `PixelForge` accounts) are no longer read: 0.1.6 moved
 them on its first start, so an upgrade from an older build passes through 0.1.6.
 Its wire protocol comes from the entry's AI SDK package through the route table
 `ProviderRoutes` ([ADR 0052](../adr/0052-provider-route-table.md)):
@@ -95,7 +95,7 @@ Models.dev's own `openai` and `anthropic` entries are not offered. The protocol 
 pinned with the run. An Anthropic-compatible gateway, Google and Cloudflare list
 their models from Models.dev, with its windows, output limits and prices but no
 reasoning-effort options; a saved effort on such a model runs at its default.
-Provider naming itself lives in one table, `RuAgent.Protocol.Providers.ProviderAliases`:
+Provider naming itself lives in one table, `PixelForge.Protocol.Providers.ProviderAliases`:
 the Host, the settings transition, the settings store and both clients normalize a
 typed name through it, so the same name resolves to the same backend and credential
 account everywhere and a provider added there is recognized at once.
@@ -105,7 +105,7 @@ publish their chat root (`/inference/openai/v1`, `/inference/go/openai/v1`) wher
 (`/inference/v1/models`, `/inference/go/v1/models`). The catalog URL — and the
 candidate-key probe that reads it — is table-driven for those ids; chat
 completions keep the published base. OpenCode Go also refuses a completion that
-carries no conversation id, so `x-opencode-session` (the run's session) and Ru's
+carries no conversation id, so `x-opencode-session` (the run's session) and PixelForge's
 own User-Agent are pinned with that provider and sent on every generation; a step
 without a session fails closed as `provider_session_missing`.
 A named custom provider ([ADR 0034](../adr/0034-named-custom-providers.md)) is the
@@ -375,7 +375,7 @@ model the user names. When the run's session has an advisor (`agent_session_advi
 read through the run's session), the advisor is described
 exactly like a selection, with `requireCatalogModel`, and stored as the
 `_ru_advisor_v1` request-option marker (backend, alias, protocol, base URI,
-model, credential account name, the advisor's own reasoning options without Ru
+model, credential account name, the advisor's own reasoning options without PixelForge
 markers, context window and output reserve). An advisor that cannot be resolved
 at pin time (signed out, catalog unavailable, model not listed) is pinned as
 `{"unavailable":"advisor_unavailable"}`; the run still starts on its own
@@ -488,6 +488,6 @@ fails as `provider_continuation_missing`. The marker never reaches a provider.
 one-shot `localhost` callback whose path is random, then one code exchange for a
 user-owned API key. The key is saved through the ordinary settings transition as
 `openrouter_api_key`, so the provider stays `models.dev:openrouter` and key
-status, redaction, run pins and sign-out are unchanged. Ru does not revoke the key
+status, redaction, run pins and sign-out are unchanged. PixelForge does not revoke the key
 at OpenRouter on sign-out. A catalog entry whose `supported_parameters` omits
 `tools` is unsupported.

@@ -1,12 +1,12 @@
 # Database maintenance
 
-Ru keeps business state and Harness state in one SQLite WAL database. Schema v48
+PixelForge keeps business state and Harness state in one SQLite WAL database. Schema v48
 upgrades the released v18 floor and retained development versions atomically;
 retain a backup before upgrading. The migration retains messages still present
 in old session documents, not messages already removed by older builds.
 
-Maintenance bundles require the schema supported by the matching Ru build. If
-an older installation has no maintenance command, stop every Ru Host before
+Maintenance bundles require the schema supported by the matching PixelForge build. If
+an older installation has no maintenance command, stop every PixelForge Host before
 making a pre-upgrade raw copy of the database, any outstanding `-wal` file and
 `harness_key.dat` together. Keep that raw snapshot separate from manifest bundles;
 restore it offline with its original build before retrying an upgrade. The new
@@ -22,22 +22,22 @@ indexes instead of scanning those tables per row.
 See [Harness implementation](../architecture/harness.md) for the per-version
 schema history.
 
-Run these commands from a matching Ru installation:
+Run these commands from a matching PixelForge installation:
 
 ```powershell
-ru database status --json
-ru database backup --out D:\RuBackups\before-upgrade --json
-ru database export --out D:\RuExports\readable.db --json
-ru database verify D:\RuBackups\before-upgrade --json
-# Close all Ru GUI/TUI clients and their Public Host before these operations:
-ru database restore D:\RuBackups\before-upgrade --json
-ru database compact --json
-ru database prune --older-than-days 90 --json
-ru database prune --older-than-days 90 --apply --json
+pixelforge database status --json
+pixelforge database backup --out D:\PfBackups\before-upgrade --json
+pixelforge database export --out D:\PfExports\readable.db --json
+pixelforge database verify D:\PfBackups\before-upgrade --json
+# Close all PixelForge GUI/TUI clients and their Public Host before these operations:
+pixelforge database restore D:\PfBackups\before-upgrade --json
+pixelforge database compact --json
+pixelforge database prune --older-than-days 90 --json
+pixelforge database prune --older-than-days 90 --apply --json
 ```
 
-`--data-root PATH` selects an isolated profile, otherwise `RU_DATA_ROOT` or the
-normal `%LOCALAPPDATA%\Ru` root is used. Commands produce structured JSON results
+`--data-root PATH` selects an isolated profile, otherwise `PIXELFORGE_DATA_ROOT` or the
+normal `%LOCALAPPDATA%\PixelForge` root is used. Commands produce structured JSON results
 and named errors. Status on an absent profile does not create a database.
 
 Backup is online: SQLite's backup API includes committed WAL state. A new,
@@ -94,16 +94,16 @@ matters.
 Tool images returned by `read`, `browser` and `computer` are encrypted `ToolImage`
 payloads of at most 4 MiB each. They are kept for the life of their session — the
 transcript shows them again when a chat is reopened — and are reclaimed by deleting
-the session or by `ru database prune --apply`; they are not removed when the run
+the session or by `pixelforge database prune --apply`; they are not removed when the run
 ends.
 
 History access is separate from maintenance:
 
 ```powershell
-ru session list --limit 100 --query "migration"
-ru session history SESSION_ID --limit 100 --json
-ru session history SESSION_ID --cursor CURSOR --json
-ru session search "migration" --limit 50 --json
+pixelforge session list --limit 100 --query "migration"
+pixelforge session history SESSION_ID --limit 100 --json
+pixelforge session history SESSION_ID --cursor CURSOR --json
+pixelforge session search "migration" --limit 50 --json
 ```
 
 The first history page is the newest; each page is chronological and its cursor

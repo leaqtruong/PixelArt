@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Every resource key a view reads from <c>Application.Current.Resources</c> has to
@@ -79,7 +79,7 @@ public sealed class GuiResourceKeyTests
         // not declare, so "put it in the view and read it from the app" cannot come back.
         string appXaml = GuiSource.Text("App.xaml");
 
-        Assert.Contains("x:Key=\"RuOptionRowStyle\"", appXaml, StringComparison.Ordinal);
+        Assert.Contains("x:Key=\"PfOptionRowStyle\"", appXaml, StringComparison.Ordinal);
         Assert.DoesNotContain(
             "x:Key=\"PickerItemButtonStyle\"",
             appXaml,
@@ -88,8 +88,8 @@ public sealed class GuiResourceKeyTests
         // Both users read it from the application dictionary, and neither keeps a private
         // copy that could drift. The reasoning list is the panel the chat and subagent
         // composers share.
-        Assert.Contains("resources[\"RuOptionRowStyle\"]", GuiSource.Text("Views", "ProviderModelPicker.xaml.cs"), StringComparison.Ordinal);
-        Assert.Contains("resources[\"RuOptionRowStyle\"]", GuiSource.Text("Controls", "ReasoningEffortPanel.cs"), StringComparison.Ordinal);
+        Assert.Contains("resources[\"PfOptionRowStyle\"]", GuiSource.Text("Views", "ProviderModelPicker.xaml.cs"), StringComparison.Ordinal);
+        Assert.Contains("resources[\"PfOptionRowStyle\"]", GuiSource.Text("Controls", "ReasoningEffortPanel.cs"), StringComparison.Ordinal);
         Assert.DoesNotContain(
             "PickerItemButtonStyle",
             GuiSource.Text("Views", "ProviderModelPicker.xaml.cs"),

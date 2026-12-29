@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Xml.Linq;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// A new user's first failure is "I sent a message and nothing worked". These
@@ -108,7 +108,7 @@ public sealed class ProviderSetupGuidanceTests
     [Fact]
     public void A_custom_endpoint_is_never_reported_as_missing_a_key()
     {
-        // A custom endpoint is whatever base URL the user pointed Ru at. Whether it
+        // A custom endpoint is whatever base URL the user pointed PixelForge at. Whether it
         // wants a key is a property of that endpoint, not something the app can know,
         // so it asks the endpoint through the connection test instead of guessing.
         var settings = new AppSettingsDto
@@ -452,7 +452,7 @@ public sealed class ProviderSetupGuidanceTests
     {
         string model = GuiSource.Text("Models", "ProviderRow.cs");
 
-        Assert.Contains("namespace RuApp.Models;", model, StringComparison.Ordinal);
+        Assert.Contains("namespace PixelForgeApp.Models;", model, StringComparison.Ordinal);
         Assert.Contains("public sealed class ProviderRow", model, StringComparison.Ordinal);
 
         var settings = GuiSource.Xml("Views", "SettingsView.xaml");
@@ -461,7 +461,7 @@ public sealed class ProviderSetupGuidanceTests
             settings.Root!.Attributes()
                 .Where(attribute => attribute.IsNamespaceDeclaration)
                 .Select(attribute => $"{attribute.Name.LocalName}={attribute.Value}"));
-        Assert.Contains("models=using:RuApp.Models", namespaces, StringComparison.Ordinal);
+        Assert.Contains("models=using:PixelForgeApp.Models", namespaces, StringComparison.Ordinal);
     }
 
     [Fact]

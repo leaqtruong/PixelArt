@@ -1,5 +1,5 @@
 name: Bug report
-description: Help reproduce a problem in Ru.
+description: Help reproduce a problem in PixelForge.
 title: "[Bug] "
 body:
   - type: markdown

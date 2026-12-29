@@ -3,10 +3,10 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 /// <summary>
 /// Tells the user when a run finishes or waits on them while PixelForge is in the background:
@@ -121,10 +121,10 @@ public sealed partial class MainWindow
     /// A newer release was found. Said once per version, and only when PixelForge is in the
     /// background: in front, the title bar's Update button already says it.
     /// </summary>
-    private void NotifyUpdateAvailable(RuAgent.Updates.ReleaseUpdate release)
+    private void NotifyUpdateAvailable(PixelForge.Updates.ReleaseUpdate release)
     {
         if (_closed || !_notificationPreferences.AnyEvent || IsRuInForeground()) return;
-        var updates = new RuAgent.Updates.UpdatePreferences();
+        var updates = new PixelForge.Updates.UpdatePreferences();
         if (updates.LoadNotifiedVersion() == release.Version) return;
         updates.SaveNotifiedVersion(release.Version);
         Deliver(new AgentNotification(AgentNotificationKind.UpdateAvailable, string.Empty,

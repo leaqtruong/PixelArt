@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {
@@ -127,10 +127,10 @@ namespace RuApp.Views
                 var brush = meter.Severity switch
                 {
                     AgentContextMeterSeverity.Danger =>
-                        (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuDangerBrush"],
+                        (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfDangerBrush"],
                     AgentContextMeterSeverity.Warning =>
-                        (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuWarningBrush"],
-                    _ => (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuAccentBrush"],
+                        (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfWarningBrush"],
+                    _ => (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfAccentBrush"],
                 };
 
                 ContextProgressRing.Foreground = brush;
@@ -143,7 +143,7 @@ namespace RuApp.Views
                     : percentage.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "% of context used")
                     + ContextCompactionNote(meter.MaximumTokens);
                 ContextPercentLabel.Foreground = meter.Severity == AgentContextMeterSeverity.Normal
-                    ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuMutedBrush"]
+                    ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfMutedBrush"]
                     : brush;
             }
             else
@@ -151,7 +151,7 @@ namespace RuApp.Views
                 ContextProgressRing.Value = 0;
                 ContextUsedLabel.Text = $"~{ModelContextSpecs.FormatTokens(usedTokens)} tokens";
                 ContextPercentLabel.Text = "Context size unknown";
-                ContextPercentLabel.Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuMutedBrush"];
+                ContextPercentLabel.Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfMutedBrush"];
             }
         }
 
@@ -197,7 +197,7 @@ namespace RuApp.Views
             ContextMessagesLabel.Text = reading.Messages;
             ContextEstimateNote.Text = reading.Note;
             ContextSegments.Visibility = reading.HasBreakdown ? Visibility.Visible : Visibility.Collapsed;
-            ContextBreakdownFill.Background = (Brush)Application.Current.Resources["RuMutedBrush"];
+            ContextBreakdownFill.Background = (Brush)Application.Current.Resources["PfMutedBrush"];
             ContextBreakdownFill.Visibility = maximumTokens > 0 && usedTokens > 0 ? Visibility.Visible : Visibility.Collapsed;
             ContextBreakdownBar.ColumnDefinitions[0].Width = new GridLength(Math.Clamp((double)usedTokens, 0, Math.Max(0, maximumTokens)), GridUnitType.Star);
             ContextBreakdownBar.ColumnDefinitions[1].Width = new GridLength(Math.Max(0L, (long)maximumTokens - usedTokens), GridUnitType.Star);

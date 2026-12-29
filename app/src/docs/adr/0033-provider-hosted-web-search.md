@@ -7,19 +7,19 @@ date: 2026-10-28
 
 ## Context
 
-Models struggle to research with Ru. `web_search` reads the HTML result pages of
+Models struggle to research with PixelForge. `web_search` reads the HTML result pages of
 free engines (Google, DuckDuckGo, Bing, Mojeek) and those engines refuse automated
-clients. Run through Ru's own adapter on 2026-10-28, eight ordinary queries per
+clients. Run through PixelForge's own adapter on 2026-10-28, eight ordinary queries per
 engine succeeded 0/8 on Google, 1/8 on DuckDuckGo, 4/8 on Bing and 0/8 on Mojeek
 (403). Making the scraper look more like a browser would be working around those
-engines' bot defences, which Ru does not do. A keyed search API needs an account
+engines' bot defences, which PixelForge does not do. A keyed search API needs an account
 the user does not otherwise have.
 
 Claude Code and Codex search without an extra key because the search runs at the
 model provider: Anthropic's Messages API offers a server-side `web_search` tool,
 and OpenAI's Responses API a built-in `web_search` tool. The provider runs the
 query, gives the results to the model inside the same response and bills the
-searches to the account the user already pays for. Ru already has adapters for
+searches to the account the user already pays for. PixelForge already has adapters for
 both protocols against their first-party endpoints.
 
 The invariants this has to respect:
@@ -44,7 +44,7 @@ The invariants this has to respect:
    - The selection is first-party Anthropic (`anthropic_messages` at
      `api.anthropic.com`) or first-party OpenAI (`openai_responses` at
      `api.openai.com`), with native tool calling.
-   - The model passes Ru's own conservative name rule. The provider catalog Ru
+   - The model passes PixelForge's own conservative name rule. The provider catalog PixelForge
      reads does not record the capability, and a model the provider rejects would
      fail the run, so the rule stays narrow: Claude models of generation 4 and
      later (`claude-<family>-4…`), and OpenAI `gpt-5` and later, `gpt-4.1` and
@@ -112,7 +112,7 @@ The invariants this has to respect:
      OpenAI continuations keep their `web_search_call` items in order, because a
      reasoning item must keep the item that followed it.
    - A `server_tool_use` without its result in the same response is dropped.
-     Anthropic defers such a search when it is mixed with Ru's tool calls and runs
+     Anthropic defers such a search when it is mixed with PixelForge's tool calls and runs
      it on the next request; dropping it means that one search does not run, and
      the model can search again.
    - A continuation that would exceed its bounds keeps only text and tool calls,
@@ -176,7 +176,7 @@ until a real run confirms them; this ADR stays `proposed` until then:
   every provider but needs an account and a key the user does not have. It can
   still be added later as a Broker backend.
 - **Exa's hosted MCP endpoint, as OpenCode does.** Reported to work without a key
-  only through OpenCode's own provider and to be rate limited; not something Ru
+  only through OpenCode's own provider and to be rate limited; not something PixelForge
   can rely on.
 - **Keep both tools and let the model choose.** Rejected: both are named
   `web_search`, and the scraped one is the one that fails.

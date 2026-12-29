@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// One inline session reference in the composer text. <see cref="Start"/> and <see cref="Length"/>

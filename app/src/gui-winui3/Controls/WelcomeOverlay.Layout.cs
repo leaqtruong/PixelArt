@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class WelcomeOverlay
 {

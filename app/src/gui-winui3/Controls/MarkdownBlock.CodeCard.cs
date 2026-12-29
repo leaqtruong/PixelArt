@@ -5,9 +5,9 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     public sealed partial class MarkdownBlock
     {
@@ -16,7 +16,7 @@ namespace RuApp.Controls
             var button = new Button
             {
                 Content = content,
-                Style = (Style?)Application.Current?.Resources["RuToolbarButtonStyle"],
+                Style = (Style?)Application.Current?.Resources["PfToolbarButtonStyle"],
                 Padding = new Thickness(6, 4, 6, 4),
             };
             ToolTipService.SetToolTip(button, name);
@@ -41,7 +41,7 @@ namespace RuApp.Controls
             button.SetValue(AutomationProperties.ItemStatusProperty, on ? "On" : "Off");
             if (button.Content is TextBlock glyph)
             {
-                if (on) glyph.Foreground = ThemeBrush("RuAccentBrush", 122, 162, 247);
+                if (on) glyph.Foreground = ThemeBrush("PfAccentBrush", 122, 162, 247);
                 else glyph.ClearValue(TextBlock.ForegroundProperty);
             }
         }
@@ -93,7 +93,7 @@ namespace RuApp.Controls
             string original = icon.Glyph;
             var originalBrush = icon.Foreground;
             icon.Glyph = CopiedGlyph;
-            icon.Foreground = ThemeBrush("RuSuccessBrush", 52, 211, 153);
+            icon.Foreground = ThemeBrush("PfSuccessBrush", 52, 211, 153);
             UiMotion.Enter(icon);
             try
             {
@@ -346,7 +346,7 @@ namespace RuApp.Controls
                 _fold = new HyperlinkButton
                 {
                     FontSize = AppearanceResources.ScaleFont(12),
-                    Style = (Style)Application.Current.Resources["RuLinkStyle"],
+                    Style = (Style)Application.Current.Resources["PfLinkStyle"],
                     Padding = new Thickness(16, 2, 16, 10),
                     Visibility = Visibility.Collapsed,
                 };
@@ -373,8 +373,8 @@ namespace RuApp.Controls
                 frame.Children.Add(_fold);
                 var outer = new Border
                 {
-                    Background = (Brush?)Application.Current?.Resources["RuBackdropSurfaceBrush"],
-                    BorderBrush = ThemeBrush("RuHairlineBrush", 203, 213, 225),
+                    Background = (Brush?)Application.Current?.Resources["PfBackdropSurfaceBrush"],
+                    BorderBrush = ThemeBrush("PfHairlineBrush", 203, 213, 225),
                     BorderThickness = new Thickness(1),
                     CornerRadius = Services.UiCornerRadius.Inset,
                     Child = frame,

@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>The first visible transcript row and its top edge in viewport coordinates.</summary>
 public readonly record struct TranscriptAnchor(int Index, double ViewportY);

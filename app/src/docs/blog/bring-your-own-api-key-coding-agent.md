@@ -13,7 +13,7 @@ like a billing detail. It is really a question about who sits between your code 
 tool vendor, or the provider you chose?
 
 Here is what BYOK means in practice for a coding agent, what it does and does not protect, and how
-Ru implements it.
+PixelForge implements it.
 
 ## Who pays for what
 
@@ -22,7 +22,7 @@ often which models you can use. With BYOK, the pieces are separate:
 
 | Piece | Who provides it | What it costs |
 | --- | --- | --- |
-| The coding agent | The application vendor, or an open-source project such as Ru Agent | Ru is MIT-licensed and free to use. |
+| The coding agent | The application vendor, or an open-source project such as PixelForge | PixelForge is MIT-licensed and free to use. |
 | The model | The provider you choose: OpenAI, Anthropic, OpenRouter and many others | Usage is billed to your provider account under that provider's prices and terms. |
 | The API key | You create it in your provider's dashboard | The key is a credential, not a prepaid balance. You still need credit or quota behind it. |
 | A local model, if you prefer | You, on your own PC with Ollama, LM Studio or another compatible server | No hosted token bill. The cost is hardware, electricity and your time. |
@@ -34,27 +34,27 @@ A key by itself buys no inference. It lets the software you installed ask your p
 A BYOK tool has to sign requests to your provider. The reasonable questions are where it stores the
 key and whether it sends it anywhere else.
 
-Ru has no user account to hold your credentials. API keys live in **Windows Credential Manager**.
-Ru sends a key only to the provider you selected for it, and does not print keys in its diagnostics.
+PixelForge has no user account to hold your credentials. API keys live in **Windows Credential Manager**.
+PixelForge sends a key only to the provider you selected for it, and does not print keys in its diagnostics.
 The desktop app has fields for adding a provider; in the terminal UI, `/provider` asks for the key
 with the input hidden.
 
-That is separate from what you send to the model. When Ru asks a provider to work on your task, the
+That is separate from what you send to the model. When PixelForge asks a provider to work on your task, the
 prompt, relevant file contents and tool results go to that provider so it can answer. Local-first
-does not mean anonymous: your provider's data policy applies to what reaches it. If you point Ru at a
+does not mean anonymous: your provider's data policy applies to what reaches it. If you point PixelForge at a
 custom OpenAI-compatible endpoint or gateway, requests go there. If the model runs locally, the
 inference request stays on your machine, although web tools may still make their own network calls.
 
-- [What can a coding agent do on your PC? Ru's answer, limits included](what-ru-can-do-on-your-pc.md)
+- [What can a coding agent do on your PC? PixelForge's answer, limits included](what-pixelforge-can-do-on-your-pc.md)
 - [Run a coding agent on Windows with Ollama or LM Studio](local-models-ollama-lm-studio.md)
 
 ## What BYOK gives you
 
-**You pick the model, and can change it.** Ru works with OpenAI, Anthropic, providers listed on
+**You pick the model, and can change it.** PixelForge works with OpenAI, Anthropic, providers listed on
 [models.dev](https://models.dev) such as OpenRouter or OpenCode, any OpenAI-compatible endpoint, and
 local servers. A different model is a selection, not a different edition of the app.
 
-**The application markup is separated from the model bill.** Ru itself is free and open source. Your
+**The application markup is separated from the model bill.** PixelForge itself is free and open source. Your
 variable cost is what your provider charges for the tokens you use, at prices you can check on your
 own account rather than inside someone else's subscription tiers.
 
@@ -62,11 +62,11 @@ own account rather than inside someone else's subscription tiers.
 provider, you can bring a key for it. Your provider's limits, rate limits and terms still apply.
 
 **You can start small or spend nothing on tokens.** There is an optional OpenRouter browser sign-in
-in Ru if you do not have a key yet; free models have daily limits that a multi-step coding task can
+in PixelForge if you do not have a key yet; free models have daily limits that a multi-step coding task can
 exhaust quickly. Or run a tool-capable model locally and pay for no hosted tokens at all.
 
-**Failures are explicit.** Ru does not silently swap your provider or model. If you want a backup for
-quota failures, you configure the fallback chain yourself. Ru starts a separately pinned run on the
+**Failures are explicit.** PixelForge does not silently swap your provider or model. If you want a backup for
+quota failures, you configure the fallback chain yourself. PixelForge starts a separately pinned run on the
 next model in your chain and shows the switch in the chat.
 
 - [Connect a provider and run your first task](../guide/first-task.md)
@@ -84,12 +84,12 @@ you the bill directly; it does not shrink it automatically. Our
 thousands of input tokens, and what lowers it.
 
 **It is not a security model.** Choosing your own provider says nothing about what commands the
-agent may run on your PC. Ru's approvals and permission modes are a separate control, and they are
+agent may run on your PC. PixelForge's approvals and permission modes are a separate control, and they are
 not an operating-system sandbox. Read [Permissions and approvals](../guide/permissions.md) and
 [why we removed our sandbox](why-we-removed-our-sandbox.md).
 
 **It is more setup than signing into one subscription.** You create keys, keep them safe and watch
-usage at each provider. If you use several providers, that is several dashboards. Ru's optional
+usage at each provider. If you use several providers, that is several dashboards. PixelForge's optional
 fallback chain is user-configured for that reason; it is not an automatic shopping service.
 
 **A local model is not a like-for-like substitute.** It removes the token bill, but it needs enough
@@ -110,16 +110,16 @@ Ask these questions before putting a key into any tool:
    and remove it from the app.
 5. **What happens when quota runs out?** A named error and a visible, user-configured fallback are
    clearer than an unexplained switch to a model you did not choose.
-6. **Can you inspect the client?** Ru's source is public under the MIT licence. It is still Preview
+6. **Can you inspect the client?** PixelForge's source is public under the MIT licence. It is still Preview
    software with unsigned installers, so read the permissions model and test on a small project.
 
-## Trying it with Ru
+## Trying it with PixelForge
 
-Ru is a native Windows coding agent: a WinUI 3 desktop app and a terminal UI, with your choice of
-provider and key. There is no Ru account. Bring an existing key, sign in to OpenRouter for a key, or
+PixelForge is a native Windows coding agent: a WinUI 3 desktop app and a terminal UI, with your choice of
+provider and key. There is no PixelForge account. Bring an existing key, sign in to OpenRouter for a key, or
 run a local model.
 
 - [How to choose a coding agent for Windows](coding-agent-for-windows.md), the wider buying checklist
-- [Install Ru on Windows](../guide/install.md)
-- [Download Ru Agent for Windows](https://github.com/OniAntou/Ru-Agent/releases)
+- [Install PixelForge on Windows](../guide/install.md)
+- [Download PixelForge for Windows](https://github.com/leaqtruong/PixelArt/releases)
 - [How we test a coding agent's UI without calling a model](testing-an-agent-without-a-model.md), if you want to see how the client is exercised without spending tokens

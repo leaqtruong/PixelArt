@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// Reads a thinking row's whole reasoning when its block is opened. The row carries a

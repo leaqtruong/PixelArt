@@ -1,9 +1,9 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class StudioDarkPaletteConsistencyTests
 {
@@ -12,25 +12,25 @@ public sealed class StudioDarkPaletteConsistencyTests
     [Fact]
     public void DefaultPacksResolveToTheirOwnPalettes()
     {
-        Assert.Same(RuThemePalettes.StudioDark, RuThemePalettes.PaletteFor(UiTheme.Dark));
-        Assert.Same(RuThemePalettes.StudioLight, RuThemePalettes.PaletteFor(UiTheme.Light));
-        Assert.True(RuThemePalettes.IsDark(UiTheme.Dark));
-        Assert.False(RuThemePalettes.IsDark(UiTheme.Light));
+        Assert.Same(PfThemePalettes.StudioDark, PfThemePalettes.PaletteFor(UiTheme.Dark));
+        Assert.Same(PfThemePalettes.StudioLight, PfThemePalettes.PaletteFor(UiTheme.Light));
+        Assert.True(PfThemePalettes.IsDark(UiTheme.Dark));
+        Assert.False(PfThemePalettes.IsDark(UiTheme.Light));
     }
 
     [Fact]
     public void NebulaPackIsItsOwnNavySet()
     {
-        var nebula = RuThemePalettes.PaletteFor(UiTheme.Nebula);
+        var nebula = PfThemePalettes.PaletteFor(UiTheme.Nebula);
         Assert.Equal(new[] { "#0B1022", "#090D1C", "#151C36", "#EEF2FF", "#97A3C4", "#2A3558", "#1F2A4D", "#DCE6FF" },
             new[] { nebula.Canvas, nebula.Sidebar, nebula.Surface, nebula.Ink, nebula.Muted, nebula.Line, nebula.AccentSoft, nebula.Accent }.Select(Hex));
-        Assert.True(RuThemePalettes.IsDark(UiTheme.Nebula));
+        Assert.True(PfThemePalettes.IsDark(UiTheme.Nebula));
     }
 
     [Fact]
     public void StudioDarkIsTheGraphitePalette()
     {
-        var palette = RuThemePalettes.StudioDark;
+        var palette = PfThemePalettes.StudioDark;
 
         Assert.Equal(new[]
         {
@@ -72,23 +72,23 @@ public sealed class StudioDarkPaletteConsistencyTests
             var startupValues = themeDictionary.Elements()
                 .Where(element => element.Name.LocalName == "Color")
                 .ToDictionary(element => (string)element.Attribute(key)!, element => element.Value.Trim());
-            var runtimePalette = RuThemePalettes.PaletteFor(theme);
+            var runtimePalette = PfThemePalettes.PaletteFor(theme);
             var colors = new Dictionary<string, Windows.UI.Color>
             {
-                ["RuCanvasColor"] = runtimePalette.Canvas, ["RuSidebarColor"] = runtimePalette.Sidebar,
-                ["RuSurfaceColor"] = runtimePalette.Surface, ["RuInkColor"] = runtimePalette.Ink,
-                ["RuMutedColor"] = runtimePalette.Muted, ["RuLineColor"] = runtimePalette.Line,
-                ["RuAccentColor"] = runtimePalette.Accent, ["RuAccentSoftColor"] = runtimePalette.AccentSoft,
-                ["RuAccentHoverColor"] = runtimePalette.AccentHover, ["RuAccentPressedColor"] = runtimePalette.AccentPressed,
-                ["RuSuccessColor"] = runtimePalette.Success, ["RuWarningColor"] = runtimePalette.Warning,
-                ["RuDangerColor"] = runtimePalette.Danger, ["RuInfoColor"] = runtimePalette.Info,
-                ["RuVioletColor"] = runtimePalette.Violet, ["RuPinkColor"] = runtimePalette.Pink,
+                ["PfCanvasColor"] = runtimePalette.Canvas, ["PfSidebarColor"] = runtimePalette.Sidebar,
+                ["PfSurfaceColor"] = runtimePalette.Surface, ["PfInkColor"] = runtimePalette.Ink,
+                ["PfMutedColor"] = runtimePalette.Muted, ["PfLineColor"] = runtimePalette.Line,
+                ["PfAccentColor"] = runtimePalette.Accent, ["PfAccentSoftColor"] = runtimePalette.AccentSoft,
+                ["PfAccentHoverColor"] = runtimePalette.AccentHover, ["PfAccentPressedColor"] = runtimePalette.AccentPressed,
+                ["PfSuccessColor"] = runtimePalette.Success, ["PfWarningColor"] = runtimePalette.Warning,
+                ["PfDangerColor"] = runtimePalette.Danger, ["PfInfoColor"] = runtimePalette.Info,
+                ["PfVioletColor"] = runtimePalette.Violet, ["PfPinkColor"] = runtimePalette.Pink,
             };
             foreach (var (name, color) in colors)
                 Assert.Equal(Hex(color), startupValues[name]);
         }
 
-        var palette = RuThemePalettes.StudioDark;
+        var palette = PfThemePalettes.StudioDark;
         var dark = XDocument.Load(GuiSource.Path("App.xaml")).Descendants()
             .Single(element => element.Name.LocalName == "ResourceDictionary" && (string?)element.Attribute(key) == "Dark");
         var darkColors = dark.Elements()
@@ -105,50 +105,50 @@ public sealed class StudioDarkPaletteConsistencyTests
             else if (element.Name.LocalName == "SolidColorBrush")
             {
                 string color = ((string?)element.Attribute("Color") ?? string.Empty).Trim();
-                var reference = Regex.Match(color, @"^\{ThemeResource (Ru\w+Color)\}$");
+                var reference = Regex.Match(color, @"^\{ThemeResource (PixelForge\w+Color)\}$");
                 values[name] = reference.Success ? darkColors[reference.Groups[1].Value] : color;
             }
         }
 
-        // Every opaque Dark brush token reuses the Ru* color it names.
+        // Every opaque Dark brush token reuses the PixelForge* color it names.
         foreach (var brush in dark.Elements().Where(element => element.Name.LocalName == "SolidColorBrush"))
         {
             string? color = ((string?)brush.Attribute("Color"))?.Trim();
             if (color == "Transparent") continue;
-            var reference = Regex.Match(color ?? string.Empty, @"^\{ThemeResource (Ru\w+Color)\}$");
-            Assert.True(reference.Success, $"{brush.Attribute(key)} should reference a Ru* color resource, got {color}.");
+            var reference = Regex.Match(color ?? string.Empty, @"^\{ThemeResource (PixelForge\w+Color)\}$");
+            Assert.True(reference.Success, $"{brush.Attribute(key)} should reference a PixelForge* color resource, got {color}.");
             Assert.True(darkColors.ContainsKey(reference.Groups[1].Value), $"{brush.Attribute(key)} references missing {reference.Groups[1].Value}.");
         }
 
         foreach (var name in new[] { "ButtonBackgroundPointerOver", "ListViewItemBackgroundPointerOver" })
-            Assert.Equal(values["RuSurfaceColor"], values[name]);
-        Assert.Equal(values["RuAccentSoftColor"], values["ButtonBackgroundPressed"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["ListViewItemBackgroundSelected"]);
-        Assert.Equal(values["RuLineColor"], values["ListViewItemBackgroundSelectedPointerOver"]);
-        Assert.Equal(values["RuInkColor"], values["ButtonForegroundPointerOver"]);
-        Assert.Equal(values["RuAccentColor"], values["ToggleSwitchFillOn"]);
-        Assert.Equal(values["RuAccentHoverColor"], values["ToggleSwitchFillOnPointerOver"]);
-        Assert.Equal(values["RuAccentPressedColor"], values["ToggleSwitchFillOnPressed"]);
-        Assert.Equal(values["RuAccentColor"], values["SliderTrackValueFill"]);
-        Assert.Equal(values["RuAccentHoverColor"], values["SliderThumbBackgroundPointerOver"]);
-        Assert.Equal(values["RuAccentColor"], values["ComboBoxItemPillFillBrush"]);
-        Assert.Equal(values["RuCanvasColor"], values["ComboBoxBackground"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["ComboBoxBackgroundPointerOver"]);
-        Assert.Equal(values["RuLineColor"], values["ComboBoxBackgroundPressed"]);
-        Assert.Equal(values["RuLineColor"], values["ComboBoxBorderBrush"]);
-        Assert.Equal(values["RuAccentColor"], values["ComboBoxBorderBrushPressed"]);
-        Assert.Equal(values["RuSurfaceColor"], values["ComboBoxDropDownBackground"]);
-        Assert.Equal(values["RuMutedColor"], values["ComboBoxPlaceHolderForeground"]);
-        Assert.Equal(values["RuInkColor"], values["ComboBoxItemForeground"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["ComboBoxItemBackgroundPointerOver"]);
-        Assert.Equal(values["RuLineColor"], values["ComboBoxItemBackgroundPressed"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["ComboBoxItemBackgroundSelected"]);
-        Assert.Equal(values["RuLineColor"], values["ComboBoxItemBackgroundSelectedPointerOver"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["MenuFlyoutItemBackgroundPointerOver"]);
-        Assert.Equal(values["RuLineColor"], values["MenuFlyoutItemBackgroundPressed"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["MenuFlyoutSubItemBackgroundPointerOver"]);
-        Assert.Equal(values["RuLineColor"], values["MenuFlyoutSubItemBackgroundPressed"]);
-        Assert.Equal(values["RuAccentSoftColor"], values["MenuFlyoutSubItemBackgroundSubMenuOpened"]);
+            Assert.Equal(values["PfSurfaceColor"], values[name]);
+        Assert.Equal(values["PfAccentSoftColor"], values["ButtonBackgroundPressed"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["ListViewItemBackgroundSelected"]);
+        Assert.Equal(values["PfLineColor"], values["ListViewItemBackgroundSelectedPointerOver"]);
+        Assert.Equal(values["PfInkColor"], values["ButtonForegroundPointerOver"]);
+        Assert.Equal(values["PfAccentColor"], values["ToggleSwitchFillOn"]);
+        Assert.Equal(values["PfAccentHoverColor"], values["ToggleSwitchFillOnPointerOver"]);
+        Assert.Equal(values["PfAccentPressedColor"], values["ToggleSwitchFillOnPressed"]);
+        Assert.Equal(values["PfAccentColor"], values["SliderTrackValueFill"]);
+        Assert.Equal(values["PfAccentHoverColor"], values["SliderThumbBackgroundPointerOver"]);
+        Assert.Equal(values["PfAccentColor"], values["ComboBoxItemPillFillBrush"]);
+        Assert.Equal(values["PfCanvasColor"], values["ComboBoxBackground"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["ComboBoxBackgroundPointerOver"]);
+        Assert.Equal(values["PfLineColor"], values["ComboBoxBackgroundPressed"]);
+        Assert.Equal(values["PfLineColor"], values["ComboBoxBorderBrush"]);
+        Assert.Equal(values["PfAccentColor"], values["ComboBoxBorderBrushPressed"]);
+        Assert.Equal(values["PfSurfaceColor"], values["ComboBoxDropDownBackground"]);
+        Assert.Equal(values["PfMutedColor"], values["ComboBoxPlaceHolderForeground"]);
+        Assert.Equal(values["PfInkColor"], values["ComboBoxItemForeground"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["ComboBoxItemBackgroundPointerOver"]);
+        Assert.Equal(values["PfLineColor"], values["ComboBoxItemBackgroundPressed"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["ComboBoxItemBackgroundSelected"]);
+        Assert.Equal(values["PfLineColor"], values["ComboBoxItemBackgroundSelectedPointerOver"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["MenuFlyoutItemBackgroundPointerOver"]);
+        Assert.Equal(values["PfLineColor"], values["MenuFlyoutItemBackgroundPressed"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["MenuFlyoutSubItemBackgroundPointerOver"]);
+        Assert.Equal(values["PfLineColor"], values["MenuFlyoutSubItemBackgroundPressed"]);
+        Assert.Equal(values["PfAccentSoftColor"], values["MenuFlyoutSubItemBackgroundSubMenuOpened"]);
 
         Assert.NotEqual(values["ComboBoxDropDownBackground"], values["ComboBoxItemBackgroundPointerOver"]);
         Assert.NotEqual(values["ComboBoxItemBackgroundPointerOver"], values["ComboBoxItemBackgroundPressed"]);

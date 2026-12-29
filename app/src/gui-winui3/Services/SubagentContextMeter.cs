@@ -1,7 +1,7 @@
-using RuAgent.Client;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>A child attempt's run and its newest own usage report: what its context meter reads.</summary>
 public sealed record SubagentContextSource(AgentRunModel Run, AgentModelUsage? Usage);

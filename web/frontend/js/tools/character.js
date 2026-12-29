@@ -1,0 +1,112 @@
+import { api } from '../api.js';
+
+export const characterTool = {
+  id: 'character',
+  label: 'Rotations',
+  glyph: '⟳',
+  title: 'Character rotations (8-way)',
+  blurb: 'PixelLab Character v3 builds a reusable character with 8 directional views, ready for top-down games. Optionally rotate your own south-facing sprite.',
+  actionLabel: 'Create rotations',
+  successMessage: 'Character rotations created.',
+  requires: 'pixellab',
+  fields: [
+    {
+      name: 'description',
+      type: 'textarea',
+      label: 'Character description',
+      rows: 3,
+      placeholder: 'e.g. cyberpunk samurai with a red coat and neon katana',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      label: 'Frame size',
+      half: true,
+      value: '64',
+      options: [32, 48, 64, 96, 128, 192, 256].map((size) => ({ value: String(size), label: `${size} × ${size}` })),
+    },
+    {
+      name: 'view',
+      type: 'select',
+      label: 'Camera view',
+      half: true,
+      options: [
+        { value: 'low top-down', label: 'Low top-down' },
+        { value: 'high top-down', label: 'High top-down' },
+        { value: 'side', label: 'Side-scroller' },
+      ],
+    },
+    {
+      name: 'template',
+      type: 'select',
+      label: 'Body template',
+      half: true,
+      options: [
+        { value: 'mannequin', label: 'Bipedal (mannequin)' },
+        { value: 'bear', label: 'Bear' },
+        { value: 'cat', label: 'Cat' },
+        { value: 'dog', label: 'Dog' },
+        { value: 'horse', label: 'Horse' },
+        { value: 'lion', label: 'Lion' },
+        { value: 'custom', label: 'Custom / no skeleton' },
+      ],
+    },
+    {
+      name: 'nDirections',
+      type: 'select',
+      label: 'Directions (reference mode)',
+      half: true,
+      value: '8',
+      options: [
+        { value: '8', label: '8 directions' },
+        { value: '4', label: '4 directions' },
+      ],
+    },
+    {
+      name: 'outline',
+      type: 'select',
+      label: 'Outline hint',
+      half: true,
+      options: [
+        { value: 'single color black outline', label: 'Black outline' },
+        { value: 'single color outline', label: 'Single color' },
+        { value: 'selective outline', label: 'Selective' },
+        { value: 'lineless', label: 'Lineless' },
+      ],
+    },
+    {
+      name: 'detail',
+      type: 'select',
+      label: 'Detail hint',
+      half: true,
+      options: [
+        { value: 'low detail', label: 'Low' },
+        { value: 'medium detail', label: 'Medium' },
+        { value: 'highly detailed', label: 'Highly detailed' },
+      ],
+    },
+    {
+      name: 'referenceImage',
+      type: 'image',
+      label: 'South-facing reference (optional)',
+      useSelected: true,
+      hint: 'Max 256×256. When provided, PixelLab rotates this sprite instead of generating from scratch.',
+    },
+    { name: 'noBackground', type: 'checkbox', label: 'Transparent background', value: true },
+    { name: 'seed', type: 'number', label: 'Seed', placeholder: 'random' },
+  ],
+  run(values) {
+    return api.tools.character({
+      description: values.description,
+      size: Number(values.size),
+      view: values.view,
+      template: values.template,
+      nDirections: Number(values.nDirections),
+      outline: values.outline,
+      detail: values.detail,
+      referenceImage: values.referenceImage,
+      noBackground: values.noBackground,
+      seed: values.seed,
+    });
+  },
+};

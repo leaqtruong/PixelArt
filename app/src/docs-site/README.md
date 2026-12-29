@@ -23,10 +23,10 @@ bundle. The hero replay is local DOM and does not wait for React.
   `seo_title:` front matter and a line in `docs/blog/README.md`; posts are ordered newest first. Add
   `updated: YYYY-MM-DD` when the visible article changes materially, so structured data and the shared
   metadata report the right modification date. A post states only what the repository can back up about
-  Ru, links a primary source for facts about anything else, and keeps the stated scope of any measured
+  PixelForge, links a primary source for facts about anything else, and keeps the stated scope of any measured
   number.
 - `docs/guide/` holds the task-oriented user guides (install, first task, permissions, terminal UI,
-  teaching Ru, subagents, troubleshooting). They are written for users and must stay short and true to the
+  teaching PixelForge, subagents, troubleshooting). They are written for users and must stay short and true to the
   behaviour documented in `docs/operations/` and the CLI README; the reference chapters keep the detail.
 - GitHub alert blockquotes (`> [!WARNING]`) are converted to the site's hazard plates while staging
   (`NOTE`/`TIP` become a note plate, `IMPORTANT` a caution plate, `WARNING` a warning plate and `CAUTION` a
@@ -44,9 +44,9 @@ bundle. The hero replay is local DOM and does not wait for React.
   Cloudflare Pages; GitHub Pages, its old address, gets only redirect pages (`--redirect-out`).
 - The workflow deploys to Cloudflare Pages (production branch `dev`) once the repository variables
   `CLOUDFLARE_PAGES_PROJECT` and `CLOUDFLARE_SITE_URL` and the secrets `CLOUDFLARE_API_TOKEN` and
-  `CLOUDFLARE_ACCOUNT_ID` are set. `RU_SITE_URL` overrides `site_url` for that build.
-- Ads are off by default. `RU_ADSENSE_CLIENT` (repository variable `ADSENSE_CLIENT`) adds the AdSense account tag,
-  `ads.txt` and the AdSense script on blog posts; `RU_ADSENSE_SLOT` (`ADSENSE_SLOT`) adds one ad unit below each
+  `CLOUDFLARE_ACCOUNT_ID` are set. `PIXELFORGE_SITE_URL` overrides `site_url` for that build.
+- Ads are off by default. `PIXELFORGE_ADSENSE_CLIENT` (repository variable `ADSENSE_CLIENT`) adds the AdSense account tag,
+  `ads.txt` and the AdSense script on blog posts; `PIXELFORGE_ADSENSE_SLOT` (`ADSENSE_SLOT`) adds one ad unit below each
   post. Only the Cloudflare build reads them.
 - `--work` must point to a dedicated scratch directory. The builder refuses the repository root,
   the source `docs/` tree and an existing staged `docs/` directory it does not own; it records
@@ -85,8 +85,8 @@ other new document stays out of search until it is deliberately added to the all
   indexable pages also get a `BreadcrumbList` for Home, Docs or Blog, and the page. Do not invent
   ratings, reviews, authors or measurements to fill schema fields.
 - Optional public identifiers come from the deploy environment and render nothing when empty:
-  `RU_GOOGLE_SITE_VERIFICATION` (Google Search Console HTML verification content),
-  `RU_BING_SITE_VERIFICATION` (Bing `msvalidate.01`) and `RU_CF_ANALYTICS_TOKEN` (Cloudflare Web
+  `PIXELFORGE_GOOGLE_SITE_VERIFICATION` (Google Search Console HTML verification content),
+  `PIXELFORGE_BING_SITE_VERIFICATION` (Bing `msvalidate.01`) and `PIXELFORGE_CF_ANALYTICS_TOKEN` (Cloudflare Web
   Analytics beacon token). The Cloudflare job in `.github/workflows/docs.yml` reads them from the
   repository variables `GSC_VERIFICATION`, `BING_VERIFICATION` and `CLOUDFLARE_ANALYTICS_TOKEN`.
 - `_headers` is generated from the files present in the build. `assets/` files with a content hash and
@@ -97,7 +97,7 @@ other new document stays out of search until it is deliberately added to the all
 
 The site is "The Service Manual": numbered chapters (the rail, each page's plate line and the
 contents list share the same `2-4` numbers), procedures with tick-off steps, a hazard hierarchy for
-NOTE / CAUTION / WARNING plates, Ru green as the only brand ink, dark by default with a daylight mode.
+NOTE / CAUTION / WARNING plates, PixelForge green as the only brand ink, dark by default with a daylight mode.
 
 | File | Role |
 | --- | --- |
@@ -110,11 +110,11 @@ NOTE / CAUTION / WARNING plates, Ru green as the only brand ink, dark by default
 | `theme/assets/fonts.css`, `fonts/` | Self-hosted Inter and JetBrains Mono variable fonts (latin subset, versioned filenames) for the cover, with their SIL OFL licence texts. Other pages use the Google Fonts families configured in `build.py`. |
 | `web/` | Vite and React source for the cover's islands; builds to `web/dist` (ignored), which `build.py` copies to `_manual/cover`. |
 | `theme/assets/landing.css`, `landing.js` | The cover's stylesheet and behaviour (replay beats, reveals, copy button); the manual pages never load them. |
-| `theme/assets/ru-app.css`, `ru-app.js` | The HTML rebuild of the desktop window that the cover shows and plays, measured against real captures of the app. The replay scripts are deferred. Autoscroll waits for the next frame and writes a clamped offset only once steps exist, and `landing.js` measures the scrolled header in an animation frame; reading layout during startup forced a synchronous layout of the rebuilt window. |
+| `theme/assets/pixelforge-app.css`, `pixelforge-app.js` | The HTML rebuild of the desktop window that the cover shows and plays, measured against real captures of the app. The replay scripts are deferred. Autoscroll waits for the next frame and writes a clamped offset only once steps exist, and `landing.js` measures the scrolled header in an animation frame; reading layout during startup forced a synchronous layout of the rebuilt window. |
 | `theme/assets/shots/` | Real captures of the desktop app: the no-script fallback and the social preview image. |
 
 The cover repeats the install command, the permission modes and facts from the README, so keep `home.md`
-in step when those change. When the desktop app's look changes, re-measure `ru-app.css` against a fresh
+in step when those change. When the desktop app's look changes, re-measure `pixelforge-app.css` against a fresh
 capture. The cover self-hosts only the Inter and JetBrains Mono latin variable fonts it uses and preloads
 Inter for the hero headline. Manual pages load their full family set (Barlow Condensed, Atkinson
 Hyperlegible, Inter, JetBrains Mono) from Google Fonts at view time.

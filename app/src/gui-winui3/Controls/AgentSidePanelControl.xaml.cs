@@ -7,10 +7,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The right side surface's hosts: the floating summary card and the
@@ -206,7 +206,7 @@ namespace RuApp.Controls
             // Docked beside the chat column, the panel is canvas like the chat and lets
             // the user's background show through. Fullscreen or as a narrow-window overlay
             // it covers the transcript, so it keeps the opaque canvas.
-            PanelHost.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[push ? "RuBackdropCanvasBrush" : "RuCanvasBrush"];
+            PanelHost.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[push ? "PfBackdropCanvasBrush" : "PfCanvasBrush"];
             if (push)
             {
                 // The stored width is the user's choice; a narrower window only clamps
@@ -331,7 +331,7 @@ namespace RuApp.Controls
 
         private void OnTaskRowPointerExited(object sender, PointerRoutedEventArgs e)
         {
-            if (sender is Border surface && TaskRowBrush("RuBackdropBubbleBrush") is { } normal)
+            if (sender is Border surface && TaskRowBrush("PfBackdropBubbleBrush") is { } normal)
             {
                 surface.Background = normal;
             }

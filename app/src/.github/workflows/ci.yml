@@ -70,8 +70,8 @@ jobs:
           name: agent-loop-performance
           path: artifacts/agent-performance/
           if-no-files-found: ignore
-      - run: dotnet build gui-winui3.Harness/RuApp.Harness.csproj -c Release --nologo
-      - run: dotnet build gui-winui3/RuApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true
+      - run: dotnet build gui-winui3.Harness/PixelForgeApp.Harness.csproj -c Release --nologo
+      - run: dotnet build gui-winui3/PixelForgeApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true
       - name: RPC smoke (scripted model)
         shell: pwsh
         run: .\scripts\rpc_smoke.ps1
@@ -83,12 +83,12 @@ jobs:
         # Report transitive NuGet advisories without letting the scan itself fail
         # the gate. The escape is scoped to this step; build and test steps above
         # stay fatal, and the contract test still bans blanket non-blocking flags.
-        run: dotnet list RuAgent.slnx package --vulnerable --include-transitive || exit 0
+        run: dotnet list PixelForge.slnx package --vulnerable --include-transitive || exit 0
       - name: GUI dependency audit (advisory)
         shell: pwsh
-        # RuApp is intentionally built separately from the cross-platform solution
+        # PixelForgeApp is intentionally built separately from the cross-platform solution
         # because WinUI requires an explicit x64 platform and Windows SDK.
-        run: dotnet list gui-winui3/RuApp.csproj package --vulnerable --include-transitive || exit 0
+        run: dotnet list gui-winui3/PixelForgeApp.csproj package --vulnerable --include-transitive || exit 0
 
   node:
     runs-on: windows-latest
@@ -98,11 +98,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - run: npm ci --prefix sdk/ru-agent
-      - run: npm run typecheck --prefix sdk/ru-agent
-      - run: npm test --prefix sdk/ru-agent
-      - run: npm run build --prefix sdk/ru-agent
+      - run: npm ci --prefix sdk/pixelforge
+      - run: npm run typecheck --prefix sdk/pixelforge
+      - run: npm test --prefix sdk/pixelforge
+      - run: npm run build --prefix sdk/pixelforge
       - name: Dependency audit (advisory)
         # The SDK has no production dependencies, so --omit=dev keeps the known
         # dev-only advisories informational instead of gate-blocking.
-        run: npm audit --prefix sdk/ru-agent --omit=dev || exit 0
+        run: npm audit --prefix sdk/pixelforge --omit=dev || exit 0

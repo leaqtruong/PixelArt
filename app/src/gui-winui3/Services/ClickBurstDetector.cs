@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Notices a burst of clicks: <c>threshold</c> clicks inside a sliding <c>window</c>. Used by the

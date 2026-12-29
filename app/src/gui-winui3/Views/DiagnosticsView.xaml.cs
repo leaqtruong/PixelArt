@@ -9,10 +9,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Dispatching;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class DiagnosticsView : UserControl, IDisposable
     {
@@ -335,8 +335,8 @@ namespace RuApp.Views
             _isPaused = !_isPaused;
             PauseButton.Content = _isPaused ? "Resume" : "Pause";
             PauseButton.Foreground = _isPaused
-                ? (SolidColorBrush)Application.Current.Resources["RuAccentBrush"]
-                : (SolidColorBrush)Application.Current.Resources["RuInkBrush"];
+                ? (SolidColorBrush)Application.Current.Resources["PfAccentBrush"]
+                : (SolidColorBrush)Application.Current.Resources["PfInkBrush"];
         }
 
         private void ApplyFilter()
@@ -659,9 +659,9 @@ namespace RuApp.Views
 
         public SolidColorBrush LevelBrush => Level.ToUpperInvariant() switch
         {
-            "ERROR" or "CRITICAL" => (SolidColorBrush)Application.Current.Resources["RuDangerBrush"],
-            "WARNING" or "WARN" => (SolidColorBrush)Application.Current.Resources["RuWarningBrush"],
-            _ => (SolidColorBrush)Application.Current.Resources["RuInfoBrush"],
+            "ERROR" or "CRITICAL" => (SolidColorBrush)Application.Current.Resources["PfDangerBrush"],
+            "WARNING" or "WARN" => (SolidColorBrush)Application.Current.Resources["PfWarningBrush"],
+            _ => (SolidColorBrush)Application.Current.Resources["PfInfoBrush"],
         };
 
         public SolidColorBrush DotBrush => LevelBrush;

@@ -1,10 +1,10 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuAgent.Client;
-using RuAgent.Updates;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Updates;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class SettingsView
 {

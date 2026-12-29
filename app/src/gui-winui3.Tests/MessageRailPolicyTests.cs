@@ -1,8 +1,8 @@
 using System.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The transcript's message rail: tick geometry, scroll range and hover previews.</summary>
 public sealed class MessageRailPolicyTests

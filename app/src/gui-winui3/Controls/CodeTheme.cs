@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// One palette for highlighted code everywhere (chat code blocks, edit diffs and the
@@ -15,15 +15,15 @@ public static class CodeTheme
     /// <summary>The foreground for a span kind, or null for the surrounding ink.</summary>
     public static Brush? Foreground(CodeHighlighter.SpanKind kind) => kind switch
     {
-        CodeHighlighter.SpanKind.Keyword => ThemeBrush("RuVioletBrush", 126, 34, 206),
-        CodeHighlighter.SpanKind.String => ThemeBrush("RuSuccessBrush", 4, 120, 87),
-        CodeHighlighter.SpanKind.Comment => ThemeBrush("RuMutedBrush", 88, 101, 121),
-        CodeHighlighter.SpanKind.Number => ThemeBrush("RuWarningBrush", 154, 91, 0),
-        CodeHighlighter.SpanKind.Function => ThemeBrush("RuInfoBrush", 7, 89, 133),
-        CodeHighlighter.SpanKind.Type => ThemeBrush("RuWarningBrush", 154, 91, 0),
-        CodeHighlighter.SpanKind.HunkHeader => ThemeBrush("RuInfoBrush", 7, 89, 133),
-        CodeHighlighter.SpanKind.Added => ThemeBrush("RuSuccessBrush", 4, 120, 87),
-        CodeHighlighter.SpanKind.Removed => ThemeBrush("RuDangerBrush", 185, 28, 28),
+        CodeHighlighter.SpanKind.Keyword => ThemeBrush("PfVioletBrush", 126, 34, 206),
+        CodeHighlighter.SpanKind.String => ThemeBrush("PfSuccessBrush", 4, 120, 87),
+        CodeHighlighter.SpanKind.Comment => ThemeBrush("PfMutedBrush", 88, 101, 121),
+        CodeHighlighter.SpanKind.Number => ThemeBrush("PfWarningBrush", 154, 91, 0),
+        CodeHighlighter.SpanKind.Function => ThemeBrush("PfInfoBrush", 7, 89, 133),
+        CodeHighlighter.SpanKind.Type => ThemeBrush("PfWarningBrush", 154, 91, 0),
+        CodeHighlighter.SpanKind.HunkHeader => ThemeBrush("PfInfoBrush", 7, 89, 133),
+        CodeHighlighter.SpanKind.Added => ThemeBrush("PfSuccessBrush", 4, 120, 87),
+        CodeHighlighter.SpanKind.Removed => ThemeBrush("PfDangerBrush", 185, 28, 28),
         _ => null,
     };
 
@@ -37,13 +37,13 @@ public static class CodeTheme
     }
 
     /// <summary>The code surface: the sidebar tone, a step darker than the panel it sits in.</summary>
-    public static Brush Surface => ThemeBrush("RuSidebarBrush", 226, 226, 226);
+    public static Brush Surface => ThemeBrush("PfSidebarBrush", 226, 226, 226);
 
-    public static Brush Line => ThemeBrush("RuLineBrush", 204, 204, 204);
+    public static Brush Line => ThemeBrush("PfLineBrush", 204, 204, 204);
 
-    public static Brush Ink => ThemeBrush("RuInkBrush", 15, 23, 42);
+    public static Brush Ink => ThemeBrush("PfInkBrush", 15, 23, 42);
 
-    public static Brush Muted => ThemeBrush("RuMutedBrush", 88, 101, 121);
+    public static Brush Muted => ThemeBrush("PfMutedBrush", 88, 101, 121);
 
     private static SolidColorBrush ThemeBrush(string key, byte r, byte g, byte b) =>
         Application.Current?.Resources.TryGetValue(key, out object? value) == true && value is SolidColorBrush brush

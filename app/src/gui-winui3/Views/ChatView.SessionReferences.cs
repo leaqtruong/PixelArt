@@ -4,10 +4,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// Inline @session references in the composer (ADR 0071). Typing '@' opens a picker of other
@@ -321,12 +321,12 @@ public sealed partial class ChatView
         var height = ChatInputTextBox.ActualHeight;
         if (width <= 0 || height <= 0) return;
         layer.Clip = new RectangleGeometry { Rect = new Windows.Foundation.Rect(0, 0, width, height) };
-        var accent = BrushOf("RuAccentBrush");
-        var hover = BrushOf("RuAccentHoverBrush");
-        var danger = BrushOf("RuDangerBrush");
-        var fill = BrushOf("RuMentionFillBrush");
-        var hoverFill = BrushOf("RuMentionHoverFillBrush");
-        var warningFill = BrushOf("RuMentionWarningFillBrush");
+        var accent = BrushOf("PfAccentBrush");
+        var hover = BrushOf("PfAccentHoverBrush");
+        var danger = BrushOf("PfDangerBrush");
+        var fill = BrushOf("PfMentionFillBrush");
+        var hoverFill = BrushOf("PfMentionHoverFillBrush");
+        var warningFill = BrushOf("PfMentionWarningFillBrush");
         var hitStyle = (Style)Resources["ComposerInlineReferenceHitStyle"];
 
         var painted = new List<(SessionReferenceInlineView View, double Left, double Right, double Top, double Bottom)>();
@@ -520,7 +520,7 @@ public sealed partial class ChatView
         SessionReferenceHintText.Text = atLimit
             ? "3-chat limit reached  ·  remove a link to add another"
             : "↑↓ select  ·  Enter or Tab add  ·  Esc close";
-        SessionReferenceHintText.Foreground = BrushOf(atLimit ? "RuWarningBrush" : "RuMutedBrush");
+        SessionReferenceHintText.Foreground = BrushOf(atLimit ? "PfWarningBrush" : "PfMutedBrush");
         SessionReferenceList.ItemsSource = matches;
         SessionReferenceList.Visibility = matches.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         SessionReferenceEmptyText.Visibility = matches.Count > 0 ? Visibility.Collapsed : Visibility.Visible;

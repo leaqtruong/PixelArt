@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Which tab of the right side surface a session has open.

@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// Settings motion: the tab entrance and the thumb that glides between the

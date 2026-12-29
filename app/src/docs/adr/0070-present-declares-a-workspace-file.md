@@ -13,7 +13,7 @@ finished files that the user then opens from a card.
 
 ## Context
 
-When Ru writes a report, a spreadsheet or a script for the user, the result is a path somewhere
+When PixelForge writes a report, a spreadsheet or a script for the user, the result is a path somewhere
 in its reply or in an edit row. The edit rows list every touched file, including scratch files,
 so nothing says which file is the one the user asked for. A Markdown link in the reply already
 opens a workspace file in the desktop app's read-only preview, but the model does not always
@@ -51,7 +51,7 @@ or `.exe` the model just wrote would run under a label the model chose.
    - Terminal UI: the row prints `presented <path>` and the description.
    - The row's title is the real file name from the resolved path; the description is
      secondary, sanitized text.
-4. **No snapshot.** Like DSH, Ru keeps a declaration, not a copy. A file moved or deleted
+4. **No snapshot.** Like DSH, PixelForge keeps a declaration, not a copy. A file moved or deleted
    after the call is reported missing when the user opens it.
 
 ## Consequences

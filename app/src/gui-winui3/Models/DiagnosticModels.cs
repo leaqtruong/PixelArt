@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public sealed record DiagnosticEventDto(
         [property: JsonPropertyName("event_id")] string EventId,

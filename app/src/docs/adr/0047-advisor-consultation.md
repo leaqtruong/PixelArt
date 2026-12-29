@@ -9,7 +9,7 @@ date: 2026-11-14
 
 Proposed. Scope chosen by the owner on 2026-11-14: the main model decides when to
 consult, with one Host recommendation before finishing (decision 4), the advisor
-works with every signed-in provider, and Ru adds no advisor-specific limit. Phases 2 and 3 are implemented: selection and pin in the
+works with every signed-in provider, and PixelForge adds no advisor-specific limit. Phases 2 and 3 are implemented: selection and pin in the
 TUI and the desktop app, and the `advisor` tool with user-named model and effort.
 Usage reporting (phase 4) is implemented: each consultation records `advisor_usage`;
 `/status usage` and the desktop session usage panel bill it on the advisor's rates and
@@ -23,9 +23,9 @@ consultation end to end (main model `longcat-2.5-free` and advisor
 Coding agents commonly let a cheaper or faster executor model ask a stronger model
 for guidance mid-run. Anthropic offers this as a server-side tool
 (`advisor_20260301`, beta), but only for first-party Anthropic models, with a fixed
-pairing table, and recent advisor models return encrypted advice that Ru could
-replay but not show. The owner wants the same behaviour on every provider Ru
-supports, so the consultation has to run in Ru.
+pairing table, and recent advisor models return encrypted advice that PixelForge could
+replay but not show. The owner wants the same behaviour on every provider PixelForge
+supports, so the consultation has to run in PixelForge.
 
 Existing decisions this touches:
 
@@ -104,10 +104,10 @@ Existing decisions this touches:
    tool from any run with a child role, and a child call is denied with
    `advisor_subagent_denied`, mirroring `subagent_ask_user_denied`.
 
-4. **The model decides when to consult; Ru recommends once before finishing.** The
+4. **The model decides when to consult; PixelForge recommends once before finishing.** The
    tool description tells the model to consult before committing to an approach,
    when stuck, and before declaring the task done, and to weigh the advice rather
-   than obey it. Ru never makes a consultation on the model's behalf and never
+   than obey it. PixelForge never makes a consultation on the model's behalf and never
    requires one before completion.
 
    Amended by the owner on 2026-11-14 after live evidence that a weak executor
@@ -138,7 +138,7 @@ Existing decisions this touches:
    with `advisor_must_be_alone`, as `agent_wait` already is
    (`subagent_wait_must_be_alone`).
 
-7. **What the advisor sees.** The request carries a Ru-authored advisor directive
+7. **What the advisor sees.** The request carries a PixelForge-authored advisor directive
    and the run's active model context as quoted transcript: the system prompt,
    workspace instructions, user messages, assistant text, tool calls and Tool Output
    Projections, including Context Checkpoint summaries in place of compacted
@@ -153,9 +153,9 @@ Existing decisions this touches:
    - The `advisor` tool itself. The advisor gets no tools, so it can neither act nor
      consult recursively.
 
-8. **No advisor-specific limits.** Ru sets no cap on calls per run, no output cap
+8. **No advisor-specific limits.** PixelForge sets no cap on calls per run, no output cap
    below the advisor model's own maximum output, and no transcript budget of its
-   own. The bounds that remain are the ones Ru cannot remove:
+   own. The bounds that remain are the ones PixelForge cannot remove:
    - **The advisor model's context window.** When the transcript does not fit, the
      oldest complete exchanges are dropped first. The system prompt, workspace
      instructions, the latest user request and the newest exchange are protected.
@@ -230,7 +230,7 @@ Existing decisions this touches:
   and ADR 0022 only allows a different child model when the user names it in the
   root prompt. The owner chose transcript forwarding.
 - **Planner/executor modes (Aider architect mode, Cline Plan/Act).** A fixed
-  per-phase split rather than consultation on demand; Ru's `plan` preset already
+  per-phase split rather than consultation on demand; PixelForge's `plan` preset already
   covers planning.
 - **Fixed caps on calls, output and transcript size.** Rejected by the owner.
   Decision 8 keeps only the bounds the provider or run lifecycle imposes.
@@ -264,13 +264,13 @@ Existing decisions this touches:
   that one retry after `advisor_interrupted` is allowed.
 - Shortening keeps the user's latest request wherever it sits, so a continued
   conversation cannot lose the current task.
-- The advisor's system prompt is Ru's base agent prompt, composed by the model
+- The advisor's system prompt is PixelForge's base agent prompt, composed by the model
   runner from a prompt context with the run's environment under the advisor's
   model name and no capabilities or instruction blocks; the agent's own
   instructions are quoted in the transcript, and the advisor role is set by the
   directive in the request text. A dedicated advisor system prompt would need
   the model runner to accept one and is a possible follow-up.
-- The transcript quotes everything the agent's system prompt told it except Ru's
+- The transcript quotes everything the agent's system prompt told it except PixelForge's
   base contract, which is already the advisor request's own system prompt: the
   agent's model and preset, each tool's one-line purpose, the user, workspace
   and plugin instructions and the runtime references. Runtime snapshots stay in
@@ -285,7 +285,7 @@ Existing decisions this touches:
 
 ## Open points
 
-- `context-management.md` mentions shared recovery and model-call budgets. Ru
+- `context-management.md` mentions shared recovery and model-call budgets. PixelForge
   adds no advisor budget (decision 8); whether a future run-level model-call
   budget should count consultations is left to that budget's own decision.
 - Live evidence, 2026-11-14: told nothing about the advisor, `longcat-2.5-free`

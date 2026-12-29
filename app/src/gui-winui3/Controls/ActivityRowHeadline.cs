@@ -2,11 +2,11 @@ using System.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// Base for the parts of an activity row's headline that sit around its verb label.
@@ -49,7 +49,7 @@ public abstract partial class ActivityRowPart : Grid
     protected static TextBlock Text(bool mono)
     {
         var text = new TextBlock { TextWrapping = TextWrapping.NoWrap, MaxLines = 1, VerticalAlignment = VerticalAlignment.Center };
-        if (Application.Current?.Resources.TryGetValue(mono ? "RuMonoFontFamily" : "RuUiFontFamily", out var font) == true
+        if (Application.Current?.Resources.TryGetValue(mono ? "PfMonoFontFamily" : "PfUiFontFamily", out var font) == true
             && font is FontFamily family)
             text.FontFamily = family;
         return text;
@@ -133,9 +133,9 @@ public sealed partial class ActivityRowGlyph : ActivityRowPart
         ActivityRowGlyphs.Apply(_glyph,
             failed ? "\uE7BA" : item.IsWaiting ? "\uE823" : ActivityRowGlyphs.For(item.Kind, item.ToolDisplay),
             FontSizeFor(mono: false));
-        var brushKey = failed ? "RuDangerBrush"
-            : item.IsWaiting ? "RuWarningBrush"
-            : item.IsRunning ? "RuAccentBrush" : "RuMutedBrush";
+        var brushKey = failed ? "PfDangerBrush"
+            : item.IsWaiting ? "PfWarningBrush"
+            : item.IsRunning ? "PfAccentBrush" : "PfMutedBrush";
 
         // Only a settle this part watched happen: a recycled or replayed row binds
         // already settled and stays still.
@@ -237,7 +237,7 @@ public sealed partial class ActivityRowTail : ActivityRowPart
         var subject = item.RowSubject;
         _subject.Text = subject;
         _subject.Visibility = subject.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _subject.Foreground = Brush("RuMutedBrush");
+        _subject.Foreground = Brush("PfMutedBrush");
         _subject.FontSize = FontSizeFor(mono: false);
         ToolTipService.SetToolTip(_subject, subject.Length > 0 ? subject : null);
 
@@ -248,10 +248,10 @@ public sealed partial class ActivityRowTail : ActivityRowPart
         if (notice.Length > 0) meta = meta.Length > 0 ? meta + " · " + WebSearchFallbackActivity.Label : WebSearchFallbackActivity.Label;
         _meta.Text = meta;
         _meta.Visibility = meta.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _meta.Foreground = Brush(notice.Length > 0 ? "RuWarningBrush" : "RuMutedBrush");
+        _meta.Foreground = Brush(notice.Length > 0 ? "PfWarningBrush" : "PfMutedBrush");
         ToolTipService.SetToolTip(_meta, notice.Length > 0 ? notice : null);
         _meta.FontSize = FontSizeFor(mono: true);
-        _dot.Background = Brush("RuMutedBrush");
+        _dot.Background = Brush("PfMutedBrush");
         _dot.Visibility = subject.Length > 0 || meta.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         var delta = item.HasLineDelta;
@@ -270,14 +270,14 @@ public sealed partial class ActivityRowTail : ActivityRowPart
         }
         _added.Visibility = delta ? Visibility.Visible : Visibility.Collapsed;
         _removed.Visibility = _added.Visibility;
-        _added.Foreground = Brush("RuSuccessBrush");
-        _removed.Foreground = Brush("RuDangerBrush");
+        _added.Foreground = Brush("PfSuccessBrush");
+        _removed.Foreground = Brush("PfDangerBrush");
         _added.FontSize = _removed.FontSize = FontSizeFor(mono: true);
 
         _exitText.Text = item.ExitCodeText;
-        _exitText.Foreground = Brush("RuDangerBrush");
+        _exitText.Foreground = Brush("PfDangerBrush");
         _exitText.FontSize = FontSizeFor(mono: true) - 1;
-        _exit.BorderBrush = Brush("RuDangerBrush");
+        _exit.BorderBrush = Brush("PfDangerBrush");
         _exit.Visibility = item.HasFailingExitCode ? Visibility.Visible : Visibility.Collapsed;
         FitSubject();
     }
@@ -492,7 +492,7 @@ public sealed partial class ActivityRowTicker : ActivityRowPart
     private void Show(string text)
     {
         _line.Text = text;
-        _line.Foreground = Brush("RuMutedBrush");
+        _line.Foreground = Brush("PfMutedBrush");
         _line.FontSize = FontSizeFor(mono: true) - 1;
         _shownTick = Environment.TickCount64;
         Visibility = Visibility.Visible;
@@ -529,7 +529,7 @@ public static class ActivityRowGlyphs
     public static void Apply(FontIcon icon, string glyph, double size)
     {
         icon.Glyph = glyph;
-        var key = IsText(glyph) ? "RuMonoFontFamily" : "SymbolThemeFontFamily";
+        var key = IsText(glyph) ? "PfMonoFontFamily" : "SymbolThemeFontFamily";
         if (Application.Current?.Resources.TryGetValue(key, out var font) == true && font is FontFamily family)
             icon.FontFamily = family;
         // Two mono characters read larger than one symbol at the same size.

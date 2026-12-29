@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
-using RuApp.Services;
-using RuApp.Views;
+using PixelForgeApp.Services;
+using PixelForgeApp.Views;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {

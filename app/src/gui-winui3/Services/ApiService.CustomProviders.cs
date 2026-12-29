@@ -5,9 +5,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>Named custom providers (ADR 0034) over the existing settings and models routes.</summary>
     public partial class ApiService

@@ -5,7 +5,7 @@ date: 2026-11-19
 
 # A provider route table for Models.dev providers
 
-Ru reached every Models.dev provider over chat completions at `{api}/chat/completions` and
+PixelForge reached every Models.dev provider over chat completions at `{api}/chat/completions` and
 read only the entry's `api` root. Models.dev also names the AI SDK package that serves each
 provider (`npm`), and that package fixes the wire protocol. Two failures followed:
 
@@ -20,14 +20,14 @@ provider (`npm`), and that package fixes the wire protocol. Two failures followe
 
 **The protocol comes from the entry's package, through one route table.** When the catalog
 is read, `ProviderRoutes` resolves each entry to a protocol and an endpoint root:
-`@ai-sdk/anthropic` gives `anthropic_messages`; every other package Ru can reach with a key
+`@ai-sdk/anthropic` gives `anthropic_messages`; every other package PixelForge can reach with a key
 keeps `chat_completions`, which is what each such entry was already served over. A table
 entry can supply a root Models.dev leaves out, override the protocol, or mark a provider
 whose model list must come from Models.dev. The table holds the nine roots above, each probed
 without a credential on 2026-11-19. Perplexity is left out: none of its models call tools,
-and every Ru run needs them. Bedrock, Vertex, Azure, watsonx, SAP and GitLab need
+and every PixelForge run needs them. Bedrock, Vertex, Azure, watsonx, SAP and GitLab need
 credentials other than an API key and stay out. Models.dev's own `openai` and `anthropic`
-entries also stay out: their credential accounts are Ru's first-party ones.
+entries also stay out: their credential accounts are PixelForge's first-party ones.
 
 **The protocol is pinned like the rest of the selection.** A run's Models.dev pin may now
 carry `anthropic_messages`; the snapshot rebuilds from the pinned protocol, so a later
@@ -36,7 +36,7 @@ still requires the first-party Anthropic or OpenAI alias, so an Anthropic-compat
 never receives it.
 
 **An Anthropic-compatible gateway lists its models from Models.dev.** Their list routes and
-auth vary by vendor, so Ru does not call them. The list carries Models.dev's context window,
+auth vary by vendor, so PixelForge does not call them. The list carries Models.dev's context window,
 output limit and prices, but no reasoning-effort options: those become chat-completions
 fields. The same applies to a table route marked for it (Google) and to the existing
 Cloudflare override, which now also receives the published windows. A reasoning effort saved
@@ -71,10 +71,10 @@ A Models.dev entry can name a different package, root or `shape` for one model u
 `models.<id>.provider`. OpenCode Go serves most models over chat completions at
 `/inference/go/openai/v1`, but its GPT and Muse models only over the Responses API
 (`@ai-sdk/openai`) and its Claude, Qwen and MiniMax models over Messages at
-`/inference/go/anthropic/v1`. Ru read only the entry, so `muse-ember-1.1-free` was called at
+`/inference/go/anthropic/v1`. PixelForge read only the entry, so `muse-ember-1.1-free` was called at
 `…/chat/completions` and every run ended as `http_error`.
 
-**The model's declaration fixes its route when Ru can speak it.** `@ai-sdk/openai` gives
+**The model's declaration fixes its route when PixelForge can speak it.** `@ai-sdk/openai` gives
 `openai_responses` (or chat completions with `shape: "completions"`), `@ai-sdk/anthropic`
 gives `anthropic_messages`, and `shape: "responses"` gives Responses for an OpenAI client.
 Any other package (Google, Mistral, Bedrock, …) keeps the entry's route. The model's root is

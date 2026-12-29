@@ -2,13 +2,13 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ResponsiveLayoutContractTests
 {
     private static readonly XNamespace XamlNamespace = "http://schemas.microsoft.com/winfx/2006/xaml";
     private static readonly Regex ResourceReferencePattern = new(
-        @"\{(?:StaticResource|ThemeResource)\s+(?<key>(?:Ru|App)\w+)\s*\}",
+        @"\{(?:StaticResource|ThemeResource)\s+(?<key>(?:PixelForge|App)\w+)\s*\}",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private const string AutomationIdAttribute = "AutomationProperties.AutomationId";
     private const string AutomationNameAttribute = "AutomationProperties.Name";
@@ -50,7 +50,7 @@ public sealed class ResponsiveLayoutContractTests
 
         Assert.True(
             unresolved.Count == 0,
-            $"Unresolved Ru/App resource references:{Environment.NewLine}{string.Join(Environment.NewLine, unresolved)}");
+            $"Unresolved PixelForge/App resource references:{Environment.NewLine}{string.Join(Environment.NewLine, unresolved)}");
     }
 
     [Fact]

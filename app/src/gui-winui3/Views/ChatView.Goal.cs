@@ -1,6 +1,6 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The composer's <c>/goal</c> command (ADR 0069). It shows the session goal and never reaches the

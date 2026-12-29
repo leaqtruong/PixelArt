@@ -1,7 +1,7 @@
-using RuAgent.Client;
+using PixelForge.Client;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SessionUsageReplayPolicyTests
 {

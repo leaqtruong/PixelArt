@@ -8,7 +8,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $releaseRoot = Join-Path $repoRoot ('artifacts\releases\' + $Version)
 $work = Join-Path $env:RUNNER_TEMP ('ru-installer-smoke-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
-$profile = Join-Path $env:LOCALAPPDATA 'Ru'
+$profile = Join-Path $env:LOCALAPPDATA 'PixelForge'
 $sentinel = Join-Path $profile 'distribution-smoke.keep'
 if (Test-Path -LiteralPath $sentinel) { throw 'Unexpected existing smoke profile.' }
 New-Item -ItemType Directory -Path $profile -Force | Out-Null
@@ -22,12 +22,12 @@ function Invoke-Setup([string]$File,[string]$Destination) {
 }
 foreach ($product in @('CLI','Desktop')) {
     $destination = Join-Path $work $product
-    $candidate = Join-Path $releaseRoot "Ru-$product-$Version-win-x64-Setup.exe"
+    $candidate = Join-Path $releaseRoot "PixelForge-$product-$Version-win-x64-Setup.exe"
     Invoke-Setup $candidate $destination
     $marker = Get-Content -LiteralPath (Join-Path $destination 'ru-install.json') -Raw | ConvertFrom-Json
     if ($marker.Version -ne $Version -or $marker.Product -ne $product.ToLowerInvariant()) { throw 'Installed marker mismatch.' }
     if ($product -eq 'CLI') {
-        $installedVersion = & (Join-Path $destination 'RuAgent.Cli.exe') --version
+        $installedVersion = & (Join-Path $destination 'PixelForge.Cli.exe') --version
         if ($LASTEXITCODE -ne 0 -or $installedVersion -ne $Version) { throw 'Installed CLI version mismatch.' }
         $userPath = [Environment]::GetEnvironmentVariable('Path','User')
         if (($userPath -split ';') -notcontains $destination) { throw 'CLI PATH entry missing.' }

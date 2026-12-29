@@ -1,7 +1,7 @@
-# Ru ASP.NET Core backend
+# PixelForge ASP.NET Core backend
 
-`RuBackend` is the only public backend for Ru. When started as
-`RuBackend.exe --managed-runtime`, it asks Kestrel to bind an available loopback
+`PixelForgeBackend` is the only public backend for PixelForge. When started as
+`PixelForgeBackend.exe --managed-runtime`, it asks Kestrel to bind an available loopback
 port and publishes the selected address in its runtime descriptor after bind.
 It owns all 69 HTTP routes
 (30 non-Agent routes plus 39 additive
@@ -9,11 +9,11 @@ It owns all 69 HTTP routes
 contract; no Chat WebSocket is exposed.
 
 ```text
-RuApp / RuAgent.Cli (thin client via RuAgent.Client start-or-attach)
+PixelForgeApp / PixelForge.Cli (thin client via PixelForge.Client start-or-attach)
         |
         | bearer token or authenticated SSE
         v
-ASP.NET Core Public Host 127.0.0.1:<ephemeral> (RuBackend.exe --managed-runtime, one process)
+ASP.NET Core Public Host 127.0.0.1:<ephemeral> (PixelForgeBackend.exe --managed-runtime, one process)
         |\
         | \-- in-process typed model step (ModelStepService behind IModelStepRunner)
         |     `-- bounded provider adapters + one-step AssistantStep
@@ -25,7 +25,7 @@ ASP.NET Core Public Host 127.0.0.1:<ephemeral> (RuBackend.exe --managed-runtime,
         | durable Harness: Core + SQLite (agent_harness.db) + encrypted payloads + idempotent history
 ```
 
-The Public Host is one process with no managed child; RuApp/CLI only own the
+The Public Host is one process with no managed child; PixelForgeApp/CLI only own the
 Public Host descriptor lease and long-lived SSE client leases.
 
 There is no public Python HTTP server, forwarding catch-all, WebSocket relay, or
@@ -59,16 +59,16 @@ persistent text.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `RU_DESKTOP_TOKEN` | required per run | Authenticates public REST clients. |
-| `RuBackend__BindUrl` | `http://127.0.0.1:8010` standalone | Public ASP.NET bind URL; managed desktop startup uses `http://127.0.0.1:0` unless explicitly configured. |
-| `RU_DATA_ROOT` | project/user data default | Isolates settings, sessions, and activity for tests. |
-| `RU_MAX_BACKGROUND_TERMINAL_TASKS` | `16` | Per-session running terminal capacity (1–64), including foreground reservations. Invalid explicit values fail initialization; a full session refuses new launches without stopping existing tasks. |
+| `PIXELFORGE_DESKTOP_TOKEN` | required per run | Authenticates public REST clients. |
+| `PixelForgeBackend__BindUrl` | `http://127.0.0.1:8010` standalone | Public ASP.NET bind URL; managed desktop startup uses `http://127.0.0.1:0` unless explicitly configured. |
+| `PIXELFORGE_DATA_ROOT` | project/user data default | Isolates settings, sessions, and activity for tests. |
+| `PIXELFORGE_MAX_BACKGROUND_TERMINAL_TASKS` | `16` | Per-session running terminal capacity (1–64), including foreground reservations. Invalid explicit values fail initialization; a full session refuses new launches without stopping existing tasks. |
 
-The shared `RuAgent.Client` starter generates a 256-bit desktop secret and
-passes it as `RU_DESKTOP_TOKEN` when it launches `RuBackend.exe
+The shared `PixelForge.Client` starter generates a 256-bit desktop secret and
+passes it as `PIXELFORGE_DESKTOP_TOKEN` when it launches `PixelForgeBackend.exe
 --managed-runtime`; the Host generates one itself only when the variable is
 absent. The Host binds loopback and, after bind, publishes an ACL-restricted
-descriptor for start-or-attach. `RuApp` and `RuAgent.Cli` never start an
+descriptor for start-or-attach. `PixelForgeApp` and `PixelForge.Cli` never start an
 execution process; they validate the descriptor and the bearer on `GET
 /settings` (with the installed software version checked on `GET /status`), and
 poll for a valid descriptor if stale/absent. Agent v2 (in-process
@@ -124,7 +124,7 @@ filesystem/network sandbox (ADR 0015); Standard authorizes the canonical
 launch directory (ADR 0017). Hard timeout, output cap,
 cancellation, redaction, and process-tree cleanup still apply. Web is automatic in all canonical
 profiles; `web_approval_required` remains available only to an explicit ask
-rule. `apply_patch` is advertised only by `coding_v3` (the default profile). Ru
+rule. `apply_patch` is advertised only by `coding_v3` (the default profile). PixelForge
 has no Git tool: Git commands are ordinary terminal requests governed by Broker
 policy.
 
@@ -136,15 +136,15 @@ id.
 
 ## Conversation sessions
 
-Ru retains its own session history, search, fork and rewind operations; a rewind can also restore the files the rewound turns changed (ADR 0059). External
+PixelForge retains its own session history, search, fork and rewind operations; a rewind can also restore the files the rewound turns changed (ADR 0059). External
 agent session import/export and format adapters are no longer supported.
 
 ## Build and verification
 
 ```powershell
-dotnet restore backend-dotnet/RuBackend.Tests/RuBackend.Tests.csproj
-dotnet test backend-dotnet/RuBackend.Tests/RuBackend.Tests.csproj --no-restore
-dotnet list backend-dotnet/RuBackend/RuBackend.csproj package --vulnerable --include-transitive
+dotnet restore backend-dotnet/PixelForgeBackend.Tests/PixelForgeBackend.Tests.csproj
+dotnet test backend-dotnet/PixelForgeBackend.Tests/PixelForgeBackend.Tests.csproj --no-restore
+dotnet list backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj package --vulnerable --include-transitive
 .venv\Scripts\python.exe scripts\check_aspnetcore_route_matrix.py
 .\build.bat
 ```

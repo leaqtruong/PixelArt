@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Subagents;
+using PixelForge.Protocol.Subagents;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public readonly record struct SubagentReadTicket(string Root, long Generation, long Sequence);
 public readonly record struct SubagentResultReadTicket(string Root, long Generation, long Selection,

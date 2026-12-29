@@ -1,6 +1,6 @@
 using Markdig.Extensions.Tables;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>A complete, selectable/copyable table.</summary>
 internal sealed record MarkdownTablePresentation(

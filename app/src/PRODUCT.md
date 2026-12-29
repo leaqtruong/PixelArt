@@ -20,15 +20,15 @@ the agent is doing over hand-holding.
 
 ## Product Purpose
 
-Ru is a coding agent built for Windows: the user picks a model provider, brings their
-own API key, describes a change, and Ru reads the project, edits files, runs commands
+PixelForge is a coding agent built for Windows: the user picks a model provider, brings their
+own API key, describes a change, and PixelForge reads the project, edits files, runs commands
 and keeps the work visible in the conversation. Success is that a power user can
 delegate real work, follow and steer it, and trust what it did.
 
 ## Positioning
 
 Native Windows (WinUI 3 desktop app plus a full-screen terminal UI) with bring-your-own
-provider and key, no Ru account, orchestration and storage local to the machine, and an
+provider and key, no PixelForge account, orchestration and storage local to the machine, and an
 explicit, scoped permission model (Plan / Standard / Full Access, single-use approvals,
 workspace trust).
 
@@ -55,10 +55,10 @@ workspace trust).
 
 - Keep the current dark tone (user decision, 2026-10-21): refine within the existing
   dark visual language rather than replacing it.
-- Name and wordmark: "ru agent" (`docs/assets/wordmark-clean.svg`, `wordmark.svg`).
+- Name and wordmark: "pixelforge" (`docs/assets/wordmark-clean.svg`, `wordmark.svg`).
 - GUI wordmarks use smooth Inter typography; blocky lettering belongs to the CLI
   (user decision, 2026-10-24). The desktop startup screen draws the app's pixel icon
-  stroke by stroke on a loop above an Inter "Ru Agent", flat and without effects (user decision, 2026-12-05).
+  stroke by stroke on a loop above an Inter "PixelForge", flat and without effects (user decision, 2026-12-05).
 
 ## Evidence on Hand
 

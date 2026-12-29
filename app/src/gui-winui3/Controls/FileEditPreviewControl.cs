@@ -5,11 +5,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.UI;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The diff body of one edit: a unified-diff header, then the changed lines with their
@@ -22,7 +22,7 @@ namespace RuApp.Controls
     public sealed partial class FileEditPreviewControl : UserControl
     {
         private static FontFamily MonoFont =>
-            (FontFamily)Application.Current.Resources["RuMonoFontFamily"];
+            (FontFamily)Application.Current.Resources["PfMonoFontFamily"];
 
         private static readonly SolidColorBrush FallbackInkBrush = new SolidColorBrush(Color.FromArgb(255, 227, 229, 233));
         private static readonly SolidColorBrush FallbackMutedBrush = new SolidColorBrush(Color.FromArgb(255, 157, 163, 174));
@@ -190,10 +190,10 @@ namespace RuApp.Controls
             var newSpans = CodeHighlighter.HighlightLines(AfterText, language);
             var fileSpans = context ? CodeHighlighter.HighlightLines(ContextText, language) : [];
 
-            var successBrush = GetThemeBrush("RuSuccessBrush", FallbackSuccessBrush);
-            var dangerBrush = GetThemeBrush("RuDangerBrush", FallbackDangerBrush);
-            var mutedBrush = GetThemeBrush("RuMutedBrush", FallbackMutedBrush);
-            var inkBrush = GetThemeBrush("RuInkBrush", FallbackInkBrush);
+            var successBrush = GetThemeBrush("PfSuccessBrush", FallbackSuccessBrush);
+            var dangerBrush = GetThemeBrush("PfDangerBrush", FallbackDangerBrush);
+            var mutedBrush = GetThemeBrush("PfMutedBrush", FallbackMutedBrush);
+            var inkBrush = GetThemeBrush("PfInkBrush", FallbackInkBrush);
 
             // The block names its own range the way every other diff does, so a hunk needs no
             // caption invented beside it.

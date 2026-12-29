@@ -1,4 +1,4 @@
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// Tiny deterministic code tinting for fenced code blocks: splits source into

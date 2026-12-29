@@ -2,7 +2,7 @@ using System.Linq;
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The session usage panel and its home in the session row's menu: where it reads
@@ -99,11 +99,11 @@ public sealed class SessionUsagePanelUiSourceContractTests
         // Translucency belongs to the brush: an entrance that animates opacity to 1 would
         // otherwise paint an element-level 0.75 as a solid canvas and then snap back.
         Assert.Null(GuiSource.AttributeValue(element, "Opacity"));
-        Assert.Equal("{StaticResource RuModalScrimBrush}", GuiSource.AttributeValue(element, "Background"));
+        Assert.Equal("{StaticResource PfModalScrimBrush}", GuiSource.AttributeValue(element, "Background"));
 
         var app = GuiSource.Xml("App.xaml");
         var scrim = app.Descendants()
-            .Single(node => (string?)node.Attribute(XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml")) == "RuModalScrimBrush");
+            .Single(node => (string?)node.Attribute(XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml")) == "PfModalScrimBrush");
         Assert.Equal("0.75", (string?)scrim.Attribute("Opacity"));
     }
 
@@ -149,7 +149,7 @@ public sealed class SessionUsagePanelUiSourceContractTests
         // The figures sit directly on the surface, with no rules between sections.
         Assert.DoesNotContain(
             document.Descendants().SelectMany(node => node.Attributes()),
-            attribute => attribute.Value.Contains("RuHairlineBrush", StringComparison.Ordinal));
+            attribute => attribute.Value.Contains("PfHairlineBrush", StringComparison.Ordinal));
         Assert.DoesNotContain(
             radii,
             value => value.Contains("AppCardCornerRadius", StringComparison.Ordinal)

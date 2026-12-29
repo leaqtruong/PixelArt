@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Sidebar placement never rewrites a session's execution workspace.</summary>
 internal static class SidebarSessionOrganization

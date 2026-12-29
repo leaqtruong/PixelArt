@@ -1,6 +1,6 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 public partial class ChatMessageItem
 {

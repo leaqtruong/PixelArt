@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class TurnChangesProjectionTests
 {
@@ -171,7 +171,7 @@ public sealed class TurnChangesProjectionTests
         string card = GuiSource.Text("Controls", "TurnChangesSummaryControl.xaml");
         Assert.Contains("<SolidColorBrush x:Key=\"ListViewItemBackgroundPointerOver\" Color=\"Transparent\" />", card, StringComparison.Ordinal);
         Assert.Contains("<SolidColorBrush x:Key=\"ListViewItemBackgroundPressed\" Color=\"Transparent\" />", card, StringComparison.Ordinal);
-        Assert.Equal(3, card.Split("Style=\"{StaticResource RuDropdownItemButtonStyle}\"").Length - 1);
+        Assert.Equal(3, card.Split("Style=\"{StaticResource PfDropdownItemButtonStyle}\"").Length - 1);
     }
 
     [Fact]

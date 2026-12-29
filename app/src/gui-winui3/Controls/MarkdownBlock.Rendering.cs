@@ -3,7 +3,7 @@ using Markdig.Syntax;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Documents;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class MarkdownBlock
 {

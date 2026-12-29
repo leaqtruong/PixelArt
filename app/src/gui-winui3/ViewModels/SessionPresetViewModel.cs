@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>The Host's stored permission preset for a session.</summary>
 public interface ISessionPresetBackend

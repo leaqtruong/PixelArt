@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// The Settings search box. A page made of cards filters its cards; a page that

@@ -19,9 +19,9 @@ PDF. OpenCode's `read` returns text, image formats and PDF up to 20 MiB and fail
 other binary files. None of them parses Office documents in the built-in read
 tool; those are delegated to shell commands, skills or MCP servers.
 
-Ru previously read only UTF-8 text and images. A PDF, Office document or binary
+PixelForge previously read only UTF-8 text and images. A PDF, Office document or binary
 file failed as `invalid_utf8`, which neither described the file nor told the model
-what to do. Ru already carries PdfPig in the Broker for `web_fetch` PDF text and
+what to do. PixelForge already carries PdfPig in the Broker for `web_fetch` PDF text and
 has no interpreter dependency, so PDF is the one binary format it can support
 in-process without adding a service.
 
@@ -52,7 +52,7 @@ in-process without adding a service.
 ## Alternatives considered
 
 - **Provider-native document parts**: Anthropic and OpenAI accept PDFs as
-  request document/file parts, but the custom OpenAI-compatible gateways Ru
+  request document/file parts, but the custom OpenAI-compatible gateways PixelForge
   supports cannot be assumed to accept them, request bodies would grow, and
   each provider would need its own bounded projection. Local extraction keeps
   one behavior across protocols and avoids uploading file bytes beyond the

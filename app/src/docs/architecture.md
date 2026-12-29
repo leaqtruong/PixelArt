@@ -1,14 +1,14 @@
-# Ru current architecture
+# PixelForge current architecture
 
 The coding product consists of native Windows Desktop, terminal CLI/TUI, a loopback Public Host and one in-process Broker execution authority. Component implementation details live in the references below. [CONTEXT.md](../CONTEXT.md) defines domain language.
 
 ## Process topology
 
-Desktop and CLI start or attach through `RuAgent.Client`. The shared Host owns orchestration, model generation and durable state; it composes the Broker library in process. Default startup binds an ephemeral loopback HTTP port and publishes the actual URL in the authenticated runtime descriptor after readiness. Explicit loopback bind configuration remains supported. Profile identity, rather than an assumed port, owns startup serialization.
+Desktop and CLI start or attach through `PixelForge.Client`. The shared Host owns orchestration, model generation and durable state; it composes the Broker library in process. Default startup binds an ephemeral loopback HTTP port and publishes the actual URL in the authenticated runtime descriptor after readiness. Explicit loopback bind configuration remains supported. Profile identity, rather than an assumed port, owns startup serialization.
 
 ```mermaid
 flowchart LR
-    Desktop[WinUI Desktop] --> Client[RuAgent.Client]
+    Desktop[WinUI Desktop] --> Client[PixelForge.Client]
     CLI[CLI and TUI] --> Client
     RPC[Local stdio RPC] --> Client
     Client -->|authenticated HTTP and SSE| Host[Public Host]
@@ -40,7 +40,7 @@ The [canonical public route contract](../backend-dotnet/public-route-contract.js
 
 ## Agent autonomy and trust boundary
 
-The [canonical policy catalog](../backend-dotnet/RuAgent.Protocol/Harness/AgentPolicyProfileContracts.cs) owns preset behavior. Permissions are session-scoped, workspace trust is explicit, and model output/workspace instructions never grant authority. `full_access` permits structured protected paths as ordinary targets; hard-invalid requests and explicit deny/ask rules still apply. Terminal launch permission does not confine Windows child processes to a filesystem or network sandbox. Exact policy and approval reasons belong in [tool policy](operations/agent-tools.md) and [Broker implementation](architecture/broker.md).
+The [canonical policy catalog](../backend-dotnet/PixelForge.Protocol/Harness/AgentPolicyProfileContracts.cs) owns preset behavior. Permissions are session-scoped, workspace trust is explicit, and model output/workspace instructions never grant authority. `full_access` permits structured protected paths as ordinary targets; hard-invalid requests and explicit deny/ask rules still apply. Terminal launch permission does not confine Windows child processes to a filesystem or network sandbox. Exact policy and approval reasons belong in [tool policy](operations/agent-tools.md) and [Broker implementation](architecture/broker.md).
 
 ## Agent prompt contract
 
@@ -55,7 +55,7 @@ The Host orchestrates; Harness state machines own ordering/durability; Broker ow
 
 ## Data ownership
 
-The canonical profile keeps the shared SQLite WAL store and encrypted payloads; credentials remain in Windows Credential Manager. Schema initialization uses an ordered catalog and one atomic selected upgrade batch ending at v47; [Harness persistence](architecture/harness.md#data-ownership) owns the per-version changes. The released v18 schema is the supported floor; earlier versions are rejected without mutation. Development v19-v46 sources still upgrade through the catalog. Fresh and upgraded shape, rollback and concurrent initialization are checked against frozen original DDL. See [Harness persistence](architecture/harness.md#data-ownership), [ADR 0013](adr/0013-consolidate-business-persistence-in-sqlite.md) and [data location](adr/0004-canonical-ru-data-location.md).
+The canonical profile keeps the shared SQLite WAL store and encrypted payloads; credentials remain in Windows Credential Manager. Schema initialization uses an ordered catalog and one atomic selected upgrade batch ending at v47; [Harness persistence](architecture/harness.md#data-ownership) owns the per-version changes. The released v18 schema is the supported floor; earlier versions are rejected without mutation. Development v19-v46 sources still upgrade through the catalog. Fresh and upgraded shape, rollback and concurrent initialization are checked against frozen original DDL. See [Harness persistence](architecture/harness.md#data-ownership), [ADR 0013](adr/0013-consolidate-business-persistence-in-sqlite.md) and [data location](adr/0004-canonical-pixelforge-data-location.md).
 
 ## Privacy boundary
 

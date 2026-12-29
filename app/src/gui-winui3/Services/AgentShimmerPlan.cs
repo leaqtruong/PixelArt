@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public readonly record struct ShimmerGradientStop(float Offset, Windows.UI.Color Color);
 

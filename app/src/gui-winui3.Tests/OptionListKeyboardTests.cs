@@ -1,8 +1,8 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.System;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The key handling both option flyouts share, pinned away from the XAML.

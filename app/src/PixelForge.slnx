@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/backend-dotnet/">
+    <Project Path="backend-dotnet/PixelForge.Updates/PixelForge.Updates.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Updates.Tests/PixelForge.Updates.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Broker.Tests/PixelForge.Broker.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Broker/PixelForge.Broker.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Cli.Tests/PixelForge.Cli.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Cli/PixelForge.Cli.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Client.Tests/PixelForge.Client.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Client/PixelForge.Client.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Harness.Core.Tests/PixelForge.Harness.Core.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Harness.Core/PixelForge.Harness.Core.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Harness.Persistence.Tests/PixelForge.Harness.Persistence.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Harness.Persistence/PixelForge.Harness.Persistence.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Hosting.Tests/PixelForge.Hosting.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Hosting/PixelForge.Hosting.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Protocol.Tests/PixelForge.Protocol.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Protocol/PixelForge.Protocol.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Runtime.Adapters.Tests/PixelForge.Runtime.Adapters.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Runtime.Adapters/PixelForge.Runtime.Adapters.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Runtime.Model.Tests/PixelForge.Runtime.Model.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForge.Runtime.Model/PixelForge.Runtime.Model.csproj" />
+    <Project Path="backend-dotnet/PixelForgeBackend.Tests/PixelForgeBackend.Tests.csproj" />
+    <Project Path="backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj" />
+  </Folder>
+</Solution>

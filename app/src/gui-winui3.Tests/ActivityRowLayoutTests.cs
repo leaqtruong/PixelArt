@@ -1,7 +1,7 @@
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The activity row's layout: every child occupies a row of its own.

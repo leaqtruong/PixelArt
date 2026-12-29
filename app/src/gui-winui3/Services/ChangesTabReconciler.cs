@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Keeps unchanged file rows, and their open diffs, alive while the live feed advances.</summary>
 public static class ChangesTabReconciler

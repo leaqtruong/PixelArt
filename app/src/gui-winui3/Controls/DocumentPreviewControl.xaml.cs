@@ -1,11 +1,11 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Data.Pdf;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>Owns one current file, cancels superseded reads and hides native children outside its surface.</summary>
 public sealed partial class DocumentPreviewControl : UserControl, IDisposable

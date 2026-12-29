@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using Microsoft.UI.Xaml;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// One row of the side panel's background processes: a bounded projection of the

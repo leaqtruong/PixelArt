@@ -1,7 +1,7 @@
 using System.Text.Json;
-using RuAgent.Protocol;
+using PixelForge.Protocol;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>A ready-made plugin that ships with the app, one folder under <c>Assets\plugins</c>.</summary>
 internal sealed record BundledPlugin(

@@ -1,8 +1,8 @@
 using System.ComponentModel;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {

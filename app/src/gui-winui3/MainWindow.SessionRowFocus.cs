@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {

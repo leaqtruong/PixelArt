@@ -1,7 +1,7 @@
 using System.ComponentModel;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>One completed edit of a file in the Changes tab, newest first within its row.</summary>
 public sealed record ChangesTabEdit(

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UserControl
-    x:Class="RuApp.Views.ProviderModelPicker"
+    x:Class="PixelForgeApp.Views.ProviderModelPicker"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -25,12 +25,12 @@
                 Margin="6,8,6,0"
                 Height="34"
                 CornerRadius="{StaticResource AppInsetCornerRadius}"
-                Background="{StaticResource RuCanvasBrush}">
+                Background="{StaticResource PfCanvasBrush}">
             <Grid ColumnDefinitions="Auto,*"
                   Padding="11,0,8,0">
                 <FontIcon Glyph="&#xE721;"
-                          FontSize="{StaticResource RuFontSize12}"
-                          Foreground="{StaticResource RuMutedBrush}"
+                          FontSize="{StaticResource PfFontSize12}"
+                          Foreground="{StaticResource PfMutedBrush}"
                           VerticalAlignment="Center"
                           Margin="0,0,8,0" />
                 <TextBox x:Name="PickerSearchBox"
@@ -39,8 +39,8 @@
                          AutomationProperties.Name="Search models"
                          PlaceholderText="Search models or providers"
                          TextChanged="OnPickerSearchTextChanged"
-                         FontFamily="{StaticResource RuUiFontFamily}"
-                         FontSize="{StaticResource RuFontSize13}"
+                         FontFamily="{StaticResource PfUiFontFamily}"
+                         FontSize="{StaticResource PfFontSize13}"
                          MinHeight="0"
                          Padding="0"
                          VerticalAlignment="Center"
@@ -48,7 +48,7 @@
                          Background="Transparent"
                          BorderThickness="0"
                          IsSpellCheckEnabled="False"
-                         Foreground="{StaticResource RuInkBrush}">
+                         Foreground="{StaticResource PfInkBrush}">
                     <TextBox.Resources>
                         <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
                         <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
@@ -56,9 +56,9 @@
                         <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
                         <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
                         <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
-                        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource RuMutedColor}" />
-                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
-                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource PfMutedColor}" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource PfMutedColor}" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource PfMutedColor}" />
                         <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
                         <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
                         <Thickness x:Key="TextControlThemePadding">0</Thickness>
@@ -79,9 +79,9 @@
             <ScrollViewer.Resources>
                 <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
                 <SolidColorBrush x:Key="ScrollBarForeground" Color="Transparent" />
-                <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource RuLineColor}" />
-                <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource RuMutedColor}" />
-                <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource RuAccentColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource PfLineColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource PfMutedColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource PfAccentColor}" />
                 <SolidColorBrush x:Key="ScrollBarThumbFillDisabled" Color="Transparent" />
                 <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
                 <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />

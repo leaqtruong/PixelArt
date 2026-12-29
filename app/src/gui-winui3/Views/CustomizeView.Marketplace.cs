@@ -3,9 +3,9 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The Plugins tab's Marketplace (ADR 0044): a featured banner and shelves of the ready-made
@@ -51,9 +51,9 @@ public sealed partial class CustomizeView
         heading.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         heading.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var titles = new StackPanel { Spacing = 2 };
-        titles.Children.Add(Text(group.Title, 16, "RuInkBrush", bold: true));
-        if (!string.IsNullOrWhiteSpace(group.Description)) titles.Children.Add(Text(group.Description, 12.5, "RuMutedBrush", wrap: true));
-        var count = Text(members.Count == 1 ? "1 plugin" : $"{members.Count} plugins", 12, "RuMutedBrush");
+        titles.Children.Add(Text(group.Title, 16, "PfInkBrush", bold: true));
+        if (!string.IsNullOrWhiteSpace(group.Description)) titles.Children.Add(Text(group.Description, 12.5, "PfMutedBrush", wrap: true));
+        var count = Text(members.Count == 1 ? "1 plugin" : $"{members.Count} plugins", 12, "PfMutedBrush");
         count.VerticalAlignment = VerticalAlignment.Bottom;
         Grid.SetColumn(count, 1);
         heading.Children.Add(titles);
@@ -77,24 +77,24 @@ public sealed partial class CustomizeView
         {
             CornerRadius = Services.UiCornerRadius.Modal,
             Padding = new Thickness(36, 30, 36, 30),
-            Background = Brush("RuSurfaceBrush"),
+            Background = Brush("PfSurfaceBrush"),
         };
 
-        var label = Chip("Featured", "RuInkBrush");
+        var label = Chip("Featured", "PfInkBrush");
         label.HorizontalAlignment = HorizontalAlignment.Left;
         // Left-aligned on purpose: a stretched stack with a MaxWidth is centred in its column.
         var text = new StackPanel { Spacing = 10, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, MaxWidth = 460 };
         text.Children.Add(label);
-        text.Children.Add(Text(plugin.Name, 30, "RuInkBrush", bold: true));
-        if (plugin.Credits is { } credits) text.Children.Add(Text("by " + credits.Author + (credits.License is { Length: > 0 } licence ? " · " + licence + " licence" : string.Empty), 13, "RuMutedBrush"));
-        if (!string.IsNullOrWhiteSpace(plugin.Description)) text.Children.Add(Text(plugin.Description, 14, "RuMutedBrush", wrap: true));
+        text.Children.Add(Text(plugin.Name, 30, "PfInkBrush", bold: true));
+        if (plugin.Credits is { } credits) text.Children.Add(Text("by " + credits.Author + (credits.License is { Length: > 0 } licence ? " · " + licence + " licence" : string.Empty), 13, "PfMutedBrush"));
+        if (!string.IsNullOrWhiteSpace(plugin.Description)) text.Children.Add(Text(plugin.Description, 14, "PfMutedBrush", wrap: true));
         var chips = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-        foreach (var part in PartsList(plugin)) chips.Children.Add(Chip(part, part == RunsProgramLabel ? "RuWarningBrush" : "RuMutedBrush"));
+        foreach (var part in PartsList(plugin)) chips.Children.Add(Chip(part, part == RunsProgramLabel ? "PfWarningBrush" : "PfMutedBrush"));
         if (chips.Children.Count > 0) text.Children.Add(chips);
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
         buttons.Children.Add(BundledAddButton(plugin, primary: true));
-        var details = new Button { Style = (Style)Application.Current.Resources["RuSecondaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Tag = plugin, Content = "Details" };
+        var details = new Button { Style = (Style)Application.Current.Resources["PfSecondaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Tag = plugin, Content = "Details" };
         AutomationProperties.SetName(details, $"Details of the {plugin.Name} plugin");
         details.Click += OnBundledDetailsClick;
         buttons.Children.Add(details);
@@ -166,17 +166,17 @@ public sealed partial class CustomizeView
     private FrameworkElement MarketRow(BundledPlugin plugin)
     {
         var details = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        details.Children.Add(Text(plugin.Name, 14.5, "RuInkBrush", bold: true));
-        if (plugin.Credits is { } credits) details.Children.Add(Text("by " + credits.Author, 12, "RuMutedBrush"));
+        details.Children.Add(Text(plugin.Name, 14.5, "PfInkBrush", bold: true));
+        if (plugin.Credits is { } credits) details.Children.Add(Text("by " + credits.Author, 12, "PfMutedBrush"));
         if (!string.IsNullOrWhiteSpace(plugin.Description))
         {
-            var description = Text(plugin.Description, 12.5, "RuMutedBrush", wrap: true);
+            var description = Text(plugin.Description, 12.5, "PfMutedBrush", wrap: true);
             description.MaxLines = 2;
             details.Children.Add(description);
         }
 
         var chips = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 4, 0, 0) };
-        foreach (var part in PartsList(plugin)) chips.Children.Add(Chip(part, part == RunsProgramLabel ? "RuWarningBrush" : "RuMutedBrush"));
+        foreach (var part in PartsList(plugin)) chips.Children.Add(Chip(part, part == RunsProgramLabel ? "PfWarningBrush" : "PfMutedBrush"));
         if (chips.Children.Count > 0) details.Children.Add(chips);
 
         var add = BundledAddButton(plugin, primary: false);
@@ -200,12 +200,12 @@ public sealed partial class CustomizeView
             CornerRadius = (CornerRadius)Application.Current.Resources["AppCardCornerRadius"],
             BorderThickness = new Thickness(1),
             BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
-            Background = Brush("RuSurfaceBrush"),
+            Background = Brush("PfSurfaceBrush"),
             Tag = plugin,
             Child = row,
         };
         // The whole card opens the plugin page; the accent border says it is clickable.
-        card.PointerEntered += (_, _) => card.BorderBrush = Brush("RuAccentBrush");
+        card.PointerEntered += (_, _) => card.BorderBrush = Brush("PfAccentBrush");
         card.PointerExited += (_, _) => card.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
         card.Tapped += OnBundledRowTapped;
         return card;
@@ -220,7 +220,7 @@ public sealed partial class CustomizeView
             IsEnabled = !installed,
             Padding = primary ? new Thickness(22, 9, 22, 9) : new Thickness(16, 6, 16, 6),
             FontSize = primary ? 14 : 13,
-            Style = (Style)Application.Current.Resources[primary && !installed ? "RuPrimaryButtonStyle" : "RuSecondaryButtonStyle"],
+            Style = (Style)Application.Current.Resources[primary && !installed ? "PfPrimaryButtonStyle" : "PfSecondaryButtonStyle"],
         };
         var content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
         content.Children.Add(new FontIcon { Glyph = installed ? "\uE73E" : "\uE710", FontSize = AppearanceResources.ScaleFont(12) });
@@ -289,7 +289,7 @@ public sealed partial class CustomizeView
             CornerRadius = new CornerRadius(Math.Max(10, size * 0.26)),
             Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xF4, 0xF4, 0xF6)),
             BorderThickness = new Thickness(1),
-            BorderBrush = Brush("RuHairlineBrush"),
+            BorderBrush = Brush("PfHairlineBrush"),
             Child = image,
         };
     }
@@ -301,7 +301,7 @@ public sealed partial class CustomizeView
             && byte.TryParse(hex.AsSpan(3, 2), System.Globalization.NumberStyles.HexNumber, null, out var g)
             && byte.TryParse(hex.AsSpan(5, 2), System.Globalization.NumberStyles.HexNumber, null, out var b))
             return Windows.UI.Color.FromArgb(0xFF, r, g, b);
-        return ((SolidColorBrush)Brush("RuAccentBrush")).Color;
+        return ((SolidColorBrush)Brush("PfAccentBrush")).Color;
     }
 
     private static Windows.UI.Color WithAlpha(Windows.UI.Color color, byte alpha) =>

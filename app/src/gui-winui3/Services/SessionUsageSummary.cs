@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// One run of the session, oldest first, and its aggregated provider step reports.

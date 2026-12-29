@@ -16,16 +16,16 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed class SessionOpenedEventArgs : EventArgs
     {
@@ -283,15 +283,15 @@ namespace RuApp.Views
         private void OnAttachImagePointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             if (AttachImageButton is null) return;
-            Services.UiMotion.FadeBrush(AttachImageButton, Control.BackgroundProperty, (Brush)Application.Current.Resources["RuCanvasBrush"]);
-            if (AttachImageIcon != null) Services.UiMotion.FadeBrush(AttachImageIcon, IconElement.ForegroundProperty, (Brush)Application.Current.Resources["RuInkBrush"]);
+            Services.UiMotion.FadeBrush(AttachImageButton, Control.BackgroundProperty, (Brush)Application.Current.Resources["PfCanvasBrush"]);
+            if (AttachImageIcon != null) Services.UiMotion.FadeBrush(AttachImageIcon, IconElement.ForegroundProperty, (Brush)Application.Current.Resources["PfInkBrush"]);
         }
 
         private void OnAttachImagePointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             if (AttachImageButton is null) return;
             Services.UiMotion.FadeBrush(AttachImageButton, Control.BackgroundProperty, null);
-            if (AttachImageIcon != null) Services.UiMotion.FadeBrush(AttachImageIcon, IconElement.ForegroundProperty, (Brush)Application.Current.Resources["RuMutedBrush"]);
+            if (AttachImageIcon != null) Services.UiMotion.FadeBrush(AttachImageIcon, IconElement.ForegroundProperty, (Brush)Application.Current.Resources["PfMutedBrush"]);
         }
 
         private DispatcherTimer? _contextHoverTimer;
@@ -301,7 +301,7 @@ namespace RuApp.Views
         {
             if (ContextMeterButton is null) return;
             _contextHoverState.ObservePointer(inside: true);
-            var canvas = (Brush)Application.Current.Resources["RuCanvasBrush"];
+            var canvas = (Brush)Application.Current.Resources["PfCanvasBrush"];
             Services.UiMotion.FadeBrush(ContextMeterButton, Control.BackgroundProperty, canvas);
             if (!_contextHoverState.CanOpen) return;
 

@@ -2,11 +2,11 @@ using System.Linq;
 using Markdig;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using RuApp.Controls;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SessionReferenceDisplayTests
 {
@@ -72,7 +72,7 @@ public sealed class SessionReferenceDisplayTests
     [Fact]
     public void A_title_with_markdown_brackets_is_escaped_in_the_bubble_link()
     {
-        var message = new RuApp.Models.ChatMessageItem
+        var message = new PixelForgeApp.Models.ChatMessageItem
         {
             Content = "[Kế hoạch] hãy đọc",
             SessionReferences = [new(Id, "[Kế hoạch]", 0, "[Kế hoạch]".Length)],

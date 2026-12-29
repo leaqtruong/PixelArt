@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Persists the conversation transcript font size (14-17, default 14) as local JSON.</summary>
 public sealed class TranscriptFontSizeStore

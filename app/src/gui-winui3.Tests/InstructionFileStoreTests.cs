@@ -1,9 +1,9 @@
 using System.IO;
 using System.Text;
-using RuAgent.Client;
+using PixelForge.Client;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The user's instruction files: where they live, how they are saved, and what is refused.</summary>
 public sealed class InstructionFileStoreTests : IDisposable
@@ -21,7 +21,7 @@ public sealed class InstructionFileStoreTests : IDisposable
         Assert.Equal(Path.Combine(_root, ".ru", "AGENTS.md"), InstructionFileStore.GlobalPath(_root));
         Assert.Equal(Path.Combine(_root, ".ru", "AGENTS.md"), InstructionFileStore.WorkspacePath(_root));
         Assert.Null(InstructionFileStore.WorkspacePath(null));
-        // The limits mirror RuInstructionLoader in RuBackend.
+        // The limits mirror PfInstructionLoader in PixelForgeBackend.
         Assert.Equal(64 * 1024, InstructionFileStore.MaxBytes);
         Assert.Equal(256 * 1024, InstructionFileStore.MaxCombinedBytes);
     }

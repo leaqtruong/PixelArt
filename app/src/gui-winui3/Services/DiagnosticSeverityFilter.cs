@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The diagnostics severity filter: the levels a log record can carry, the order they

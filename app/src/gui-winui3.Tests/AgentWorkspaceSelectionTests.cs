@@ -1,13 +1,13 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentWorkspaceSelectionTests
 {
     [Theory]
-    [InlineData(@"C:\User\Ru Agent")]
-    [InlineData(@"C:\User\Ru Agent\")]
+    [InlineData(@"C:\User\PixelForge")]
+    [InlineData(@"C:\User\PixelForge\")]
     [InlineData(@"D:\LLM")]
     [InlineData(@"C:\")]
     public void New_gui_work_has_no_implicit_project(string applicationRoot)

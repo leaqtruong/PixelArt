@@ -1,10 +1,10 @@
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class SettingsViewModelTests
 {
@@ -756,15 +756,15 @@ public sealed partial class SettingsViewModelTests
             return Task.FromResult(new CustomProviderSaveResult(true, null, string.Empty));
         }
 
-        public RuAgent.Client.BrowserSignInResult ChatGptResult { get; set; } = new("signed_in", null, "user@example.com");
+        public PixelForge.Client.BrowserSignInResult ChatGptResult { get; set; } = new("signed_in", null, "user@example.com");
 
         public List<Uri> OpenedPages { get; } = new();
 
-        public Task<RuAgent.Client.BrowserSignInResult> SignInWithOpenRouterAsync(
+        public Task<PixelForge.Client.BrowserSignInResult> SignInWithOpenRouterAsync(
             Func<Uri, Task> openBrowser, CancellationToken cancellationToken) =>
-            Task.FromResult(new RuAgent.Client.BrowserSignInResult("signed_in", null, null));
+            Task.FromResult(new PixelForge.Client.BrowserSignInResult("signed_in", null, null));
 
-        public async Task<RuAgent.Client.BrowserSignInResult> SignInWithChatGptAsync(
+        public async Task<PixelForge.Client.BrowserSignInResult> SignInWithChatGptAsync(
             Func<Uri, Task> openBrowser, CancellationToken cancellationToken)
         {
             var page = new Uri("https://auth.openai.com/api/accounts/authorize?client_id=dynamic_agent_client");

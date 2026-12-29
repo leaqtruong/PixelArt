@@ -2,7 +2,7 @@ using System.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>The Verbose/Compact choice for how agent activity reads in the transcript.</summary>
     public sealed partial class SettingsView

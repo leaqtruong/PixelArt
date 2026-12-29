@@ -2,12 +2,12 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Data.Pdf;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class DocumentPreviewControl
 {

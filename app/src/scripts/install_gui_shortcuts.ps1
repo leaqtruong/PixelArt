@@ -14,15 +14,15 @@ if ([string]::IsNullOrWhiteSpace($RepositoryShortcutPath)) {
 }
 $repositoryShortcut = [System.IO.Path]::GetFullPath($RepositoryShortcutPath)
 $publishRoot = Join-Path $project 'gui-winui3\bin\Release'
-$executable = Get-ChildItem -LiteralPath $publishRoot -Filter 'RuApp.exe' -Recurse -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -match '\\publish\\RuApp\.exe$' } |
+$executable = Get-ChildItem -LiteralPath $publishRoot -Filter 'PixelForgeApp.exe' -Recurse -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match '\\publish\\PixelForgeApp\.exe$' } |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1 -ExpandProperty FullName
 if ([string]::IsNullOrWhiteSpace($executable)) {
     # Follow the project's own target framework instead of a hardcoded one, so a
     # TFM bump cannot leave the installer pointing at a stale publish directory.
     $targetFramework = 'net10.0-windows10.0.26100.0'
-    $projectFile = Join-Path $project 'gui-winui3\RuApp.csproj'
+    $projectFile = Join-Path $project 'gui-winui3\PixelForgeApp.csproj'
     if (Test-Path -LiteralPath $projectFile -PathType Leaf) {
         $declared = [regex]::Match(
             (Get-Content -LiteralPath $projectFile -Raw),
@@ -31,17 +31,17 @@ if ([string]::IsNullOrWhiteSpace($executable)) {
             $targetFramework = $declared.Groups[1].Value.Trim()
         }
     }
-    $executable = Join-Path $project "gui-winui3\bin\Release\$targetFramework\win-x64\publish\RuApp.exe"
+    $executable = Join-Path $project "gui-winui3\bin\Release\$targetFramework\win-x64\publish\PixelForgeApp.exe"
 }
 
 if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
-    Write-Error "Published RuApp.exe was not found: $executable"
+    Write-Error "Published PixelForgeApp.exe was not found: $executable"
     exit 1
 }
 
 $shell = New-Object -ComObject WScript.Shell
 
-function Set-RuShortcut([string] $Path) {
+function Set-PfShortcut([string] $Path) {
     $parent = Split-Path -Parent $Path
     if (-not (Test-Path -LiteralPath $parent -PathType Container)) {
         New-Item -ItemType Directory -Path $parent -Force | Out-Null
@@ -55,5 +55,5 @@ function Set-RuShortcut([string] $Path) {
     $shortcut.Save()
 }
 
-Set-RuShortcut (Join-Path $desktop 'PixelForge Desktop App.lnk')
-Set-RuShortcut $repositoryShortcut
+Set-PfShortcut (Join-Path $desktop 'PixelForge Desktop App.lnk')
+Set-PfShortcut $repositoryShortcut

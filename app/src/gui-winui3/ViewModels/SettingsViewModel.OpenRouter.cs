@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>
 /// The OpenRouter card (ADR 0062): sign in through the browser instead of copying a key.

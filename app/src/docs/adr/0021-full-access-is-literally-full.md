@@ -9,7 +9,7 @@ date: 2026-10-17
 confirmation and the CLI behind `--confirm-full-access`. It already delegates
 arbitrary terminal execution to the current Windows user. Keeping one
 structured-file carve-out — the catalog-protected set (harness key/database
-files, runtime descriptors, and user-added `RU_PROTECTED_PATHS` entries) — made
+files, runtime descriptors, and user-added `PIXELFORGE_PROTECTED_PATHS` entries) — made
 the preset stop short of its stated contract and forced the evaluator, every
 file adapter, and the root selector to carry a second, preset-dependent path
 classification.

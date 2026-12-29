@@ -1,5 +1,5 @@
 /*
- * The cover's behaviour: the rebuilt Ru window (ru-app.js) playing one real run in the hero, whose phases
+ * The cover's behaviour: the rebuilt PixelForge window (pixelforge-app.js) playing one real run in the hero, whose phases
  * drive the Ask, Watch and Done beats; the headline's word-by-word entrance; the
  * one-time reveal of sections on scroll; the bar's scrolled state; and the install copy button. With
  * reduced motion everything is shown at rest.
@@ -13,15 +13,15 @@
   function initReplay() {
     var replay = document.querySelector(".replay");
     var host = replay && replay.querySelector('[data-ru-app="play"]');
-    if (!host || !window.RuApp) return;
+    if (!host || !window.PixelForgeApp) return;
     if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      window.RuApp.mount(host, { mode: "final" });
+      window.PixelForgeApp.mount(host, { mode: "final" });
       return;
     }
     var bar = replay.querySelector(".replay__progress span");
     var beats = Array.prototype.slice.call(replay.querySelectorAll(".beat"));
     replay.classList.add("is-live");
-    var player = window.RuApp.mount(host, {
+    var player = window.PixelForgeApp.mount(host, {
       mode: "play",
       onPhase: function (phase, within, overall) {
         if (bar) bar.style.width = (overall * 100).toFixed(2) + "%";

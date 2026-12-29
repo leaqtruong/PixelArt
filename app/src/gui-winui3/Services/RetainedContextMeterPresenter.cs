@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed class RetainedContextMeterPresenter
 {

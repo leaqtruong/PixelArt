@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The right side surface's layout contract: the card stays the summary, the
@@ -33,7 +33,7 @@ public sealed class AgentSidePanelUiContractTests
         // Tasks, Files and Terminal start where the Changes header does (6 px in from the body).
         Assert.Contains("<Grid ColumnDefinitions=\"*,Auto,Auto\" Margin=\"6,0,6,8\">", xaml);
         Assert.Contains("ColumnSpacing=\"4\" Margin=\"6,0,0,0\">", xaml);
-        Assert.Contains("Margin=\"6,0,0,8\" FontSize=\"{StaticResource RuFontSize11}\"", xaml);
+        Assert.Contains("Margin=\"6,0,0,8\" FontSize=\"{StaticResource PfFontSize11}\"", xaml);
         Assert.DoesNotContain("MinHeight=\"32\"", xaml);
         Assert.DoesNotContain("MinHeight=\"26\"", xaml);
     }
@@ -297,7 +297,7 @@ public sealed class AgentSidePanelUiContractTests
         var mark = chip.Descendants().Single(element => GuiSource.AttributeValue(element, "Text") == ">_");
         Assert.Equal(18, GuiSource.IntAttribute(mark, "Width"));
         Assert.Contains(
-            "RuMonoFontFamily",
+            "PfMonoFontFamily",
             GuiSource.AttributeValue(mark, "FontFamily"),
             StringComparison.Ordinal);
     }
@@ -493,7 +493,7 @@ public sealed class AgentSidePanelUiContractTests
         var source = GuiSource.Text("Controls", "FileEditPreviewControl.cs");
         // No surface, card or code tone of its own: the diff lies on the panel like the
         // Preview tab's code does. The rows keep their own added/removed tints.
-        Assert.DoesNotContain("RuBackdropCodeBrush", source, StringComparison.Ordinal);
+        Assert.DoesNotContain("PfBackdropCodeBrush", source, StringComparison.Ordinal);
         Assert.Contains("Content = scrollViewer;", source, StringComparison.Ordinal);
         foreach (var chrome in new[] { "CornerRadius", "BorderThickness", "BorderBrush" })
         {

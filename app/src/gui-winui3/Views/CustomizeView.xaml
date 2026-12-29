@@ -1,18 +1,18 @@
 <UserControl
-    x:Class="RuApp.Views.CustomizeView"
+    x:Class="PixelForgeApp.Views.CustomizeView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:models="using:RuApp.Models"
+    xmlns:models="using:PixelForgeApp.Models"
     AutomationProperties.Name="Customize">
 
     <UserControl.Resources>
         <Style x:Key="CustomizeTabStyle" TargetType="ToggleButton">
-            <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
-            <Setter Property="FontSize" Value="{StaticResource RuFontSize13}" />
+            <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
+            <Setter Property="FontSize" Value="{StaticResource PfFontSize13}" />
             <Setter Property="Padding" Value="12,6" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="{StaticResource RuMutedBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource PfMutedBrush}" />
             <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
         </Style>
 
@@ -21,15 +21,15 @@
                   Background="Transparent" ToolTipService.ToolTip="{x:Bind Origin}" AutomationProperties.HelpText="{x:Bind Origin}">
                 <Border Grid.Column="0" Width="32" Height="32" VerticalAlignment="Top"
                         CornerRadius="{StaticResource AppControlCornerRadius}"
-                        Background="{StaticResource RuSurfaceBrush}">
-                    <FontIcon Glyph="&#xE8F1;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}"
+                        Background="{StaticResource PfSurfaceBrush}">
+                    <FontIcon Glyph="&#xE8F1;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}"
                               AutomationProperties.AccessibilityView="Raw" />
                 </Border>
                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                    <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13_5}"
-                               FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}"
+                    <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13_5}"
+                               FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}"
                                TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="{x:Bind Description}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}"
+                    <TextBlock Text="{x:Bind Description}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}"
                                TextWrapping="NoWrap" MaxLines="1" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 <ToggleSwitch Grid.Column="2" IsOn="{x:Bind Enabled}" IsEnabled="{x:Bind CanManage}" Tag="{x:Bind}"
@@ -37,9 +37,9 @@
                               Toggled="OnSkillEnabledToggled"
                               AutomationProperties.Name="{x:Bind Name}" />
                 <Button Grid.Column="3" Tag="{x:Bind}" VerticalAlignment="Center" Padding="8,6"
-                        Style="{StaticResource RuToolbarButtonStyle}"
+                        Style="{StaticResource PfToolbarButtonStyle}"
                         AutomationProperties.Name="Skill actions">
-                    <FontIcon Glyph="&#xE712;" FontSize="{StaticResource RuFontSize13}" />
+                    <FontIcon Glyph="&#xE712;" FontSize="{StaticResource PfFontSize13}" />
                     <Button.Flyout>
                         <MenuFlyout AreOpenCloseAnimationsEnabled="False" Opening="OnSkillMenuOpening">
                             <MenuFlyoutItem Text="Use in chat" Tag="{x:Bind}" IsEnabled="{x:Bind CanUse}" Click="OnUseSkillClick" />
@@ -54,30 +54,30 @@
         <DataTemplate x:Key="SkillSkeletonTemplate">
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="4,16">
                 <Border Width="32" Height="32" CornerRadius="{StaticResource AppControlCornerRadius}"
-                        Background="{StaticResource RuLineBrush}" Opacity="0.5" />
+                        Background="{StaticResource PfLineBrush}" Opacity="0.5" />
                 <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
                     <Border Height="10" MaxWidth="220" HorizontalAlignment="Left" Width="220"
-                            CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuLineBrush}" Opacity="0.65" />
+                            CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfLineBrush}" Opacity="0.65" />
                     <Border Height="8" MaxWidth="360" CornerRadius="{StaticResource AppMicroPillCornerRadius}"
-                            Background="{StaticResource RuLineBrush}" Opacity="0.4" />
+                            Background="{StaticResource PfLineBrush}" Opacity="0.4" />
                 </StackPanel>
                 <Border Grid.Column="2" Width="36" Height="18" CornerRadius="{StaticResource AppPillCornerRadius}"
-                        Background="{StaticResource RuLineBrush}" Opacity="0.4" />
+                        Background="{StaticResource PfLineBrush}" Opacity="0.4" />
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
     <Grid Padding="36,24,36,24" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16" Background="Transparent">
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock Text="Customize" Style="{StaticResource RuViewHeaderStyle}" />
-            <TextBlock x:Name="WorkspaceText" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}"
+            <TextBlock Text="Customize" Style="{StaticResource PfViewHeaderStyle}" />
+            <TextBlock x:Name="WorkspaceText" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}"
                        TextTrimming="CharacterEllipsis" />
         </StackPanel>
 
         <!-- The search box takes whatever width the tabs and buttons leave (96-260 px), so Reload and Add stay reachable in a narrow window. -->
         <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" Padding="4"
-                        Background="{StaticResource RuSurfaceBrush}" CornerRadius="{StaticResource AppControlCornerRadius}">
+                        Background="{StaticResource PfSurfaceBrush}" CornerRadius="{StaticResource AppControlCornerRadius}">
                 <ToggleButton x:Name="SkillsTab" Content="Skills" IsChecked="True" Click="OnTabClick" Tag="skills"
                               Style="{StaticResource CustomizeTabStyle}" AutomationProperties.AutomationId="CustomizeSkillsTab" />
                 <ToggleButton x:Name="PluginsTab" Content="Plugins" Click="OnTabClick" Tag="plugins"
@@ -86,20 +86,20 @@
                               Style="{StaticResource CustomizeTabStyle}" AutomationProperties.AutomationId="CustomizeInstructionsTab" />
             </StackPanel>
             <TextBox x:Name="SearchBox" Grid.Column="1" MinWidth="96" MaxWidth="260" HorizontalAlignment="Right" VerticalAlignment="Center" MinHeight="32"
-                     FontFamily="{StaticResource RuUiFontFamily}" PlaceholderText="Search skills"
+                     FontFamily="{StaticResource PfUiFontFamily}" PlaceholderText="Search skills"
                      IsSpellCheckEnabled="False"
                      TextChanged="OnSearchChanged" AutomationProperties.Name="Search skills" />
             <Button x:Name="RefreshButton" Grid.Column="2" Click="OnRefreshClick" Padding="8,6"
-                    Style="{StaticResource RuToolbarButtonStyle}"
+                    Style="{StaticResource PfToolbarButtonStyle}"
                     AutomationProperties.Name="Reload skills" ToolTipService.ToolTip="Reload skills from disk">
-                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource RuFontSize13}" />
+                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource PfFontSize13}" />
             </Button>
-            <Button x:Name="AddButton" Grid.Column="3" Style="{StaticResource RuSecondaryButtonStyle}" Padding="12,6"
+            <Button x:Name="AddButton" Grid.Column="3" Style="{StaticResource PfSecondaryButtonStyle}" Padding="12,6"
                     AutomationProperties.Name="Add skills">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE710;" FontSize="{StaticResource RuFontSize12}" />
-                    <TextBlock Text="Add" FontFamily="{StaticResource RuUiFontFamily}" />
-                    <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize10}" />
+                    <FontIcon Glyph="&#xE710;" FontSize="{StaticResource PfFontSize12}" />
+                    <TextBlock Text="Add" FontFamily="{StaticResource PfUiFontFamily}" />
+                    <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize10}" />
                 </StackPanel>
                 <Button.Flyout>
                     <MenuFlyout AreOpenCloseAnimationsEnabled="False" Placement="BottomEdgeAlignedRight">
@@ -122,7 +122,7 @@
                     <ItemsControl x:Name="SkillsList" ItemTemplate="{StaticResource SkillRowTemplate}"
                                   AutomationProperties.Name="Skills" />
                     <TextBlock x:Name="SkillsEmptyText" Visibility="Collapsed" Margin="4,16"
-                               FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                               FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                Text="No skills found. Add a local skill folder with Add." />
                 </StackPanel>
             </ScrollViewer>
@@ -134,30 +134,30 @@
                          Marketplace / Installed switch, then one of two views. -->
                     <Grid x:Name="PluginsToolbar" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
                         <TextBox x:Name="PluginsSearchBox" MinHeight="32" PlaceholderText="Search plugins"
-                                 FontFamily="{StaticResource RuUiFontFamily}"
+                                 FontFamily="{StaticResource PfUiFontFamily}"
                                  IsSpellCheckEnabled="False"
                                  TextChanged="OnPluginsSearchChanged"
                                  AutomationProperties.Name="Search plugins" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Padding="4"
-                                    Background="{StaticResource RuSurfaceBrush}" CornerRadius="{StaticResource AppControlCornerRadius}">
+                                    Background="{StaticResource PfSurfaceBrush}" CornerRadius="{StaticResource AppControlCornerRadius}">
                             <ToggleButton x:Name="PluginsMarketplaceMode" Content="Marketplace" Tag="marketplace" Click="OnPluginsModeClick"
                                           Style="{StaticResource CustomizeTabStyle}" AutomationProperties.AutomationId="PluginsMarketplaceMode" />
                             <ToggleButton x:Name="PluginsInstalledMode" Content="Installed" IsChecked="True" Tag="installed" Click="OnPluginsModeClick"
                                           Style="{StaticResource CustomizeTabStyle}" AutomationProperties.AutomationId="PluginsInstalledMode" />
                         </StackPanel>
                         <Button x:Name="OpenPluginsFolderButton" Grid.Column="2" Click="OnOpenPluginsFolderClick"
-                                Style="{StaticResource RuToolbarButtonStyle}" Padding="8,6" VerticalAlignment="Center"
+                                Style="{StaticResource PfToolbarButtonStyle}" Padding="8,6" VerticalAlignment="Center"
                                 ToolTipService.ToolTip="Open the plugins folder"
                                 AutomationProperties.Name="Open the plugins folder">
-                            <FontIcon Glyph="&#xE838;" FontSize="{StaticResource RuFontSize13}" />
+                            <FontIcon Glyph="&#xE838;" FontSize="{StaticResource PfFontSize13}" />
                         </Button>
                         <Button x:Name="NewPluginButton" Grid.Column="3" VerticalAlignment="Center"
-                                Style="{StaticResource RuSecondaryButtonStyle}" Padding="12,6"
+                                Style="{StaticResource PfSecondaryButtonStyle}" Padding="12,6"
                                 AutomationProperties.Name="Add a plugin">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon Glyph="&#xE710;" FontSize="{StaticResource RuFontSize12}" />
+                                <FontIcon Glyph="&#xE710;" FontSize="{StaticResource PfFontSize12}" />
                                 <TextBlock Text="Add" />
-                                <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize10}" />
+                                <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize10}" />
                             </StackPanel>
                             <Button.Flyout>
                                 <MenuFlyout AreOpenCloseAnimationsEnabled="False" Placement="BottomEdgeAlignedRight">
@@ -175,48 +175,48 @@
                     <!-- Installed: your plugins as flat rows, then what ships with PixelForge. -->
                     <StackPanel x:Name="PluginsInstalledView" Spacing="24">
                         <StackPanel Spacing="12">
-                            <TextBlock x:Name="PluginsSummaryText" Visibility="Collapsed" FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" />
+                            <TextBlock x:Name="PluginsSummaryText" Visibility="Collapsed" FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" />
                             <StackPanel x:Name="PluginsList" AutomationProperties.Name="Your plugins" />
                             <StackPanel x:Name="PluginsEmpty" Visibility="Collapsed" Spacing="6" Padding="0,36" HorizontalAlignment="Center">
                                 <Border Width="56" Height="56" HorizontalAlignment="Center" CornerRadius="16"
-                                        Background="{StaticResource RuAccentSoftBrush}">
-                                    <FontIcon Glyph="&#xE8F1;" FontSize="{StaticResource RuFontSize24}" Foreground="{StaticResource RuAccentBrush}"
+                                        Background="{StaticResource PfAccentSoftBrush}">
+                                    <FontIcon Glyph="&#xE8F1;" FontSize="{StaticResource PfFontSize24}" Foreground="{StaticResource PfAccentBrush}"
                                               AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
                                 <TextBlock x:Name="PluginsEmptyTitle" Margin="0,8,0,0" HorizontalAlignment="Center"
-                                           FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize15}" FontWeight="SemiBold"
-                                           Foreground="{StaticResource RuInkBrush}" Text="No plugins yet" />
+                                           FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize15}" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PfInkBrush}" Text="No plugins yet" />
                                 <TextBlock x:Name="PluginsEmptyText" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="360"
-                                           FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13}"
-                                           Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                                           FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13}"
+                                           Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                            Text="Pick one from the Marketplace. It stays off until you turn it on." />
                                 <Button x:Name="PluginsBrowseButton" Margin="0,10,0,0" HorizontalAlignment="Center"
-                                        Style="{StaticResource RuPrimaryButtonStyle}" Padding="16,6"
+                                        Style="{StaticResource PfPrimaryButtonStyle}" Padding="16,6"
                                         Click="OnBrowseMarketplaceClick" Content="Browse the Marketplace" />
                             </StackPanel>
-                            <TextBlock x:Name="PluginsSkippedText" Visibility="Collapsed" FontSize="{StaticResource RuFontSize12}" TextWrapping="Wrap"
-                                       Foreground="{StaticResource RuWarningBrush}" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="PluginsSkippedText" Visibility="Collapsed" FontSize="{StaticResource PfFontSize12}" TextWrapping="Wrap"
+                                       Foreground="{StaticResource PfWarningBrush}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <StackPanel Spacing="12">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Built in" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize16}"
-                                           FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
-                                <TextBlock FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" TextWrapping="Wrap"
-                                           Foreground="{StaticResource RuMutedBrush}" Text="Abilities that ship with PixelForge." />
+                                <TextBlock Text="Built in" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize16}"
+                                           FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
+                                <TextBlock FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" TextWrapping="Wrap"
+                                           Foreground="{StaticResource PfMutedBrush}" Text="Abilities that ship with PixelForge." />
                             </StackPanel>
                             <Border Style="{StaticResource FluentCardStyle}" Padding="16,12">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                     <Border Grid.Column="0" Width="32" Height="32" VerticalAlignment="Top"
                                             CornerRadius="{StaticResource AppControlCornerRadius}"
-                                            Background="{StaticResource RuSurfaceBrush}">
-                                        <FontIcon Glyph="&#xE774;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}"
+                                            Background="{StaticResource PfSurfaceBrush}">
+                                        <FontIcon Glyph="&#xE774;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}"
                                                   AutomationProperties.AccessibilityView="Raw" />
                                     </Border>
                                     <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                                        <TextBlock Text="Keep browser sign-ins" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13_5}"
-                                                   FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
-                                        <TextBlock FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                                        <TextBlock Text="Keep browser sign-ins" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13_5}"
+                                                   FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
+                                        <TextBlock FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                                    Text="PixelForge's built-in browser keeps its own profile between sessions, so sites you sign in to there stay signed in, for new turns. It never uses your own browser's profile. Off: every session starts with no cookies." />
                                     </StackPanel>
                                     <ToggleSwitch x:Name="BrowserProfileToggle" Grid.Column="2" VerticalAlignment="Center"
@@ -229,15 +229,15 @@
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                                     <Border Grid.Column="0" Width="32" Height="32" VerticalAlignment="Top"
                                             CornerRadius="{StaticResource AppControlCornerRadius}"
-                                            Background="{StaticResource RuSurfaceBrush}">
-                                        <FontIcon Glyph="&#xE721;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}"
+                                            Background="{StaticResource PfSurfaceBrush}">
+                                        <FontIcon Glyph="&#xE721;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}"
                                                   AutomationProperties.AccessibilityView="Raw" />
                                     </Border>
                                     <StackPanel Grid.Column="1" Spacing="8">
                                         <StackPanel Spacing="2">
-                                            <TextBlock Text="Web search" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13_5}"
-                                                       FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
-                                            <TextBlock FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                                            <TextBlock Text="Web search" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13_5}"
+                                                       FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
+                                            <TextBlock FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                                        Text="Search with your own API key for steadier results. The key is kept in Windows Credential Manager and sent only to the provider you pick. If that provider refuses the key or its quota runs out, the built-in engines answer that search and the chat says so. Runs on Anthropic's or OpenAI's own API search through that provider instead." />
                                         </StackPanel>
                                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
@@ -252,10 +252,10 @@
                                             <PasswordBox x:Name="WebSearchKeyBox" Grid.Column="1" PlaceholderText="API key"
                                                          AutomationProperties.Name="Web search API key" />
                                             <Button x:Name="WebSearchSaveButton" Grid.Column="2" Content="Save" Padding="14,5"
-                                                    Style="{StaticResource RuPrimaryButtonStyle}" Click="OnWebSearchSaveClick" />
+                                                    Style="{StaticResource PfPrimaryButtonStyle}" Click="OnWebSearchSaveClick" />
                                         </Grid>
-                                        <TextBlock x:Name="WebSearchStatusText" FontSize="{StaticResource RuFontSize12}" TextWrapping="Wrap"
-                                                   Foreground="{StaticResource RuMutedBrush}" />
+                                        <TextBlock x:Name="WebSearchStatusText" FontSize="{StaticResource PfFontSize12}" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource PfMutedBrush}" />
                                     </StackPanel>
                                 </Grid>
                             </Border>
@@ -265,11 +265,11 @@
                     <!-- One plugin on its own page; built in CustomizeView.PluginDetail.cs. -->
                     <StackPanel x:Name="PluginsDetailView" Visibility="Collapsed" Spacing="16" SizeChanged="OnPluginDetailSizeChanged">
                         <Button x:Name="PluginsBackButton" HorizontalAlignment="Left" Padding="8,6"
-                                Style="{StaticResource RuToolbarButtonStyle}" Click="OnPluginsBackClick"
+                                Style="{StaticResource PfToolbarButtonStyle}" Click="OnPluginsBackClick"
                                 AutomationProperties.Name="Back to plugins">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource RuFontSize12}" />
-                                <TextBlock Text="Plugins" FontFamily="{StaticResource RuUiFontFamily}" />
+                                <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource PfFontSize12}" />
+                                <TextBlock Text="Plugins" FontFamily="{StaticResource PfUiFontFamily}" />
                             </StackPanel>
                         </Button>
                         <StackPanel x:Name="PluginDetailBody" Spacing="16" />
@@ -281,8 +281,8 @@
                     <StackPanel x:Name="PluginsMarketView" Visibility="Collapsed" Spacing="24">
                         <Border x:Name="PluginsFeatured" />
                         <StackPanel x:Name="PluginsMarketGroups" Spacing="24" AutomationProperties.Name="Ready-made plugins" />
-                        <TextBlock x:Name="PluginCatalogEmpty" Visibility="Collapsed" Margin="4,8" FontSize="{StaticResource RuFontSize13}"
-                                   Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                        <TextBlock x:Name="PluginCatalogEmpty" Visibility="Collapsed" Margin="4,8" FontSize="{StaticResource PfFontSize13}"
+                                   Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                    Text="No ready-made plugins match." />
                     </StackPanel>
                 </StackPanel>
@@ -292,13 +292,13 @@
             <ScrollViewer x:Name="InstructionsPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                 <StackPanel Spacing="16" Padding="4,4,12,24">
                     <StackPanel Spacing="8">
-                        <TextBlock FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13}" TextWrapping="Wrap"
-                                   Foreground="{StaticResource RuInkBrush}"
+                        <TextBlock FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13}" TextWrapping="Wrap"
+                                   Foreground="{StaticResource PfInkBrush}"
                                    Text="Tell PixelForge how you like to work: language, tools, conventions, things to avoid. Changes apply from your next message." />
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon Glyph="&#xE72E;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}"
+                            <FontIcon Glyph="&#xE72E;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}"
                                       AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}"
+                            <TextBlock FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}"
                                        Text="Guidance, never permission." />
                         </StackPanel>
                     </StackPanel>
@@ -307,39 +307,39 @@
                         <StackPanel Spacing="12">
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                 <Border Width="32" Height="32" CornerRadius="{StaticResource AppControlCornerRadius}"
-                                        Background="{StaticResource RuSurfaceBrush}" VerticalAlignment="Center">
-                                    <FontIcon Glyph="&#xE774;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}"
+                                        Background="{StaticResource PfSurfaceBrush}" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE774;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}"
                                               AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                                    <TextBlock Text="All projects" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize14}"
-                                               FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
-                                    <TextBlock x:Name="GlobalInstructionsPath" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuMutedBrush}" TextTrimming="CharacterEllipsis"
+                                    <TextBlock Text="All projects" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize14}"
+                                               FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
+                                    <TextBlock x:Name="GlobalInstructionsPath" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfMutedBrush}" TextTrimming="CharacterEllipsis"
                                                IsTextSelectionEnabled="True" />
                                 </StackPanel>
                                 <Border x:Name="GlobalInstructionsBadge" Grid.Column="2" VerticalAlignment="Center" Padding="8,2"
-                                        CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource RuSurfaceBrush}">
-                                    <TextBlock x:Name="GlobalInstructionsBadgeText" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                                               Foreground="{StaticResource RuMutedBrush}" />
+                                        CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource PfSurfaceBrush}">
+                                    <TextBlock x:Name="GlobalInstructionsBadgeText" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                                               Foreground="{StaticResource PfMutedBrush}" />
                                 </Border>
                             </Grid>
                             <TextBox x:Name="GlobalInstructionsBox" AcceptsReturn="True" TextWrapping="Wrap"
                                      MinHeight="120" MaxHeight="360"
                                      IsSpellCheckEnabled="False"
-                                     FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13_5}"
+                                     FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13_5}"
                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
                                      PlaceholderText="e.g. Reply in Vietnamese. Prefer pytest for Python tests. Never commit unless I ask."
                                      TextChanged="OnInstructionsTextChanged" KeyDown="OnInstructionsKeyDown" Tag="global"
                                      AutomationProperties.Name="Instructions for all projects" />
                             <Grid x:Name="GlobalInstructionsBoxFooter" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                                <TextBlock x:Name="GlobalInstructionsStatus" VerticalAlignment="Center" FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="GlobalInstructionsStatus" VerticalAlignment="Center" FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                                 <Button x:Name="GlobalInstructionsRevert" Grid.Column="1" Content="Discard" Tag="global" IsEnabled="False"
-                                        Click="OnInstructionsRevertClick" Style="{StaticResource RuToolbarButtonStyle}" Padding="12,6"
+                                        Click="OnInstructionsRevertClick" Style="{StaticResource PfToolbarButtonStyle}" Padding="12,6"
                                         AutomationProperties.Name="Discard changes to all projects instructions" />
                                 <Button x:Name="GlobalInstructionsSave" Grid.Column="2" Content="Save" Tag="global" IsEnabled="False"
-                                        Click="OnInstructionsSaveClick" Style="{StaticResource RuPrimaryButtonStyle}" Padding="16,6"
+                                        Click="OnInstructionsSaveClick" Style="{StaticResource PfPrimaryButtonStyle}" Padding="16,6"
                                         ToolTipService.ToolTip="Save (Ctrl+S)"
                                         AutomationProperties.Name="Save all projects instructions" />
                             </Grid>
@@ -349,45 +349,45 @@
                         <StackPanel Spacing="12">
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                 <Border Width="32" Height="32" CornerRadius="{StaticResource AppControlCornerRadius}"
-                                        Background="{StaticResource RuSurfaceBrush}" VerticalAlignment="Center">
-                                    <FontIcon Glyph="&#xE8B7;" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuMutedBrush}"
+                                        Background="{StaticResource PfSurfaceBrush}" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfMutedBrush}"
                                               AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                                    <TextBlock Text="This workspace" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize14}"
-                                               FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
-                                    <TextBlock x:Name="WorkspaceInstructionsPath" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuMutedBrush}" TextTrimming="CharacterEllipsis"
+                                    <TextBlock Text="This workspace" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize14}"
+                                               FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
+                                    <TextBlock x:Name="WorkspaceInstructionsPath" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfMutedBrush}" TextTrimming="CharacterEllipsis"
                                                IsTextSelectionEnabled="True" />
                                 </StackPanel>
                                 <Border x:Name="WorkspaceInstructionsBadge" Grid.Column="2" VerticalAlignment="Center" Padding="8,2"
-                                        CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource RuSurfaceBrush}">
-                                    <TextBlock x:Name="WorkspaceInstructionsBadgeText" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                                               Foreground="{StaticResource RuMutedBrush}" />
+                                        CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource PfSurfaceBrush}">
+                                    <TextBlock x:Name="WorkspaceInstructionsBadgeText" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                                               Foreground="{StaticResource PfMutedBrush}" />
                                 </Border>
                             </Grid>
                             <!-- Without a workspace there is nothing to edit: a short note
                                  replaces the editor instead of a dead text box. -->
                             <TextBlock x:Name="WorkspaceInstructionsEmpty" Visibility="Collapsed" Margin="44,0,0,0"
-                                       FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" TextWrapping="Wrap"
-                                       Foreground="{StaticResource RuMutedBrush}"
+                                       FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" TextWrapping="Wrap"
+                                       Foreground="{StaticResource PfMutedBrush}"
                                        Text="Open a session in a project folder to add rules that apply to that project only." />
                             <TextBox x:Name="WorkspaceInstructionsBox" AcceptsReturn="True" TextWrapping="Wrap"
                                      MinHeight="120" MaxHeight="360"
                                      IsSpellCheckEnabled="False"
-                                     FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize13_5}"
+                                     FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize13_5}"
                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
                                      PlaceholderText="Rules for this project only. Read after the ones above, so they win where both disagree."
                                      TextChanged="OnInstructionsTextChanged" KeyDown="OnInstructionsKeyDown" Tag="workspace"
                                      AutomationProperties.Name="Instructions for this workspace" />
                             <Grid x:Name="WorkspaceInstructionsBoxFooter" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                                <TextBlock x:Name="WorkspaceInstructionsStatus" VerticalAlignment="Center" FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="WorkspaceInstructionsStatus" VerticalAlignment="Center" FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                                 <Button x:Name="WorkspaceInstructionsRevert" Grid.Column="1" Content="Discard" Tag="workspace" IsEnabled="False"
-                                        Click="OnInstructionsRevertClick" Style="{StaticResource RuToolbarButtonStyle}" Padding="12,6"
+                                        Click="OnInstructionsRevertClick" Style="{StaticResource PfToolbarButtonStyle}" Padding="12,6"
                                         AutomationProperties.Name="Discard changes to this workspace instructions" />
                                 <Button x:Name="WorkspaceInstructionsSave" Grid.Column="2" Content="Save" Tag="workspace" IsEnabled="False"
-                                        Click="OnInstructionsSaveClick" Style="{StaticResource RuPrimaryButtonStyle}" Padding="16,6"
+                                        Click="OnInstructionsSaveClick" Style="{StaticResource PfPrimaryButtonStyle}" Padding="16,6"
                                         ToolTipService.ToolTip="Save (Ctrl+S)"
                                         AutomationProperties.Name="Save this workspace instructions" />
                             </Grid>
@@ -396,15 +396,15 @@
 
                     <!-- The project's shared files, read too but edited in the project itself. -->
                     <StackPanel x:Name="WorkspaceOtherSourcesPanel" Spacing="8" Visibility="Collapsed">
-                        <TextBlock Text="Also read from this project" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}"
-                                   FontWeight="SemiBold" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock Text="Also read from this project" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}"
+                                   FontWeight="SemiBold" Foreground="{StaticResource PfMutedBrush}" />
                         <StackPanel x:Name="WorkspaceOtherSources" Orientation="Horizontal" Spacing="8" />
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
         </Grid>
 
-        <TextBlock x:Name="StatusText" Grid.Row="3" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}"
+        <TextBlock x:Name="StatusText" Grid.Row="3" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}"
                    TextWrapping="Wrap" MaxLines="4" Visibility="Collapsed" IsTextSelectionEnabled="True"
                    AutomationProperties.LiveSetting="Polite" />
     </Grid>

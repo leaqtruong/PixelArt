@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Client-side session-to-workspace bindings for sessions with no server workspace yet.</summary>
 public sealed class SessionWorkspaceMapStore

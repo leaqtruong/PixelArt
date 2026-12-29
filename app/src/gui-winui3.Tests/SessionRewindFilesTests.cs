@@ -1,8 +1,8 @@
 using System.Text.Json;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SessionRewindFilesTests
 {

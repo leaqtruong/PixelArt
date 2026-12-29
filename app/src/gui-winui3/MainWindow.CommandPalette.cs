@@ -1,13 +1,13 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Windows.System;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 /// <summary>
 /// The command palette and the keyboard shortcuts behind it. Every palette command

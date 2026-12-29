@@ -56,13 +56,13 @@ if ($scenarioIds.Count -ne $Limits.ScenarioCount -or ($scenarioIds | Select-Obje
     throw "The workflow fixture must contain exactly eleven unique scenarios."
 }
 
-if (-not ("RuWorkflow.BoundedProcessOutput" -as [type])) {
+if (-not ("PfWorkflow.BoundedProcessOutput" -as [type])) {
     Add-Type -TypeDefinition @"
 using System;
 using System.Diagnostics;
 using System.Text;
 
-namespace RuWorkflow {
+namespace PfWorkflow {
     public sealed class BoundedProcessOutput {
         private readonly object gate = new object();
         private readonly StringBuilder text = new StringBuilder();

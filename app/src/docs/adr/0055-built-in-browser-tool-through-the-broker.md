@@ -7,7 +7,7 @@ date: 2026-11-22
 
 ## Context
 
-Ru has no built-in browser tool. The model can read a page as text with `web_fetch`, and
+PixelForge has no built-in browser tool. The model can read a page as text with `web_fetch`, and
 `computer` can drive a browser window as pixels plus UI Automation, but neither reads the
 DOM, the console or the network log, and neither can address an element by name. The
 supported browser path is an external MCP server (`@playwright/mcp` or
@@ -21,7 +21,7 @@ without an MCP server, and the implementation may call the browser API directly.
 
 ## Decision
 
-1. **One `browser` tool.** `RuAgent.Protocol` gains one definition, `browser`, with an
+1. **One `browser` tool.** `PixelForge.Protocol` gains one definition, `browser`, with an
    `action` of `open`, `navigate`, `snapshot`, `click`, `type`, `fill`, `press`, `eval`,
    `wait`, `console`, `network` or `close`. It belongs to the coding profile inventory but
    is advertised only to a root run whose provider selection carries the
@@ -29,9 +29,9 @@ without an MCP server, and the implementation may call the browser API directly.
    request option reaches a provider; runs pinned before the marker never see the tool.
    Subagents and `run_code` programs never receive it.
 2. **Direct browser protocol, no driver.** The Broker launches an installed Chromium browser
-   (Microsoft Edge, Google Chrome, Brave, Vivaldi, Opera, Chromium or Arc; `RU_BROWSER_EXE` may
+   (Microsoft Edge, Google Chrome, Brave, Vivaldi, Opera, Chromium or Arc; `PIXELFORGE_BROWSER_EXE` may
    name one) with `--remote-debugging-port=0` and an ephemeral `--user-data-dir` under
-   `%LOCALAPPDATA%\Ru\browser`, reads `DevToolsActivePort`, and connects a
+   `%LOCALAPPDATA%\PixelForge\browser`, reads `DevToolsActivePort`, and connects a
    `System.Net.WebSockets.ClientWebSocket` CDP client. Firefox uses its own native WebDriver
    BiDi server (amendment below). One browser process per Host, one page per agent session. No
    Node.js, Playwright driver, WebView2 embedding or new NuGet package is added.
@@ -54,7 +54,7 @@ without an MCP server, and the implementation may call the browser API directly.
    action takes the `WorkspaceTerminal` decision (`standard` and `full_access` allow) and
    fails closed with `browser_not_open` unless this session already opened a page through the
    approved `open`. A v1 approval is single-use and is not remembered as a durable rule.
-   The browser runs with the user's rights; Ru does not confine what a visited page or
+   The browser runs with the user's rights; PixelForge does not confine what a visited page or
    `eval` does, and the approval on `open` is the boundary.
 6. **Named failures and bounds.** Launch, discovery, navigation, snapshot, ref, key, timeout
    and page errors are named codes. Snapshot elements, snapshot text, typed text, evaluated
@@ -62,11 +62,11 @@ without an MCP server, and the implementation may call the browser API directly.
    overall timeout, and cancellation closes the pending CDP request rather than leaving the
    page driving after the run ends.
 
-Amendment 2026-11-22 (owner requirement: Ru must work with most browsers, not only Chrome
+Amendment 2026-11-22 (owner requirement: PixelForge must work with most browsers, not only Chrome
 and Edge):
 
 - **Browser family is an engine concern, not a tool contract.** `BrowserExecutableDiscovery`
-  resolves an explicit executable, then `RU_BROWSER_EXE`, then known install paths. The
+  resolves an explicit executable, then `PIXELFORGE_BROWSER_EXE`, then known install paths. The
   Chromium family — Edge, Chrome, Brave, Vivaldi, Opera, Chromium, Arc — is preferred because
   it is the CDP path already covered; Firefox is selected when no Chromium browser is
   installed or when the override names it. The family is fixed at `open`; a run never
@@ -85,7 +85,7 @@ and Edge):
   renamed `ChromiumBrowserEngine` because it serves every Chromium browser, not one vendor.
 - The approval and isolation decisions above are unchanged: `open` carries the session's
   external-terminal decision, every later action is session-scoped, and the profile stays
-  ephemeral. `RU_BROWSER_EXE` can pin an enterprise Chromium build or a specific Firefox for
+  ephemeral. `PIXELFORGE_BROWSER_EXE` can pin an enterprise Chromium build or a specific Firefox for
   a test.
 
 Amendment 2026-11-23 (owner asked for faster multi-action steps):
@@ -141,11 +141,11 @@ profile, approval and uploads):
   files. `standard` asks on every upload (`browser_upload_requires_approval`), `full_access`
   allows, and an upload is never remembered. Execution resolves the paths again and requires
   existing files of at most 100 MB.
-- **Ru's persistent profile.** A Host setting, `browser_persistent_profile`, is off by default.
+- **PixelForge's persistent profile.** A Host setting, `browser_persistent_profile`, is off by default.
   Like the computer-use opt-in it is read when a new run pins its selection, which then
   carries `_ru_browser_profile_v1`; the marker is removed before provider options and a
   malformed one fails closed. A pinned run's sessions use a second engine whose browser runs
-  over `%LOCALAPPDATA%\Ru\browser-profile\<chromium|firefox>`: Ru's own profile, never the
+  over `%LOCALAPPDATA%\PixelForge\browser-profile\<chromium|firefox>`: PixelForge's own profile, never the
   user's, kept between sessions so sign-ins made there persist. A lock file keeps a second Host
   from starting the same profile (`browser_profile_in_use`), a stale endpoint file is deleted
   before launch, and disposal asks the browser to close before the process tree is killed so
@@ -164,13 +164,13 @@ Amendment 2026-12-01 (with ADR 0031's background mode):
 - Browser input already never touches the user's pointer or keyboard: CDP and BiDi deliver
   trusted input into the page, and a headless browser has no window at all. Chromium already
   starts with background and occlusion throttling off. Firefox now gets the same through a
-  `user.js` that Ru writes into its own profile on every launch: window occlusion tracking off,
+  `user.js` that PixelForge writes into its own profile on every launch: window occlusion tracking off,
   the background timer floor at 4 ms and budget throttling off. These are documented Firefox
   preferences; their effect on a covered Firefox window was not measured.
 - Not changed: a visible browser window may still take the foreground when it starts.
 - **Startup failures say why.** In the owner's first live session Edge exited with code 0 during
   startup twice, inside the Host only; the same launch from other processes, with the same
-  arguments and Ru's persistent profile, succeeded, and the browser's output had been drained and
+  arguments and PixelForge's persistent profile, succeeded, and the browser's output had been drained and
   discarded. The launchers now keep the last characters the browser writes to stdout and stderr,
   and `browser_launch_failed` names the executable, the exit code, how long the browser lived,
   the profile kind and that output. Chromium starts with `--enable-logging=stderr
@@ -180,7 +180,7 @@ Amendment 2026-12-02 (owner's choice):
 
 - **Opening the browser no longer asks in `standard`.** `open` takes the `WorkspaceTerminal`
   decision like every page action: `plan` denies, `standard` and `full_access` allow. The
-  browser is Ru's own isolated profile (ephemeral, or Ru's persistent one), never the user's.
+  browser is PixelForge's own isolated profile (ephemeral, or PixelForge's persistent one), never the user's.
   `browser_open_requires_approval` is retired. Uploads still ask every time, bound to the exact
   files, and a broad allow rule still never covers them.
 
@@ -204,7 +204,7 @@ once per session in `standard`, and is documented as user-level authority. A fut
 per-origin grant list and `WebPolicy` on every navigation would tighten the boundary; v1
 does not claim them.
 
-A Host crash can leave one ephemeral profile directory under `%LOCALAPPDATA%\Ru\browser`;
+A Host crash can leave one ephemeral profile directory under `%LOCALAPPDATA%\PixelForge\browser`;
 it holds no user cookies or sign-ins (the profile is created empty for this tool) and can be
 deleted at any time. Normal `close` and Host disposal delete it.
 

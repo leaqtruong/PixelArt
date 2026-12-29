@@ -6,11 +6,11 @@ current_extension: ADR-0011 model autonomy and workspace trust boundary
   2026-09-24).
 superseded_by: ADR-0014 in-process execution and terminal sandbox
   (`0014-in-process-execution-and-terminal-sandbox.md`, accepted 2026-10-10),
-  for the Broker child process, its WebSocket lease and `RuAgentBroker.exe`;
+  for the Broker child process, its WebSocket lease and `PixelForgeBroker.exe`;
   the single-execution-authority invariant remains in force.
 ---
 
-# RuAgentBroker is the single tool execution authority
+# PixelForgeBroker is the single tool execution authority
 
 > Terminal fallback update (2026-10-12): [ADR 0017](0017-workspace-terminal-policy.md)
 > replaces command-form and network approval heuristics with canonical launch-directory
@@ -19,7 +19,7 @@ superseded_by: ADR-0014 in-process execution and terminal sandbox
 
 > Superseded in part by [ADR 0014](0014-in-process-execution-and-terminal-sandbox.md)
 > on 2026-10-10: the Broker child process, its authenticated WebSocket lease
-> and `RuAgentBroker.exe` were retired when tool execution moved into the Host
+> and `PixelForgeBroker.exe` were retired when tool execution moved into the Host
 > process; the single-execution-authority invariant this ADR established — one
 > code path behind `IToolGateway` — remains in force. This file remains as
 > migration history.
@@ -29,11 +29,11 @@ superseded_by: ADR-0014 in-process execution and terminal sandbox
 > fallback to the explicit workspace trust decision. This ADR's original
 > rationale and migration history remain unchanged.
 
-Ru had two parallel tool implementations: the in-process `HarnessToolGateway`
+PixelForge had two parallel tool implementations: the in-process `HarnessToolGateway`
 (~4,300 lines inside the ASP.NET Core web host) and the process-isolated
 Broker adapters, forcing manual parity between them. We decided that every
 model-visible tool call (`read`, `write`, `edit`, `bash`)
-executes only in RuAgentBroker, reached through the existing `IToolGateway`
+executes only in PixelForgeBroker, reached through the existing `IToolGateway`
 seam (`Evaluate → Prepare → Execute → Cancel`); the Host keeps auth, policy
 projection, approvals, and recovery persistence only.
 
@@ -65,7 +65,7 @@ approve.
   artifacts move through a run-scoped handoff directory, never through
   model proposals. The invariant "Host-captured preimage" becomes
   "Broker-captured, Host-persisted".
-- `HarnessToolGateway` and the duplicate `RuBackend/Agent/CapabilityProfile.cs`
+- `HarnessToolGateway` and the duplicate `PixelForgeBackend/Agent/CapabilityProfile.cs`
   are deleted; Broker policy (ADR-0007 profiles, ADR-0008 workspace
   coordination) applies unchanged.
 - Migration is strangler-ordered: conformance tests first, then read-only
@@ -78,7 +78,7 @@ approve.
     the lease's canonical root — the precondition for multiple concurrent
     runs on one Broker process.
   - A shared `ToolGatewayConformance` suite (in
-    `RuAgent.Harness.Core.Tests/Conformance/`) locks one behavior contract
+    `PixelForge.Harness.Core.Tests/Conformance/`) locks one behavior contract
     across adapters; both the in-process gateway and `BrokerToolGateway`
     subclassed it. Twenty-three facts run against the Broker adapter,
     including the migrated regression facts (preimage never in model
@@ -110,7 +110,7 @@ approve.
     stays separate per docs/operations/verification.md.
   - The v2 lease advertises the full authoritative tool set (16 bindings:
     system, help, notes, files, terminal) plus web when enabled.
-  - `RuBackend/Agent/CapabilityProfile.cs` is intentionally kept: it is the
+  - `PixelForgeBackend/Agent/CapabilityProfile.cs` is intentionally kept: it is the
     v1 wire contract of `AgentBrokerClient` (chat/agent profiles), not a
     duplicate of the Broker's three-profile enum.
 

@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Signing out of the active catalog provider from the Models &amp; Providers

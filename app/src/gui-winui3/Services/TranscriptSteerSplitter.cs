@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Linq;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Shows a run's steers the way any message is shown (ADR 0056): each steer the run read
@@ -63,7 +63,7 @@ internal static class TranscriptSteerSplitter
 
             partStart = delivered;
             part = new List<AssistantSegment>();
-            var (written, imageCount) = RuAgent.Protocol.Harness.AgentSteerText.Split(steer.Item.SteerText);
+            var (written, imageCount) = PixelForge.Protocol.Harness.AgentSteerText.Split(steer.Item.SteerText);
             var said = new ChatMessageItem
             {
                 Role = "user",

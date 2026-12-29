@@ -144,7 +144,7 @@ sign-in, at most eight. These are the same requests, with the same stored
 credentials, that opening the picker makes, only earlier; for the ChatGPT plan
 that can renew its sign-in token as an ordinary catalog read does. A failure is
 logged by provider id and code and the list is read again on demand. A Host on
-an isolated data root (`RU_DATA_ROOT`) or with `RU_CATALOG_WARMUP=0` does not
+an isolated data root (`PIXELFORGE_DATA_ROOT`) or with `PIXELFORGE_CATALOG_WARMUP=0` does not
 warm up.
 
 An outage retains only the same identity's last successful catalog and marks
@@ -229,7 +229,7 @@ keep the published base. The key-check probe reads the same URL, so a wrong key
 is still `provider_key_rejected`, not an unverifiable save. OpenCode Go also
 rejects every completion without `x-opencode-session` (HTTP 400
 `MissingSessionID`) before it reads the key: the header carries the run's
-conversation id, is pinned with the provider, and travels with Ru's User-Agent
+conversation id, is pinned with the provider, and travels with PixelForge's User-Agent
 on each generation. A pinned provider that requires it and has no session fails
 closed as `provider_session_missing`.
 

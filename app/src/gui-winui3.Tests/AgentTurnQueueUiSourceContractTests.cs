@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The queue's surfacing: what the composer promises, and where the turns go when a

@@ -1,10 +1,10 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class TerminalActivityCard : UserControl
 {
@@ -25,8 +25,8 @@ public sealed partial class TerminalActivityCard : UserControl
 
     public Brush StateBrush(bool failed, AgentActivityState state)
     {
-        var key = failed ? "RuDangerBrush" : state == AgentActivityState.Waiting ? "RuWarningBrush"
-            : state == AgentActivityState.Started ? "RuAccentBrush" : "RuSuccessBrush";
+        var key = failed ? "PfDangerBrush" : state == AgentActivityState.Waiting ? "PfWarningBrush"
+            : state == AgentActivityState.Started ? "PfAccentBrush" : "PfSuccessBrush";
         return Application.Current?.Resources.TryGetValue(key, out var resource) == true && resource is Brush brush
             ? brush : new SolidColorBrush(Microsoft.UI.Colors.Gray);
     }

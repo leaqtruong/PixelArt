@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Where the About page's update row stands; one state decides its headline and buttons.</summary>
 public enum UpdateUiState
@@ -42,7 +42,7 @@ public static class UpdateStatusPresentation
     /// <summary>What went wrong, in words where the code has them and by its name otherwise.</summary>
     public static string FailureText(Exception error) => error switch
     {
-        RuAgent.Updates.UpdateException update => RuAgent.Updates.UpdateFailures.Describe(update.Code) ?? $"Update failed ({update.Code}).",
+        PixelForge.Updates.UpdateException update => PixelForge.Updates.UpdateFailures.Describe(update.Code) ?? $"Update failed ({update.Code}).",
         HttpRequestException => "Couldn't reach GitHub. Check your connection.",
         TimeoutException => "The request timed out.",
         _ => error.Message,

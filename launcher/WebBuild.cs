@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -47,6 +48,7 @@ internal static class Program
 
         try
         {
+            EnsureEnvFile();
             EnsureNodeModules();
             EnsurePostgres();
 
@@ -120,6 +122,135 @@ internal static class Program
         }
     }
 
+    private static string ReadEnvValue(string text, string key)
+    {
+        foreach (string rawLine in text.Replace("\r\n", "\n").Split('\n'))
+        {
+            string line = rawLine.Trim();
+            if (line.Length == 0 || line.StartsWith("#")) continue;
+            int equals = line.IndexOf('=');
+            if (equals <= 0) continue;
+            if (line.Substring(0, equals).Trim() == key) return line.Substring(equals + 1).Trim();
+        }
+        return "";
+    }
+
+    private static string SetEnvValue(string text, string key, string value)
+    {
+        string normalized = text.Replace("\r\n", "\n");
+        string[] lines = normalized.Split('\n');
+        bool replaced = false;
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            string trimmed = line.Trim();
+            int equals = trimmed.IndexOf('=');
+            if (!trimmed.StartsWith("#") && equals > 0 && trimmed.Substring(0, equals).Trim() == key)
+            {
+                builder.Append(key).Append('=').Append(value).Append('\n');
+                replaced = true;
+            }
+            else
+            {
+                builder.Append(line);
+                if (i < lines.Length - 1) builder.Append('\n');
+            }
+        }
+        string result = builder.ToString();
+        if (!replaced)
+        {
+            if (!result.EndsWith("\n")) result += "\n";
+            result += key + "=" + value + "\n";
+        }
+        return result;
+    }
+
+    private static string GenerateRandomString(string alphabet, int length)
+    {
+        byte[] bytes = new byte[length];
+        using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider()) rng.GetBytes(bytes);
+        StringBuilder builder = new StringBuilder(length);
+        for (int i = 0; i < length; i++) builder.Append(alphabet[bytes[i] % alphabet.Length]);
+        return builder.ToString();
+    }
+
+    private static string GeneratePassword(int length)
+    {
+        return GenerateRandomString("ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", length);
+    }
+
+    private static string GenerateHex(int bytes)
+    {
+        byte[] data = new byte[bytes];
+        using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider()) rng.GetBytes(data);
+        StringBuilder builder = new StringBuilder(bytes * 2);
+        foreach (byte value in data) builder.Append(value.ToString("x2"));
+        return builder.ToString();
+    }
+
+    private static bool NeedsValue(string value, int minimum)
+    {
+        return string.IsNullOrWhiteSpace(value) || value.StartsWith("change-me", StringComparison.OrdinalIgnoreCase) || value.Length < minimum;
+    }
+
+    private static void EnsureEnvFile()
+    {
+        string envPath = Path.Combine(appDir, ".env");
+        string examplePath = Path.Combine(appDir, ".env.example");
+        bool created = false;
+        string text;
+        if (File.Exists(envPath)) text = File.ReadAllText(envPath);
+        else if (File.Exists(examplePath))
+        {
+            text = File.ReadAllText(examplePath);
+            created = true;
+        }
+        else return;
+
+        string adminEmail = ReadEnvValue(text, "ADMIN_EMAIL");
+        string demoEmail = ReadEnvValue(text, "DEMO_EMAIL");
+        if (string.IsNullOrWhiteSpace(adminEmail)) adminEmail = "admin@pixelforge.studio";
+        if (string.IsNullOrWhiteSpace(demoEmail)) demoEmail = "demo@pixelforge.studio";
+
+        bool changed = created;
+        bool generatedAdmin = false;
+        bool generatedDemo = false;
+        string adminPassword = ReadEnvValue(text, "ADMIN_PASSWORD");
+        string demoPassword = ReadEnvValue(text, "DEMO_PASSWORD");
+        if (NeedsValue(adminPassword, 12))
+        {
+            adminPassword = GeneratePassword(20);
+            text = SetEnvValue(text, "ADMIN_PASSWORD", adminPassword);
+            changed = true;
+            generatedAdmin = true;
+        }
+        if (NeedsValue(demoPassword, 8))
+        {
+            demoPassword = GeneratePassword(16);
+            text = SetEnvValue(text, "DEMO_PASSWORD", demoPassword);
+            changed = true;
+            generatedDemo = true;
+        }
+        if (string.IsNullOrWhiteSpace(ReadEnvValue(text, "APP_SECRET")))
+        {
+            text = SetEnvValue(text, "APP_SECRET", GenerateHex(32));
+            changed = true;
+        }
+        if (string.IsNullOrWhiteSpace(ReadEnvValue(text, "DATABASE_URL")))
+        {
+            text = SetEnvValue(text, "DATABASE_URL", "postgresql://postgres@127.0.0.1:5433/pixelforge");
+            changed = true;
+        }
+        if (!changed) return;
+
+        File.WriteAllText(envPath, text, new UTF8Encoding(false));
+        Console.WriteLine(created ? "Created .env from .env.example for local PostgreSQL." : "Updated missing credentials in .env.");
+        if (generatedAdmin) Console.WriteLine("  Admin login: " + adminEmail + " / " + adminPassword);
+        if (generatedDemo) Console.WriteLine("  Demo login:  " + demoEmail + " / " + demoPassword);
+        Console.WriteLine();
+    }
+
     private static void EnsureNodeModules()
     {
         if (Directory.Exists(Path.Combine(appDir, "node_modules"))) return;
@@ -135,9 +266,10 @@ internal static class Program
         string[] candidates = new string[]
         {
             env,
-            profile == null ? null : Path.Combine(profile, "pgsql", "bin"),
+            Path.Combine(appDir, "pgsql", "bin"),
             Path.Combine(appDir, "tools", "pgsql", "pgsql", "bin"),
-            Path.Combine(appDir, "tools", "pgsql", "bin")
+            Path.Combine(appDir, "tools", "pgsql", "bin"),
+            profile == null ? null : Path.Combine(profile, "pgsql", "bin")
         };
         foreach (string candidate in candidates)
         {
@@ -155,13 +287,16 @@ internal static class Program
         }
 
         pgBinDir = FindPostgresBin();
-        if (pgBinDir == null) throw new Exception("PostgreSQL binaries were not found. Expected C:\\Users\\Dat\\pgsql\\bin or tools\\pgsql\\pgsql\\bin (or set PIXELFORGE_PG_BIN).");
+        if (pgBinDir == null) throw new Exception("PostgreSQL binaries were not found. Expected pgsql\\bin in the project folder (or tools\\pgsql\\bin, C:\\Users\\Dat\\pgsql\\bin). Set PIXELFORGE_PG_BIN to override.");
 
         string envData = Environment.GetEnvironmentVariable("PIXELFORGE_PG_DATA");
         string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        string projectData = Path.Combine(appDir, "pixelforge-pgdata");
+        string legacyData = profile == null ? null : Path.Combine(profile, "pixelforge-pgdata");
         if (!string.IsNullOrWhiteSpace(envData)) pgDataDir = envData;
-        else if (profile != null) pgDataDir = Path.Combine(profile, "pixelforge-pgdata");
-        else pgDataDir = Path.Combine(appDir, "pixelforge-pgdata");
+        else if (File.Exists(Path.Combine(projectData, "PG_VERSION"))) pgDataDir = projectData;
+        else if (legacyData != null && File.Exists(Path.Combine(legacyData, "PG_VERSION"))) pgDataDir = legacyData;
+        else pgDataDir = projectData;
 
         if (!File.Exists(Path.Combine(pgDataDir, "PG_VERSION")))
         {

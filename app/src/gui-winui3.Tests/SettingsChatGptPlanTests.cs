@@ -1,9 +1,9 @@
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The ChatGPT plan card in Settings (ADR 0060).</summary>
 public sealed partial class SettingsViewModelTests

@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public class AppSettingsDto
     {

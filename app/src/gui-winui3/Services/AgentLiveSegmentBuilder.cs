@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal static class AgentLiveSegmentBuilder
 {

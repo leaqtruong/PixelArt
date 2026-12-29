@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The composer's fixed vocabulary. The markup and the code-behind both read these,

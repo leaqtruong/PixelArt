@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// The parts of a row's one-line headline: a verb for what happened, the subject it

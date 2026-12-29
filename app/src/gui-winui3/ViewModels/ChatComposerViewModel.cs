@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>What the composer held when a send began.</summary>
 public sealed record ComposerSnapshot(

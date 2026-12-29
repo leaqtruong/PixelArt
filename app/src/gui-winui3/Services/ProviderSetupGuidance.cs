@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// What the app knows about each provider's setup, in one place.

@@ -2,10 +2,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The plugin page (ADR 0044): one plugin on its own page inside the Plugins tab, reached from a
@@ -132,10 +132,10 @@ public sealed partial class CustomizeView
 
         var text = new StackPanel { Spacing = 10, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left };
         var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
-        title.Children.Add(Text(detail.Name, 32, "RuInkBrush", bold: true));
+        title.Children.Add(Text(detail.Name, 32, "PfInkBrush", bold: true));
         if (!string.IsNullOrWhiteSpace(detail.Version))
         {
-            var version = Chip("v" + detail.Version, "RuMutedBrush");
+            var version = Chip("v" + detail.Version, "PfMutedBrush");
             version.VerticalAlignment = VerticalAlignment.Center;
             title.Children.Add(version);
         }
@@ -144,7 +144,7 @@ public sealed partial class CustomizeView
         if (detail.Bundled?.Credits is { } credits) text.Children.Add(AuthorLine(credits));
         if (!string.IsNullOrWhiteSpace(detail.Description))
         {
-            var description = Text(detail.Description, 14, "RuMutedBrush", wrap: true);
+            var description = Text(detail.Description, 14, "PfMutedBrush", wrap: true);
             description.MaxWidth = 640;
             text.Children.Add(description);
         }
@@ -175,14 +175,14 @@ public sealed partial class CustomizeView
     private static FrameworkElement AuthorLine(BundledCredits credits)
     {
         var line = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
-        var by = Text("by", 13, "RuMutedBrush");
+        var by = Text("by", 13, "PfMutedBrush");
         by.VerticalAlignment = VerticalAlignment.Center;
         line.Children.Add(by);
         if (credits.AuthorUrl is { } url) line.Children.Add(Link(credits.Author, url, 13));
-        else line.Children.Add(Text(credits.Author, 13, "RuInkBrush", bold: true));
+        else line.Children.Add(Text(credits.Author, 13, "PfInkBrush", bold: true));
         if (!string.IsNullOrWhiteSpace(credits.License))
         {
-            var licence = Text("·  " + credits.License + " licence", 13, "RuMutedBrush");
+            var licence = Text("·  " + credits.License + " licence", 13, "PfMutedBrush");
             licence.VerticalAlignment = VerticalAlignment.Center;
             line.Children.Add(licence);
         }
@@ -200,13 +200,13 @@ public sealed partial class CustomizeView
         {
             Content = content,
             NavigateUri = new Uri(url),
-            Style = (Style)Application.Current.Resources["RuLinkStyle"],
+            Style = (Style)Application.Current.Resources["PfLinkStyle"],
             Padding = new Thickness(0),
             MinHeight = 0,
             MinWidth = 0,
             HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center,
-            Foreground = Brush("RuAccentBrush"),
+            Foreground = Brush("PfAccentBrush"),
         };
         ToolTipService.SetToolTip(link, url);
         AutomationProperties.SetName(link, label);
@@ -222,8 +222,8 @@ public sealed partial class CustomizeView
             var content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
             content.Children.Add(new FontIcon { Glyph = glyph, FontSize = AppearanceResources.ScaleFont(16), Foreground = Brush(brush), VerticalAlignment = VerticalAlignment.Center });
             var words = new StackPanel { Spacing = 0 };
-            words.Children.Add(Text(value, 15, "RuInkBrush", bold: true));
-            words.Children.Add(Text(label, 11.5, "RuMutedBrush"));
+            words.Children.Add(Text(value, 15, "PfInkBrush", bold: true));
+            words.Children.Add(Text(label, 11.5, "PfMutedBrush"));
             content.Children.Add(words);
             strip.Children.Add(new Border
             {
@@ -237,11 +237,11 @@ public sealed partial class CustomizeView
         }
 
         var skills = detail.HasSkills ? ReadBundledSkills(detail.Directory).Count : 0;
-        if (skills > 0) Add("", skills.ToString(), skills == 1 ? "skill" : "skills", "RuAccentBrush");
+        if (skills > 0) Add("", skills.ToString(), skills == 1 ? "skill" : "skills", "PfAccentBrush");
         var rules = detail.HasInstructions ? ParseRules(ReadBundledInstructions(detail.Directory)).Bullets.Count : 0;
-        if (rules > 0) Add("", rules.ToString(), rules == 1 ? "rule" : "rules", "RuAccentBrush");
+        if (rules > 0) Add("", rules.ToString(), rules == 1 ? "rule" : "rules", "PfAccentBrush");
         if (detail.Commands.Count > 0)
-            Add("", detail.Commands.Count.ToString(), detail.Commands.Count == 1 ? "command to run" : "commands to run", "RuWarningBrush");
+            Add("", detail.Commands.Count.ToString(), detail.Commands.Count == 1 ? "command to run" : "commands to run", "PfWarningBrush");
         return strip;
     }
 
@@ -270,7 +270,7 @@ public sealed partial class CustomizeView
 
         var open = new Button
         {
-            Style = (Style)Application.Current.Resources["RuSecondaryButtonStyle"],
+            Style = (Style)Application.Current.Resources["PfSecondaryButtonStyle"],
             Padding = new Thickness(14, 6, 14, 6),
             Tag = plugin.Directory,
             Content = "Open folder",
@@ -280,10 +280,10 @@ public sealed partial class CustomizeView
 
         var remove = new Button
         {
-            Style = (Style)Application.Current.Resources["RuSecondaryButtonStyle"],
+            Style = (Style)Application.Current.Resources["PfSecondaryButtonStyle"],
             Padding = new Thickness(14, 6, 14, 6),
             Tag = plugin,
-            Foreground = Brush("RuDangerBrush"),
+            Foreground = Brush("PfDangerBrush"),
         };
         var removeContent = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
         removeContent.Children.Add(new FontIcon { Glyph = "", FontSize = AppearanceResources.ScaleFont(12) });
@@ -326,7 +326,7 @@ public sealed partial class CustomizeView
         }
 
         if (main.Children.Count == 0)
-            main.Children.Add(SectionTitled("About", null, Text("This plugin holds no skills or instructions of its own.", 12.5, "RuMutedBrush", wrap: true)));
+            main.Children.Add(SectionTitled("About", null, Text("This plugin holds no skills or instructions of its own.", 12.5, "PfMutedBrush", wrap: true)));
 
         if (detail.Commands.Count > 0)
         {
@@ -335,7 +335,7 @@ public sealed partial class CustomizeView
             commands.Children.Add(Text(detail.Installed is null
                     ? "Turning the plugin on shows these commands again and asks first. In Standard, PixelForge asks before each call."
                     : "PixelForge asks before each call in Standard, and runs these only while the plugin is on and approved.",
-                12, "RuMutedBrush", wrap: true));
+                12, "PfMutedBrush", wrap: true));
             if (detail.Installed is { Consent: not "not_needed" } plugin)
             {
                 commands.Children.Add(Chip(plugin.Consent switch
@@ -343,8 +343,8 @@ public sealed partial class CustomizeView
                     "approved" => "Commands approved",
                     "changed" => "Commands changed, review again",
                     _ => "Commands need approval",
-                }, plugin.Consent == "approved" ? "RuInkBrush" : "RuWarningBrush"));
-                var review = new HyperlinkButton { Content = plugin.NeedsConsent ? "Review commands" : "View commands", Style = (Style)Application.Current.Resources["RuLinkStyle"], Padding = new Thickness(0), Tag = plugin };
+                }, plugin.Consent == "approved" ? "PfInkBrush" : "PfWarningBrush"));
+                var review = new HyperlinkButton { Content = plugin.NeedsConsent ? "Review commands" : "View commands", Style = (Style)Application.Current.Resources["PfLinkStyle"], Padding = new Thickness(0), Tag = plugin };
                 AutomationProperties.SetName(review, $"Review the commands of the {plugin.Name} plugin");
                 review.Click += OnReviewPluginCommandsClick;
                 commands.Children.Add(review);
@@ -359,7 +359,7 @@ public sealed partial class CustomizeView
         if (!string.IsNullOrWhiteSpace(detail.Setup))
         {
             var setup = new StackPanel { Spacing = 8 };
-            setup.Children.Add(Text(detail.Setup, 12.5, "RuMutedBrush", wrap: true));
+            setup.Children.Add(Text(detail.Setup, 12.5, "PfMutedBrush", wrap: true));
             if (detail.Bundled?.SetupLink is { } link) setup.Children.Add(Link(link.Label, link.Url, 13));
             side.Children.Add(Callout("", "When you turn it on", tint, setup));
         }
@@ -370,7 +370,7 @@ public sealed partial class CustomizeView
         facts.Children.Add(Fact("Version", string.IsNullOrWhiteSpace(detail.Version) ? "-" : detail.Version));
         facts.Children.Add(Fact("From", detail.Installed is { Source: "managed" } ? "GitHub" : detail.Bundled is not null ? "Ships with PixelForge" : "Your computer"));
         facts.Children.Add(Fact("Folder", detail.Directory));
-        side.Children.Add(DetailSection("", "Details", "RuMutedBrush", facts));
+        side.Children.Add(DetailSection("", "Details", "PfMutedBrush", facts));
 
         var grid = new Grid { RowSpacing = 0 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -403,13 +403,13 @@ public sealed partial class CustomizeView
             var title = new Grid { ColumnSpacing = 8 };
             title.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             title.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var label = Text(hint?.Label ?? credential.Name, 13, "RuInkBrush", bold: true, wrap: true);
-            var state = Chip(credential.Present ? "Stored" : "Not set", credential.Present ? "RuInkBrush" : "RuWarningBrush");
+            var label = Text(hint?.Label ?? credential.Name, 13, "PfInkBrush", bold: true, wrap: true);
+            var state = Chip(credential.Present ? "Stored" : "Not set", credential.Present ? "PfInkBrush" : "PfWarningBrush");
             Grid.SetColumn(state, 1);
             title.Children.Add(label);
             title.Children.Add(state);
             block.Children.Add(title);
-            if (!string.IsNullOrWhiteSpace(hint?.Help)) block.Children.Add(Text(hint!.Help!, 12, "RuMutedBrush", wrap: true));
+            if (!string.IsNullOrWhiteSpace(hint?.Help)) block.Children.Add(Text(hint!.Help!, 12, "PfMutedBrush", wrap: true));
 
             var box = new PasswordBox
             {
@@ -422,12 +422,12 @@ public sealed partial class CustomizeView
 
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
             var editor = new CredentialEditor(plugin.Id, credential.Name, box);
-            var save = new Button { Style = (Style)Application.Current.Resources["RuPrimaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Content = "Save", Tag = editor };
+            var save = new Button { Style = (Style)Application.Current.Resources["PfPrimaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Content = "Save", Tag = editor };
             save.Click += OnSaveCredentialClick;
             buttons.Children.Add(save);
             if (credential.Present)
             {
-                var remove = new Button { Style = (Style)Application.Current.Resources["RuSecondaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Content = "Remove", Tag = editor };
+                var remove = new Button { Style = (Style)Application.Current.Resources["PfSecondaryButtonStyle"], Padding = new Thickness(16, 6, 16, 6), Content = "Remove", Tag = editor };
                 remove.Click += OnClearCredentialClick;
                 buttons.Children.Add(remove);
             }
@@ -436,7 +436,7 @@ public sealed partial class CustomizeView
             list.Children.Add(block);
         }
 
-        list.Children.Add(Text("Kept in Windows Credential Manager. PixelForge gives it to the plugin's server when it starts and never shows it again.", 11.5, "RuMutedBrush", wrap: true));
+        list.Children.Add(Text("Kept in Windows Credential Manager. PixelForge gives it to the plugin's server when it starts and never shows it again.", 11.5, "PfMutedBrush", wrap: true));
         return Callout("\uE72E", credentials.Count == 1 ? "Credential" : "Credentials", tint, list);
     }
 
@@ -498,16 +498,16 @@ public sealed partial class CustomizeView
     {
         var body = new StackPanel { Spacing = 10 };
         var facts = new StackPanel { Spacing = 8 };
-        facts.Children.Add(FactRow("Author", credits.AuthorUrl is { } authorUrl ? Link(credits.Author, authorUrl) : Text(credits.Author, 12, "RuInkBrush", wrap: true)));
+        facts.Children.Add(FactRow("Author", credits.AuthorUrl is { } authorUrl ? Link(credits.Author, authorUrl) : Text(credits.Author, 12, "PfInkBrush", wrap: true)));
         if (!string.IsNullOrWhiteSpace(credits.License))
-            facts.Children.Add(FactRow("Licence", credits.LicenseUrl is { } licenseUrl ? Link(credits.License, licenseUrl) : Text(credits.License, 12, "RuInkBrush")));
+            facts.Children.Add(FactRow("Licence", credits.LicenseUrl is { } licenseUrl ? Link(credits.License, licenseUrl) : Text(credits.License, 12, "PfInkBrush")));
         foreach (var link in credits.Links) facts.Children.Add(FactRow("Link", Link(link.Label, link.Url)));
-        if (!string.IsNullOrWhiteSpace(credits.PackagedBy)) facts.Children.Add(FactRow("Packaging", Text(credits.PackagedBy, 12, "RuInkBrush", wrap: true)));
+        if (!string.IsNullOrWhiteSpace(credits.PackagedBy)) facts.Children.Add(FactRow("Packaging", Text(credits.PackagedBy, 12, "PfInkBrush", wrap: true)));
         body.Children.Add(facts);
-        foreach (var note in credits.Notes) body.Children.Add(Text(note, 11.5, "RuMutedBrush", wrap: true));
+        foreach (var note in credits.Notes) body.Children.Add(Text(note, 11.5, "PfMutedBrush", wrap: true));
         if (File.Exists(Path.Combine(directory, "NOTICE.md")))
-            body.Children.Add(Text("The full notice and licence text are in NOTICE.md in the plugin's folder.", 11.5, "RuMutedBrush", wrap: true));
-        return DetailSection("", "Credits", "RuAccentBrush", body);
+            body.Children.Add(Text("The full notice and licence text are in NOTICE.md in the plugin's folder.", 11.5, "PfMutedBrush", wrap: true));
+        return DetailSection("", "Credits", "PfAccentBrush", body);
     }
 
     private static FrameworkElement FactRow(string label, UIElement value)
@@ -515,7 +515,7 @@ public sealed partial class CustomizeView
         var row = new Grid { ColumnSpacing = 12 };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(84) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        var name = Text(label, 12, "RuMutedBrush");
+        var name = Text(label, 12, "PfMutedBrush");
         name.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn((FrameworkElement)value, 1);
         row.Children.Add(name);
@@ -525,7 +525,7 @@ public sealed partial class CustomizeView
 
     private static FrameworkElement Fact(string label, string value)
     {
-        var content = Text(value, 12, "RuInkBrush", wrap: true);
+        var content = Text(value, 12, "PfInkBrush", wrap: true);
         content.IsTextSelectionEnabled = true;
         return FactRow(label, content);
     }
@@ -545,10 +545,10 @@ public sealed partial class CustomizeView
             Child = new FontIcon { Glyph = "", FontSize = AppearanceResources.ScaleFont(16), Foreground = new SolidColorBrush(tint) },
         };
         var words = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        var title = Text(name, 13.5, "RuInkBrush", bold: true);
-        title.FontFamily = (FontFamily)Application.Current.Resources["RuMonoFontFamily"];
+        var title = Text(name, 13.5, "PfInkBrush", bold: true);
+        title.FontFamily = (FontFamily)Application.Current.Resources["PfMonoFontFamily"];
         words.Children.Add(title);
-        if (description.Length > 0) words.Children.Add(Text(description, 12.5, "RuMutedBrush", wrap: true));
+        if (description.Length > 0) words.Children.Add(Text(description, 12.5, "PfMutedBrush", wrap: true));
         Grid.SetColumn(words, 1);
         row.Children.Add(icon);
         row.Children.Add(words);
@@ -557,8 +557,8 @@ public sealed partial class CustomizeView
             Padding = new Thickness(14, 12, 14, 12),
             CornerRadius = Services.UiCornerRadius.Card,
             BorderThickness = new Thickness(1),
-            BorderBrush = Brush("RuHairlineBrush"),
-            Background = Brush("RuCanvasBrush"),
+            BorderBrush = Brush("PfHairlineBrush"),
+            Background = Brush("PfCanvasBrush"),
             Child = row,
         };
     }
@@ -569,8 +569,8 @@ public sealed partial class CustomizeView
         var row = new Grid { ColumnSpacing = 10 };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        var check = new FontIcon { Glyph = "", FontSize = AppearanceResources.ScaleFont(12), Foreground = Brush("RuAccentBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 3, 0, 0) };
-        var text = Text(rule, 13, "RuInkBrush", wrap: true);
+        var check = new FontIcon { Glyph = "", FontSize = AppearanceResources.ScaleFont(12), Foreground = Brush("PfAccentBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 3, 0, 0) };
+        var text = Text(rule, 13, "PfInkBrush", wrap: true);
         Grid.SetColumn(text, 1);
         row.Children.Add(check);
         row.Children.Add(text);
@@ -599,8 +599,8 @@ public sealed partial class CustomizeView
     {
         var stack = new StackPanel { Spacing = 12 };
         var heading = new StackPanel { Spacing = 2 };
-        heading.Children.Add(Text(title, 16, "RuInkBrush", bold: true));
-        if (!string.IsNullOrWhiteSpace(help)) heading.Children.Add(Text(help, 12.5, "RuMutedBrush", wrap: true));
+        heading.Children.Add(Text(title, 16, "PfInkBrush", bold: true));
+        if (!string.IsNullOrWhiteSpace(help)) heading.Children.Add(Text(help, 12.5, "PfMutedBrush", wrap: true));
         stack.Children.Add(heading);
         stack.Children.Add(content);
         return new Border
@@ -608,8 +608,8 @@ public sealed partial class CustomizeView
             Padding = new Thickness(22, 20, 22, 20),
             CornerRadius = (CornerRadius)Application.Current.Resources["AppCardCornerRadius"],
             BorderThickness = new Thickness(1),
-            BorderBrush = Brush("RuHairlineBrush"),
-            Background = Brush("RuSurfaceBrush"),
+            BorderBrush = Brush("PfHairlineBrush"),
+            Background = Brush("PfSurfaceBrush"),
             Child = stack,
         };
     }
@@ -619,7 +619,7 @@ public sealed partial class CustomizeView
     {
         var heading = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         heading.Children.Add(new FontIcon { Glyph = glyph, FontSize = AppearanceResources.ScaleFont(14), Foreground = new SolidColorBrush(colour) });
-        heading.Children.Add(Text(title, 13.5, "RuInkBrush", bold: true));
+        heading.Children.Add(Text(title, 13.5, "PfInkBrush", bold: true));
         var stack = new StackPanel { Spacing = 12 };
         stack.Children.Add(heading);
         stack.Children.Add(content);
@@ -639,7 +639,7 @@ public sealed partial class CustomizeView
     {
         var heading = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         heading.Children.Add(new FontIcon { Glyph = glyph, FontSize = AppearanceResources.ScaleFont(13), Foreground = Brush(accentBrush) });
-        heading.Children.Add(Text(title, 13.5, "RuInkBrush", bold: true));
+        heading.Children.Add(Text(title, 13.5, "PfInkBrush", bold: true));
         var stack = new StackPanel { Spacing = 12 };
         stack.Children.Add(heading);
         stack.Children.Add(content);
@@ -648,8 +648,8 @@ public sealed partial class CustomizeView
             Padding = new Thickness(18, 16, 18, 16),
             CornerRadius = (CornerRadius)Application.Current.Resources["AppCardCornerRadius"],
             BorderThickness = new Thickness(1),
-            BorderBrush = Brush("RuHairlineBrush"),
-            Background = Brush("RuSurfaceBrush"),
+            BorderBrush = Brush("PfHairlineBrush"),
+            Background = Brush("PfSurfaceBrush"),
             Child = stack,
         };
     }
@@ -657,16 +657,16 @@ public sealed partial class CustomizeView
     /// <summary>Monospace text on a recessed block, selectable so a command can be copied.</summary>
     private static Border CodeBlock(string text)
     {
-        var block = Text(text, 12, "RuInkBrush", wrap: true);
-        block.FontFamily = (FontFamily)Application.Current.Resources["RuMonoFontFamily"];
+        var block = Text(text, 12, "PfInkBrush", wrap: true);
+        block.FontFamily = (FontFamily)Application.Current.Resources["PfMonoFontFamily"];
         block.IsTextSelectionEnabled = true;
         return new Border
         {
             Padding = new Thickness(12, 10, 12, 10),
             CornerRadius = (CornerRadius)Application.Current.Resources["AppControlCornerRadius"],
-            Background = Brush("RuCanvasBrush"),
+            Background = Brush("PfCanvasBrush"),
             BorderThickness = new Thickness(1),
-            BorderBrush = Brush("RuHairlineBrush"),
+            BorderBrush = Brush("PfHairlineBrush"),
             Child = block,
         };
     }
@@ -678,20 +678,20 @@ public sealed partial class CustomizeView
         {
             if (sender is not FrameworkElement { Tag: PluginItem plugin }) return;
             var body = new StackPanel { Spacing = 10, MaxWidth = 460 };
-            body.Children.Add(Text("This turns the plugin off and deletes its folder. It cannot be undone.", 13, "RuInkBrush", wrap: true));
-            var path = Text(plugin.Directory, 12, "RuMutedBrush", wrap: true);
+            body.Children.Add(Text("This turns the plugin off and deletes its folder. It cannot be undone.", 13, "PfInkBrush", wrap: true));
+            var path = Text(plugin.Directory, 12, "PfMutedBrush", wrap: true);
             path.IsTextSelectionEnabled = true;
             body.Children.Add(path);
             _catalogView ??= BundledPluginCatalog.Layout();
             if (_catalogView.Groups.Any(group => group.Plugins.Any(item => item.Id == plugin.Id)))
-                body.Children.Add(Text("You can add it again from the Marketplace.", 12, "RuMutedBrush", wrap: true));
+                body.Children.Add(Text("You can add it again from the Marketplace.", 12, "PfMutedBrush", wrap: true));
             var dialog = new ContentDialog
             {
                 XamlRoot = XamlRoot,
                 Title = $"Remove {plugin.Name}?",
                 Content = body,
                 PrimaryButtonText = "Remove",
-                PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["RuDangerButtonStyle"],
+                PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["PfDangerButtonStyle"],
                 CloseButtonText = "Cancel",
                 DefaultButton = ContentDialogButton.Close,
             };

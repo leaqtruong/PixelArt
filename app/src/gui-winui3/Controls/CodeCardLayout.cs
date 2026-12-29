@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The chat code card's decisions, kept apart from WinUI so they are testable:

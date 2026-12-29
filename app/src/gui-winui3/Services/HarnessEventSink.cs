@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public class HarnessEventSink : IDisposable
 {

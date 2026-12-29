@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.Json;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ChatMessageAttachmentTests
 {
@@ -316,7 +316,7 @@ public sealed class ChatMessageAttachmentTests
         }
         stream.Seek(0);
 
-        var (bytes, mime, width, height) = await RuApp.Services.ImageAttachmentResizer.ResizeIfNeededAsync(stream, "image/png");
+        var (bytes, mime, width, height) = await PixelForgeApp.Services.ImageAttachmentResizer.ResizeIfNeededAsync(stream, "image/png");
         Assert.NotNull(bytes);
         Assert.True(bytes.Length > 0);
         Assert.Equal("image/png", mime);
@@ -541,9 +541,9 @@ public sealed class ChatMessageAttachmentTests
     [Fact]
     public void The_catalog_reports_which_models_read_images()
     {
-        var model = System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.ProviderCatalogModel>(
+        var model = System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.ProviderCatalogModel>(
             "{\"id\":\"m\",\"supported\":true,\"accepts_images\":false}");
         Assert.False(model!.AcceptsImages);
-        Assert.Null(System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.ProviderCatalogModel>("{\"id\":\"m\"}")!.AcceptsImages);
+        Assert.Null(System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.ProviderCatalogModel>("{\"id\":\"m\"}")!.AcceptsImages);
     }
 }

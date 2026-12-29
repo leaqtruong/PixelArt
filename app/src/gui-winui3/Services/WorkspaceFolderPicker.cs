@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Owns one workspace folder selection operation.</summary>
 internal sealed class WorkspaceFolderPicker(Func<Task<string?>> pickFolder)

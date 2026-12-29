@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// A subagent read in the chat's main view: opened from the side panel, reached back through

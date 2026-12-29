@@ -1,10 +1,10 @@
 using System.Xml.Linq;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Chronological bubble contract: segmented messages render prose slices and

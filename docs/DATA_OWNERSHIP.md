@@ -30,9 +30,10 @@ Rules:
 
 ## Web (`web/`)
 
-- `web/frontend/`: static pages, CSS, JS modules, fonts and image binaries. No business data is embedded.
-  `index.html` contains empty containers; `home.js` calls `GET /api/content` and renders hero copy,
-  plans, dock shortcuts, showcase characters/worlds, styles, items, tools and FAQs from PostgreSQL.
+- `web/frontend/`: 20 static HTML pages, CSS, JS modules, fonts and image binaries. No business data is embedded.
+  Marketing pages are split into `index.html`, `features.html`, `tools.html`, `showcase.html`, `pricing.html`,
+  `faq.html` and `desktop.html`; each page script uses `js/marketing.js` to call `GET /api/content` and render
+  hero and pricing copy, plans, FAQs, dock shortcuts, showcase characters/worlds, styles, items and tools from PostgreSQL.
 - `web/server/`: Express API (auth, account, admin, content, generation, gallery, device sync, Civitai,
   tools), credits/plan enforcement, PostgreSQL access and the content endpoint.
 - `web/engine/`: Python FastAPI + Diffusers inference engine. Holds no persistent user data.
@@ -44,11 +45,20 @@ Rules:
 - `app/src/`: PixelForge Desktop client source (WinUI 3 / .NET 10). It talks to the same API and PostgreSQL
   data through `Account` and `Device Sync` (pairing code or account login). It does not bundle plans,
   showcase catalog, FAQ, credits or provider keys.
-- Client-local storage is limited to device preferences and local harness state (window layout, local
-  settings); synced business data is stored on the server in `identity.*`, `billing.*`, `ai.*`.
+- Client-local storage is limited to the device link (`%APPDATA%\PixelForge\sync.json` keeps only the API
+  base, device token, email, display name, device id and last-sync timestamp) plus device preferences such
+  as window layout. Credits, plan, counts, provider keys, conversations and workspaces are fetched from the
+  API on open and stored on the server in `identity.*`, `billing.*`, `ai.*`.
 - `app/Build.exe`: builds the client from `app/src` into `app/dist` and launches `app/dist/PixelForge.exe`.
 - `app/Build.exe --build-only`: build only.
 - `app/Start-PixelForge.cmd`: launch the built client without rebuilding.
+
+## Runtime files on disk
+
+- `pgsql/` holds the portable PostgreSQL binaries and `pixelforge-pgdata/` the database cluster for this
+  machine. Launchers look there first, then `tools/pgsql/` and finally legacy user-profile folders.
+- On first run `Build.exe` and `web\Build.exe` create `.env` from `.env.example` with random local admin
+  and demo passwords, `APP_SECRET` and `DATABASE_URL` for PostgreSQL on port 5433.
 
 ## Root launcher
 

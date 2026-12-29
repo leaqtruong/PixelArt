@@ -1,6 +1,6 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal sealed record CustomizeSkillsState(string Workspace, IReadOnlyList<SkillCatalogItem> Items,
     bool IsLoading, string? Status = null, string? Details = null);

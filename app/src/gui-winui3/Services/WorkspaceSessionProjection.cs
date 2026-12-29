@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Pure view projection: sessions grouped by workspace for the sidebar.</summary>
 public static class WorkspaceSessionProjection

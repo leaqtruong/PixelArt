@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Pairing runs with assistant bubbles when a session is opened again.

@@ -1,12 +1,12 @@
 using System.Xml.Linq;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The live feed's motion and clocks: a running row's clock, a running command's output

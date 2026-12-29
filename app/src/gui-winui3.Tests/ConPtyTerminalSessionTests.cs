@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The interactive terminal's ConPTY session, exercised against a real shell:
@@ -31,7 +31,7 @@ public sealed class ConPtyTerminalSessionTests
                 lock (output)
                 {
                     output.Append(Encoding.UTF8.GetString(chunk));
-                    if (output.ToString().Contains("RU_TERMINAL_OK", StringComparison.Ordinal))
+                    if (output.ToString().Contains("PIXELFORGE_TERMINAL_OK", StringComparison.Ordinal))
                     {
                         received.Set();
                     }
@@ -40,7 +40,7 @@ public sealed class ConPtyTerminalSessionTests
 
             // Let the shell finish attaching to the console before typing.
             Thread.Sleep(1_500);
-            session.Write(Encoding.UTF8.GetBytes("echo RU_TERMINAL_OK\r\n"));
+            session.Write(Encoding.UTF8.GetBytes("echo PIXELFORGE_TERMINAL_OK\r\n"));
 
             bool gotMarker = received.Wait(TimeSpan.FromSeconds(20));
             bool alive = IsAlive(session.ProcessId);

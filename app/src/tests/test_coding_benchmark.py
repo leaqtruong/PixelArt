@@ -167,7 +167,7 @@ def test_unknown_task_and_live_call_without_authorization_are_rejected(tmp_path)
 def test_live_trial_refuses_a_stale_host(monkeypatch, tmp_path):
     import runtime_identity
 
-    cli = tmp_path / "RuAgent.Cli.exe"
+    cli = tmp_path / "PixelForge.Cli.exe"
     cli.write_bytes(b"cli")
     monkeypatch.setattr(
         runtime_identity,

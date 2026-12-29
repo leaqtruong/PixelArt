@@ -4,14 +4,14 @@ Current reference. [System ownership](../architecture.md) · [Domain glossary](.
 
 ## Agent autonomy and trust boundary
 
-The immutable profile catalog in `RuAgent.Protocol` is the single semantic
+The immutable profile catalog in `PixelForge.Protocol` is the single semantic
 source for the effective-policy prompt projection and Broker fallback:
 
 | Preset | Canonical behavior |
 | --- | --- |
 | `plan` | Workspace read and Web are automatic; terminal and mutation are denied outright (read-only, no per-change asks); external structured access asks like Standard. |
 | `standard` | Workspace reads, Web, workspace mutations and executable/shell launches from a workspace cwd are automatic; external structured access and external terminal cwd ask. Explicit rules and long foreground approval still apply. |
-| `full_access` | The skip-all mode: external structured files, arbitrary terminal, and structured protected paths (harness key/database files, runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record, Ru-managed plugin runtimes under `%LOCALAPPDATA%\Ru\runtimes`, plus user-added `RU_PROTECTED_PATHS` entries) are automatic; hard-invalid requests remain denied. |
+| `full_access` | The skip-all mode: external structured files, arbitrary terminal, and structured protected paths (harness key/database files, runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record, PixelForge-managed plugin runtimes under `%LOCALAPPDATA%\PixelForge\runtimes`, plus user-added `PIXELFORGE_PROTECTED_PATHS` entries) are automatic; hard-invalid requests remain denied. |
 
 These are preset defaults. Explicit deny and ask rules still take precedence,
 including for external files covered by a session folder grant, a single-use approval, or Full Access.
@@ -54,8 +54,8 @@ storage and diagnostics redact secrets.
 The managed process flow is:
 
 ```text
-RuApp / RuAgent.Cli  --start-or-attach via RuAgent.Client-->  ASP.NET Core Public Host 127.0.0.1:<ephemeral>
-                                                                (RuBackend.exe --managed-runtime, one process, no managed child)
+PixelForgeApp / PixelForge.Cli  --start-or-attach via PixelForge.Client-->  ASP.NET Core Public Host 127.0.0.1:<ephemeral>
+                                                                (PixelForgeBackend.exe --managed-runtime, one process, no managed child)
                                                                   |-- direct business, persistence, and durable Harness (Core + SQLite agent_harness.db + encrypted payloads)
                                                                   |-- in-process typed model step (ModelStepService behind IModelStepRunner, one-step AssistantStep)
                                                                   |     `-- bounded provider adapters (OpenAI-compatible Chat Completions, OpenAI Responses, Anthropic Messages) via exact protocol dispatch
@@ -152,7 +152,7 @@ The public Agent path uses the in-process typed model runner:
   - catalog protection is the preset guard that `plan` and `standard` deny and `full_access` is
     literally full about.
   - `grep`, `glob`, `list` and skill discovery resolve the catalog's configured roots (plugin
-    folders, `RU_PROTECTED_PATHS` entries) once per call inside a bulk-read scope instead of once
+    folders, `PIXELFORGE_PROTECTED_PATHS` entries) once per call inside a bulk-read scope instead of once
     per visited file; each visited path is still checked, and the scope ends with the call.
   - Canonical fallback ask reasons are `external_directory_required`,
     `terminal_external_cwd_requires_approval`, `terminal_protected_path_requires_approval` and
@@ -163,7 +163,7 @@ The public Agent path uses the in-process typed model runner:
   - Pending approvals and exact single-use authorization tokens bind to the active lease/snapshot
     (version and canonical SHA-256, since session approval memory can derive a repeated version)
     and cannot be replayed.
-- Tool Definition ownership: `RuAgent.Protocol` derives immutable ID/version/schema/scope/description declarations and run-pinned coding profiles from one explicit row per model-visible tool in `AgentToolDescriptorTable` ([ADR 0038](../adr/0038-tool-descriptor-table.md)). `AgentToolDefinitionCatalog` is that immutable catalog; the Host selects the pinned profile for both prompt capabilities and native `model_tools`. Broker manifests are derived from the same rows and retain risk/approval/timeout/output policy; each manifest's schema digest must match Protocol. `ask_user` and `advisor` remain Host-intercepted and have no Broker binding. `RuAgentBroker` is the only tool execution authority. Supported tool surfaces are described under [Pinned coding tool profiles](#pinned-coding-tool-profiles).
+- Tool Definition ownership: `PixelForge.Protocol` derives immutable ID/version/schema/scope/description declarations and run-pinned coding profiles from one explicit row per model-visible tool in `AgentToolDescriptorTable` ([ADR 0038](../adr/0038-tool-descriptor-table.md)). `AgentToolDefinitionCatalog` is that immutable catalog; the Host selects the pinned profile for both prompt capabilities and native `model_tools`. Broker manifests are derived from the same rows and retain risk/approval/timeout/output policy; each manifest's schema digest must match Protocol. `ask_user` and `advisor` remain Host-intercepted and have no Broker binding. `PixelForgeBroker` is the only tool execution authority. Supported tool surfaces are described under [Pinned coding tool profiles](#pinned-coding-tool-profiles).
 - File tools:
   - `read` returns one file's UTF-8 content with `offset`/`limit` and no discriminator, defaults to
     a 1 MiB source window and accepts up to 4 MiB, fitting serialized output into 4 MiB before
@@ -207,7 +207,7 @@ The public Agent path uses the in-process typed model runner:
   - recovery caps are configurable below a 4 MiB hard maximum.
   - `apply_patch` exposes a workspace-scoped unified diff through the existing patch adapter, with
     all-target policy checks, internal preimage hashes and preparation before mutation.
-  - Ru has no Git tool. `git` is an ordinary terminal command under Broker policy; automatic
+  - PixelForge has no Git tool. `git` is an ordinary terminal command under Broker policy; automatic
     terminal Git reads pin `core.fsmonitor=false`, disable external diff and textconv, and
     override repository-local clean/smudge/process filters (an unreadable filter table fails
     closed with `git_filters_unreadable`); Git writes keep the repository's filters.
@@ -219,7 +219,7 @@ The public Agent path uses the in-process typed model runner:
     workspace's repository prefix, so changed paths render workspace-relative. The probe
     answers context to the Host and never becomes a tool decision, receipt or approval.
   - See the pinned coding profiles below.
-- Model surface: the Protocol tool definitions are projected into the prompt and native `model_tools`; the Broker alone decides and executes each request, except the Host-intercepted `ask_user` and `advisor`, which never dispatch. Plan, Standard, and Full Access use the matrix above. Managed Web remains bounded, redirect-validated, sanitized, and untrusted; Plan Web is automatic. Terminal children run as the current Windows user and have no OS filesystem/network confinement. Timeout, output cap, cancellation, and process-tree cleanup remain enforced. The `mcp` tool connects to user-declared stdio or Streamable HTTP servers through the Broker under [ADR 0025](../adr/0025-mcp-servers-through-the-broker.md); workspace files cannot declare servers, and subagents cannot use it. The `computer` tool ([ADR 0031](../adr/0031-computer-use-through-the-broker.md)) captures monitors and sends pointer and keyboard input through `ComputerUseService` behind the same execution authority; `plan` denies it, `standard` grants apps per session, protected apps and Ru's terminal hosts are never targets, and Ctrl+Alt+Backspace (or Ctrl+Alt+Pause) cancels the controlling run. The built-in `browser` tool ([ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md)) launches an installed Chromium-family browser (Edge, Chrome, Brave, Vivaldi, Opera, Chromium, Arc) or Mozilla Firefox with an isolated ephemeral profile (or Ru's own persistent profile when the run pinned it) and drives up to eight tabs per agent session through `BrowserUseService` (CDP for Chromium, WebDriver BiDi for Firefox; `RU_BROWSER_EXE` pins one); `open` takes the external-terminal decision, later actions fail closed without that session's page, `upload` asks for its exact workspace files every time, and results are bounded text snapshots, console and network entries, and screenshots for image-capable models. Mail/calendar/task connectors are not advertised Agent tools.
+- Model surface: the Protocol tool definitions are projected into the prompt and native `model_tools`; the Broker alone decides and executes each request, except the Host-intercepted `ask_user` and `advisor`, which never dispatch. Plan, Standard, and Full Access use the matrix above. Managed Web remains bounded, redirect-validated, sanitized, and untrusted; Plan Web is automatic. Terminal children run as the current Windows user and have no OS filesystem/network confinement. Timeout, output cap, cancellation, and process-tree cleanup remain enforced. The `mcp` tool connects to user-declared stdio or Streamable HTTP servers through the Broker under [ADR 0025](../adr/0025-mcp-servers-through-the-broker.md); workspace files cannot declare servers, and subagents cannot use it. The `computer` tool ([ADR 0031](../adr/0031-computer-use-through-the-broker.md)) captures monitors and sends pointer and keyboard input through `ComputerUseService` behind the same execution authority; `plan` denies it, `standard` grants apps per session, protected apps and PixelForge's terminal hosts are never targets, and Ctrl+Alt+Backspace (or Ctrl+Alt+Pause) cancels the controlling run. The built-in `browser` tool ([ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md)) launches an installed Chromium-family browser (Edge, Chrome, Brave, Vivaldi, Opera, Chromium, Arc) or Mozilla Firefox with an isolated ephemeral profile (or PixelForge's own persistent profile when the run pinned it) and drives up to eight tabs per agent session through `BrowserUseService` (CDP for Chromium, WebDriver BiDi for Firefox; `PIXELFORGE_BROWSER_EXE` pins one); `open` takes the external-terminal decision, later actions fail closed without that session's page, `upload` asks for its exact workspace files every time, and results are bounded text snapshots, console and network entries, and screenshots for image-capable models. Mail/calendar/task connectors are not advertised Agent tools.
 - Terminal authority: [ADR 0017](../adr/0017-workspace-terminal-policy.md) replaces
   command-form approval with canonical launch-directory permission. `run` preserves
   literal argv; `shell` explicitly selects PowerShell syntax. Both are automatic
@@ -250,7 +250,7 @@ The public Agent path uses the in-process typed model runner:
   runs. The terminal adapter likewise refuses a launch without Broker
   authorization, whatever its analyzer class (`terminal_command_not_allowed`,
   `terminal_shell_approval_invalid`).
-  Concurrent provider generation is unbounded unless `RU_MAX_CONCURRENT_MODEL_STEPS`
+  Concurrent provider generation is unbounded unless `PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS`
   sets a cap (for example 1 for a local single-slot runtime).
 - Managed Web: `web_search` resolves the configured engine against a fixed set
   of public HTML engines and returns the first usable result after an
@@ -278,7 +278,7 @@ The public Agent path uses the in-process typed model runner:
 - Existing-file mutation: canonical ancestor handles are retained; one validated target handle excludes competing writes and rename-over through hash validation and update/delete. Updates retain at most 64 MiB of rollback bytes (`file_too_large` above the cap), write in place and flush; ordinary write failures attempt restoration, but power-loss crash atomicity is not claimed. Missing-file creation stays staged with no overwrite. Patch rollback restores only still-matching applied output, preserving intervening editor changes.
 - Client attachments accept images and text/code files only. GUI picker, paste and drop share the same type checks; CLI attachment loading refuses unsupported formats. DOCX/XLSX/PPTX are not extracted or inlined. Document processing uses workspace files through ordinary terminal tools and optional skills with user-provided dependencies; it has no built-in converter or separate execution authority.
  - Bundled help path: `help` (`help@1.0.0`) is a model-visible `system.read` tool backed by five explicitly embedded Markdown resources. It is offline, workspace-independent, approval-free, and bounded; it returns stable document IDs and ranked excerpts, plus full section text for explicit section lookups and opening sections for a document browse. It never reads workspace files or live process/device state, and its reference text cannot override higher-priority instructions.
-- Interactive and headless CLI: `RuAgent.Cli` delegates start/attach to `RuAgent.Client` and all run execution to HTTP/SSE. Its Terminal.Gui TUI owns terminal presentation, command navigation, attachment submission and run-following interaction; it also exposes headless commands and safe event envelopes. Model execution and execution policy remain Harness/Broker owned. Commands include `agent approve`/`deny`, policy management, and run/chat preset selection. `run` and `chat` require `--trust-workspace` for an untrusted canonical identity and `--confirm-full-access` for `full_access`; `--json` is accepted only with the explicit trust/full-access flags and cannot confirm an approval. The canonical Plan profile does not synthesize `web_approval_required`; an explicit ask rule may still surface that compatibility reason.
+- Interactive and headless CLI: `PixelForge.Cli` delegates start/attach to `PixelForge.Client` and all run execution to HTTP/SSE. Its Terminal.Gui TUI owns terminal presentation, command navigation, attachment submission and run-following interaction; it also exposes headless commands and safe event envelopes. Model execution and execution policy remain Harness/Broker owned. Commands include `agent approve`/`deny`, policy management, and run/chat preset selection. `run` and `chat` require `--trust-workspace` for an untrusted canonical identity and `--confirm-full-access` for `full_access`; `--json` is accepted only with the explicit trust/full-access flags and cannot confirm an approval. The canonical Plan profile does not synthesize `web_approval_required`; an explicit ask rule may still surface that compatibility reason.
   Presentation, layout and turn-ownership details live in [TUI terminal presentation](tui.md#terminal-presentation).
 
 
@@ -291,7 +291,7 @@ approval refresh retains its waiting state and never executes the batch.
 The current Agent flow is:
 
 ```text
-RuApp -> ASP.NET Core public contract -> in-process typed model step -> bounded provider adapters
+PixelForgeApp -> ASP.NET Core public contract -> in-process typed model step -> bounded provider adapters
 ASP.NET Core public contract -> IToolGateway -> BrokerExecutionRuntime (tool execution; current-user terminal bounded by policy and Job Object)
 ```
 
@@ -321,9 +321,9 @@ transcripts, or private marker metadata.
 
 Definition: [Agent Session](../../CONTEXT.md) (glossary).
 
-## RuAgentBroker
+## PixelForgeBroker
 
-Definition: [RuAgentBroker](../../CONTEXT.md) (glossary).
+Definition: [PixelForgeBroker](../../CONTEXT.md) (glossary).
 
 It no longer runs as a child process: the Host composes
 `BrokerExecutionRuntime` behind `IToolGatewayFactory` (ADR-0014).
@@ -359,7 +359,7 @@ Definition: [Tool Manifest](../../CONTEXT.md) (glossary).
 The Broker policy declaration of a tool's identity, adapter, risk class, scopes,
 execution schemas, timeout, output limit, and trust class. Its ID/version and
 proposal schema digest must match the immutable definition in
-`RuAgent.Protocol`; it does not itself make a tool model-visible.
+`PixelForge.Protocol`; it does not itself make a tool model-visible.
 
 Manifests are derived from `AgentToolDescriptorTable` rather than hand-written. `ToolCatalog` builds one manifest per Broker-bound row (30 of the 32 rows; `ask_user` and `advisor` have none) and requires executors and manifests to match in both directions. The trusted adapter allowlist in `ToolRegistry` comes from the `AgentToolAdapter` enum, with the Host-intercepted member excluded. Risk and adapter values map through explicit arms that throw when unmapped. A session grant adds each advertised tool's manifest scopes. The access class (`ReadOnly`, `Mutation` or `Terminal`) comes from the row through `ToolAccessClassification`, which the Broker gateway and the hook gateway both call. See [ADR 0038](../adr/0038-tool-descriptor-table.md).
 
@@ -458,7 +458,7 @@ Definition: [Session Grant](../../CONTEXT.md) (glossary).
 Definition: [Capability Profile](../../CONTEXT.md) (glossary).
 
 The session-scoped Agent preset (`plan`, `standard`, opt-in `full_access`) mapped
-to the immutable `AgentPolicyProfileCatalog` in `RuAgent.Protocol`. The catalog,
+to the immutable `AgentPolicyProfileCatalog` in `PixelForge.Protocol`. The catalog,
 not prompt text or a client switch, is the canonical source used by both the
 effective-policy prompt projector and Broker fallback evaluation. `plan` is a
 read-only preset: workspace reads and Web are automatic, terminal and mutation
@@ -473,9 +473,9 @@ Broker grant), and remembered ask decisions store a bounded reviewed pattern
 argv-path, network-declaration or executable-install-location approval list.
 `full_access` also permits external structured files, arbitrary terminal
 launches, and the structured protected paths (harness key/database files,
-runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record,
-Ru-managed plugin runtimes under `%LOCALAPPDATA%\Ru\runtimes`, plus user-added
-`RU_PROTECTED_PATHS` entries)
+runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record,
+PixelForge-managed plugin runtimes under `%LOCALAPPDATA%\PixelForge\runtimes`, plus user-added
+`PIXELFORGE_PROTECTED_PATHS` entries)
 automatically; hard-invalid requests remain denied.
 Explicit deny/ask rules, exact single-use authorization, hard-invalid requests
 and process lifetime/output bounds remain enforced.
@@ -483,7 +483,7 @@ The Standard foreground ask threshold equals the 30-minute hard maximum, so a
 foreground launch Standard allows never asks for its duration; background
 launches use their bounded lifetime instead. Every running terminal task reserves
 a session slot at launch, retained when foreground moves to background. The
-Broker's `RU_MAX_BACKGROUND_TERMINAL_TASKS` setting defaults to 16 (range 1–64);
+Broker's `PIXELFORGE_MAX_BACKGROUND_TERMINAL_TASKS` setting defaults to 16 (range 1–64);
 invalid explicit values fail initialization. A full session refuses new launches
 as `background_task_limit_reached` without cancelling existing tasks.
 API keys remain in credential storage

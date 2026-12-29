@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The chat's provider catalogs, lent to the subagent composer's model and reasoning

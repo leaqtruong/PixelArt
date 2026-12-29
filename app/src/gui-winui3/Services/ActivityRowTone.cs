@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The text tone of a settled activity row.
@@ -12,9 +12,9 @@ namespace RuApp.Services;
 /// </remarks>
 public static class ActivityRowTone
 {
-    public const string Ink = "RuInkBrush";
-    public const string Muted = "RuMutedBrush";
-    public const string Danger = "RuDangerBrush";
+    public const string Ink = "PfInkBrush";
+    public const string Muted = "PfMutedBrush";
+    public const string Danger = "PfDangerBrush";
 
     public static string BrushKeyFor(bool isFailed, bool isWaiting) =>
         isFailed ? Danger : isWaiting ? Ink : Muted;

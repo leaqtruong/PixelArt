@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>The card shows a bounded preview; the panel retains the complete observation.</summary>
 internal static class SidePanelSummary

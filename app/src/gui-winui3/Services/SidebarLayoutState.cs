@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One bounded sidebar width shared by pointer, keyboard and hide/show.</summary>
 internal sealed class SidebarLayoutState

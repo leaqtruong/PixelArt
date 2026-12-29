@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Merges a reloaded transcript into the bound one row by row instead of resetting it.

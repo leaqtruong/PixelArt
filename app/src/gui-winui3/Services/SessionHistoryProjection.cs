@@ -1,6 +1,6 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One history row after normalization: what it is, and what to show.</summary>
 /// <param name="Role">The persisted role, unchanged.</param>

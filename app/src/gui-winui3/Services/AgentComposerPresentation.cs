@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The composer's fixed vocabulary: the glyph, label, and announced name of the send

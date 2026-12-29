@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>
 /// The ChatGPT plan card (ADR 0060): sign in through the browser, see which account is

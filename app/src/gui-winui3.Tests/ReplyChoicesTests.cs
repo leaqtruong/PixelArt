@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ReplyChoicesTests
 {
@@ -112,7 +112,7 @@ public sealed class ReplyChoicesTests
     private static string Source(params string[] parts)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "RuAgent.slnx")))
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "PixelForge.slnx")))
         {
             directory = directory.Parent;
         }

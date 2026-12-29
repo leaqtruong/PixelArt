@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The GUI harness drives the shipped app through one bounded allowlist of agent

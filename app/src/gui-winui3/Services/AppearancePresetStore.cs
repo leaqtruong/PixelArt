@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>A named look: colors, fonts, text size, corners and layout. Never a background.</summary>
 public sealed record AppearancePreset(string Name, AppearancePreferences Look);

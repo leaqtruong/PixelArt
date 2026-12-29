@@ -1,10 +1,10 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SessionPresetViewModelTests
 {

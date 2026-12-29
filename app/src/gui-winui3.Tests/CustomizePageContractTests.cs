@@ -1,8 +1,8 @@
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The Customize page: skills and plugins, reached from under New Chat.</summary>
 public sealed class CustomizePageContractTests
@@ -42,12 +42,12 @@ public sealed class CustomizePageContractTests
     [Fact]
     public void User_catalog_rows_can_be_used_in_chat_but_do_not_edit_workspace_preferences()
     {
-        var skill = new RuAgent.Client.SkillCatalogItem("review", "Review", "Review changes", "SKILL.md",
+        var skill = new PixelForge.Client.SkillCatalogItem("review", "Review", "Review changes", "SKILL.md",
             "user", "revision", true, true, true, [], null);
-        var row = new RuApp.Models.CustomizeSkillRow(skill, canManage: false);
+        var row = new PixelForgeApp.Models.CustomizeSkillRow(skill, canManage: false);
         Assert.True(row.CanUse);
         Assert.False(row.CanManage);
-        Assert.True(new RuApp.Models.CustomizeSkillRow(skill).CanManage);
+        Assert.True(new PixelForgeApp.Models.CustomizeSkillRow(skill).CanManage);
     }
 
     [Fact]

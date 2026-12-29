@@ -1,8 +1,8 @@
-using RuAgent.Protocol.Subagents;
-using RuApp.Services;
+using PixelForge.Protocol.Subagents;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SubagentTreeModelTests
 {

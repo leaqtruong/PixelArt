@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Locates the shipped GUI sources and reads XAML as XML.

@@ -1,9 +1,9 @@
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Where a steer's answer goes. The POST can outlive its chat, so the decision is made

@@ -16,7 +16,7 @@ The obvious way to catch these is to open the app and give the agent a task. But
 costs money, takes a minute, and does something slightly different each time, because the model
 decides what happens. "Run it until it happens to call the tool I want to look at" is not a test.
 
-So Ru has a **scripted model**.
+So PixelForge has a **scripted model**.
 
 ## The idea
 
@@ -38,7 +38,7 @@ A script is a list of steps. Each step is some text, a tool call, or both:
 Point an environment variable at it and start the app as usual:
 
 ```powershell
-$env:RU_SCRIPTED_MODEL = "$env:TEMP\ru-script.json"
+$env:PIXELFORGE_SCRIPTED_MODEL = "$env:TEMP\ru-script.json"
 ```
 
 When the runtime asks the model for its next step, it gets the next entry in the file. A step with a
@@ -49,14 +49,14 @@ one ends the turn.
 
 This is the real desktop app running a five-step script against a two-file demo project:
 
-![Ru's desktop app showing a finished run: a plan update, a directory listing, a file read and a final answer with a table, all produced from a scripted model](images/steps.png)
+![PixelForge's desktop app showing a finished run: a plan update, a directory listing, a file read and a final answer with a table, all produced from a scripted model](images/steps.png)
 
 *Development build. The words came from the script; the directory listing and the file read really
 happened.*
 
 The activity rows, the file read, the Markdown table, the elapsed time: all of it went through the
 production path. No API request was needed for any of the steps. The other screenshots in
-[our walkthrough](your-first-10-minutes-with-ru.md) were made the same way.
+[our walkthrough](your-first-10-minutes-with-pixelforge.md) were made the same way.
 
 ## Two rules that keep it safe
 
@@ -77,7 +77,7 @@ are some of the most important screens to test, and they only appear if the chec
 
 ## What it cannot tell you
 
-A scripted run proves that **if** the model asks for X, Ru does the right thing. It says nothing about
+A scripted run proves that **if** the model asks for X, PixelForge does the right thing. It says nothing about
 whether a model **will** ask for X. Prompt quality, tool descriptions, provider quirks, streaming and
 token accounting all still need real endpoints.
 
@@ -87,5 +87,5 @@ decision by the model.
 
 ## Read more
 
-- [Driving Ru without a provider](../operations/scripted-model.md), the reference
+- [Driving PixelForge without a provider](../operations/scripted-model.md), the reference
 - [Architecture](../architecture.md), for what the Host and the Broker each own

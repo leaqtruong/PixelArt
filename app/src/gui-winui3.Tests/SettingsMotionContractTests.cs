@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Settings motion contract: pages arrive card by card, the rail and the segmented
@@ -133,7 +133,7 @@ public sealed class SettingsMotionContractTests
         var xaml = GuiSource.Xml("Views", "SettingsView.xaml");
         var search = GuiSource.Require(xaml, "SettingsSearchBox");
         Assert.Equal("Search settings", GuiSource.AttributeValue(search, "AutomationProperties.Name"));
-        Assert.Equal("Ru", GuiSource.AttributeValue(GuiSource.Require(xaml, "SettingsNavigationRuHeading"), "Text"));
+        Assert.Equal("PixelForge", GuiSource.AttributeValue(GuiSource.Require(xaml, "SettingsNavigationRuHeading"), "Text"));
 
         var layout = GuiSource.Text("Views", "SettingsView.Layout.cs");
         Assert.Contains("SettingsSearchBox.Width", layout, StringComparison.Ordinal);

@@ -1,6 +1,6 @@
-using RuApp.ViewModels;
+using PixelForgeApp.ViewModels;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Reader-facing startup states, without invented progress percentages.</summary>
 public sealed record StartupScreenPresentation(string StatusText, bool IsReady, bool IsError)

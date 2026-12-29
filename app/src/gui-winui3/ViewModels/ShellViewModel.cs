@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>How the status line reads; the view maps it to a brush.</summary>
 public enum ShellStatusTone

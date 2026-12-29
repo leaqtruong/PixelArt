@@ -21,7 +21,7 @@ decision 2. The other decisions stand alone.
 - **Foreground input ignores the user.** Foreground mode is still the default. It sends
   synthetic input whether or not the user is typing or moving the mouse at that moment.
   ADR 0031 decision 8 keeps other runs out, but nothing keeps the user's own input from
-  interleaving with Ru's. The only defence is the stop hotkey, which works only once the
+  interleaving with PixelForge's. The only defence is the stop hotkey, which works only once the
   user notices. DSH's Windows helper watches desktop input through Raw Input
   (`DesktopActivity.cs`) and tags its own injected events. Before system input it waits for
   a quiet interval, and fails with `USER_ACTIVE` before the first desktop effect.
@@ -34,14 +34,14 @@ decision 2. The other decisions stand alone.
   `showDiff`, which returns only the changes.
 - **Foreground pointer input needs a whole-monitor screenshot.** Since the 2026-12-02
   amendment a foreground `screenshot` is the unmasked monitor, and it takes no `app`.
-  Ru can already narrow the image: `zoom` crops a region of the latest monitor screenshot,
+  PixelForge can already narrow the image: `zoom` crops a region of the latest monitor screenshot,
   and a background `screenshot` captures one window. But foreground pointer actions use only
   a monitor frame. So a model that works in one app in the foreground must first send the
   whole monitor, including the user's other windows, to the provider. DSH captures only the
   window that was selected.
 
 A read of DSH's Windows helper (`Applications.cs`, `ApplicationAuthorization.cs`,
-`DesktopWindows.cs`) did not find anything like Ru's protected-app list. Ru keeps that list,
+`DesktopWindows.cs`) did not find anything like PixelForge's protected-app list. PixelForge keeps that list,
 the stop hotkey, one controlling run, and Broker policy for every action.
 
 ## Decision (proposed)
@@ -50,11 +50,11 @@ the stop hotkey, one controlling run, and Broker policy for every action.
 
 - **Mechanism.** The Broker registers for Raw Input keyboard and mouse events with
   `RIDEV_INPUTSINK`. Registration goes on a message-only window on one dedicated thread,
-  like the stop hotkey's. Ru's `SendInput` sets a fixed `dwExtraInfo` tag. A raw event counts
-  as user activity when it comes from a device (`hDevice != 0`) or does not carry Ru's tag.
+  like the stop hotkey's. PixelForge's `SendInput` sets a fixed `dwExtraInfo` tag. A raw event counts
+  as user activity when it comes from a device (`hDevice != 0`) or does not carry PixelForge's tag.
   The reader keeps only the time of the latest such event. Raw Input is not a hook: it does
   not sit in the input path, so it adds no input latency and has no `LowLevelHooksTimeout`.
-  `GetLastInputInfo` alone is not enough, because it counts Ru's own `SendInput`.
+  `GetLastInputInfo` alone is not enough, because it counts PixelForge's own `SendInput`.
 - **Lifetime.** The registration exists only while a run is the controlling run (ADR 0031
   decision 8). It is made on that run's first gated action and removed when control is
   released, when the run ends or after two idle minutes. It is not a permanent watcher in
@@ -73,7 +73,7 @@ the stop hotkey, one controlling run, and Broker policy for every action.
 - **Hint.** It tells the model that the user is using the computer, and names background
   mode, `set_value` and asking the user. It never suggests retrying in a loop.
 - **Fails closed.** If registration fails, `GetRawInputData` fails, or the reader does not
-  see Ru's own tagged events after a gated action injected some, the gate counts as
+  see PixelForge's own tagged events after a gated action injected some, the gate counts as
   unavailable. Gated actions then fail with `computer_activity_unavailable` instead of running
   unchecked.
 - **Scope.** The gate applies in every preset. It is a courtesy, not a security boundary,
@@ -146,7 +146,7 @@ the stop hotkey, one controlling run, and Broker policy for every action.
   keyboard. They still send websites to the `browser` tool, because background mode cannot
   reach a normally started Chromium page.
 - **Difference from DSH.** DSH also puts system input behind a setting that is off by
-  default, and asks for approval once per session. Ru adds neither, by the owner's choice on
+  default, and asks for approval once per session. PixelForge adds neither, by the owner's choice on
   2026-12-15. An explicit `mode=foreground`, the existing grants and decision 1's gate are
   the conditions.
 
@@ -160,14 +160,14 @@ the stop hotkey, one controlling run, and Broker policy for every action.
   remembered project rules.
 - **Subagent access.** It stays off.
 - **Relative (0–999) coordinates.** These add little over pixels of a known frame.
-- **A long behaviour skill.** DSH's rules cost about 3,300 tokens per load. Ru keeps its
+- **A long behaviour skill.** DSH's rules cost about 3,300 tokens per load. PixelForge keeps its
   guidance in the tool description and hints. Revisit only with evidence from sessions.
 
 ## Consequences
 
 - **Security expectation (accepted by the owner).** With decision 1, the Broker process
   receives every keyboard and mouse event on the desktop while a run controls it, including
-  the keys of the user's passwords. Ru reads only the event's source and time and stores one
+  the keys of the user's passwords. PixelForge reads only the event's source and time and stores one
   timestamp. It never stores or logs keys, positions or text.
 - `IDesktopController` gains a last-user-input reading and an element lookup by `RuntimeId`.
   `WindowsDesktopController` owns the Raw Input window and tags its `SendInput`.

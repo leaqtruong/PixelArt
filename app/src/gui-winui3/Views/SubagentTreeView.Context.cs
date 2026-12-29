@@ -2,9 +2,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>The context-window meter of the attempt on screen, read from that attempt's own run.</summary>
 public sealed partial class SubagentTreeView
@@ -72,9 +72,9 @@ public sealed partial class SubagentTreeView
     {
         var brush = Brush(readout.Severity switch
         {
-            AgentContextMeterSeverity.Danger => "RuDangerBrush",
-            AgentContextMeterSeverity.Warning => "RuWarningBrush",
-            _ => "RuAccentBrush",
+            AgentContextMeterSeverity.Danger => "PfDangerBrush",
+            AgentContextMeterSeverity.Warning => "PfWarningBrush",
+            _ => "PfAccentBrush",
         });
         SubagentContextRing.Value = readout.Percentage;
         if (brush is not null) SubagentContextRing.Foreground = brush;
@@ -85,7 +85,7 @@ public sealed partial class SubagentTreeView
         SubagentContextMessages.Text = readout.Breakdown.Messages;
         SubagentContextNote.Text = readout.Breakdown.Note;
         SubagentContextSegments.Visibility = readout.Breakdown.HasBreakdown ? Visibility.Visible : Visibility.Collapsed;
-        SubagentContextFill.Background = Brush("RuMutedBrush");
+        SubagentContextFill.Background = Brush("PfMutedBrush");
         SubagentContextFill.Visibility = readout.MaximumTokens > 0 && readout.UsedTokens > 0 ? Visibility.Visible : Visibility.Collapsed;
         SubagentContextBar.ColumnDefinitions[0].Width = new GridLength(Math.Clamp((double)readout.UsedTokens, 0, readout.MaximumTokens), GridUnitType.Star);
         SubagentContextBar.ColumnDefinitions[1].Width = new GridLength(Math.Max(0L, (long)readout.MaximumTokens - readout.UsedTokens), GridUnitType.Star);

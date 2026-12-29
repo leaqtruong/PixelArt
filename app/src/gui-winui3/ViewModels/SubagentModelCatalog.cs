@@ -1,7 +1,7 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>
 /// Lends the chat's provider catalogs to a subagent composer's pickers. The picker tree

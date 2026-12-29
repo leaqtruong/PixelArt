@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// How tall the composer's text box may grow before it scrolls.

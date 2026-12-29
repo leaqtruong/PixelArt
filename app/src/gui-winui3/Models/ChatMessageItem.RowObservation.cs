@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 public partial class ChatMessageItem
 {

@@ -1,6 +1,6 @@
 # Skills
 
-A skill is a local folder with `SKILL.md`. Ru advertises its metadata and loads
+A skill is a local folder with `SKILL.md`. PixelForge advertises its metadata and loads
 the workflow when selected. It never automatically runs package scripts or
 grants permissions from `allowed-tools` or other metadata.
 
@@ -23,8 +23,8 @@ grants permissions from `allowed-tools` or other metadata.
   skill folders for this workspace. This registers
   files in place; it does not copy, download, update or execute a package.
 
-Default root precedence is workspace `skills`, `.ru/skills`, `.agents/skills`,
-`RU_SKILLS_ROOT`, `~/.ru/skills`, `~/.agents/skills`, then `%LOCALAPPDATA%/Ru/skills`. Registered roots
+Default root precedence is workspace `skills`, `.pixelforge/skills`, `.agents/skills`,
+`PIXELFORGE_SKILLS_ROOT`, `~/.pixelforge/skills`, `~/.agents/skills`, then `%LOCALAPPDATA%/PixelForge/skills`. Registered roots
 follow those defaults, then enabled user plugins' `skills/` ([ADR 0044](../adr/0044-user-plugins.md)),
 then the built-in skills shipped in `skills-builtin` next to the Host (`create-plugin`). The first
 matching canonical ID wins. Discovery is
@@ -33,15 +33,15 @@ directory levels, 256 visited directories and 4,096 enumerated entries per root.
 A folder with `SKILL.md`
 is a skill leaf; hidden, dependency and linked directories are skipped. The shared user
 library `~/.agents/skills` is discovered automatically across workspaces, without
-copying packages or registering a root. Project skills and Ru-specific user
+copying packages or registering a root. Project skills and PixelForge-specific user
 skills take precedence over matching IDs in that shared library.
 
-Local preferences live in `%LOCALAPPDATA%/Ru/skill-preferences.json`, scoped by
+Local preferences live in `%LOCALAPPDATA%/PixelForge/skill-preferences.json`, scoped by
 workspace. They control guidance availability, not file/terminal permissions.
 The authenticated `GET /agent/v1/skills` accepts an omitted `workspace_path` for
 a metadata-only user-library listing. An explicitly supplied path must still be
 an existing absolute directory; empty, relative and invalid paths are rejected.
-This mode reads `RU_SKILLS_ROOT` and the existing per-user roots, without project
+This mode reads `PIXELFORGE_SKILLS_ROOT` and the existing per-user roots, without project
 roots or any project's preferences. Settings and package-install POST requests
 retain their workspace requirement. It creates no session, workspace or skill
 installation, and does not read workflow bodies.
@@ -62,13 +62,13 @@ to a full 40-character commit, for example:
 https://github.com/acme/workflows/tree/0123456789abcdef0123456789abcdef01234567/skills/review
 ```
 
-Choose **Install from GitHub** when there is no package with that ID in Ru's managed
+Choose **Install from GitHub** when there is no package with that ID in PixelForge's managed
 user library. **Update a GitHub package** is a separate, explicit action and
-only replaces an unchanged package previously installed by Ru from the same
-repository and subdirectory. It may pin a newer commit. Ru fetches the fixed
+only replaces an unchanged package previously installed by PixelForge from the same
+repository and subdirectory. It may pin a newer commit. PixelForge fetches the fixed
 `codeload.github.com` archive with redirects disabled, validates archive paths,
 size, file count and `SKILL.md` frontmatter, and reports the source commit and
-package SHA-256 receipt. Installation is atomic under `%LOCALAPPDATA%/Ru/skills`.
+package SHA-256 receipt. Installation is atomic under `%LOCALAPPDATA%/PixelForge/skills`.
 Unknown folders and packages with local edits or extra files are preserved and
 refused for update. Package scripts and dependencies are never run or installed;
 any later tool use follows the normal Broker policy. There is no automatic
@@ -93,7 +93,7 @@ Review $ARGUMENTS. Read references/checklist.md relative to this skill's
 resource base, choose checks by impact, and report failures and checks not run.
 ```
 
-The directory name is the callable ID; `name` is a display label. Ru accepts
+The directory name is the callable ID; `name` is a display label. PixelForge accepts
 lowercase alphanumeric IDs with dots, underscores and hyphens, up to 96
 characters. For portable Agent Skills packages use a matching lowercase kebab
 name of at most 64 characters. YAML folded/literal strings, quoted scalars and

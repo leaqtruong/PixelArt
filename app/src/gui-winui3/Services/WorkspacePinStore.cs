@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>User-pinned workspace directories, shown even with zero sessions.</summary>
 public sealed class WorkspacePinStore

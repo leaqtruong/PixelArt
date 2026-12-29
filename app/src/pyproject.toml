@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ru-runtime"
 version = "0.1.0"
-description = "Repository tooling for the Ru Agent workspace."
+description = "Repository tooling for the PixelForge workspace."
 requires-python = ">=3.11,<3.14"
 dependencies = []
 

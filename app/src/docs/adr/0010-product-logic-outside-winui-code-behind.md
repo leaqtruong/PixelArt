@@ -15,7 +15,7 @@ into the caller.
 
 We decided to keep them out of the code-behind anyway.
 
-`gui-winui3.Tests` cannot load WinUI: `RuApp` is a WinUI 3 executable whose
+`gui-winui3.Tests` cannot load WinUI: `PixelForgeApp` is a WinUI 3 executable whose
 `App.xaml.cs`, views, and controls all touch the XAML runtime, so the test
 project has never been able to instantiate `ChatView` or `App`. The existing
 test suite reaches product decisions only because those decisions live in

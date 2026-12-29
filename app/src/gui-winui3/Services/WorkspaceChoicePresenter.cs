@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One folder offered by the composer's workspace chip.</summary>
 public sealed record WorkspaceChoice(string Key, string Label, string Path, bool IsCurrent);

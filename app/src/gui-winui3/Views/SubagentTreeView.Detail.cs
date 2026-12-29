@@ -2,10 +2,10 @@ using System.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class SubagentTreeView
 {
@@ -114,8 +114,8 @@ public sealed partial class SubagentTreeView
     }
 
     /// <summary>The attempt on screen: the one that produced the selected result, else the newest.</summary>
-    private static RuAgent.Protocol.Subagents.SubagentAttemptSummary? ViewedAttempt(
-        RuAgent.Protocol.Subagents.SubagentSummary agent, RuAgent.Protocol.Subagents.SubagentResultSummary? result) =>
+    private static PixelForge.Protocol.Subagents.SubagentAttemptSummary? ViewedAttempt(
+        PixelForge.Protocol.Subagents.SubagentSummary agent, PixelForge.Protocol.Subagents.SubagentResultSummary? result) =>
         agent.Attempts.SingleOrDefault(a => a.RunId == result?.RunId) ?? agent.Attempts.LastOrDefault();
 
     private void RenderDetailHeader()
@@ -164,7 +164,7 @@ public sealed partial class SubagentTreeView
         PendingResult.Text = working ? "Working on this task." : "No result was published for this attempt.";
     }
 
-    private static string Timing(RuAgent.Protocol.Subagents.SubagentAttemptSummary attempt)
+    private static string Timing(PixelForge.Protocol.Subagents.SubagentAttemptSummary attempt)
     {
         static string Local(DateTimeOffset value) => value.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
         var lines = "";

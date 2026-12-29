@@ -1,10 +1,10 @@
 ---
-description: What the Ru Agent website collects, which third parties it loads, and how ads on the blog use cookies.
+description: What the PixelForge website collects, which third parties it loads, and how ads on the blog use cookies.
 ---
 
 # Website privacy policy
 
-This policy covers the Ru Agent website only. It does not cover the Ru desktop app or terminal UI.
+This policy covers the PixelForge website only. It does not cover the PixelForge desktop app or terminal UI.
 
 ## What the site itself collects
 
@@ -31,4 +31,4 @@ Blog posts may show ads served by Google AdSense. Other pages do not show ads. W
 
 ## Questions
 
-Open an issue on the [Ru Agent repository](https://github.com/OniAntou/Ru-Agent/issues).
+Open an issue on the [PixelForge repository](https://github.com/leaqtruong/PixelArt/issues).

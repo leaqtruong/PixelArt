@@ -2,9 +2,9 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp
+namespace PixelForgeApp
 {
     /// <summary>
     /// Back and forward through the screens and sessions the reader has visited. Every

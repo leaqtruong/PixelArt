@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The instruction editors and the notification settings, as wired in the views.</summary>
 public sealed class CustomizationUiContractTests
@@ -82,11 +82,11 @@ public sealed class CustomizationUiContractTests
     public void Every_bundled_plugin_is_valid_and_imports_switched_off()
     {
         var root = GuiSource.Path("Assets", "plugins");
-        var catalog = RuApp.Services.BundledPluginCatalog.Load(root);
+        var catalog = PixelForgeApp.Services.BundledPluginCatalog.Load(root);
         Assert.Equal(Directory.GetDirectories(root).Length, catalog.Count);
         Assert.NotEmpty(catalog);
         // The shelves place every plugin once, and the featured one is a real plugin with a tint.
-        var layout = RuApp.Services.BundledPluginCatalog.Layout(root);
+        var layout = PixelForgeApp.Services.BundledPluginCatalog.Layout(root);
         var placed = layout.Groups.SelectMany(group => group.Plugins.Select(plugin => plugin.Id)).ToList();
         Assert.Equal(catalog.Count, placed.Count);
         Assert.Equal(placed.Count, placed.Distinct().Count());
@@ -111,7 +111,7 @@ public sealed class CustomizationUiContractTests
             {
                 Assert.False(string.IsNullOrWhiteSpace(plugin.Description));
                 Assert.True(plugin.HasSkills || plugin.HasInstructions);
-                var imported = RuAgent.Protocol.UserPlugins.Import(plugin.Directory, temp, temp);
+                var imported = PixelForge.Protocol.UserPlugins.Import(plugin.Directory, temp, temp);
                 Assert.False(imported.Enabled);
                 // Only plugins the catalog says run a program may carry one; those wait for consent.
                 Assert.False(imported.HasHooks);
@@ -157,8 +157,8 @@ public sealed class CustomizationUiContractTests
     public void The_cua_plugin_credits_its_author_licence_and_sources_and_ships_the_licence_text()
     {
         var root = GuiSource.Path("Assets", "plugins");
-        var cua = Assert.Single(RuApp.Services.BundledPluginCatalog.Load(root), plugin => plugin.Id == "cua");
-        var credits = Assert.IsType<RuApp.Services.BundledCredits>(cua.Credits);
+        var cua = Assert.Single(PixelForgeApp.Services.BundledPluginCatalog.Load(root), plugin => plugin.Id == "cua");
+        var credits = Assert.IsType<PixelForgeApp.Services.BundledCredits>(cua.Credits);
         Assert.Equal("Cua AI, Inc.", credits.Author);
         Assert.Equal("MIT", credits.License);
         Assert.All(credits.Links.Select(link => link.Url).Append(credits.AuthorUrl!).Append(credits.LicenseUrl!).Append(cua.SetupLink!.Url),
@@ -176,7 +176,7 @@ public sealed class CustomizationUiContractTests
     [Fact]
     public void The_github_and_chrome_devtools_plugins_are_on_the_developer_shelf_with_credits_and_a_token_hint()
     {
-        var layout = RuApp.Services.BundledPluginCatalog.Layout(GuiSource.Path("Assets", "plugins"));
+        var layout = PixelForgeApp.Services.BundledPluginCatalog.Layout(GuiSource.Path("Assets", "plugins"));
         var shelf = Assert.Single(layout.Groups, group => group.Title == "Developer tools");
         Assert.Equal(["chrome-devtools", "github"], shelf.Plugins.Select(plugin => plugin.Id).Order());
         var github = shelf.Plugins.Single(plugin => plugin.Id == "github");
@@ -201,14 +201,14 @@ public sealed class CustomizationUiContractTests
         try
         {
             var plugin = Directory.CreateDirectory(Path.Combine(temp, "demo")).FullName;
-            File.WriteAllText(Path.Combine(plugin, "ru-plugin.json"), "{\"id\":\"demo\",\"name\":\"Demo\"}");
+            File.WriteAllText(Path.Combine(plugin, "pixelforge-plugin.json"), "{\"id\":\"demo\",\"name\":\"Demo\"}");
             File.WriteAllText(Path.Combine(temp, "catalog.json"), """
                 {"credits":{"demo":{"author":"A","authorUrl":"http://insecure.example","licenseUrl":"javascript:alert(1)",
                   "links":[{"label":"ok","url":"https://example.com/x"},{"label":"bad","url":"file:///c:/x"}]}},
                  "setup":{"demo":{"text":"t","link":{"label":"l","url":"ftp://example.com"}}}}
                 """);
 
-            var demo = Assert.Single(RuApp.Services.BundledPluginCatalog.Load(temp));
+            var demo = Assert.Single(PixelForgeApp.Services.BundledPluginCatalog.Load(temp));
 
             Assert.Null(demo.Credits!.AuthorUrl);
             Assert.Null(demo.Credits.LicenseUrl);
@@ -224,7 +224,7 @@ public sealed class CustomizationUiContractTests
     [Fact]
     public void Instruction_files_read_as_an_intro_and_rules_without_headings()
     {
-        var (intro, bullets) = RuApp.Views.CustomizeView.ParseRules(string.Join('\n', "# Title", "", "While on:", "", "- First rule.", "- Second rule", "  continues here."));
+        var (intro, bullets) = PixelForgeApp.Views.CustomizeView.ParseRules(string.Join('\n', "# Title", "", "While on:", "", "- First rule.", "- Second rule", "  continues here."));
         Assert.Equal("While on:", intro);
         Assert.Equal(["First rule.", "Second rule continues here."], bullets);
     }
@@ -251,9 +251,9 @@ public sealed class CustomizationUiContractTests
     [InlineData("!!!", "")]
     public void New_plugin_suggests_a_valid_id_from_the_name(string name, string expected)
     {
-        var id = RuApp.Views.CustomizeView.SuggestPluginId(name);
+        var id = PixelForgeApp.Views.CustomizeView.SuggestPluginId(name);
         Assert.Equal(expected, id);
-        if (id.Length > 0) Assert.True(RuAgent.Protocol.UserPlugins.IsValidId(id));
+        if (id.Length > 0) Assert.True(PixelForge.Protocol.UserPlugins.IsValidId(id));
     }
 
     [Fact]

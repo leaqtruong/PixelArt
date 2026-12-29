@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>UI-thread owner for completions queued before replacement or shutdown.</summary>
 internal sealed class UiRequestLifetime

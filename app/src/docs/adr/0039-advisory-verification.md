@@ -65,9 +65,9 @@ require it to block completion.
    prompt capability digest comparison in InProcessModelStepRunner.BuildSettings is
    same-binary), so updating descriptions does not break pinned runs.
 
-Implementation pointers for item 9: `backend-dotnet/RuBackend/Harness/ModelRunner/InProcessModelStepRunner.cs`
+Implementation pointers for item 9: `backend-dotnet/PixelForgeBackend/Harness/ModelRunner/InProcessModelStepRunner.cs`
 (`BuildSettings`) compares each prompt capability digest with the current catalog
-definition, and `backend-dotnet/RuBackend/Harness/Prompting/RuPromptContextProvider.cs`
+definition, and `backend-dotnet/PixelForgeBackend/Harness/Prompting/PfPromptContextProvider.cs`
 builds those capabilities from the current binary's projection on every step.
 
 Amendment (2026-11-20) to decision 5: a final reply that starts with `[UNVERIFIED]`

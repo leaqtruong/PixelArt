@@ -1,10 +1,10 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>An activity row's headline: verb, subject, numbers and exit code.</summary>
 public sealed class ActivityRowHeadlineTests

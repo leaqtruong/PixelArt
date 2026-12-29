@@ -1,7 +1,7 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>
 /// The Host calls the settings editor makes. A seam rather than <see cref="ApiService"/>
@@ -25,10 +25,10 @@ internal interface ISettingsBackend
     Task<bool> RemoveProviderAsync(string backendChoice);
 
     /// <summary>The ChatGPT plan's browser sign-in (ADR 0060); <paramref name="openBrowser"/> shows OpenAI's page.</summary>
-    Task<RuAgent.Client.BrowserSignInResult> SignInWithChatGptAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken);
+    Task<PixelForge.Client.BrowserSignInResult> SignInWithChatGptAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken);
 
     /// <summary>OpenRouter's browser sign-in (ADR 0062).</summary>
-    Task<RuAgent.Client.BrowserSignInResult> SignInWithOpenRouterAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken);
+    Task<PixelForge.Client.BrowserSignInResult> SignInWithOpenRouterAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken);
 
     /// <summary>Ollama and LM Studio found on this PC (ADR 0063).</summary>
     Task<IReadOnlyList<LocalModelServerDto>> GetLocalModelServersAsync();
@@ -69,10 +69,10 @@ internal sealed class ApiSettingsBackend(ApiService api) : ISettingsBackend
 
     public Task<bool> RemoveProviderAsync(string backendChoice) => api.RemoveProviderAsync(backendChoice);
 
-    public Task<RuAgent.Client.BrowserSignInResult> SignInWithChatGptAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken) =>
+    public Task<PixelForge.Client.BrowserSignInResult> SignInWithChatGptAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken) =>
         api.SignInWithChatGptAsync(openBrowser, cancellationToken);
 
-    public Task<RuAgent.Client.BrowserSignInResult> SignInWithOpenRouterAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken) =>
+    public Task<PixelForge.Client.BrowserSignInResult> SignInWithOpenRouterAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken) =>
         api.SignInWithOpenRouterAsync(openBrowser, cancellationToken);
 
     public Task<IReadOnlyList<LocalModelServerDto>> GetLocalModelServersAsync() => api.GetLocalModelServersAsync();

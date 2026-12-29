@@ -1,7 +1,7 @@
 using System.Text.Json;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed record AgentTaskProjectionResult(IReadOnlyList<AgentTaskRow> Rows, string Status);
 

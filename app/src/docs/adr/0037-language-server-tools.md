@@ -7,9 +7,9 @@ date: 2026-10-30
 
 ## Decision
 
-The user requested removal of Ru's language-server integration on 2026-10-30.
+The user requested removal of PixelForge's language-server integration on 2026-10-30.
 The Broker process host, LSP transport, tool definition, semantic profile and
-associated policy/configuration paths are removed. Ru no longer reads `.ru/lsp.json`.
+associated policy/configuration paths are removed. PixelForge no longer reads `.pixelforge/lsp.json`.
 Existing user files are not deleted. Persisted retired profile selections fail
 explicitly instead of selecting a different profile.
 

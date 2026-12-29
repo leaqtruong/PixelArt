@@ -13,7 +13,7 @@ turns ("image contents are not included"), which was accurate and bounded but
 meant a natural follow-up ("look again at the chart I sent") failed even on a
 vision-capable model. Chat-thread products and agents such as Claude Code,
 Gemini and OpenCode keep image parts in the conversation history and send them
-again on later turns until context pruning removes them; Ru's run-scoped
+again on later turns until context pruning removes them; PixelForge's run-scoped
 projection does not replay earlier image bytes.
 
 ## Decision

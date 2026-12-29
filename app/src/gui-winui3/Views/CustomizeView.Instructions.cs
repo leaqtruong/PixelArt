@@ -2,11 +2,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 using Windows.System;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The Instructions tab: one card per instruction file, for every project and for the
@@ -69,20 +69,20 @@ public sealed partial class CustomizeView
                 Width = 6,
                 Height = 6,
                 VerticalAlignment = VerticalAlignment.Center,
-                Fill = Brush(exists ? "RuSuccessBrush" : "RuLineBrush"),
+                Fill = Brush(exists ? "PfSuccessBrush" : "PfLineBrush"),
             });
             chip.Children.Add(new TextBlock
             {
                 Text = name,
                 FontSize = AppearanceResources.ScaleFont(12),
-                FontFamily = (FontFamily)Application.Current.Resources["RuMonoFontFamily"],
-                Foreground = Brush(exists ? "RuInkBrush" : "RuMutedBrush"),
+                FontFamily = (FontFamily)Application.Current.Resources["PfMonoFontFamily"],
+                Foreground = Brush(exists ? "PfInkBrush" : "PfMutedBrush"),
             });
             var border = new Border
             {
                 Padding = new Thickness(8, 4, 8, 4),
                 CornerRadius = (CornerRadius)Application.Current.Resources["AppControlCornerRadius"],
-                Background = Brush("RuSurfaceBrush"),
+                Background = Brush("PfSurfaceBrush"),
                 Child = chip,
             };
             ToolTipService.SetToolTip(border, exists ? $"{name} is read too; edit it in the project." : $"No {name} in this project.");
@@ -173,7 +173,7 @@ public sealed partial class CustomizeView
             Title = "File changed outside PixelForge",
             Content = $"{path} was edited since you opened it here. Overwrite it with your text?",
             PrimaryButtonText = "Overwrite",
-            PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["RuDangerButtonStyle"],
+            PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["PfDangerButtonStyle"],
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Close,
         };
@@ -195,7 +195,7 @@ public sealed partial class CustomizeView
         parts.BadgeText.Text = !readable ? "Unreadable"
             : changed ? "Unsaved"
             : parts.Snapshot!.Exists ? "Saved" : "Not created";
-        parts.BadgeText.Foreground = Brush(changed ? "RuWarningBrush" : "RuMutedBrush");
+        parts.BadgeText.Foreground = Brush(changed ? "PfWarningBrush" : "PfMutedBrush");
 
         string size = bytes == 0 ? "Empty" : $"{bytes / 1024.0:0.#} KB of {InstructionFileStore.MaxBytes / 1024} KB";
         bool hasNotice = _instructionsNotice.TryGetValue(scope, out var notice);
@@ -204,7 +204,7 @@ public sealed partial class CustomizeView
             : tooLarge ? $"{size} · too long, PixelForge would skip this file"
             : size;
         bool problem = tooLarge || (hasNotice && notice!.StartsWith("Not saved", StringComparison.Ordinal));
-        parts.Status.Foreground = Brush(problem ? "RuDangerBrush" : "RuMutedBrush");
+        parts.Status.Foreground = Brush(problem ? "PfDangerBrush" : "PfMutedBrush");
     }
 
     private (InstructionFileSnapshot? Snapshot, TextBox Box, TextBlock Status, TextBlock BadgeText, Button Save, Button Discard)

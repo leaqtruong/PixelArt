@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The selected child's conversation: the brief it was given as the user's message and its
@@ -99,8 +99,8 @@ public sealed partial class SubagentTreeView
     /// What a read changes on screen. Row state is included, so a row that only moved from
     /// running to done is still applied; the attempt's status ends the live reply.
     /// </summary>
-    internal static string Fingerprint(string? task, RuAgent.Protocol.Subagents.SubagentAttemptSummary attempt,
-        RuAgent.Client.AgentRunActivityReplay replay) =>
+    internal static string Fingerprint(string? task, PixelForge.Protocol.Subagents.SubagentAttemptSummary attempt,
+        PixelForge.Client.AgentRunActivityReplay replay) =>
         string.Join("\n",
             [task ?? "", attempt.Status, attempt.EndedAt?.ToString("O") ?? "",
              .. replay.Activities.Select(row => (row with { Todos = null }) + $"#{row.Todos?.Count}"),

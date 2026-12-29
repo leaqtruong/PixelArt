@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>The Host-created scratch workspace path for a folderless chat.</summary>
 public sealed record ScratchWorkspacePath(string Path, string Kind);

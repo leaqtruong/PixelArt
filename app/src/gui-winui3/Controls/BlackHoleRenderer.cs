@@ -9,7 +9,7 @@ using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// Draws <see cref="BlackHoleShader"/> into a <see cref="SwapChainPanel"/> with Direct3D 11.

@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class AgentSidePanelControl
 {
@@ -11,7 +11,7 @@ public sealed partial class AgentSidePanelControl
     /// <summary>A child to read in the chat's main view; the argument is its agent id.</summary>
     public event EventHandler<string>? SubagentMainViewRequested;
     /// <summary>The client and root the panel observes, for a main-view reader of the same family.</summary>
-    public (RuApp.Services.ISubagentClient? Client, string Root) SubagentBinding => (SubagentBrowser.Client, SubagentBrowser.Root);
+    public (PixelForgeApp.Services.ISubagentClient? Client, string Root) SubagentBinding => (SubagentBrowser.Client, SubagentBrowser.Root);
     public bool HasSubagents => SubagentBrowser.RefreshFailed || (SubagentBrowser.Snapshot is { } snapshot &&
         (snapshot.Agents.Count > 0 || snapshot.Preparations.Count > 0 || snapshot.UnavailableAttempts > 0));
     public string SubagentNotice { get; private set; } = "";

@@ -8,7 +8,7 @@ This plugin lets PixelForge use **Chrome DevTools MCP** (`chrome-devtools-mcp`),
   (`icons/googlechrome.svg`, https://github.com/simple-icons/simple-icons, CC0-1.0). The CC0 licence covers that drawing only; the
   mark itself remains Google's. It stands for the Chrome browser this plugin drives; it is not a Chrome DevTools logo.
 
-What is in this folder was written for PixelForge, not by Google: `ru-plugin.json`, `mcp.json`, `AGENTS.md` and the
+What is in this folder was written for PixelForge, not by Google: `pixelforge-plugin.json`, `mcp.json`, `AGENTS.md` and the
 `debug-web-page` skill. This is not an official Google release. This plugin does not contain Chrome DevTools MCP: it runs
 `npx -y chrome-devtools-mcp@1.14.0`, so Node.js downloads that exact version from the npm registry the first time the
 server starts. Unlike Cua Driver and GitHub MCP Server, PixelForge does not pin a hash for it; npm's own integrity check applies.

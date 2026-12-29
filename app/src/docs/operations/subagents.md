@@ -3,7 +3,7 @@
 The main agent can delegate coding and research/review tasks. Users observe the task tree,
 attempts, pinned model/provider/protocol, reported usage and versioned results. The GUI can
 page or export results; the main agent remains the only actor allowed to call `agent_apply`,
-and Ru never pushes, commits or opens a pull request automatically. The Host's read-only
+and PixelForge never pushes, commits or opens a pull request automatically. The Host's read-only
 change review (below) has no desktop control. Send, Apply and child approval controls are not
 exposed to users. The user controls are Stop for a working child and the next attempt's
 model/reasoning choice (below). Ask the main agent to change a child task. Stopping the parent
@@ -63,8 +63,8 @@ Settings section or coding/review preference. Old `subagents` settings are retir
 
 ## Profiles
 
-A workspace may define reusable subagent profiles in `.ru/subagents.json`; a user-level
-`%USERPROFILE%\.ru\subagents.json` supplies defaults. The file is bounded (64 KiB, at most 16
+A workspace may define reusable subagent profiles in `.pixelforge/subagents.json`; a user-level
+`%USERPROFILE%\.pixelforge\subagents.json` supplies defaults. The file is bounded (64 KiB, at most 16
 profiles) and each profile has `id`, `role` (`coding` or `review`), optional `name` and
 `description`, and bounded `instructions`. Workspace profiles replace user profiles with the
 same id. The root prompt lists the available profiles, and `agent_spawn` may pass
@@ -152,10 +152,10 @@ pushes back is the provider's own rate limits (a burst of children can draw 429s
 the run retries within its bounded budget) and the machine itself: every child's terminal
 commands, builds and model streams run concurrently. Each child outside Plan still gets its own
 snapshot/worktree, so a large family uses proportionally more disk.
-`RU_MAX_CONCURRENT_MODEL_STEPS` caps concurrent model calls across the Host when that is
+`PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS` caps concurrent model calls across the Host when that is
 needed.
 To cap admitted children (for example to stay under a provider's rate limit), set
-`RU_MAX_RUNNABLE_SUBAGENTS` to a positive integer; children beyond the cap wait queued. An
+`PIXELFORGE_MAX_RUNNABLE_SUBAGENTS` to a positive integer; children beyond the cap wait queued. An
 unset or invalid value means no cap. The GUI task board shows `active N`, or `active N/cap`
 when a cap is set.
 
@@ -170,10 +170,10 @@ workspace ([ADR 0042](../adr/0042-private-base-repository-for-coding-subagents.m
 a workspace that is a Git repository root with a commit registers the child worktree
 in that repository; any other folder (no repository, a folder below the repository
 root, or a repository without a commit) gets a private base repository inside the
-snapshot's Ru-owned directory. Ru never initializes Git or commits in the workspace.
+snapshot's PixelForge-owned directory. PixelForge never initializes Git or commits in the workspace.
 Git must be installed; `.gitignore` files inside the workspace decide what the child
 sees in both modes, and a nested repository is refused as `subagent_snapshot_unsupported`.
-Ru's state directory adds roughly 130 characters before the repository path, so a deep
+PixelForge's state directory adds roughly 130 characters before the repository path, so a deep
 tracked path can pass the Windows MAX_PATH limit inside the child worktree; worktree
 materialization, change-set collection and cleanup use extended-length paths and still
 copy, hash and remove those files.

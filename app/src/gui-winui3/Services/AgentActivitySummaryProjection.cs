@@ -1,7 +1,7 @@
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>How the compact summary line is tinted.</summary>
 internal enum AgentActivitySummaryTone
@@ -216,7 +216,7 @@ internal static class AgentActivitySummaryProjection
         AgentActivityKind.Explore => "",
         AgentActivityKind.Search => "",
         AgentActivityKind.Edit => "",
-        AgentActivityKind.Terminal => RuApp.Controls.ActivityRowGlyphs.TerminalPrompt,
+        AgentActivityKind.Terminal => PixelForgeApp.Controls.ActivityRowGlyphs.TerminalPrompt,
         AgentActivityKind.Thinking => "",
         AgentActivityKind.Todo => "",
         AgentActivityKind.Compaction => "",

@@ -16,16 +16,16 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {

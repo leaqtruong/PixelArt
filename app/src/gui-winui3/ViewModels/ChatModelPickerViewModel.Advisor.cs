@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuAgent.Protocol.Providers;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Providers;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>
 /// The composer's <c>/advisor</c> command (ADR 0047): the model picker opened to choose the

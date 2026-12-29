@@ -21,7 +21,7 @@ has quiesced.
 Session lists use `SessionWorkspaceResolver` to resolve the latest durable run's
 encrypted workspace metadata. Sessions without a readable workspace retain an
 unset working directory. External session import/export routes and format
-adapters are retired; native Ru fork, rewind and retained history remain.
+adapters are retired; native PixelForge fork, rewind and retained history remain.
 Run-list entries expose the same safe pinned provider, model, protocol, context
 window and tool-profile metadata as individual run reads. One bounded batch
 reads selections for the returned page of at most 100 runs. Missing or unpinned
@@ -43,7 +43,7 @@ empty bytes. A target changed since the expected hash returns
 
 The coding core is the product: Public Host, Broker execution authority, the
 in-process Agent v2 model runner, the durable Agent SSE stream, and the
-`RuApp`/`RuAgent.Cli` clients. The coding core never depends on a media
+`PixelForgeApp`/`PixelForge.Cli` clients. The coding core never depends on a media
 surface, and the repository no longer ships one: the voice/STT, VTube Studio, and screen-observation surfaces
 were removed in the 2026-09-13 passes (see the repository `CHANGELOG.md`). A host is fully
 functional for coding without any media toolchain; `build.bat` builds only the
@@ -52,13 +52,13 @@ always mapped.
 
 
 
-Public Host (`RuBackend.exe --managed-runtime`, ASP.NET Core) is a single
+Public Host (`PixelForgeBackend.exe --managed-runtime`, ASP.NET Core) is a single
 process that owns model generation, the tool execution authority and the
-durable Harness. `RuApp` (WinUI) and the headless `RuAgent.Cli` start-or-attach
-the Public Host through the shared `RuAgent.Client` (`PublicHostStarter`/
+durable Harness. `PixelForgeApp` (WinUI) and the headless `PixelForge.Cli` start-or-attach
+the Public Host through the shared `PixelForge.Client` (`PublicHostStarter`/
 `PublicHostLocator` with ACL-restricted loopback descriptor and bearer probe).
-The shared `RuAgent.Client` starter generates a 256-bit desktop secret and
-passes it as `RU_DESKTOP_TOKEN` when it launches the Host; the Host generates
+The shared `PixelForge.Client` starter generates a 256-bit desktop secret and
+passes it as `PIXELFORGE_DESKTOP_TOKEN` when it launches the Host; the Host generates
 one itself only when that variable is absent. The Host binds ASP.NET Core to
 an available loopback port and publishes its descriptor only after Kestrel
 reports the bound address. Clients discover that address from the descriptor:
@@ -68,10 +68,10 @@ bearer. The starter polls quickly (50 ms) and backs off after an unhealthy
 probe; its loopback health client skips system proxy discovery. Model
 generation and tool execution run in the Host process itself (ADR-0012,
 ADR-0014): the retired Broker child, its authenticated WebSocket lease and
-`RuAgentBroker.exe` are gone, so the Host starts no managed child. Managed
+`PixelForgeBroker.exe` are gone, so the Host starts no managed child. Managed
 startup is unconditional.
 The managed Host exits after ten minutes without an in-flight request, recent
-request or registered run (`RU_HOST_IDLE_MINUTES`, `0` disables this timer), or
+request or registered run (`PIXELFORGE_HOST_IDLE_MINUTES`, `0` disables this timer), or
 when explicitly stopped. Startup succeeds only after public readiness; a
 managed startup failure exits with a bounded code.
 
@@ -112,7 +112,7 @@ are not interpreted as transport failures and do not trigger a reconnect.
 
 No private wire contract remains: the Broker lease was retired with the child
 process ([ADR 0014](../adr/0014-in-process-execution-and-terminal-sandbox.md)),
-and `RuAgent.Cli` is a thin HTTP/SSE client. The typed Worker protocol v2
+and `PixelForge.Cli` is a thin HTTP/SSE client. The typed Worker protocol v2
 (`/worker/v2`) and its WebSocket transport were retired with the worker
 executable ([ADR 0012](../adr/0012-in-process-model-runner.md)); one model step is
 now a typed in-process call that returns `AssistantStep(text, tool_calls,
@@ -124,12 +124,12 @@ advertised tool.
 Text turns are authenticated Agent runs consumed through the durable Agent SSE
 stream. There is no public WebSocket and no second text-generation transport.
 
-External tools get a local-only stdio surface: `ru agent rpc` speaks JSON-RPC
+External tools get a local-only stdio surface: `pixelforge rpc` speaks JSON-RPC
 2.0 over stdin/stdout, resolving the same `runtime_descriptor.json` and bearer
 token and reusing the same HTTP/SSE clients as the CLI. It adds no HTTP route
-and opens no transport beyond stdio. `ru agent acp` ([ADR 0072](../adr/0072-an-acp-server-on-stdio.md))
+and opens no transport beyond stdio. `pixelforge acp` ([ADR 0072](../adr/0072-an-acp-server-on-stdio.md))
 is the same kind of client for editors that speak the Agent Client Protocol. The TypeScript SDK at
-[`sdk/ru-agent`](../../sdk/ru-agent/README.md) wraps the bridge with typed
+[`sdk/pixelforge`](../../sdk/pixelforge/README.md) wraps the bridge with typed
 host-status, session, run, subagent and policy handles.
 
 ### Multimodal image attachments
@@ -161,10 +161,10 @@ The Agent harness supports end-to-end multimodal image input across WinUI 3, ASP
 
 ## Public Host
 
-The ASP.NET Core process that exclusively owns RuApp's authenticated HTTP and
-SSE contract and, when launched as `RuBackend.exe --managed-runtime`, runs
+The ASP.NET Core process that exclusively owns PixelForgeApp's authenticated HTTP and
+SSE contract and, when launched as `PixelForgeBackend.exe --managed-runtime`, runs
 Agent model generation and the tool execution authority in process (ADR-0012,
-ADR-0014; RuApp/CLI start-or-attach via descriptor).
+ADR-0014; PixelForgeApp/CLI start-or-attach via descriptor).
 _Avoid_: Edge, proxy, FastAPI backend
 
 ## Public Contract
@@ -174,8 +174,8 @@ route (30 non-Agent plus 39 `/agent/v1/*`; Agent v2 is
 the current generation path at `/agent/v1/*`). Text turns use
 the authenticated Agent HTTP/SSE path; there is no public Chat transport. An
 external tool drives the same surface over stdio through the local JSON-RPC
-bridge (`ru agent rpc`), wrapped by the TypeScript SDK at
-[`sdk/ru-agent`](../../sdk/ru-agent/README.md); the bridge adds no HTTP route and
+bridge (`pixelforge rpc`), wrapped by the TypeScript SDK at
+[`sdk/pixelforge`](../../sdk/pixelforge/README.md); the bridge adds no HTTP route and
 opens no transport beyond stdin/stdout.
 _Avoid_: Compatibility routes
 
@@ -285,5 +285,5 @@ behavior. No decrypted replay cache is retained between requests.
 
 Settings, sessions and their message history, activity, credentials, and
 reviewed examples used by the active product. Business records live under
-`%LOCALAPPDATA%\Ru`, and `RU_DATA_ROOT` isolates them for tests.
+`%LOCALAPPDATA%\PixelForge`, and `PIXELFORGE_DATA_ROOT` isolates them for tests.
 _Avoid_: Cleanup candidates, generated data

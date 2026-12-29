@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.IO.Compression;
 using Microsoft.Win32.SafeHandles;
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public enum FilePreviewKind { Text, Markdown, Image, Pdf, Office }
 

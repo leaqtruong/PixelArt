@@ -2,11 +2,11 @@ using System;
 using System.IO;
 using System.Linq;
 using Microsoft.UI.Xaml;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class FileTreeListerTests
 {
@@ -95,9 +95,9 @@ public sealed class FileTreeListerTests
             File.WriteAllText(Path.Combine(root, "ru-install.json"), "{}");
             File.WriteAllLines(Path.Combine(root, "ru-files.lst"), new[]
             {
-                "RuApp.exe", @"runtime\framework.dll", @"mixed\owned.dll", @"..\outside.txt",
+                "PixelForgeApp.exe", @"runtime\framework.dll", @"mixed\owned.dll", @"..\outside.txt",
             });
-            foreach (string name in new[] { "RuApp.exe", @"runtime\framework.dll", @"mixed\owned.dll", @"mixed\work.txt", "my-output.exe", "report.md" })
+            foreach (string name in new[] { "PixelForgeApp.exe", @"runtime\framework.dll", @"mixed\owned.dll", @"mixed\work.txt", "my-output.exe", "report.md" })
                 File.WriteAllText(Path.Combine(root, name), string.Empty);
 
             var listing = FileTreeLister.List(root, depth: 0);
@@ -116,9 +116,9 @@ public sealed class FileTreeListerTests
         {
             Directory.CreateDirectory(root);
             File.WriteAllText(Path.Combine(root, "ru-install.json"), "{}");
-            File.WriteAllText(Path.Combine(root, "RuApp.exe"), string.Empty);
+            File.WriteAllText(Path.Combine(root, "PixelForgeApp.exe"), string.Empty);
             File.WriteAllText(Path.Combine(root, "custom.dll"), string.Empty);
-            Assert.Contains(FileTreeLister.List(root, 0).Rows, row => row.Name == "RuApp.exe");
+            Assert.Contains(FileTreeLister.List(root, 0).Rows, row => row.Name == "PixelForgeApp.exe");
             Assert.Contains(FileTreeLister.List(root, 0).Rows, row => row.Name == "custom.dll");
         }
         finally { Cleanup(root); }

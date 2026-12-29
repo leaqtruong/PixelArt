@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Product markers that are machine metadata and must never reach the transcript.

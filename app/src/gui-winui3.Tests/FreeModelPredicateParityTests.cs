@@ -1,8 +1,8 @@
-using RuAgent.Cli.Tui;
-using RuApp.Models;
+using PixelForge.Cli.Tui;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The free-tier rule exists twice: the TUI renderer's <c>TuiSurfaces.IsFreeModel</c>

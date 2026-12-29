@@ -11,8 +11,8 @@ on:
       - "CONTRIBUTING.md"
       - "CONTEXT.md"
       - "AGENTS.md"
-      - "backend-dotnet/RuAgent.Cli/README.md"
-      - "sdk/ru-agent/README.md"
+      - "backend-dotnet/PixelForge.Cli/README.md"
+      - "sdk/pixelforge/README.md"
       - "tools/coding-benchmark/README.md"
       - "tools/agent-performance/README.md"
       - "docs-site/**"
@@ -91,13 +91,13 @@ jobs:
           # The download page reads the newest release from the GitHub API; unauthenticated
           # calls share the runner's rate limit and fail with 403.
           GITHUB_TOKEN: ${{ github.token }}
-          RU_SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
-          RU_ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
-          RU_ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+          PIXELFORGE_SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
+          PIXELFORGE_ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          PIXELFORGE_ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
           # Optional public ids. Empty variables render nothing; see docs-site/README.md.
-          RU_GOOGLE_SITE_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
-          RU_BING_SITE_VERIFICATION: ${{ vars.BING_VERIFICATION }}
-          RU_CF_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_ANALYTICS_TOKEN }}
+          PIXELFORGE_GOOGLE_SITE_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+          PIXELFORGE_BING_SITE_VERIFICATION: ${{ vars.BING_VERIFICATION }}
+          PIXELFORGE_CF_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_ANALYTICS_TOKEN }}
       - run: npx --yes wrangler@4.175.0 pages deploy site --project-name "$PROJECT" --branch dev
         env:
           PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}

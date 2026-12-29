@@ -1,14 +1,14 @@
-# Ru Logging & Diagnostics Architecture
+# PixelForge Logging & Diagnostics Architecture
 
 ## 1. Overview & Canonical Roots
 
-The Ru logging system is split into two cleanly separated subsystems:
+The PixelForge logging system is split into two cleanly separated subsystems:
 1. **Activity Timeline**: User-facing activity events (chat previews, tool traffic summaries) with strict 160-character previews, control marker stripping, and secret masking (`[REDACTED_KEY]`, `[REDACTED_TOKEN]`).
 2. **Technical Diagnostics**: Bounded structured events (`DiagnosticEvent`) for operational observability, timing, error codes, and correlation IDs without raw text, messages, or stack traces.
 
 ### Log Root Resolution
-- Environment variable `RU_LOG_ROOT` (highest precedence).
-- Canonical default: `%LOCALAPPDATA%\Ru\logs` on Windows (`~/.local/share/Ru/logs` on Linux/macOS).
+- Environment variable `PIXELFORGE_LOG_ROOT` (highest precedence).
+- Canonical default: `%LOCALAPPDATA%\PixelForge\logs` on Windows (`~/.local/share/PixelForge/logs` on Linux/macOS).
 - Bootstrap fallback: `<logRoot>\bootstrap\` contains bounded structured
   JSONL summaries for each owned backend child stream. Each record carries
   only the fixed role and stream, timestamp, saturated line/byte counts, a
@@ -51,7 +51,7 @@ at most 4 MB per diagnostic file for one request.
 The ASP.NET HTTP boundary emits fixed route events such as `http.agent`,
 `http.business`, `http.diagnostics`, and `http.settings` with status and
 duration only. The WinUI client uses its own bounded writer under the same
-resolved `RU_LOG_ROOT`; the managed test suites use temporary writer roots and
+resolved `PIXELFORGE_LOG_ROOT`; the managed test suites use temporary writer roots and
 never launch a production runtime child.
 The `/diagnostics/*` routes are intentionally excluded from HTTP boundary
 events so the diagnostics UI polling does not create a self-referential log
@@ -83,7 +83,7 @@ exception text are forbidden.
 
 ## OpenTelemetry traces (parallel to JSONL)
 
-The Host also exposes the `RuAgent.Performance` meter with bounded phase durations
+The Host also exposes the `PixelForge.Performance` meter with bounded phase durations
 and context-cache counters. It uses the same explicit OTLP endpoint setting and
 records no content or identifiers. See [agent performance diagnostics](agent-performance.md)
 for phase definitions, cache bounds and the offline benchmark. This does not add
@@ -92,8 +92,8 @@ metric samples to the activity timeline or JSONL diagnostics routes.
 The Host exposes OpenTelemetry spans alongside JSONL for both sources (tool
 execution runs in process, so the broker source is exported by the Host
 provider):
-- Sources `RuAgent.Harness` (`agent.model_step`, outcome tag `step.outcome`)
-  and `RuAgent.Broker` (`tool.execute`, tags `tool.id`, `tool.status`,
+- Sources `PixelForge.Harness` (`agent.model_step`, outcome tag `step.outcome`)
+  and `PixelForge.Broker` (`tool.execute`, tags `tool.id`, `tool.status`,
   `error.code`, `verification.state`).
 - Tag allowlist mirrors the JSONL privacy bounds: bounded codes and tool
   identity only. Ids, prompts, arguments, outputs, paths, endpoints and

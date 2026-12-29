@@ -1,7 +1,7 @@
-using RuAgent.Protocol.Subagents;
-using RuApp.Models;
+using PixelForge.Protocol.Subagents;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// What the subagent composer shows and sends for a child's next attempt (ADR 0022
@@ -49,8 +49,8 @@ public static class SubagentModelChoice
     public static bool ReturnsToPin(SubagentSummary agent, string backend, string model) =>
         agent.Attempts.LastOrDefault() is { Backend: { Length: > 0 } pinned, Model: { Length: > 0 } pinnedModel }
         && string.Equals(pinnedModel, model, StringComparison.Ordinal)
-        && string.Equals(RuAgent.Protocol.Providers.ProviderAliases.Normalize(pinned) ?? pinned,
-            RuAgent.Protocol.Providers.ProviderAliases.Normalize(backend) ?? backend, StringComparison.OrdinalIgnoreCase);
+        && string.Equals(PixelForge.Protocol.Providers.ProviderAliases.Normalize(pinned) ?? pinned,
+            PixelForge.Protocol.Providers.ProviderAliases.Normalize(backend) ?? backend, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// The effort a newly picked model keeps: the current one when that model offers it,

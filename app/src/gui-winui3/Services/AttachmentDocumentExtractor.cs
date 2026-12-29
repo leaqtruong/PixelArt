@@ -9,7 +9,7 @@ using System.Xml.Linq;
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Named failure while extracting a document attachment.</summary>
 public sealed class AttachmentExtractionException(string code, string message) : Exception(message)
@@ -26,10 +26,10 @@ internal static class AttachmentDocumentExtractor
 {
     /// <summary>
     /// Extracted characters kept per document: half the run prompt bound
-    /// (<see cref="RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptChars"/>), so one
+    /// (<see cref="PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptChars"/>), so one
     /// long document still leaves room for the message and a second attachment.
     /// </summary>
-    internal const int MaxExtractedChars = RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptChars / 2;
+    internal const int MaxExtractedChars = PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptChars / 2;
     private const int MaxPdfPages = 200;
     private const int MaxCompressedEntryBytes = 32 * 1024 * 1024;
     private const int MaxArchiveEntries = 4_096;

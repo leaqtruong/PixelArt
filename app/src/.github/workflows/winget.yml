@@ -56,8 +56,8 @@ jobs:
           $env:DOTNET_ROLL_FORWARD = 'Major'
 
           foreach ($product in 'CLI', 'Desktop') {
-            $id = "OniAntou.Ru.$product"
-            $packagePath = "repos/microsoft/winget-pkgs/contents/manifests/o/OniAntou/Ru/$product"
+            $id = "leaqtruong.PixelForge.$product"
+            $packagePath = "repos/microsoft/winget-pkgs/contents/manifests/l/leaqtruong/PixelForge/$product"
             gh api $packagePath --silent 2>$null
             if ($LASTEXITCODE -ne 0) {
               # The first version is submitted by hand; updates start once it is merged.
@@ -70,7 +70,7 @@ jobs:
               continue
             }
 
-            $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$version/Ru-$product-$version-win-x64-Setup.exe"
+            $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$version/PixelForge-$product-$version-win-x64-Setup.exe"
             & $tool update $id `
               --version $version `
               --display-version $version `

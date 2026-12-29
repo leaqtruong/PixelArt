@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UserControl
-    x:Class="RuApp.Controls.SessionUsagePanel"
+    x:Class="PixelForgeApp.Controls.SessionUsagePanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -27,17 +27,17 @@
 
         <StackPanel Padding="24,24,64,0" Spacing="2">
             <TextBlock x:Name="SessionTitleText"
-                       FontFamily="{StaticResource RuUiFontFamily}"
-                       FontSize="{StaticResource RuFontSize19}"
+                       FontFamily="{StaticResource PfUiFontFamily}"
+                       FontSize="{StaticResource PfFontSize19}"
                        FontWeight="SemiBold"
-                       Foreground="{StaticResource RuInkBrush}"
+                       Foreground="{StaticResource PfInkBrush}"
                        TextTrimming="CharacterEllipsis"
                        MaxLines="1" />
             <!-- Which runs the figures cover, and how long they took. -->
             <TextBlock x:Name="CoverageText"
-                       FontFamily="{StaticResource RuUiFontFamily}"
-                       FontSize="{StaticResource RuFontSize12}"
-                       Foreground="{StaticResource RuMutedBrush}"
+                       FontFamily="{StaticResource PfUiFontFamily}"
+                       FontSize="{StaticResource PfFontSize12}"
+                       Foreground="{StaticResource PfMutedBrush}"
                        TextTrimming="CharacterEllipsis"
                        MaxLines="1"
                        AutomationProperties.LiveSetting="Polite" />
@@ -59,9 +59,9 @@
                                   Width="16" Height="16"
                                   IsActive="True" />
                     <TextBlock Text="Đang đọc usage…"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize12}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize12}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                VerticalAlignment="Center" />
                 </StackPanel>
 
@@ -70,49 +70,49 @@
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
                     <StackPanel Grid.Column="0" Spacing="2">
                         <TextBlock Text="Cost"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
-                                   Foreground="{StaticResource RuMutedBrush}" />
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
+                                   Foreground="{StaticResource PfMutedBrush}" />
                         <TextBlock x:Name="CostValueText"
                                    Text="-"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize28}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize28}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}" />
+                                   Foreground="{StaticResource PfInkBrush}" />
                         <TextBlock x:Name="CostCoverageText"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize11}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize11}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    TextWrapping="Wrap"
                                    Visibility="Collapsed" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="2">
                         <TextBlock Text="Tokens"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
-                                   Foreground="{StaticResource RuMutedBrush}" />
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
+                                   Foreground="{StaticResource PfMutedBrush}" />
                         <TextBlock x:Name="BilledValueText"
                                    Text="-"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize28}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize28}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}" />
+                                   Foreground="{StaticResource PfInkBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="2">
                         <TextBlock Text="Cache hit"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
-                                   Foreground="{StaticResource RuMutedBrush}" />
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
+                                   Foreground="{StaticResource PfMutedBrush}" />
                         <TextBlock x:Name="CacheHitValueText"
                                    Text="-"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize28}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize28}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}" />
+                                   Foreground="{StaticResource PfInkBrush}" />
                         <TextBlock x:Name="CacheHitNoteText"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize11}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize11}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    TextWrapping="Wrap"
                                    Visibility="Collapsed" />
                     </StackPanel>
@@ -122,43 +122,43 @@
                      list. Segments are sized by measured share; an unmeasured part draws nothing. -->
                 <StackPanel Spacing="4">
                     <Grid x:Name="ShareBarGrid" Height="6" Margin="0,0,0,8" ColumnDefinitions="*,*,*,*"
-                          Background="{StaticResource RuCanvasBrush}">
-                        <Border x:Name="InputShareBar" Grid.Column="0" Background="{StaticResource RuAccentBrush}" />
-                        <Border x:Name="OutputShareBar" Grid.Column="1" Background="{StaticResource RuVioletBrush}" />
-                        <Border x:Name="CacheReadShareBar" Grid.Column="2" Background="{StaticResource RuInfoBrush}" />
-                        <Border x:Name="CacheWriteShareBar" Grid.Column="3" Background="{StaticResource RuPinkBrush}" />
+                          Background="{StaticResource PfCanvasBrush}">
+                        <Border x:Name="InputShareBar" Grid.Column="0" Background="{StaticResource PfAccentBrush}" />
+                        <Border x:Name="OutputShareBar" Grid.Column="1" Background="{StaticResource PfVioletBrush}" />
+                        <Border x:Name="CacheReadShareBar" Grid.Column="2" Background="{StaticResource PfInfoBrush}" />
+                        <Border x:Name="CacheWriteShareBar" Grid.Column="3" Background="{StaticResource PfPinkBrush}" />
                     </Grid>
                     <Grid x:Name="InputLegendItem" ColumnDefinitions="*,72,56" ColumnSpacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Width="7" Height="7" Background="{StaticResource RuAccentBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="Input" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
+                            <Border Width="7" Height="7" Background="{StaticResource PfAccentBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Input" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
                         </StackPanel>
-                        <TextBlock x:Name="InputValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
-                        <TextBlock x:Name="InputShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock x:Name="InputValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
+                        <TextBlock x:Name="InputShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                     <Grid x:Name="OutputLegendItem" ColumnDefinitions="*,72,56" ColumnSpacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Width="7" Height="7" Background="{StaticResource RuVioletBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="Output" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
+                            <Border Width="7" Height="7" Background="{StaticResource PfVioletBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Output" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
                         </StackPanel>
-                        <TextBlock x:Name="OutputValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
-                        <TextBlock x:Name="OutputShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock x:Name="OutputValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
+                        <TextBlock x:Name="OutputShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                     <Grid x:Name="CacheReadLegendItem" ColumnDefinitions="*,72,56" ColumnSpacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Width="7" Height="7" Background="{StaticResource RuInfoBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="Cache read" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
+                            <Border Width="7" Height="7" Background="{StaticResource PfInfoBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Cache read" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
                         </StackPanel>
-                        <TextBlock x:Name="CacheReadValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
-                        <TextBlock x:Name="CacheReadShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock x:Name="CacheReadValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
+                        <TextBlock x:Name="CacheReadShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                     <Grid x:Name="CacheWriteLegendItem" ColumnDefinitions="*,72,56" ColumnSpacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Width="7" Height="7" Background="{StaticResource RuPinkBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="Cache write" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
+                            <Border Width="7" Height="7" Background="{StaticResource PfPinkBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Cache write" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
                         </StackPanel>
-                        <TextBlock x:Name="CacheWriteValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuInkBrush}" />
-                        <TextBlock x:Name="CacheWriteShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock x:Name="CacheWriteValueText" Grid.Column="1" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfInkBrush}" />
+                        <TextBlock x:Name="CacheWriteShareText" Grid.Column="2" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                 </StackPanel>
 
@@ -166,11 +166,11 @@
                      questions. Shown only for the session that is open in the chat. -->
                 <Grid x:Name="ContextNowRow" ColumnDefinitions="*,Auto" Visibility="Collapsed">
                     <TextBlock Text="Context now"
-                               FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize12_5}"
-                               Foreground="{StaticResource RuMutedBrush}" />
+                               FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize12_5}"
+                               Foreground="{StaticResource PfMutedBrush}" />
                     <TextBlock x:Name="ContextNowValueText" Grid.Column="1"
-                               FontFamily="{StaticResource RuMonoFontFamily}" FontSize="{StaticResource RuFontSize12_5}"
-                               Foreground="{StaticResource RuInkBrush}" />
+                               FontFamily="{StaticResource PfMonoFontFamily}" FontSize="{StaticResource PfFontSize12_5}"
+                               Foreground="{StaticResource PfInkBrush}" />
                 </Grid>
 
                 <!-- The runs, folded. The header is the toggle; the rows open beneath it. -->
@@ -180,34 +180,34 @@
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
                             Padding="0,8"
-                            Style="{StaticResource RuQuietButtonStyle}"
+                            Style="{StaticResource PfQuietButtonStyle}"
                             BorderThickness="0"
                             AutomationProperties.Name="Show runs">
                         <Grid ColumnSpacing="12" ColumnDefinitions="*,Auto">
                             <TextBlock x:Name="RunsHeaderText"
                                        Text="Runs"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12_5}"
-                                       Foreground="{StaticResource RuMutedBrush}" />
-                            <FontIcon x:Name="RunsChevron" Grid.Column="1" Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize11}"
-                                      Foreground="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12_5}"
+                                       Foreground="{StaticResource PfMutedBrush}" />
+                            <FontIcon x:Name="RunsChevron" Grid.Column="1" Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize11}"
+                                      Foreground="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
                         </Grid>
                     </Button>
                     <!-- The column widths are repeated by BuildRow. -->
                     <Grid x:Name="RunsColumnsHeader" ColumnDefinitions="44,*,64,64,56,56" ColumnSpacing="8"
                           Margin="0,4,0,0" Visibility="Collapsed">
-                        <TextBlock Grid.Column="0" Text="Time" HorizontalAlignment="Left" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                        <TextBlock Grid.Column="1" Text="Duration" HorizontalAlignment="Left" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                        <TextBlock Grid.Column="2" Text="Tokens" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                        <TextBlock Grid.Column="3" Text="Speed" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                        <TextBlock Grid.Column="4" Text="Hit" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
-                        <TextBlock Grid.Column="5" Text="Cost" HorizontalAlignment="Right" FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock Grid.Column="0" Text="Time" HorizontalAlignment="Left" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                        <TextBlock Grid.Column="1" Text="Duration" HorizontalAlignment="Left" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                        <TextBlock Grid.Column="2" Text="Tokens" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                        <TextBlock Grid.Column="3" Text="Speed" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                        <TextBlock Grid.Column="4" Text="Hit" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
+                        <TextBlock Grid.Column="5" Text="Cost" HorizontalAlignment="Right" FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                     <StackPanel x:Name="RowsPanel" Visibility="Collapsed" />
                     <TextBlock x:Name="EmptyText"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize12}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize12}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                TextWrapping="Wrap"
                                Margin="0,8,0,2"
                                Visibility="Collapsed" />

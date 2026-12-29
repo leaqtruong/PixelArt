@@ -15,15 +15,15 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {
@@ -165,7 +165,7 @@ namespace RuApp.Views
 
         private void ApplyAgentActivity(AgentActivityModel activity, bool allowWhenIdle = false)
         {
-            if (activity.Kind == RuAgent.Protocol.Harness.AgentActivityKind.Edit) _sidePanelEditsDirty = true;
+            if (activity.Kind == PixelForge.Protocol.Harness.AgentActivityKind.Edit) _sidePanelEditsDirty = true;
             if ((!allowWhenIdle && !HasRunInHand())
                 || string.IsNullOrWhiteSpace(activity.ActivityId))
             {
@@ -174,7 +174,7 @@ namespace RuApp.Views
 
             // A steer is the user's message, never a row of the run's work (ADR 0056). One
             // this window sent is already on screen; one sent elsewhere appears now.
-            if (activity.Kind == RuAgent.Protocol.Harness.AgentActivityKind.Steer)
+            if (activity.Kind == PixelForge.Protocol.Harness.AgentActivityKind.Steer)
             {
                 OnSteerDelivered(activity.ActivityId, activity.Detail);
                 return;
@@ -237,7 +237,7 @@ namespace RuApp.Views
 
         private void TrackTerminalOutputRow(AgentActivityItem item)
         {
-            if (item.Kind != RuAgent.Protocol.Harness.AgentActivityKind.Terminal)
+            if (item.Kind != PixelForge.Protocol.Harness.AgentActivityKind.Terminal)
             {
                 return;
             }
@@ -1307,7 +1307,7 @@ namespace RuApp.Views
         }
         private static Windows.UI.Color ResolveWaveBaseColor()
         {
-            var mutedBrush = Application.Current.Resources["RuMutedBrush"] as SolidColorBrush;
+            var mutedBrush = Application.Current.Resources["PfMutedBrush"] as SolidColorBrush;
             return mutedBrush?.Color ?? Windows.UI.Color.FromArgb(255, 157, 163, 174);
         }
 

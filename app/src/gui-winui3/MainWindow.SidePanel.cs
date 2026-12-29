@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp
+namespace PixelForgeApp
 {
     /// <summary>
     /// The title bar keeps the workspace-sidebar toggle at the left edge and the

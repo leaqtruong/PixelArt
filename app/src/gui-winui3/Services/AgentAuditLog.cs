@@ -2,7 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed class AgentAuditLog : INotifyPropertyChanged, IDisposable
 {

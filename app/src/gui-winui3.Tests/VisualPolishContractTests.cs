@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Visual polish: muted text clears WCAG AA on every theme surface, spacing follows
@@ -37,13 +37,13 @@ public sealed class VisualPolishContractTests
         foreach (string theme in new[] { "Light", "Dark" })
         {
             var block = ThemeBlock(theme);
-            string green = ColorValue(block, "RuBrandGreenColor");
+            string green = ColorValue(block, "PfBrandGreenColor");
             var hex = green.TrimStart('#');
             int red = Convert.ToInt32(hex[..2], 16);
             int channelGreen = Convert.ToInt32(hex.Substring(2, 2), 16);
             int blue = Convert.ToInt32(hex.Substring(4, 2), 16);
             Assert.True(channelGreen > red && channelGreen > blue, $"{theme}: brand must read as green.");
-            Assert.True(Contrast(green, ColorValue(block, "RuCanvasColor")) >= 3,
+            Assert.True(Contrast(green, ColorValue(block, "PfCanvasColor")) >= 3,
                 $"{theme}: large startup wordmark must clear 3:1.");
         }
     }
@@ -53,10 +53,10 @@ public sealed class VisualPolishContractTests
     {
         var light = ThemeBlock("Light");
 
-        string muted = ColorValue(light, "RuMutedColor");
-        Assert.True(Contrast(muted, ColorValue(light, "RuSurfaceColor")) >= 4.5,
+        string muted = ColorValue(light, "PfMutedColor");
+        Assert.True(Contrast(muted, ColorValue(light, "PfSurfaceColor")) >= 4.5,
             $"Muted {muted} must clear 4.5:1 on surface.");
-        Assert.True(Contrast(muted, ColorValue(light, "RuSidebarColor")) >= 4.5,
+        Assert.True(Contrast(muted, ColorValue(light, "PfSidebarColor")) >= 4.5,
             $"Muted {muted} must clear 4.5:1 on sidebar.");
     }
 
@@ -65,7 +65,7 @@ public sealed class VisualPolishContractTests
     {
         var dark = ThemeBlock("Dark");
 
-        Assert.True(Contrast(ColorValue(dark, "RuMutedColor"), ColorValue(dark, "RuSurfaceColor")) >= 4.5,
+        Assert.True(Contrast(ColorValue(dark, "PfMutedColor"), ColorValue(dark, "PfSurfaceColor")) >= 4.5,
             "Dark muted must clear 4.5:1 on surface.");
     }
 
@@ -73,13 +73,13 @@ public sealed class VisualPolishContractTests
     public void Dark_body_copy_clears_aa_on_the_surfaces_it_is_painted_on()
     {
         var dark = ThemeBlock("Dark");
-        string ink = ColorValue(dark, "RuInkColor");
-        string muted = ColorValue(dark, "RuMutedColor");
-        string canvas = ColorValue(dark, "RuCanvasColor");
-        string sidebar = ColorValue(dark, "RuSidebarColor");
-        string surface = ColorValue(dark, "RuSurfaceColor");
-        string raised = ColorValue(dark, "RuAccentSoftColor");
-        string line = ColorValue(dark, "RuLineColor");
+        string ink = ColorValue(dark, "PfInkColor");
+        string muted = ColorValue(dark, "PfMutedColor");
+        string canvas = ColorValue(dark, "PfCanvasColor");
+        string sidebar = ColorValue(dark, "PfSidebarColor");
+        string surface = ColorValue(dark, "PfSurfaceColor");
+        string raised = ColorValue(dark, "PfAccentSoftColor");
+        string line = ColorValue(dark, "PfLineColor");
 
         foreach (var background in new[] { canvas, sidebar, surface, raised, line })
             Assert.True(Contrast(ink, background) >= 4.5, $"Dark ink must clear 4.5:1 on {background}.");
@@ -88,12 +88,12 @@ public sealed class VisualPolishContractTests
         // Muted on Line (#9DA3AE on #3A3E47) measures 4.23:1; the palette's Line token is a
         // border and pressed/selected fill that carries Ink prose and only muted UI glyphs.
         Assert.True(Contrast(muted, line) >= 3, "Dark muted glyphs on Line must clear the 3:1 UI floor.");
-        Assert.True(Contrast(ColorValue(dark, "RuAccentColor"), surface) >= 4.5,
+        Assert.True(Contrast(ColorValue(dark, "PfAccentColor"), surface) >= 4.5,
             "Dark accent text must clear 4.5:1 on surface.");
         foreach (var background in new[]
                  {
-                     ColorValue(dark, "RuAccentColor"), ColorValue(dark, "RuAccentHoverColor"),
-                     ColorValue(dark, "RuAccentPressedColor"),
+                     ColorValue(dark, "PfAccentColor"), ColorValue(dark, "PfAccentHoverColor"),
+                     ColorValue(dark, "PfAccentPressedColor"),
                  })
         {
             Assert.True(Contrast(canvas, background) >= 4.5, $"Dark on-accent ink must clear 4.5:1 on {background}.");
@@ -104,12 +104,12 @@ public sealed class VisualPolishContractTests
     public void Dark_semantic_text_passes_aa_on_surface()
     {
         var dark = ThemeBlock("Dark");
-        string surface = ColorValue(dark, "RuSurfaceColor");
+        string surface = ColorValue(dark, "PfSurfaceColor");
 
         foreach (var token in new[]
                  {
-                     "RuSuccessColor", "RuWarningColor", "RuDangerColor", "RuInfoColor",
-                     "RuVioletColor", "RuPinkColor",
+                     "PfSuccessColor", "PfWarningColor", "PfDangerColor", "PfInfoColor",
+                     "PfVioletColor", "PfPinkColor",
                  })
         {
             Assert.True(Contrast(ColorValue(dark, token), surface) >= 4.5,
@@ -121,9 +121,9 @@ public sealed class VisualPolishContractTests
     public void Accent_hue_tokens_pass_aa_on_light_surfaces()
     {
         var light = ThemeBlock("Light");
-        string surface = ColorValue(light, "RuSurfaceColor");
+        string surface = ColorValue(light, "PfSurfaceColor");
 
-        foreach (var token in new[] { "RuInfoColor", "RuVioletColor", "RuPinkColor", "RuDangerColor", "RuWarningColor" })
+        foreach (var token in new[] { "PfInfoColor", "PfVioletColor", "PfPinkColor", "PfDangerColor", "PfWarningColor" })
         {
             Assert.True(Contrast(ColorValue(light, token), surface) >= 4.5,
                 $"{token} must clear 4.5:1 on light surface.");
@@ -136,7 +136,7 @@ public sealed class VisualPolishContractTests
     [InlineData(UiTheme.Nebula)]
     public void Runtime_warning_text_remains_readable_after_switching_theme(UiTheme theme)
     {
-        var palette = RuThemePalettes.PaletteFor(theme);
+        var palette = PfThemePalettes.PaletteFor(theme);
         static string Hex(Windows.UI.Color color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";
         Assert.True(Contrast(Hex(palette.Warning), Hex(palette.Surface)) >= 4.5,
             $"{theme}: warning text must clear 4.5:1 on its surface.");
@@ -150,9 +150,9 @@ public sealed class VisualPolishContractTests
         // Ink and muted are the two body-copy foregrounds; both must be readable on
         // the surface they are painted on, in both themes.
         var theme = ThemeBlock(themeName);
-        string surface = ColorValue(theme, "RuSurfaceColor");
+        string surface = ColorValue(theme, "PfSurfaceColor");
 
-        foreach (var token in new[] { "RuInkColor", "RuMutedColor" })
+        foreach (var token in new[] { "PfInkColor", "PfMutedColor" })
         {
             Assert.True(Contrast(ColorValue(theme, token), surface) >= 4.5,
                 $"{themeName}/{token} must clear 4.5:1 on surface.");
@@ -168,7 +168,7 @@ public sealed class VisualPolishContractTests
         foreach (var element in GuiSource.Xml("Views", "ChatView.xaml").Descendants())
         {
             string? foreground = GuiSource.AttributeValue(element, "Foreground");
-            if (foreground?.Contains("RuMutedBrush", StringComparison.Ordinal) != true)
+            if (foreground?.Contains("PfMutedBrush", StringComparison.Ordinal) != true)
             {
                 continue;
             }
@@ -215,9 +215,9 @@ public sealed class VisualPolishContractTests
         // The status colours must come from the shared palette, not local literals.
         var diagnostics = GuiSource.Text("Views", "DiagnosticsView.xaml");
         var log = GuiSource.Text("Views", "LogView.xaml");
-        Assert.Contains("RuDangerBrush", diagnostics, StringComparison.Ordinal);
-        Assert.Contains("RuInfoBrush", diagnostics, StringComparison.Ordinal);
-        Assert.Contains("RuInfoBrush", log, StringComparison.Ordinal);
+        Assert.Contains("PfDangerBrush", diagnostics, StringComparison.Ordinal);
+        Assert.Contains("PfInfoBrush", diagnostics, StringComparison.Ordinal);
+        Assert.Contains("PfInfoBrush", log, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -336,8 +336,8 @@ public sealed class VisualPolishContractTests
 
         foreach (var token in new[]
                  {
-                     "RuCanvasBrush", "RuSurfaceBrush", "RuInkBrush", "RuMutedBrush",
-                     "RuLineBrush", "RuBrandGreenBrush", "RuDangerBrush",
+                     "PfCanvasBrush", "PfSurfaceBrush", "PfInkBrush", "PfMutedBrush",
+                     "PfLineBrush", "PfBrandGreenBrush", "PfDangerBrush",
                  })
         {
             Assert.Contains(token, overlay, StringComparison.Ordinal);
@@ -361,7 +361,7 @@ public sealed class VisualPolishContractTests
         var sweepEnd = codeBehind.IndexOf("private void StopTextSweep", sweepStart, StringComparison.Ordinal);
         Assert.True(sweepStart >= 0 && sweepEnd > sweepStart, "StartTextSweep body boundary was not found.");
         Assert.Contains("AnimationsEnabled", codeBehind[sweepStart..sweepEnd], StringComparison.Ordinal);
-        Assert.Contains("RuMutedBrush", codeBehind[sweepStart..sweepEnd], StringComparison.Ordinal);
+        Assert.Contains("PfMutedBrush", codeBehind[sweepStart..sweepEnd], StringComparison.Ordinal);
     }
 
     [Fact]
@@ -405,8 +405,8 @@ public sealed class VisualPolishContractTests
         var app = GuiSource.Xml("App.xaml");
         foreach (var styleName in new[]
                  {
-                     "RuToolbarButtonStyle", "RuSecondaryButtonStyle",
-                     "RuDropdownButtonStyle", "RuDropdownItemButtonStyle",
+                     "PfToolbarButtonStyle", "PfSecondaryButtonStyle",
+                     "PfDropdownButtonStyle", "PfDropdownItemButtonStyle",
                  })
         {
             var style = app.Descendants().Single(element =>

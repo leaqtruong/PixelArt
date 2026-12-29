@@ -1,6 +1,6 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// Localized, UI-only projection of a typed Agent terminal summary. It deliberately

@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// A long prompt in the composer wraps to the box's width, grows with the window and

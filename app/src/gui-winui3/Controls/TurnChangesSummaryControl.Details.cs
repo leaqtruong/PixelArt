@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed record TurnChangesRequestedEventArgs(ChatMessageItem Message, string? FilePath);
 

@@ -1,8 +1,8 @@
-using RuApp.Services;
-using RuApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class BackgroundTaskAvailabilityTests
 {

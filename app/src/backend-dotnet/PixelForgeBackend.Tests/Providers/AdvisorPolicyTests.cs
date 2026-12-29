@@ -1,0 +1,91 @@
+using System.Text.Json.Nodes;
+using PixelForge.Harness.Persistence;
+using PixelForgeBackend.Providers;
+using Xunit;
+
+namespace PixelForgeBackend.Tests.Providers;
+
+/// <summary>ADR 0047: a session's advisor request and the run marker it becomes.</summary>
+public sealed class AdvisorPolicyTests
+{
+    private static string Normalize(string value) => value.ToLowerInvariant() switch
+    {
+        "anthropic" => "Anthropic",
+        "openai" => "OpenAI",
+        _ => throw new ArgumentException("unknown backend"),
+    };
+
+    [Fact]
+    public void A_session_request_selects_and_clears_the_advisor_as_a_pair()
+    {
+        var selected = AdvisorPolicy.ParseSessionRequest(
+            new JsonObject { ["advisor_backend"] = "anthropic", ["advisor_model"] = " claude-opus-5-5 " }, Normalize);
+        Assert.Equal("Anthropic", selected!.Backend);
+        Assert.Equal("claude-opus-5-5", selected.Model);
+
+        Assert.Null(AdvisorPolicy.ParseSessionRequest(new JsonObject { ["advisor_backend"] = null, ["advisor_model"] = null }, Normalize));
+    }
+
+    [Theory]
+    [InlineData("""{}""")]
+    [InlineData("""{"advisor_backend":"anthropic"}""")]
+    [InlineData("""{"advisor_model":"m"}""")]
+    [InlineData("""{"advisor_backend":"anthropic","advisor_model":null}""")]
+    [InlineData("""{"advisor_backend":"anthropic","advisor_model":""}""")]
+    [InlineData("""{"advisor_backend":"anthropic","advisor_model":7}""")]
+    [InlineData("""{"advisor_backend":"nowhere","advisor_model":"m"}""")]
+    public void A_session_request_rejects_a_partial_or_invalid_advisor(string payload)
+    {
+        Assert.ThrowsAny<ArgumentException>(() => AdvisorPolicy.ParseSessionRequest(JsonNode.Parse(payload)!.AsObject(), Normalize));
+    }
+
+    [Fact]
+    public void The_marker_round_trips_and_is_removed_before_provider_options()
+    {
+        var advisor = new AgentRunProviderSelection("Anthropic", "anthropic", "anthropic_messages",
+            "https://api.anthropic.com/", "claude-opus-5-5", "anthropic_api_key",
+            """{"_ru_tool_profile":"x","thinking":{"type":"adaptive"}}""", null, "claude-opus-5-5",
+            AgentRunCallingModeCodec.Native, 1_000_000, "provider_catalog", "catalog-v1", 64000);
+        var options = new JsonObject { [AdvisorPolicy.PinField] = AdvisorPolicy.Marker(advisor), ["temperature"] = 0.2 };
+
+        var pin = AdvisorPolicy.TakePinnedCapability(options);
+        Assert.False(options.ContainsKey(AdvisorPolicy.PinField));
+        Assert.Equal("claude-opus-5-5", pin!.Selection!.Model);
+        Assert.Equal(64000, pin.Selection.OutputTokenReserve);
+        Assert.Equal(1_000_000, pin.Selection.ContextWindowTokens);
+        Assert.DoesNotContain("_ru_", pin.Selection.RequestOptionsJson);
+        Assert.Contains("adaptive", pin.Selection.RequestOptionsJson);
+        Assert.Null(AdvisorPolicy.TakePinnedCapability(options));
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("""{"unavailable":"something_else"}""")]
+    [InlineData("""{"backend":"Anthropic"}""")]
+    [InlineData("""{"selected":true}""")]
+    public void A_malformed_marker_fails_closed(string marker)
+    {
+        var options = new JsonObject { [AdvisorPolicy.PinField] = JsonNode.Parse(marker) };
+        Assert.Throws<ProviderCatalogException>(() => AdvisorPolicy.TakePinnedCapability(options));
+        Assert.Throws<ProviderCatalogException>(() => AdvisorPolicy.ReadPinned(Selection(
+            new JsonObject { [AdvisorPolicy.PinField] = JsonNode.Parse(marker) }.ToJsonString())));
+    }
+
+    [Fact]
+    public void Unavailable_and_missing_markers_are_read_back()
+    {
+        var unavailable = AdvisorPolicy.ReadPinned(Selection(
+            new JsonObject { [AdvisorPolicy.PinField] = AdvisorPolicy.UnavailableMarker() }.ToJsonString()));
+        Assert.Equal("advisor_unavailable", unavailable!.UnavailableCode);
+        Assert.Null(unavailable.Selection);
+        var notSelected = AdvisorPolicy.ReadPinned(Selection(
+            new JsonObject { [AdvisorPolicy.PinField] = AdvisorPolicy.NotSelectedMarker() }.ToJsonString()));
+        Assert.False(notSelected!.IsSelected);
+        Assert.Null(AdvisorPolicy.ReadPinned(Selection("{}")));
+        Assert.Null(AdvisorPolicy.ReadPinned(Selection("not json")));
+        Assert.Null(AdvisorPolicy.ReadPinned(null));
+    }
+
+    private static AgentRunProviderSelection Selection(string options) =>
+        new("OpenAI", "openai", "responses", "https://api.example.com/", "model", null, options, null);
+}

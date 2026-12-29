@@ -1,4 +1,4 @@
-namespace RuApp.Harness;
+namespace PixelForgeApp.Harness;
 
 public sealed record HarnessGuiCheck(
     string Id,

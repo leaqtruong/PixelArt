@@ -1,13 +1,13 @@
 <UserControl
-    x:Class="RuApp.Views.ChatView"
+    x:Class="PixelForgeApp.Views.ChatView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="using:RuApp.Models"
-    xmlns:controls="using:RuApp.Controls"
-    xmlns:services="using:RuApp.Services"
-    xmlns:views="using:RuApp.Views"
+    xmlns:models="using:PixelForgeApp.Models"
+    xmlns:controls="using:PixelForgeApp.Controls"
+    xmlns:services="using:PixelForgeApp.Services"
+    xmlns:views="using:PixelForgeApp.Views"
     mc:Ignorable="d"
     KeyDown="OnChatSurfaceKeyDown"
     HorizontalAlignment="Stretch"
@@ -95,14 +95,14 @@
                              image references yet, so it says so instead of looking empty. -->
                         <Border Visibility="{x:Bind HasMissingImages, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                 HorizontalAlignment="Right"
-                                Background="{StaticResource RuBackdropInsetBrush}"
-                                BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                Background="{StaticResource PfBackdropInsetBrush}"
+                                BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="1"
                                 CornerRadius="{StaticResource AppPillCornerRadius}" Padding="10,5"
                                 ToolTipService.ToolTip="The images were stored with this turn but are not displayed after reopening the conversation.">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon Glyph="&#xEB9F;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
-                                <TextBlock Text="{x:Bind MissingImagesLabel, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}"
-                                           Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xEB9F;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
+                                <TextBlock Text="{x:Bind MissingImagesLabel, Mode=OneWay}" FontSize="{StaticResource PfFontSize11}"
+                                           Foreground="{StaticResource PfMutedBrush}" />
                             </StackPanel>
                         </Border>
                         <ScrollViewer HorizontalAlignment="Right" MaxWidth="{x:Bind ContentWidth, Mode=OneWay}"
@@ -122,8 +122,8 @@
                                             <!-- Image Rendering -->
                                             <Border Visibility="{x:Bind IsImage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                                      MaxWidth="240" MaxHeight="180" Width="140" Height="105" CornerRadius="{StaticResource AppCardCornerRadius}"
-                                                    Background="{StaticResource RuCanvasBrush}"
-                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1">
+                                                    Background="{StaticResource PfCanvasBrush}"
+                                                    BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="1">
                                                 <HyperlinkButton Click="OnImageAttachmentClick" Tag="{x:Bind}"
                                                                  AutomationProperties.Name="{x:Bind FileName, Mode=OneWay}"
                                                                  Padding="0" Background="Transparent" BorderThickness="0"
@@ -136,14 +136,14 @@
                                             <!-- Document / Code File Pill Badge -->
                                             <Border Visibility="{x:Bind IsDocument, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                                                    Background="{StaticResource RuBackdropInsetBrush}"
-                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                                    Background="{StaticResource PfBackdropInsetBrush}"
+                                                    BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="1"
                                                     Padding="10,6">
                                                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource RuFontSize16}" Foreground="{StaticResource RuAccentBrush}" />
+                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource PfFontSize16}" Foreground="{StaticResource PfAccentBrush}" />
                                                     <StackPanel Spacing="1">
-                                                        <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource RuFontSize13}" FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" MaxWidth="180" TextTrimming="CharacterEllipsis" />
-                                                        <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                                                        <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource PfFontSize13}" FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
                                                     </StackPanel>
                                                 </StackPanel>
                                             </Border>
@@ -154,41 +154,41 @@
                         </ScrollViewer>
                         <Border x:Name="UserTextBubble" MaxWidth="{x:Bind UserBubbleMaxWidth, Mode=OneWay}"
                                 HorizontalAlignment="Right"
-                                Background="{StaticResource RuBackdropBubbleBrush}"
+                                Background="{StaticResource PfBackdropBubbleBrush}"
                                 CornerRadius="18,18,6,18" Padding="16,12"
                                 Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                             <controls:MarkdownBlock x:Name="UserTextBlock"
                                                     MarkdownText="{x:Bind StyledContent, Mode=OneWay}"
                                                     AllowSessionReferenceLinks="True"
-                                                    Foreground="{StaticResource RuInkBrush}"
-                                                    FontFamily="{StaticResource RuUiFontFamily}" />
+                                                    Foreground="{StaticResource PfInkBrush}"
+                                                    FontFamily="{StaticResource PfUiFontFamily}" />
                         </Border>
                         <!-- Always laid out and only faded, so hovering never moves the chat. -->
                         <StackPanel x:Name="UserMessageActions" Opacity="0" Height="24" Margin="0,-8,0,0"
                                     Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right">
                             <TextBlock Text="{x:Bind SentTimeLabel, Mode=OneWay}"
-                                       FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                                       Foreground="{StaticResource RuMutedBrush}"
+                                       FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                                       Foreground="{StaticResource PfMutedBrush}"
                                        VerticalAlignment="Center" />
                             <!-- The same rewind as the context menu's "Rewind to here", one click away. -->
                             <Button x:Name="UserMessageRewind" Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
-                                    Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                    Style="{StaticResource PfQuietButtonStyle}" BorderThickness="0"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
                                     Click="OnRewindToMessageClick" Tag="{x:Bind}"
                                     GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
                                     Visibility="{x:Bind CanRewind, Converter={StaticResource BoolToVisibilityConverter}}"
                                     AutomationProperties.Name="Rewind to this message"
                                     ToolTipService.ToolTip="Rewind to here">
-                                <FontIcon Glyph="&#xE7A7;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE7A7;" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                             <Button Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
-                                    Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                    Style="{StaticResource PfQuietButtonStyle}" BorderThickness="0"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
                                     Click="OnCopyUserMessageClick" Tag="{x:Bind}"
                                     GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
                                     Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                     AutomationProperties.Name="Copy message">
-                                <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </StackPanel>
@@ -236,8 +236,8 @@
                           <controls:ActivityRowGlyph Item="{x:Bind}" />
                           <TextBlock x:Name="AgentActivityText"
                                      Text="{x:Bind RowVerb, Mode=OneWay}"
-                                     FontFamily="{StaticResource RuUiFontFamily}"
-                                     Foreground="{StaticResource RuInkBrush}"
+                                     FontFamily="{StaticResource PfUiFontFamily}"
+                                     Foreground="{StaticResource PfInkBrush}"
                                      TextWrapping="NoWrap"
                                      TextTrimming="CharacterEllipsis"
                                      MaxLines="1"
@@ -253,15 +253,15 @@
                           -->
                           <TextBlock x:Name="ThinkingPreviewSeparator"
                                      Text="·"
-                                     FontFamily="{StaticResource RuUiFontFamily}"
-                                     Foreground="{StaticResource RuMutedBrush}"
+                                     FontFamily="{StaticResource PfUiFontFamily}"
+                                     Foreground="{StaticResource PfMutedBrush}"
                                      VerticalAlignment="Center"
                                      AutomationProperties.AccessibilityView="Raw"
                                      Visibility="{x:Bind HasThinkingPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                           <TextBlock x:Name="ThinkingPreviewLine"
                                      Text="{x:Bind ThinkingPreview, Mode=OneWay}"
-                                     FontFamily="{StaticResource RuUiFontFamily}"
-                                     Foreground="{StaticResource RuMutedBrush}"
+                                     FontFamily="{StaticResource PfUiFontFamily}"
+                                     Foreground="{StaticResource PfMutedBrush}"
                                      TextWrapping="NoWrap"
                                      TextTrimming="CharacterEllipsis"
                                      MaxLines="1"
@@ -297,16 +297,16 @@
                               <Grid Width="14" VerticalAlignment="Center">
                                   <FontIcon Glyph="{x:Bind ThinkingChevronGlyph, Mode=OneWay}"
                                             FontFamily="Segoe MDL2 Assets"
-                                            FontSize="{StaticResource RuFontSize12}"
+                                            FontSize="{StaticResource PfFontSize12}"
                                             Visibility="Collapsed"
-                                            Foreground="{StaticResource RuMutedBrush}"
+                                            Foreground="{StaticResource PfMutedBrush}"
                                             VerticalAlignment="Center" />
                               </Grid>
                               <controls:ActivityRowGlyph Item="{x:Bind}" />
                               <TextBlock x:Name="ThinkingLabel"
                                          Text="{x:Bind RowVerb, Mode=OneWay}"
-                                         FontFamily="{StaticResource RuUiFontFamily}"
-                                         Foreground="{StaticResource RuInkBrush}"
+                                         FontFamily="{StaticResource PfUiFontFamily}"
+                                         Foreground="{StaticResource PfInkBrush}"
                                          TextWrapping="NoWrap"
                                          TextTrimming="CharacterEllipsis"
                                          MaxLines="1"
@@ -336,16 +336,16 @@
                                <Grid Width="14" VerticalAlignment="Center">
                                    <FontIcon Glyph="{x:Bind EditPreviewChevronGlyph, Mode=OneWay}"
                                              FontFamily="Segoe MDL2 Assets"
-                                             FontSize="{StaticResource RuFontSize12}"
+                                             FontSize="{StaticResource PfFontSize12}"
                                              Visibility="Collapsed"
-                                             Foreground="{StaticResource RuMutedBrush}"
+                                             Foreground="{StaticResource PfMutedBrush}"
                                              VerticalAlignment="Center" />
                                </Grid>
                                <controls:ActivityRowGlyph Item="{x:Bind}" />
                                <TextBlock x:Name="EditPreviewLabel"
                                           Text="{x:Bind RowVerb, Mode=OneWay}"
-                                          FontFamily="{StaticResource RuUiFontFamily}"
-                                          Foreground="{StaticResource RuInkBrush}"
+                                          FontFamily="{StaticResource PfUiFontFamily}"
+                                          Foreground="{StaticResource PfInkBrush}"
                                           TextWrapping="NoWrap"
                                           TextTrimming="CharacterEllipsis"
                                           MaxLines="1"
@@ -374,16 +374,16 @@
                               <Grid Width="14" VerticalAlignment="Center">
                                   <FontIcon Glyph="{x:Bind FeedGroupChevronGlyph, Mode=OneWay}"
                                             FontFamily="Segoe MDL2 Assets"
-                                            FontSize="{StaticResource RuFontSize12}"
+                                            FontSize="{StaticResource PfFontSize12}"
                                             Visibility="Collapsed"
-                                            Foreground="{StaticResource RuMutedBrush}"
+                                            Foreground="{StaticResource PfMutedBrush}"
                                             VerticalAlignment="Center" />
                               </Grid>
                               <controls:ActivityRowGlyph Item="{x:Bind}" />
                               <TextBlock x:Name="FeedGroupLabel"
                                          Text="{x:Bind RowVerb, Mode=OneWay}"
-                                         FontFamily="{StaticResource RuUiFontFamily}"
-                                         Foreground="{StaticResource RuInkBrush}"
+                                         FontFamily="{StaticResource PfUiFontFamily}"
+                                         Foreground="{StaticResource PfInkBrush}"
                                          TextWrapping="NoWrap"
                                          TextTrimming="CharacterEllipsis"
                                          MaxLines="1"
@@ -410,9 +410,9 @@
                       <HyperlinkButton Grid.Column="3"
                                        x:Name="DeliverableOpen"
                                        Content="Open"
-                                       Style="{StaticResource RuLinkStyle}"
+                                       Style="{StaticResource PfLinkStyle}"
                                        Padding="0"
-                                       FontSize="{StaticResource RuFontSize11_5}"
+                                       FontSize="{StaticResource PfFontSize11_5}"
                                        VerticalAlignment="Center"
                                        Click="OnDeliverableOpenClick"
                                        Tag="{x:Bind}"
@@ -437,7 +437,7 @@
                 -->
                 <Border Grid.Row="1"
                         Visibility="{x:Bind ShowThinkingDetail, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
-                        Background="{StaticResource RuBackdropInsetBrush}"
+                        Background="{StaticResource PfBackdropInsetBrush}"
                         CornerRadius="{StaticResource AppCardCornerRadius}"
                         Padding="12,10"
                         Margin="0,6,0,0"
@@ -449,21 +449,21 @@
                     -->
                     <StackPanel Spacing="6">
                         <TextBlock Text="{x:Bind ThinkingText, Mode=OneWay}"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12_5}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12_5}"
                                    LineHeight="20"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    IsTextSelectionEnabled="True"
                                    TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind ThinkingLoadStatus, Mode=OneWay}"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize11_5}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize11_5}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    AutomationProperties.LiveSetting="Polite"
                                    Visibility="{x:Bind HasThinkingLoadStatus, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                        <HyperlinkButton Content="Show more" Style="{StaticResource RuLinkStyle}"
+                        <HyperlinkButton Content="Show more" Style="{StaticResource PfLinkStyle}"
                                          Padding="0"
-                                         FontSize="{StaticResource RuFontSize11_5}"
+                                         FontSize="{StaticResource PfFontSize11_5}"
                                          Click="OnShowMoreThinkingClick"
                                          Tag="{x:Bind}"
                                          AutomationProperties.Name="Show more of this thinking"
@@ -479,7 +479,7 @@
                 <Border Grid.Row="1"
                         x:Name="FeedGroupDetailsHost"
                         Visibility="{x:Bind ShowFeedGroupDetails, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
-                        Background="{StaticResource RuBackdropInsetBrush}"
+                        Background="{StaticResource PfBackdropInsetBrush}"
                         CornerRadius="{StaticResource AppCardCornerRadius}"
                         Padding="12,8"
                         Margin="0,6,0,0"
@@ -499,9 +499,9 @@
                                     <TextBlock Grid.Column="1"
                                                Text="{x:Bind DisplayText}"
                                                ToolTipService.ToolTip="{x:Bind DisplayText}"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12_5}"
-                                               Foreground="{StaticResource RuMutedBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12_5}"
+                                               Foreground="{StaticResource PfMutedBrush}"
                                                TextWrapping="NoWrap"
                                                TextTrimming="CharacterEllipsis"
                                                MaxLines="1"
@@ -594,7 +594,7 @@
                                        EffectiveViewportChanged="OnOlderActivitySentinelViewportChanged"
                                        AutomationProperties.AutomationId="OlderActivitySentinel"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       FontSize="{StaticResource RuFontSize12}"
+                                       FontSize="{StaticResource PfFontSize12}"
                                        Margin="0,0,0,8" />
                             <ItemsControl AutomationProperties.AutomationId="AgentActivitySegments"
                                           AutomationProperties.Name="Agent Activity Timeline"
@@ -620,7 +620,7 @@
                       and a small indent group it, so a reply's own words are not read as
                       one more tool row.
                     -->
-                    <Border BorderBrush="{StaticResource RuHairlineBrush}"
+                    <Border BorderBrush="{StaticResource PfHairlineBrush}"
                             BorderThickness="1,0,0,0"
                             Padding="12,2,0,2"
                             Visibility="{x:Bind ShowLegacyActivityFeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -631,7 +631,7 @@
                                EffectiveViewportChanged="OnOlderActivitySentinelViewportChanged"
                                AutomationProperties.AutomationId="OlderActivityFeedSentinel"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               FontSize="{StaticResource RuFontSize12}"
+                               FontSize="{StaticResource PfFontSize12}"
                                Margin="0,0,0,8" />
                     <ItemsControl AutomationProperties.AutomationId="AgentActivityFeed"
                                   AutomationProperties.Name="Agent Activity Feed"
@@ -656,7 +656,7 @@
                                             Tag="{x:Bind}"
                                             Visibility="{x:Bind ShowLegacyText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                             Foreground="{x:Bind IsError, Converter={StaticResource ErrorColorConverter}}"
-                                            FontFamily="{StaticResource RuUiFontFamily}" />
+                                            FontFamily="{StaticResource PfUiFontFamily}" />
                     <controls:TurnChangesSummaryControl Message="{x:Bind}" DetailsRequested="OnTurnChangesRequested" />
                     <!--
                       An error that has somewhere to go next offers that place. A
@@ -669,10 +669,10 @@
                             Click="OnMessageActionClick"
                             Margin="0,4,0,0"
                             HorizontalAlignment="Left"
-                            Background="{StaticResource RuBackdropSurfaceBrush}"
-                            BorderBrush="{StaticResource RuHairlineBrush}"
+                            Background="{StaticResource PfBackdropSurfaceBrush}"
+                            BorderBrush="{StaticResource PfHairlineBrush}"
                             BorderThickness="1"
-                            Foreground="{StaticResource RuInkBrush}"
+                            Foreground="{StaticResource PfInkBrush}"
                             CornerRadius="{StaticResource AppControlCornerRadius}"
                             Visibility="{x:Bind HasAction, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                     <!-- How long the turn took, the reply's generation speed once the backend has
@@ -682,21 +682,21 @@
                                 Orientation="Horizontal" Spacing="5"
                                 Visibility="{x:Bind ShowReplyMeta, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock Text="{x:Bind DurationLabel, Mode=OneWay}"
-                                   FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    VerticalAlignment="Center" />
                         <TextBlock Text="{x:Bind SpeedLabel, Mode=OneWay}"
-                                   FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    VerticalAlignment="Center"
                                    Visibility="{x:Bind HasSpeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <Button Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
-                                Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                Style="{StaticResource PfQuietButtonStyle}" BorderThickness="0"
                                 CornerRadius="{StaticResource AppControlCornerRadius}"
                                 Click="OnCopyUserMessageClick" Tag="{x:Bind}"
                                 GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
                                 AutomationProperties.Name="Copy message">
-                            <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                            <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfMutedBrush}" />
                         </Button>
                     </StackPanel>
                 </StackPanel>
@@ -713,9 +713,9 @@
                                     Tag="{x:Bind}"
                                     Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                     Margin="{x:Bind ActivityGap, Mode=OneWay}"
-                                    FontSize="{StaticResource RuFontSize14}"
+                                    FontSize="{StaticResource PfFontSize14}"
                                     Foreground="{x:Bind IsError, Converter={StaticResource ErrorColorConverter}}"
-                                    FontFamily="{StaticResource RuUiFontFamily}" />
+                                    FontFamily="{StaticResource PfUiFontFamily}" />
         </DataTemplate>
 
         <DataTemplate x:Key="AssistantActivitySegmentTemplate" x:DataType="models:ActivitySegment">
@@ -732,7 +732,7 @@
                             Orientation="Horizontal"
                             Spacing="8">
                     <FontIcon Glyph="&#xE8AB;"
-                              FontSize="{StaticResource RuFontSize12}"
+                              FontSize="{StaticResource PfFontSize12}"
                               VerticalAlignment="Center"
                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <TextBlock Text="{x:Bind Content, Mode=OneWay}"
@@ -753,7 +753,7 @@
                       ColumnDefinitions="Auto,*"
                       ColumnSpacing="8">
                     <FontIcon Glyph="{x:Bind IsError, Converter={StaticResource NoticeGlyphConverter}}"
-                              FontSize="{StaticResource RuFontSize12}"
+                              FontSize="{StaticResource PfFontSize12}"
                               Margin="0,2,0,0"
                               VerticalAlignment="Top"
                               Foreground="{x:Bind IsError, Converter={StaticResource NoticeColorConverter}}"
@@ -781,7 +781,7 @@
                                            AssistantTemplate="{StaticResource AssistantMessageTemplate}" />
     </UserControl.Resources>
 
-    <Grid x:Name="RootGrid" RowDefinitions="Auto,*,Auto" Background="{StaticResource RuBackdropCanvasBrush}">
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*,Auto" Background="{StaticResource PfBackdropCanvasBrush}">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="ResponsiveStates">
                 <VisualState x:Name="Wide">
@@ -825,7 +825,7 @@
               ColumnDefinitions="*,Auto,Auto"
               ColumnSpacing="12"
               Visibility="Collapsed"
-              BorderBrush="{StaticResource RuHairlineBrush}"
+              BorderBrush="{StaticResource PfHairlineBrush}"
               BorderThickness="0,0,0,1"
               AutomationProperties.AutomationId="ChatHeader"
               AutomationProperties.Name="Conversation header">
@@ -840,29 +840,29 @@
                             Background="Transparent"
                             AutomationProperties.AutomationId="ChatHeaderWorkspace">
                     <FontIcon Glyph="&#xE8B7;"
-                              FontSize="{StaticResource RuFontSize13}"
-                              Foreground="{StaticResource RuMutedBrush}"
+                              FontSize="{StaticResource PfFontSize13}"
+                              Foreground="{StaticResource PfMutedBrush}"
                               VerticalAlignment="Center"
                               AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="ChatHeaderWorkspaceText"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize13}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize13}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                TextTrimming="CharacterEllipsis"
                                MaxWidth="200"
                                VerticalAlignment="Center" />
                 </StackPanel>
                 <FontIcon x:Name="ChatHeaderBreadcrumbSeparator"
                           Glyph="&#xE76C;"
-                          FontSize="{StaticResource RuFontSize9}"
-                          Foreground="{StaticResource RuMutedBrush}"
+                          FontSize="{StaticResource PfFontSize9}"
+                          Foreground="{StaticResource PfMutedBrush}"
                           VerticalAlignment="Center"
                           AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Name="ChatHeaderTitle"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           FontSize="{StaticResource RuFontSize14}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           FontSize="{StaticResource PfFontSize14}"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource RuInkBrush}"
+                           Foreground="{StaticResource PfInkBrush}"
                            TextTrimming="CharacterEllipsis"
                            TextWrapping="NoWrap"
                            VerticalAlignment="Center"
@@ -874,13 +874,13 @@
                         Padding="6,4"
                         Margin="-6,0"
                         VerticalAlignment="Center"
-                        Style="{StaticResource RuToolbarButtonStyle}"
+                        Style="{StaticResource PfToolbarButtonStyle}"
                         Click="OnChatHeaderParentClick"
                         AutomationProperties.AutomationId="ChatHeaderParent">
                     <TextBlock x:Name="ChatHeaderParentText"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize14}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize14}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                TextTrimming="CharacterEllipsis"
                                TextWrapping="NoWrap"
                                MaxWidth="200" />
@@ -888,8 +888,8 @@
                 <FontIcon x:Name="ChatHeaderSubagentSeparator"
                           Visibility="Collapsed"
                           Glyph="&#xE76C;"
-                          FontSize="{StaticResource RuFontSize9}"
-                          Foreground="{StaticResource RuMutedBrush}"
+                          FontSize="{StaticResource PfFontSize9}"
+                          Foreground="{StaticResource PfMutedBrush}"
                           VerticalAlignment="Center"
                           AutomationProperties.AccessibilityView="Raw" />
                 <Button x:Name="ChatHeaderSubagentButton"
@@ -897,20 +897,20 @@
                         Padding="6,4"
                         Margin="-6,0"
                         VerticalAlignment="Center"
-                        Style="{StaticResource RuToolbarButtonStyle}"
+                        Style="{StaticResource PfToolbarButtonStyle}"
                         AutomationProperties.AutomationId="ChatHeaderSubagent">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock x:Name="ChatHeaderSubagentText"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize14}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize14}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}"
+                                   Foreground="{StaticResource PfInkBrush}"
                                    TextTrimming="CharacterEllipsis"
                                    TextWrapping="NoWrap"
                                    VerticalAlignment="Center" />
                         <FontIcon Glyph="&#xE70D;"
-                                  FontSize="{StaticResource RuFontSize9}"
-                                  Foreground="{StaticResource RuMutedBrush}"
+                                  FontSize="{StaticResource PfFontSize9}"
+                                  Foreground="{StaticResource PfMutedBrush}"
                                   VerticalAlignment="Center"
                                   AutomationProperties.AccessibilityView="Raw" />
                     </StackPanel>
@@ -932,9 +932,9 @@
                                  Height="6"
                                  VerticalAlignment="Center" />
                         <TextBlock x:Name="ChatHeaderPermissionText"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12_5}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12_5}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
@@ -951,25 +951,25 @@
                     <Ellipse x:Name="ChatHeaderRunDot"
                              Width="6"
                              Height="6"
-                             Fill="{StaticResource RuAccentBrush}"
+                             Fill="{StaticResource PfAccentBrush}"
                              VerticalAlignment="Center" />
                     <TextBlock Text="Working"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize12_5}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize12_5}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                VerticalAlignment="Center" />
                 </StackPanel>
             </Border>
             <Button x:Name="SidePanelToggleButton"
                     Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
                     Width="32" Height="32" Padding="0" IsEnabled="False"
-                    Style="{StaticResource RuToolbarButtonStyle}"
+                    Style="{StaticResource PfToolbarButtonStyle}"
                     Click="OnSidePanelToggleClick"
                     ToolTipService.ToolTip="Show side panel"
                     AutomationProperties.Name="Show side panel">
                 <Viewbox Width="16" Height="16">
                     <Path Data="M2.5,3.5 H13.5 V12.5 H2.5 Z M10.5,3.5 V12.5"
-                          Stroke="{StaticResource RuMutedBrush}" StrokeThickness="1.2"
+                          Stroke="{StaticResource PfMutedBrush}" StrokeThickness="1.2"
                           StrokeLineJoin="Miter" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" />
                 </Viewbox>
             </Button>
@@ -992,10 +992,10 @@
 
                 <TextBlock x:Name="WelcomeTitleText"
                            Text="Hello. Where should we start today?"
-                           FontFamily="{StaticResource RuDisplayFontFamily}"
-                           FontSize="{StaticResource RuFontSize30}"
+                           FontFamily="{StaticResource PfDisplayFontFamily}"
+                           FontSize="{StaticResource PfFontSize30}"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource RuInkBrush}"
+                           Foreground="{StaticResource PfInkBrush}"
                            HorizontalAlignment="Center"
                            TextAlignment="Center"
                            TextWrapping="Wrap" />
@@ -1012,21 +1012,21 @@
                             Visibility="{x:Bind ModelSelection.NeedsProviderSetup, Mode=OneWay}">
                     <TextBlock Text="Choose a provider and add its API key to start."
                                TextWrapping="Wrap"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize13}"
-                               Foreground="{StaticResource RuMutedBrush}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize13}"
+                               Foreground="{StaticResource PfMutedBrush}"
                                VerticalAlignment="Center" />
                     <Button x:Name="WelcomeSetupButton"
                             Grid.Column="1"
                             Click="OnWelcomeSetupClick"
-                            Style="{StaticResource RuToolbarButtonStyle}"
+                            Style="{StaticResource PfToolbarButtonStyle}"
                             Padding="8,4"
                             AutomationProperties.Name="Open Models and Providers">
                         <TextBlock Text="Open Models &amp; Providers"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize13}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize13}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuAccentBrush}" />
+                                   Foreground="{StaticResource PfAccentBrush}" />
                     </Button>
                 </Grid>
 
@@ -1039,9 +1039,9 @@
                            TextAlignment="Center"
                            TextWrapping="Wrap"
                            IsTextSelectionEnabled="True"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           FontSize="{StaticResource RuFontSize13}"
-                           Foreground="{StaticResource RuMutedBrush}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           FontSize="{StaticResource PfFontSize13}"
+                           Foreground="{StaticResource PfMutedBrush}"
                            AutomationProperties.AutomationId="ChatNotice"
                            AutomationProperties.LiveSetting="Polite" />
             </StackPanel>
@@ -1089,9 +1089,9 @@
                     <ListView.Resources>
                         <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
                         <SolidColorBrush x:Key="ScrollBarForeground" Color="Transparent" />
-                        <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource RuLineColor}" />
-                        <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource RuAccentColor}" />
-                        <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource RuAccentColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource PfLineColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource PfAccentColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource PfAccentColor}" />
                         <SolidColorBrush x:Key="ScrollBarThumbFillDisabled" Color="Transparent" />
                         <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
                         <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
@@ -1149,7 +1149,7 @@
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Center"
                                 CornerRadius="{StaticResource AppControlCornerRadius}"
-                                Background="{StaticResource RuLineBrush}"
+                                Background="{StaticResource PfLineBrush}"
                                 Opacity="0"
                                 IsHitTestVisible="False" />
                     </Grid>
@@ -1172,7 +1172,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 CornerRadius="{StaticResource AppControlCornerRadius}"
-                                Background="{StaticResource RuLineBrush}"
+                                Background="{StaticResource PfLineBrush}"
                                 Opacity="0"
                                 IsHitTestVisible="False" />
                     </Grid>
@@ -1190,7 +1190,7 @@
                 AutomationProperties.AutomationId="NewMessagesPill"
                 AutomationProperties.Name="Jump to latest messages"
                 Background="Transparent"
-                Foreground="{StaticResource RuInkBrush}"
+                Foreground="{StaticResource PfInkBrush}"
                 BorderThickness="0"
                 Padding="12,6">
             <Button.Resources>
@@ -1203,12 +1203,12 @@
                 <TranslateTransform x:Name="NewMessagesPillSlide" />
             </Button.RenderTransform>
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <FontIcon Glyph="&#xE74B;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuAccentBrush}" />
+                <FontIcon Glyph="&#xE74B;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfAccentBrush}" />
                 <TextBlock Text="New messages"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           FontSize="{StaticResource RuFontSize12}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           FontSize="{StaticResource PfFontSize12}"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource RuInkBrush}"
+                           Foreground="{StaticResource PfInkBrush}"
                            VerticalAlignment="Center" />
             </StackPanel>
         </Button>
@@ -1272,14 +1272,14 @@
                     Grid.Row="2"
                     Visibility="Collapsed"
                     Margin="14,0,14,0"
-                    Background="{StaticResource RuBackdropSurfaceBrush}"
-                    BorderBrush="{StaticResource RuHairlineBrush}"
+                    Background="{StaticResource PfBackdropSurfaceBrush}"
+                    BorderBrush="{StaticResource PfHairlineBrush}"
                     BorderThickness="1,1,1,0"
                     CornerRadius="16,16,0,0"
                     AutomationProperties.Name="Agent task list">
                 <Border.Resources>
                     <Style x:Key="TodoToggleButtonStyle" TargetType="Button">
-                        <Setter Property="Foreground" Value="{StaticResource RuMutedBrush}" />
+                        <Setter Property="Foreground" Value="{StaticResource PfMutedBrush}" />
                         <Setter Property="BorderThickness" Value="0" />
                         <Setter Property="Padding" Value="12,6,12,6" />
                         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -1298,12 +1298,12 @@
                                                 <VisualState x:Name="Normal" />
                                                 <VisualState x:Name="PointerOver">
                                                     <VisualState.Setters>
-                                                        <Setter Target="Content.Foreground" Value="{StaticResource RuAccentBrush}" />
+                                                        <Setter Target="Content.Foreground" Value="{StaticResource PfAccentBrush}" />
                                                     </VisualState.Setters>
                                                 </VisualState>
                                                 <VisualState x:Name="Pressed">
                                                     <VisualState.Setters>
-                                                        <Setter Target="Content.Foreground" Value="{StaticResource RuAccentBrush}" />
+                                                        <Setter Target="Content.Foreground" Value="{StaticResource PfAccentBrush}" />
                                                         <Setter Target="Content.Opacity" Value="0.7" />
                                                     </VisualState.Setters>
                                                 </VisualState>
@@ -1352,13 +1352,13 @@
                                 <Ellipse x:Name="TodoPanelMarkDot"
                                          Width="7"
                                          Height="7"
-                                         Fill="{StaticResource RuAccentBrush}"
+                                         Fill="{StaticResource PfAccentBrush}"
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center" />
                                 <Ellipse x:Name="TodoPanelMarkRing"
                                          Width="7"
                                          Height="7"
-                                         Stroke="{StaticResource RuMutedBrush}"
+                                         Stroke="{StaticResource PfMutedBrush}"
                                          StrokeThickness="1"
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center"
@@ -1366,18 +1366,18 @@
                             </Grid>
                             <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TodoPanelHeader"
-                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12_5}"
+                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12_5}"
                                            FontWeight="SemiBold"
-                                           Foreground="{StaticResource RuInkBrush}"
+                                           Foreground="{StaticResource PfInkBrush}"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
                                 <!-- Shown only while the list is open: the collapsed shelf
                                      is one line, not two. -->
                                 <TextBlock x:Name="TodoPanelNext"
-                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize11}"
-                                           Foreground="{StaticResource RuMutedBrush}"
+                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize11}"
+                                           Foreground="{StaticResource PfMutedBrush}"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1"
                                            Visibility="Collapsed" />
@@ -1398,23 +1398,23 @@
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
                                   AutomationProperties.Name="Task progress">
-                                <Border Background="{StaticResource RuLineBrush}" CornerRadius="{StaticResource AppMicroPillCornerRadius}" />
+                                <Border Background="{StaticResource PfLineBrush}" CornerRadius="{StaticResource AppMicroPillCornerRadius}" />
                                 <Border x:Name="TodoPanelBarFill"
                                         Width="0"
                                         HorizontalAlignment="Left"
-                                        Background="{StaticResource RuAccentBrush}"
+                                        Background="{StaticResource PfAccentBrush}"
                                         CornerRadius="{StaticResource AppMicroPillCornerRadius}" />
                             </Grid>
                             <TextBlock x:Name="TodoPanelCount"
                                        Grid.Column="3"
-                                       FontFamily="{StaticResource RuMonoFontFamily}"
-                                       FontSize="{StaticResource RuFontSize10_5}"
-                                       Foreground="{StaticResource RuMutedBrush}"
+                                       FontFamily="{StaticResource PfMonoFontFamily}"
+                                       FontSize="{StaticResource PfFontSize10_5}"
+                                       Foreground="{StaticResource PfMutedBrush}"
                                        VerticalAlignment="Center" />
                             <FontIcon x:Name="TodoPanelToggleIcon"
                                       Grid.Column="4"
                                       Glyph="&#xE70E;"
-                                      FontSize="{StaticResource RuFontSize10}"
+                                      FontSize="{StaticResource PfFontSize10}"
                                       VerticalAlignment="Center"
                                       AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
@@ -1430,25 +1430,25 @@
                     Padding="8,4"
                     HorizontalAlignment="Left"
                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                    Style="{StaticResource RuToolbarButtonStyle}"
+                    Style="{StaticResource PfToolbarButtonStyle}"
                     AutomationProperties.AutomationId="WorkspaceChipButton">
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE8B7;"
-                              FontSize="{StaticResource RuFontSize13}"
-                              Foreground="{StaticResource RuMutedBrush}"
+                              FontSize="{StaticResource PfFontSize13}"
+                              Foreground="{StaticResource PfMutedBrush}"
                               VerticalAlignment="Center"
                               AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="WorkspaceChipText"
-                               FontFamily="{StaticResource RuUiFontFamily}"
-                               FontSize="{StaticResource RuFontSize12_5}"
+                               FontFamily="{StaticResource PfUiFontFamily}"
+                               FontSize="{StaticResource PfFontSize12_5}"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource RuInkBrush}"
+                               Foreground="{StaticResource PfInkBrush}"
                                MaxWidth="180"
                                TextTrimming="CharacterEllipsis"
                                VerticalAlignment="Center" />
                     <FontIcon Glyph="&#xE70D;"
-                              FontSize="{StaticResource RuFontSize9}"
-                              Foreground="{StaticResource RuMutedBrush}"
+                              FontSize="{StaticResource PfFontSize9}"
+                              Foreground="{StaticResource PfMutedBrush}"
                               VerticalAlignment="Center"
                               AutomationProperties.AccessibilityView="Raw" />
                 </StackPanel>
@@ -1458,8 +1458,8 @@
                             Opening="OnWorkspaceChipFlyoutOpening">
                         <Flyout.FlyoutPresenterStyle>
                             <Style TargetType="FlyoutPresenter">
-                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+                                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
+                                <Setter Property="BorderBrush" Value="{StaticResource PfHairlineBrush}" />
                                 <Setter Property="BorderThickness" Value="1" />
                                 <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
                                 <Setter Property="Padding" Value="4" />
@@ -1488,20 +1488,20 @@
             <Button x:Name="SubagentPeekButton" Margin="8,0,8,6" HorizontalAlignment="Right"
                     Visibility="Collapsed" Click="OnSubagentPeekClick" AutomationProperties.Name="View subagents">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE8D4;" FontSize="{StaticResource RuFontSize12}" />
-                    <TextBlock x:Name="SubagentPeekText" Text="Subagents" FontSize="{StaticResource RuFontSize12}" />
+                    <FontIcon Glyph="&#xE8D4;" FontSize="{StaticResource PfFontSize12}" />
+                    <TextBlock x:Name="SubagentPeekText" Text="Subagents" FontSize="{StaticResource PfFontSize12}" />
                 </StackPanel>
             </Button>
             </StackPanel>
 
             <Border x:Name="InputBorder"
                     Grid.Row="3"
-                    Background="{StaticResource RuBackdropSurfaceBrush}"
+                    Background="{StaticResource PfBackdropSurfaceBrush}"
                     BorderBrush="Transparent"
                     BorderThickness="1"
                     CornerRadius="{StaticResource AppModalCornerRadius}"
                     Translation="0,0,6"
-                    Shadow="{StaticResource RuRestShadow}"
+                    Shadow="{StaticResource PfRestShadow}"
                     Padding="12,10,12,8"
                     AllowDrop="True"
                     DragOver="OnInputDragOver"
@@ -1523,21 +1523,21 @@
                                 <TextBlock x:Name="QueuedTurnsHeader"
                                            Grid.Column="0"
                                            Text="{x:Bind Composer.QueueHeaderText, Mode=OneWay}"
-                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize11}"
+                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize11}"
                                            FontWeight="SemiBold"
-                                           Foreground="{StaticResource RuMutedBrush}"
+                                           Foreground="{StaticResource PfMutedBrush}"
                                            VerticalAlignment="Center" />
                                 <Button x:Name="QueuedTurnsSendButton"
                                         Grid.Column="1"
                                         Visibility="{x:Bind Composer.CanSendQueueNow, Mode=OneWay}"
                                         Click="OnSendQueuedTurnsClick"
-                                        Style="{StaticResource RuToolbarButtonStyle}"
+                                        Style="{StaticResource PfToolbarButtonStyle}"
                                         AutomationProperties.Name="Send queued messages">
                                     <TextBlock Text="Send now"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize11}"
-                                               Foreground="{StaticResource RuAccentBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize11}"
+                                               Foreground="{StaticResource PfAccentBrush}"
                                                VerticalAlignment="Center" />
                                 </Button>
                             </Grid>
@@ -1552,9 +1552,9 @@
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" MinHeight="32">
                                             <TextBlock Grid.Column="0"
                                                        Text="{x:Bind Label}"
-                                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                                       FontSize="{StaticResource RuFontSize12}"
-                                                       Foreground="{StaticResource RuInkBrush}"
+                                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                                       FontSize="{StaticResource PfFontSize12}"
+                                                       Foreground="{StaticResource PfInkBrush}"
                                                        TextTrimming="CharacterEllipsis"
                                                        MaxLines="1"
                                                        VerticalAlignment="Center" />
@@ -1562,14 +1562,14 @@
                                                     Width="28"
                                                     Height="28"
                                                     Padding="0"
-                                                    Style="{StaticResource RuQuietButtonStyle}"
-                                                    Foreground="{StaticResource RuMutedBrush}"
+                                                    Style="{StaticResource PfQuietButtonStyle}"
+                                                    Foreground="{StaticResource PfMutedBrush}"
                                                     BorderThickness="0"
                                                     CornerRadius="{StaticResource AppPillCornerRadius}"
                                                     Click="OnRemoveQueuedTurnClick"
                                                     Tag="{x:Bind}"
                                                     AutomationProperties.Name="Remove queued message">
-                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}" />
+                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize8}" />
                                             </Button>
                                         </Grid>
                                     </DataTemplate>
@@ -1599,8 +1599,8 @@
                                         <!-- Image Thumbnail Box -->
                                          <Grid Visibility="{x:Bind IsImage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Width="60" Height="60"
                                               ToolTipService.ToolTip="{x:Bind FormattedSize, Mode=OneWay}">
-                                             <Border CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource RuBackdropInsetBrush}"
-                                                     BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1">
+                                             <Border CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource PfBackdropInsetBrush}"
+                                                     BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="1">
                                                  <HyperlinkButton Click="OnImageAttachmentClick" Tag="{x:Bind}"
                                                                   AutomationProperties.Name="{x:Bind FileName, Mode=OneWay}"
                                                                   Padding="0" Background="Transparent" BorderThickness="0"
@@ -1611,30 +1611,30 @@
                                              </Border>
                                             <Button HorizontalAlignment="Right" VerticalAlignment="Top"
                                                     Width="28" Height="28" Padding="0" Margin="2"
-                                                    Background="{StaticResource RuAccentBrush}" Foreground="{StaticResource RuOnAccentBrush}"
+                                                    Background="{StaticResource PfAccentBrush}" Foreground="{StaticResource PfOnAccentBrush}"
                                                     BorderThickness="0" CornerRadius="{StaticResource AppPillCornerRadius}"
                                                     Click="OnRemoveAttachmentClick" Tag="{x:Bind Id}"
                                                     AutomationProperties.Name="Remove attachment">
-                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}"/>
+                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize8}"/>
                                             </Button>
                                         </Grid>
 
                                         <!-- Document / Code File Pill Badge -->
                                          <Grid Visibility="{x:Bind IsDocument, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Height="34">
                                             <Border CornerRadius="{StaticResource AppControlCornerRadius}"
-                                                    Background="{StaticResource RuBackdropInsetBrush}"
-                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                                    Background="{StaticResource PfBackdropInsetBrush}"
+                                                    BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="1"
                                                     Padding="8,4,4,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuAccentBrush}"/>
-                                                    <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" MaxWidth="120" TextTrimming="CharacterEllipsis"/>
-                                                    <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" Margin="0,0,2,0"/>
+                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource PfFontSize13}" Foreground="{StaticResource PfAccentBrush}"/>
+                                                    <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource PfFontSize12}" FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" MaxWidth="120" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" Margin="0,0,2,0"/>
                                                     <Button Width="28" Height="28" Padding="0"
-                                                            Style="{StaticResource RuQuietButtonStyle}" Foreground="{StaticResource RuMutedBrush}"
+                                                            Style="{StaticResource PfQuietButtonStyle}" Foreground="{StaticResource PfMutedBrush}"
                                                             BorderThickness="0" CornerRadius="{StaticResource AppPillCornerRadius}"
                                                             Click="OnRemoveAttachmentClick" Tag="{x:Bind Id}"
                                                             AutomationProperties.Name="Remove attachment">
-                                                        <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}"/>
+                                                        <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize8}"/>
                                                     </Button>
                                                 </StackPanel>
                                             </Border>
@@ -1649,12 +1649,12 @@
                          The text box keeps focus; the caret's @query narrows the one-line list. -->
                     <Popup x:Name="SessionReferencePopup" Grid.Row="2" IsLightDismissEnabled="False">
                         <Border x:Name="SessionReferenceCard"
-                                Background="{StaticResource RuSurfaceBrush}"
-                                BorderBrush="{StaticResource RuHairlineBrush}"
+                                Background="{StaticResource PfSurfaceBrush}"
+                                BorderBrush="{StaticResource PfHairlineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="{StaticResource AppCardCornerRadius}"
                                 Translation="0,0,24"
-                                Shadow="{StaticResource RuRaisedShadow}"
+                                Shadow="{StaticResource PfRaisedShadow}"
                                 SizeChanged="OnSessionReferenceCardSizeChanged">
                             <Grid RowDefinitions="Auto,Auto">
                                 <ListView x:Name="SessionReferenceList"
@@ -1683,9 +1683,9 @@
                                     <ListView.ItemTemplate>
                                         <DataTemplate x:DataType="services:SessionReferenceCandidate">
                                             <TextBlock Text="{x:Bind Title}"
-                                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                                       FontSize="{StaticResource RuFontSize12}"
-                                                       Foreground="{StaticResource RuInkBrush}"
+                                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                                       FontSize="{StaticResource PfFontSize12}"
+                                                       Foreground="{StaticResource PfInkBrush}"
                                                        TextTrimming="CharacterEllipsis"
                                                        MaxLines="1"
                                                        AutomationProperties.Name="{x:Bind AutomationName}" />
@@ -1699,20 +1699,20 @@
                                            HorizontalAlignment="Center"
                                            TextAlignment="Center"
                                            TextWrapping="Wrap"
-                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}"
-                                           Foreground="{StaticResource RuMutedBrush}" />
+                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}"
+                                           Foreground="{StaticResource PfMutedBrush}" />
                                 <Border Grid.Row="1"
                                         Height="30"
-                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                        BorderBrush="{StaticResource PfHairlineBrush}"
                                         BorderThickness="0,1,0,0"
                                         Padding="16,0">
                                     <TextBlock x:Name="SessionReferenceHintText"
                                                Text="&#x2191;&#x2193; select  &#xB7;  Enter or Tab add  &#xB7;  Esc close"
                                                VerticalAlignment="Center"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize11}"
-                                               Foreground="{StaticResource RuMutedBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize11}"
+                                               Foreground="{StaticResource PfMutedBrush}"
                                                TextTrimming="CharacterEllipsis" />
                                 </Border>
                             </Grid>
@@ -1724,12 +1724,12 @@
                          command, quiet group labels and the keys that drive it. -->
                     <Popup x:Name="SlashCommandPopup" Grid.Row="3" IsLightDismissEnabled="False">
                         <Border x:Name="SlashCommandCard"
-                                Background="{StaticResource RuSurfaceBrush}"
-                                BorderBrush="{StaticResource RuHairlineBrush}"
+                                Background="{StaticResource PfSurfaceBrush}"
+                                BorderBrush="{StaticResource PfHairlineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="{StaticResource AppCardCornerRadius}"
                                 Translation="0,0,24"
-                                Shadow="{StaticResource RuRaisedShadow}"
+                                Shadow="{StaticResource PfRaisedShadow}"
                                 SizeChanged="OnSlashCardSizeChanged">
                             <Grid RowDefinitions="Auto,Auto">
                                 <ListView x:Name="SlashCommandList"
@@ -1779,9 +1779,9 @@
                                             <GroupStyle.HeaderTemplate>
                                                 <DataTemplate x:DataType="services:ComposerSlashGroup">
                                                     <TextBlock Text="{x:Bind Label}"
-                                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                                               FontSize="{StaticResource RuFontSize11}"
-                                                               Foreground="{StaticResource RuMutedBrush}" />
+                                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                                               FontSize="{StaticResource PfFontSize11}"
+                                                               Foreground="{StaticResource PfMutedBrush}" />
                                                 </DataTemplate>
                                             </GroupStyle.HeaderTemplate>
                                         </GroupStyle>
@@ -1794,31 +1794,31 @@
                                                 <TextBlock Grid.Column="0"
                                                            MinWidth="104"
                                                            VerticalAlignment="Center"
-                                                           FontFamily="{StaticResource RuMonoFontFamily}"
-                                                           FontSize="{StaticResource RuFontSize13}"
+                                                           FontFamily="{StaticResource PfMonoFontFamily}"
+                                                           FontSize="{StaticResource PfFontSize13}"
                                                            MaxLines="1"><Run Text="{x:Bind MatchedText}"
                                                                              FontWeight="SemiBold"
-                                                                             Foreground="{StaticResource RuInkBrush}" /><Run Text="{x:Bind RemainingText}"
-                                                                             Foreground="{StaticResource RuMutedBrush}" /></TextBlock>
+                                                                             Foreground="{StaticResource PfInkBrush}" /><Run Text="{x:Bind RemainingText}"
+                                                                             Foreground="{StaticResource PfMutedBrush}" /></TextBlock>
                                                 <TextBlock Grid.Column="1"
                                                            Text="{x:Bind Description}"
                                                            VerticalAlignment="Center"
-                                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                                           FontSize="{StaticResource RuFontSize12}"
-                                                           Foreground="{StaticResource RuMutedBrush}"
+                                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                                           FontSize="{StaticResource PfFontSize12}"
+                                                           Foreground="{StaticResource PfMutedBrush}"
                                                            TextTrimming="CharacterEllipsis"
                                                            MaxLines="1" />
                                                 <Border Grid.Column="2"
                                                         Visibility="{x:Bind TakesArguments}"
                                                         VerticalAlignment="Center"
                                                         Padding="5,0,5,1"
-                                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                                        BorderBrush="{StaticResource PfHairlineBrush}"
                                                         BorderThickness="1"
                                                         CornerRadius="{StaticResource AppMicroPillCornerRadius}">
                                                     <TextBlock Text="args"
-                                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                                               FontSize="{StaticResource RuFontSize11}"
-                                                               Foreground="{StaticResource RuMutedBrush}" />
+                                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                                               FontSize="{StaticResource PfFontSize11}"
+                                                               Foreground="{StaticResource PfMutedBrush}" />
                                                 </Border>
                                             </Grid>
                                         </DataTemplate>
@@ -1827,14 +1827,14 @@
                                 <!-- The keys that drive the menu; the text box keeps focus, so they are the only way in. -->
                                 <Border Grid.Row="1"
                                         Height="30"
-                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                        BorderBrush="{StaticResource PfHairlineBrush}"
                                         BorderThickness="0,1,0,0"
                                         Padding="16,0">
                                     <TextBlock Text="&#x2191;&#x2193; select  &#xB7;  Tab complete  &#xB7;  Enter send  &#xB7;  Esc close"
                                                VerticalAlignment="Center"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize11}"
-                                               Foreground="{StaticResource RuMutedBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize11}"
+                                               Foreground="{StaticResource PfMutedBrush}" />
                                 </Border>
                             </Grid>
                         </Border>
@@ -1860,11 +1860,11 @@
                              VerticalAlignment="Stretch"
                              Background="Transparent"
                              BorderThickness="0"
-                             FontFamily="{StaticResource RuUiFontFamily}"
-                             Foreground="{StaticResource RuMutedBrush}"
+                             FontFamily="{StaticResource PfUiFontFamily}"
+                             Foreground="{StaticResource PfMutedBrush}"
                              Padding="4,2,4,6" />
 
-                    <TextBox x:Name="ChatInputTextBox" services:RuTextMenu.Enabled="False"
+                    <TextBox x:Name="ChatInputTextBox" services:PfTextMenu.Enabled="False"
                               Grid.Row="2"
                               AutomationProperties.AutomationId="ChatInput"
                               AutomationProperties.Name="Message input"
@@ -1882,17 +1882,17 @@
                              VerticalAlignment="Stretch"
                              Background="Transparent"
                              BorderThickness="0"
-                              FontFamily="{StaticResource RuUiFontFamily}"
+                              FontFamily="{StaticResource PfUiFontFamily}"
                               Padding="4,2,4,6"
-                             Foreground="{StaticResource RuInkBrush}">
+                             Foreground="{StaticResource PfInkBrush}">
                         <TextBox.Resources>
                             <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
                             <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
                             <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
                             <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
-                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource RuMutedColor}" />
-                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
-                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource PfMutedColor}" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource PfMutedColor}" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource PfMutedColor}" />
                             <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
                         </TextBox.Resources>
                     </TextBox>
@@ -1918,7 +1918,7 @@
                                 HorizontalContentAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 CornerRadius="{StaticResource AppControlCornerRadius}"
-                                Style="{StaticResource RuQuietButtonStyle}"
+                                Style="{StaticResource PfQuietButtonStyle}"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
                                 Margin="0"
@@ -1926,8 +1926,8 @@
                                 AutomationProperties.Name="Attach files or images">
                             <FontIcon x:Name="AttachImageIcon"
                                       Glyph="&#xE710;"
-                                      FontSize="{StaticResource RuFontSize14}"
-                                      Foreground="{StaticResource RuMutedBrush}" />
+                                      FontSize="{StaticResource PfFontSize14}"
+                                      Foreground="{StaticResource PfMutedBrush}" />
                         </Button>
 
 
@@ -1938,30 +1938,30 @@
                                     Padding="6,4"
                                     Margin="0"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                                    Style="{StaticResource RuToolbarButtonStyle}"
+                                    Style="{StaticResource PfToolbarButtonStyle}"
                                     VerticalAlignment="Center">
 
                                 <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                     <TextBlock x:Name="ChatModelLabel"
                                                 Text="{x:Bind ModelSelection.ModelLabel, Mode=OneWay}"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}"
                                                MaxWidth="160"
                                                 TextTrimming="CharacterEllipsis"
                                                 VerticalAlignment="Center" />
                                     <TextBlock x:Name="ChatModelSaveStatusText"
                                                Text="{x:Bind ModelSelection.ModelSaveFailure, Mode=OneWay}"
-                                               Foreground="{StaticResource RuDangerBrush}"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize10}"
+                                               Foreground="{StaticResource PfDangerBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize10}"
                                                TextTrimming="CharacterEllipsis"
                                                MaxWidth="120"
                                                VerticalAlignment="Center"
                                                Visibility="{x:Bind ModelSelection.HasModelSaveFailure, Mode=OneWay}" />
                                     <FontIcon Glyph="&#xE70D;"
-                                               FontSize="{StaticResource RuFontSize9}"
-                                               Foreground="{StaticResource RuMutedBrush}"
+                                               FontSize="{StaticResource PfFontSize9}"
+                                               Foreground="{StaticResource PfMutedBrush}"
                                                VerticalAlignment="Center" />
                                 </StackPanel>
                                 <Button.Flyout>
@@ -1969,7 +1969,7 @@
                                         <Flyout.FlyoutPresenterStyle>
                                             <Style TargetType="FlyoutPresenter">
                                                 <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
-                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                                                 <Setter Property="BorderThickness" Value="0" />
                                                 <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                                                 <Setter Property="Padding" Value="4" />
@@ -1991,7 +1991,7 @@
                                 </Button.Flyout>
                             </Button>
 
-<Border Width="1" Height="14" Background="{StaticResource RuHairlineBrush}" Margin="2,0" VerticalAlignment="Center"/>
+<Border Width="1" Height="14" Background="{StaticResource PfHairlineBrush}" Margin="2,0" VerticalAlignment="Center"/>
 
                             <Button x:Name="ChatReasoningButton"
                                     AutomationProperties.AutomationId="ChatReasoningButton"
@@ -1999,21 +1999,21 @@
                                     Padding="6,4"
                                     Margin="0"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                                    Style="{StaticResource RuToolbarButtonStyle}"
+                                    Style="{StaticResource PfToolbarButtonStyle}"
                                     VerticalAlignment="Center">
 
                                 <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                     <TextBlock x:Name="ChatReasoningLabel"
                                                Text="{x:Bind ModelSelection.EffortLabel, Mode=OneWay}"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}"
                                                MaxWidth="100"
                                                TextTrimming="CharacterEllipsis"
                                                VerticalAlignment="Center" />
                                     <FontIcon Glyph="&#xE70D;"
-                                              FontSize="{StaticResource RuFontSize9}"
-                                              Foreground="{StaticResource RuMutedBrush}"
+                                              FontSize="{StaticResource PfFontSize9}"
+                                              Foreground="{StaticResource PfMutedBrush}"
                                               VerticalAlignment="Center" />
                                 </StackPanel>
                                 <Button.Flyout>
@@ -2021,7 +2021,7 @@
                                         <Flyout.FlyoutPresenterStyle>
                                             <Style TargetType="FlyoutPresenter">
                                                 <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
-                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                                                 <Setter Property="BorderThickness" Value="0" />
                                                 <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                                                 <Setter Property="Padding" Value="12" />
@@ -2053,7 +2053,7 @@
                                     Padding="0"
                                     HorizontalContentAlignment="Center"
                                     VerticalContentAlignment="Center"
-                                    Style="{StaticResource RuQuietButtonStyle}"
+                                    Style="{StaticResource PfQuietButtonStyle}"
                                     BorderThickness="0"
                                     CornerRadius="{StaticResource AppPillCornerRadius}"
                                     VerticalAlignment="Center">
@@ -2088,8 +2088,8 @@
                                                   Maximum="100"
                                                   Width="20"
                                                   Height="20"
-                                                  Foreground="{StaticResource RuAccentBrush}"
-                                                  Background="{StaticResource RuLineBrush}"
+                                                  Foreground="{StaticResource PfAccentBrush}"
+                                                  Background="{StaticResource PfLineBrush}"
                                                   HorizontalAlignment="Center"
                                                   VerticalAlignment="Center" />
                                 </Grid>
@@ -2097,8 +2097,8 @@
                                     <Flyout x:Name="ContextWindowFlyout" Placement="Top" Opened="OnContextWindowFlyoutOpened" Closed="OnContextWindowFlyoutClosed">
                                         <Flyout.FlyoutPresenterStyle>
                                             <Style TargetType="FlyoutPresenter">
-                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
-                                                <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+                                                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource PfHairlineBrush}" />
                                                 <Setter Property="BorderThickness" Value="1" />
                                                 <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
                                                 <Setter Property="Padding" Value="12,10" />
@@ -2112,55 +2112,55 @@
                                         <StackPanel x:Name="ContextPanelContent" Spacing="12" Width="276">
                                             <StackPanel.Resources>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
-                                                    <Setter Property="FontSize" Value="{StaticResource RuFontSize11_5}" />
+                                                    <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
+                                                    <Setter Property="FontSize" Value="{StaticResource PfFontSize11_5}" />
                                                     <Setter Property="VerticalAlignment" Value="Center" />
                                                 </Style>
                                             </StackPanel.Resources>
                                             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
                                                 <TextBlock x:Name="ContextPercentLabel" Text="0% of context used"
-                                                           Foreground="{StaticResource RuInkBrush}" />
+                                                           Foreground="{StaticResource PfInkBrush}" />
                                                 <TextBlock x:Name="ContextUsedLabel" Grid.Column="1" Text="~0 tokens"
-                                                           FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
+                                                           FontWeight="SemiBold" Foreground="{StaticResource PfInkBrush}" />
                                                 <Border x:Name="RetainedRunPinWell" Grid.Column="2" Visibility="Collapsed" VerticalAlignment="Center">
-                                                    <FontIcon Glyph="&#xE946;" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                                                    <FontIcon Glyph="&#xE946;" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
                                                     <ToolTipService.ToolTip>
                                                         <ToolTip MaxWidth="288">
                                                             <TextBlock x:Name="RetainedRunIdentityText" Width="250" TextWrapping="Wrap"
-                                                                       FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}" />
+                                                                       FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}" />
                                                         </ToolTip>
                                                     </ToolTipService.ToolTip>
                                                 </Border>
                                             </Grid>
                                             <Grid x:Name="ContextBreakdownBar" Height="4" ColumnDefinitions="0*,1*"
-                                                  Background="{StaticResource RuLineBrush}">
+                                                  Background="{StaticResource PfLineBrush}">
                                                 <Border x:Name="ContextBreakdownFill" Grid.Column="0">
                                                     <Grid x:Name="ContextSegments" ColumnDefinitions="0*,0*,1*">
-                                                        <Border Grid.Column="0" Background="{StaticResource RuMutedBrush}" />
-                                                        <Border Grid.Column="1" Background="{StaticResource RuVioletBrush}" />
-                                                        <Border Grid.Column="2" Background="{StaticResource RuInfoBrush}" />
+                                                        <Border Grid.Column="0" Background="{StaticResource PfMutedBrush}" />
+                                                        <Border Grid.Column="1" Background="{StaticResource PfVioletBrush}" />
+                                                        <Border Grid.Column="2" Background="{StaticResource PfInfoBrush}" />
                                                     </Grid>
                                                 </Border>
                                             </Grid>
                                             <StackPanel Spacing="8">
                                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
-                                                    <TextBlock Grid.Column="1" Text="System prompt" Foreground="{StaticResource RuInkBrush}" />
-                                                    <TextBlock x:Name="ContextSystemLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="System prompt" Foreground="{StaticResource PfInkBrush}" />
+                                                    <TextBlock x:Name="ContextSystemLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                 </Grid>
                                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuVioletBrush}" VerticalAlignment="Center" />
-                                                    <TextBlock Grid.Column="1" Text="Tool definitions" Foreground="{StaticResource RuInkBrush}" />
-                                                    <TextBlock x:Name="ContextToolsLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfVioletBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="Tool definitions" Foreground="{StaticResource PfInkBrush}" />
+                                                    <TextBlock x:Name="ContextToolsLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                 </Grid>
                                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuInfoBrush}" VerticalAlignment="Center" />
-                                                    <TextBlock Grid.Column="1" Text="Messages" Foreground="{StaticResource RuInkBrush}" />
-                                                    <TextBlock x:Name="ContextMessagesLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource PfInfoBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="Messages" Foreground="{StaticResource PfInkBrush}" />
+                                                    <TextBlock x:Name="ContextMessagesLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource PfMonoFontFamily}" Foreground="{StaticResource PfInkBrush}" />
                                                 </Grid>
                                             </StackPanel>
                                             <TextBlock x:Name="ContextEstimateNote" Text="Breakdown available after the next request"
-                                                       FontSize="{StaticResource RuFontSize10_5}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                                       FontSize="{StaticResource PfFontSize10_5}" Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Flyout>
                                 </Button.Flyout>
@@ -2174,9 +2174,9 @@
                                     Height="32"
                                     Padding="0"
                                     CornerRadius="{StaticResource AppControlCornerRadius}"
-                                    Style="{StaticResource RuPrimaryButtonStyle}"
+                                    Style="{StaticResource PfPrimaryButtonStyle}"
                                     VerticalAlignment="Center">
-                                <FontIcon x:Name="SendButtonIcon" Glyph="{x:Bind SendFaceGlyph}" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuOnAccentBrush}" Margin="-1,1,0,0" />
+                                <FontIcon x:Name="SendButtonIcon" Glyph="{x:Bind SendFaceGlyph}" FontSize="{StaticResource PfFontSize14}" Foreground="{StaticResource PfOnAccentBrush}" Margin="-1,1,0,0" />
                             </Button>
                         </StackPanel>
                     </Grid>

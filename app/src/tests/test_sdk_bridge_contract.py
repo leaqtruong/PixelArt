@@ -1,7 +1,7 @@
 """The TypeScript SDK and its test bridge must match the RPC methods the CLI bridge serves.
 
 The SDK refuses a bridge that does not advertise every method it requires. When the
-bridge dropped `run.reconcile`, the SDK kept requiring it and every `RuAgent.start()`
+bridge dropped `run.reconcile`, the SDK kept requiring it and every `PixelForge.start()`
 failed its handshake; nothing compared the two lists.
 """
 
@@ -16,28 +16,28 @@ def _quoted(block: str) -> list[str]:
 
 
 def _bridge_methods() -> list[str]:
-    source = (ROOT / "backend-dotnet/RuAgent.Cli/Rpc/RpcDispatcher.cs").read_text(encoding="utf-8")
+    source = (ROOT / "backend-dotnet/PixelForge.Cli/Rpc/RpcDispatcher.cs").read_text(encoding="utf-8")
     block = re.search(r"MethodNames\s*=\s*\[(.*?)\];", source, re.S)
     assert block, "RpcDispatcher.MethodNames not found"
     return _quoted(block.group(1))
 
 
 def _sdk_required() -> list[str]:
-    source = (ROOT / "sdk/ru-agent/src/client.ts").read_text(encoding="utf-8")
+    source = (ROOT / "sdk/pixelforge/src/client.ts").read_text(encoding="utf-8")
     block = re.search(r"REQUIRED_BRIDGE_METHODS\s*=\s*\[(.*?)\]\s*as const", source, re.S)
     assert block, "REQUIRED_BRIDGE_METHODS not found"
     return _quoted(block.group(1))
 
 
 def _sdk_optional() -> list[str]:
-    source = (ROOT / "sdk/ru-agent/src/client.ts").read_text(encoding="utf-8")
+    source = (ROOT / "sdk/pixelforge/src/client.ts").read_text(encoding="utf-8")
     block = re.search(r"OPTIONAL_BRIDGE_METHODS\s*=\s*\[(.*?)\]\s*as const", source, re.S)
     assert block, "OPTIONAL_BRIDGE_METHODS not found"
     return _quoted(block.group(1))
 
 
 def _fake_bridge_methods() -> list[str]:
-    source = (ROOT / "sdk/ru-agent/test/fixtures/fake-bridge.mjs").read_text(encoding="utf-8")
+    source = (ROOT / "sdk/pixelforge/test/fixtures/fake-bridge.mjs").read_text(encoding="utf-8")
     block = re.search(r"const METHODS\s*=\s*\[(.*?)\];", source, re.S)
     assert block, "fake bridge METHODS not found"
     return _quoted(block.group(1))
@@ -50,7 +50,7 @@ def test_every_method_the_sdk_requires_is_served_by_the_bridge() -> None:
 
 def _sdk_calls() -> set[str]:
     calls: set[str] = set()
-    for path in (ROOT / "sdk/ru-agent/src").glob("*.ts"):
+    for path in (ROOT / "sdk/pixelforge/src").glob("*.ts"):
         # `request<...>()` may carry nested generics such as `Record<string, unknown>`.
         calls.update(re.findall(r'request(?:<[^()]*>+)?\(\s*"([a-z]+\.[a-z]+)"', path.read_text(encoding="utf-8")))
     return calls

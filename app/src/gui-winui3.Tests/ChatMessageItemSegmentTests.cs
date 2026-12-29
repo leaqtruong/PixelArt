@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The transcript bubble renders its activity rows through one of two controls, and
@@ -138,10 +138,10 @@ public sealed class ChatMessageItemSegmentTests
         Assert.Equal(1, raised.Count(name => name == nameof(ChatMessageItem.HasSegments)));
     }
 
-    private static RuAgent.Client.AgentActivityModel Activity() => new(
+    private static PixelForge.Client.AgentActivityModel Activity() => new(
         "act_1",
-        RuAgent.Protocol.Harness.AgentActivityKind.Thinking,
-        RuAgent.Protocol.Harness.AgentActivityState.Started,
+        PixelForge.Protocol.Harness.AgentActivityKind.Thinking,
+        PixelForge.Protocol.Harness.AgentActivityState.Started,
         FileName: null,
         LineStart: null,
         LineEnd: null,

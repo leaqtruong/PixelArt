@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public class ActivityLogItem
     {

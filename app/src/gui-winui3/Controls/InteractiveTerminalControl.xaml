@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="RuApp.Controls.InteractiveTerminalControl"
+    x:Class="PixelForgeApp.Controls.InteractiveTerminalControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,9 +15,9 @@
                   AutomationProperties.Name="Interactive terminal" />
         <TextBlock x:Name="TerminalErrorText"
                    Margin="8"
-                   FontFamily="{StaticResource RuUiFontFamily}"
-                   FontSize="{StaticResource RuFontSize12}"
-                   Foreground="{StaticResource RuMutedBrush}"
+                   FontFamily="{StaticResource PfUiFontFamily}"
+                   FontSize="{StaticResource PfFontSize12}"
+                   Foreground="{StaticResource PfMutedBrush}"
                    TextWrapping="Wrap"
                    Visibility="Collapsed" />
     </Grid>

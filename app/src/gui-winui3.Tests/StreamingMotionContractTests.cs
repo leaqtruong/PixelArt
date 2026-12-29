@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Streaming motion contract: the reply renders on a cadence instead of per delta,

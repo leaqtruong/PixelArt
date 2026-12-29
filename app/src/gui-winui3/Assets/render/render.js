@@ -1,4 +1,4 @@
-// Ru's picture renderer. The host posts { id, kind, source, dark, ink, fontSize };
+// PixelForge's picture renderer. The host posts { id, kind, source, dark, ink, fontSize };
 // the page answers { type: 'result', id, ok, png, width, height, depth } or
 // { type: 'result', id, ok: false, error }. The source is data only: it is never
 // inserted as markup into this page, and the drawn SVG reaches the canvas as an

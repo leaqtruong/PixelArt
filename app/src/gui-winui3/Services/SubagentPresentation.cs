@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Globalization;
-using RuAgent.Protocol.Subagents;
+using PixelForge.Protocol.Subagents;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public enum SubagentGroup { Working, Attention, Finished }
 public sealed record SubagentRow(string AgentId, string Role, string Title, string RoleLabel,

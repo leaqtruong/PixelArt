@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DESCRIPTOR = ROOT / "backend-dotnet/RuAgent.Protocol/Tools/AgentToolDescriptorTable.cs"
-PROFILES = ROOT / "backend-dotnet/RuAgent.Protocol/AgentToolProfiles.cs"
+DESCRIPTOR = ROOT / "backend-dotnet/PixelForge.Protocol/Tools/AgentToolDescriptorTable.cs"
+PROFILES = ROOT / "backend-dotnet/PixelForge.Protocol/AgentToolProfiles.cs"
 TOOL_DOC = ROOT / "docs/operations/agent-tools.md"
 BROKER_DOC = ROOT / "docs/architecture/broker.md"
 

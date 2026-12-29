@@ -1,4 +1,4 @@
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// Where a reopened run's replay can continue into older activity. The Host answers a long

@@ -1,11 +1,11 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// TransformToVisual throws ArgumentException (E_INVALIDARG) when the two elements are
 /// not in one connected tree. Thrown from a SizeChanged/LayoutUpdated handler or a
-/// layout-driven timer, XAML fails the process fast: Ru crashed fifty times this way
+/// layout-driven timer, XAML fails the process fast: PixelForge crashed fifty times this way
 /// with nothing in its own log. Code on those paths goes through VisualTransforms.
 /// </summary>
 public sealed class VisualTransformsContractTests

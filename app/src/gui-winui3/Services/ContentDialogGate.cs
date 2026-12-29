@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml.Controls;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Serializes every app ContentDialog and absorbs the two WinUI single-dialog
@@ -28,11 +28,11 @@ public static class ContentDialogGate
     private static void ApplyRuColors(ContentDialog dialog)
     {
         var resources = Application.Current.Resources;
-        dialog.Resources["AccentButtonBackground"] = resources["RuAccentBrush"];
-        dialog.Resources["AccentButtonBackgroundPointerOver"] = resources["RuAccentHoverBrush"];
-        dialog.Resources["AccentButtonBackgroundPressed"] = resources["RuAccentPressedBrush"];
+        dialog.Resources["AccentButtonBackground"] = resources["PfAccentBrush"];
+        dialog.Resources["AccentButtonBackgroundPointerOver"] = resources["PfAccentHoverBrush"];
+        dialog.Resources["AccentButtonBackgroundPressed"] = resources["PfAccentPressedBrush"];
         foreach (var key in new[] { "AccentButtonForeground", "AccentButtonForegroundPointerOver", "AccentButtonForegroundPressed" })
-            dialog.Resources[key] = resources["RuOnAccentBrush"];
+            dialog.Resources[key] = resources["PfOnAccentBrush"];
     }
 
     /// <summary>
@@ -46,7 +46,7 @@ public static class ContentDialogGate
         ArgumentNullException.ThrowIfNull(dialog);
         // Code-built dialogs do not reliably pick up an implicit style, and every
         // dialog passes through here.
-        dialog.Style ??= (Style)Application.Current.Resources["RuDialogStyle"];
+        dialog.Style ??= (Style)Application.Current.Resources["PfDialogStyle"];
         ApplyRuColors(dialog);
 
         await Gate.WaitAsync();

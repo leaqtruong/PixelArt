@@ -1,9 +1,9 @@
 using System.Linq;
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Inline approval panel: what the user is told, and the bounded surface that tells
@@ -43,7 +43,7 @@ public sealed class AgentApprovalUiContractTests
     [Fact]
     public void The_mapped_reason_set_matches_the_brokers_ask_reasons()
     {
-        // RuAgentBroker produces exactly these ask reasons; a new one has to be
+        // PixelForgeBroker produces exactly these ask reasons; a new one has to be
         // given copy, otherwise the panel shows the user a bare token.
         var expected = new[]
         {
@@ -240,11 +240,11 @@ public sealed class AgentApprovalUiContractTests
     {
         // The control raises which decision was made; the view is what talks to the
         // run controller, so the prompt cannot grow its own transport.
-        var decision = typeof(RuApp.Controls.AgentApprovalPanelControl).GetEvent("DecisionRequested");
+        var decision = typeof(PixelForgeApp.Controls.AgentApprovalPanelControl).GetEvent("DecisionRequested");
 
         Assert.NotNull(decision);
         var args = decision!.EventHandlerType!.GetMethod("Invoke")!.GetParameters()[1].ParameterType;
-        Assert.Equal(typeof(RuApp.Controls.AgentApprovalDecidedEventArgs), args);
+        Assert.Equal(typeof(PixelForgeApp.Controls.AgentApprovalDecidedEventArgs), args);
         Assert.NotNull(args.GetProperty("Approved"));
         Assert.NotNull(args.GetProperty("Scope"));
     }
@@ -304,8 +304,8 @@ public sealed class AgentApprovalUiContractTests
         Assert.Equal(expected, AgentApprovalPresentation.CanRememberAllowAlways(reason));
         Assert.Equal(
             expected,
-            RuAgent.Cli.Tui.ApprovalPrompt.For(reason, offerDirectory: true).Choices
-                .Any(choice => choice.Decision == RuAgent.Cli.Tui.ApprovalPrompt.AllowAlways));
+            PixelForge.Cli.Tui.ApprovalPrompt.For(reason, offerDirectory: true).Choices
+                .Any(choice => choice.Decision == PixelForge.Cli.Tui.ApprovalPrompt.AllowAlways));
     }
 
     [Fact]
@@ -374,7 +374,7 @@ public sealed class AgentApprovalUiContractTests
         }
 
         var assembly = typeof(AgentRunController).Assembly;
-        Assert.Null(assembly.GetType("RuApp.Services.ChatWebSocketClient"));
+        Assert.Null(assembly.GetType("PixelForgeApp.Services.ChatWebSocketClient"));
     }
 
     [Fact]

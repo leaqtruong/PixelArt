@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One file in a rewind preview or result (ADR 0059).</summary>
 internal sealed record RewindFileItem(string? Path, string Action, string Status, string? Code);

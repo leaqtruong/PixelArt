@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Opens File Explorer at a workspace file. Presentation only: it starts the user's

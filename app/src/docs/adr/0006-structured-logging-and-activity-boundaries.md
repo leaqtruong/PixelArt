@@ -5,7 +5,7 @@ date: 2026-08-20
 
 # Structured diagnostics and Activity Timeline boundaries
 
-Ru keeps ASP.NET Core as the only public backend and the owner of canonical
+PixelForge keeps ASP.NET Core as the only public backend and the owner of canonical
 Activity Timeline persistence. The managed Host/Core path publishes sanitized
 activity transitions through the durable conversation outbox; its hosted
 ingestion claims and persists them with event-ID de-duplication. The retired
@@ -32,7 +32,7 @@ serialized.
 The authenticated diagnostics API validates limits, filters, timestamps, and
 cursors, skips oversized records, and caps NDJSON exports. The GUI reads the
 API rather than local files and writes only bounded `gui_crash` events under
-the resolved `RU_LOG_ROOT`. Latency acceptance uses an isolated temporary-root
+the resolved `PIXELFORGE_LOG_ROOT`. Latency acceptance uses an isolated temporary-root
 benchmark with p50/p95/p99 reporting and independent 2 ms/2% p95 and p99
 gates. Live provider smoke acceptance
 remains user-owned. Diagnostics API requests are excluded from HTTP boundary

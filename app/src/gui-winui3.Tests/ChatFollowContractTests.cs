@@ -1,8 +1,8 @@
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Chat "follow the newest message" behaviour: the shared timing constants that

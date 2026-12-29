@@ -16,16 +16,16 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {
@@ -330,7 +330,7 @@ namespace RuApp.Views
             string sessionId,
             long sessionGeneration)
         {
-            const long referenceThresholdBytes = RuAgent.Client.Attachments.AttachmentStaging.InlineTextThresholdBytes;
+            const long referenceThresholdBytes = PixelForge.Client.Attachments.AttachmentStaging.InlineTextThresholdBytes;
             bool isImage = ChatAttachmentPolicy.IsImageFile(file.Name);
             bool sendsAsImage = isImage
                 && ModelSelection.AcceptsImages() != false
@@ -348,13 +348,13 @@ namespace RuApp.Views
                 try
                 {
                     using var source = (await file.OpenReadAsync()).AsStreamForRead();
-                    var copy = await RuAgent.Client.Attachments.AttachmentStaging.StageAsync(
+                    var copy = await PixelForge.Client.Attachments.AttachmentStaging.StageAsync(
                         source, file.Name, workspace, _sessionPresentation.SessionToken);
                     relative = copy.RelativePath;
                     size = copy.ByteSize;
                     staged = true;
                 }
-                catch (RuAgent.Client.Attachments.AttachmentStagingException error)
+                catch (PixelForge.Client.Attachments.AttachmentStagingException error)
                 {
                     ReportAttachmentIntakeFailure($"{file.Name} could not be attached: {error.Message}.", sessionId, sessionGeneration);
                     return true;
@@ -377,7 +377,7 @@ namespace RuApp.Views
             };
             if (!ChatAttachmentFitsPrompt(item) || !TryAddAttachmentToComposer(item, sessionId, sessionGeneration))
             {
-                if (staged) RuAgent.Client.Attachments.AttachmentStaging.TryRemove(relative, workspace);
+                if (staged) PixelForge.Client.Attachments.AttachmentStaging.TryRemove(relative, workspace);
                 return true;
             }
 

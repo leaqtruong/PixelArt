@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The empty-state hero's content and motion contract: the workspace readout,

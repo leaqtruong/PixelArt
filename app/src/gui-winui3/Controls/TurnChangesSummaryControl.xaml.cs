@@ -4,10 +4,10 @@ using System.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class TurnChangesSummaryControl : UserControl
 {
@@ -138,17 +138,17 @@ public sealed partial class TurnChangesSummaryControl : UserControl
     /// <summary>The files "Show all" just revealed arrive one after another; the ones already shown stay still.</summary>
     private void StaggerRevealedFiles()
     {
-        if (!RuApp.Services.UiTiming.AnimationsEnabled) return;
+        if (!PixelForgeApp.Services.UiTiming.AnimationsEnabled) return;
         DispatcherQueue.TryEnqueue(() =>
         {
             if (!_expanded) return;
             FilesList.UpdateLayout();
-            int first = RuApp.Services.TurnChangesProjection.PreviewFileCount;
+            int first = PixelForgeApp.Services.TurnChangesProjection.PreviewFileCount;
             int last = Math.Min(_summary.Files.Count, first + StaggeredFiles);
             for (int index = first; index < last; index++)
             {
                 if (FilesList.ContainerFromIndex(index) is FrameworkElement container)
-                    RuApp.Services.UiMotion.Enter(container, (index - first) * FileStaggerMilliseconds);
+                    PixelForgeApp.Services.UiMotion.Enter(container, (index - first) * FileStaggerMilliseconds);
             }
         });
     }

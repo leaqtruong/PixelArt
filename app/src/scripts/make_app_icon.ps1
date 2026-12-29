@@ -1,4 +1,4 @@
-# Regenerates the Ru app icon and the packaged-app logos from the wordmark's
+# Regenerates the PixelForge app icon and the packaged-app logos from the wordmark's
 # block 'r' (docs/assets/wordmark.svg): 4 columns x 6 half-cells, aurora green
 # on a transparent background. Half-cells are kept on whole pixels, so the
 # small sizes stay crisp without anti-aliasing.

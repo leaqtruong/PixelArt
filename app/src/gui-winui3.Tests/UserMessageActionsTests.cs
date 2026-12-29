@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The sent time, Copy and Rewind buttons under a user's bubble.</summary>
 public sealed class UserMessageActionsTests

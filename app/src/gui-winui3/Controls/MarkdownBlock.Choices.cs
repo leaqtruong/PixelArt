@@ -1,12 +1,12 @@
 using Microsoft.UI.Input;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>The user clicked a suggested reply; <see cref="Label"/> is exactly what the button showed.</summary>
     public sealed class ReplyChoiceEventArgs(string label) : EventArgs
@@ -72,7 +72,7 @@ namespace RuApp.Controls
                     {
                         Content = new TextBlock { Text = choice, TextWrapping = TextWrapping.Wrap },
                         HorizontalAlignment = HorizontalAlignment.Left,
-                        Style = (Style?)Application.Current?.Resources["RuSecondaryButtonStyle"],
+                        Style = (Style?)Application.Current?.Resources["PfSecondaryButtonStyle"],
                         Padding = new Thickness(14, 7, 14, 7),
                         FontSize = bodySize,
                     };

@@ -2,7 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>Stable branch marks distinguish identities without avatars or an extra asset pipeline.</summary>
 public sealed partial class SubagentGlyph : UserControl
@@ -17,7 +17,7 @@ public sealed partial class SubagentGlyph : UserControl
         if (Branch is null) return;
         uint hash = 2166136261;
         foreach (var c in AgentId) hash = unchecked((hash ^ c) * 16777619);
-        var key = (hash % 4) switch { 0 => "RuInfoBrush", 1 => "RuVioletBrush", 2 => "RuPinkBrush", _ => "RuAccentBrush" };
+        var key = (hash % 4) switch { 0 => "PfInfoBrush", 1 => "PfVioletBrush", 2 => "PfPinkBrush", _ => "PfAccentBrush" };
         var brush = (Brush)Application.Current.Resources[key];
         Branch.Stroke = RootNode.Fill = ReviewNode.Stroke = brush;
         Orientation.Angle = (hash >> 3) % 4 * 90;

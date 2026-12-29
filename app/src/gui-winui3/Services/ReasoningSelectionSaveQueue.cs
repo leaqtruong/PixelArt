@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Serializes writes and keeps a confirmed fallback per active model selection.</summary>
 internal sealed class ReasoningSelectionSaveQueue

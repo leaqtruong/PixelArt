@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentShimmerPlanTests
 {
@@ -71,7 +71,7 @@ public sealed class AgentShimmerPlanTests
                      "CreateLinearGradientBrush", "CreateMaskBrush", "CreateVisualSurface",
                      "CreateVector2KeyFrameAnimation", "IterationBehavior.Forever", "StartAnimation",
                      "SetElementChildVisual", "StopAnimation", "ActualThemeChanged", "SizeChanged",
-                     "XamlRoot", "LayoutUpdated", "MappingMode", "RuMutedBrush",
+                     "XamlRoot", "LayoutUpdated", "MappingMode", "PfMutedBrush",
                  })
         {
             Assert.Contains(member, shimmer, StringComparison.Ordinal);

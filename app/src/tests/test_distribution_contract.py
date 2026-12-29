@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_installers_do_not_close_apps_or_delete_the_profile() -> None:
-    setup = (ROOT / "installer/Ru.iss").read_text(encoding="utf-8")
+    setup = (ROOT / "installer/PixelForge.iss").read_text(encoding="utf-8")
     assert "PrivilegesRequired=lowest" in setup
     assert "CloseApplications=no" in setup
     assert "RestartApplications=no" in setup
@@ -13,8 +13,8 @@ def test_installers_do_not_close_apps_or_delete_the_profile() -> None:
     assert "[InstallDelete]" not in setup
     assert "ChangeUserPath(True)" in setup
     # Each product installs into a folder that names it, not a bare "Desktop" or "CLI".
-    assert r"DefaultDirName={localappdata}\Programs\Ru Agent {#Product}" in setup
-    assert "AppName=Ru Agent {#Product}" in setup
+    assert r"DefaultDirName={localappdata}\Programs\PixelForge {#Product}" in setup
+    assert "AppName=PixelForge {#Product}" in setup
     helper =(ROOT / "installer/apply-update.ps1").read_text(encoding="utf-8")
     assert "Stop-Process" not in helper
     assert "taskkill" not in helper.lower()
@@ -28,7 +28,7 @@ def test_release_marker_is_compact_json() -> None:
 
 
 def test_installer_product_check_ignores_marker_whitespace() -> None:
-    setup = (ROOT / "installer/Ru.iss").read_text(encoding="utf-8")
+    setup = (ROOT / "installer/PixelForge.iss").read_text(encoding="utf-8")
     assert "CompactMarker" in setup
     assert "StringChangeEx(CompactMarker, ' ', '', True)" in setup
     assert "StringChangeEx(CompactMarker, #9, '', True)" in setup
@@ -51,10 +51,10 @@ def test_native_installer_smoke_is_restricted_to_disposable_ci() -> None:
 
 
 def test_updater_has_no_provider_or_execution_authority_dependency() -> None:
-    project = (ROOT / "backend-dotnet/RuAgent.Updates/RuAgent.Updates.csproj").read_text(encoding="utf-8")
+    project = (ROOT / "backend-dotnet/PixelForge.Updates/PixelForge.Updates.csproj").read_text(encoding="utf-8")
     assert "ProjectReference" not in project
     assert "PackageReference" not in project
-    client = (ROOT / "backend-dotnet/RuAgent.Updates/ReleaseUpdateClient.cs").read_text(encoding="utf-8")
-    assert "OniAntou/Ru-Agent" in client
+    client = (ROOT / "backend-dotnet/PixelForge.Updates/ReleaseUpdateClient.cs").read_text(encoding="utf-8")
+    assert "PixelForge/PixelForge" in client
     assert "AllowAutoRedirect = false" in client
     assert "Authorization" not in client

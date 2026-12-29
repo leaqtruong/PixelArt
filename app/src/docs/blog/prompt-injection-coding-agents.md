@@ -78,9 +78,9 @@ Roughly in order of how much it buys you:
 - **Keep work in git, and read the diff.** This does nothing against data theft. It does a lot
   against an agent that was talked into changing something it should not have.
 
-## Where Ru stands
+## Where PixelForge stands
 
-We make a coding agent, so this applies to us. Commands Ru runs have the same access as your Windows
+We make a coding agent, so this applies to us. Commands PixelForge runs have the same access as your Windows
 user, and [there is no sandbox](why-we-removed-our-sandbox.md). Approval prompts protect you from
 mistakes, not from a harmful command. `plan` mode stops edits and commands, but it can still read your
 project and the web, so it does not break the trifecta by itself. The

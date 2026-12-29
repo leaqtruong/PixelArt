@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Subscribes to <see cref="CompositionTarget.Rendering"/> only while the scroll

@@ -1,8 +1,8 @@
-using RuApp.Services;
-using RuApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Half-typed messages per conversation: what survives switching sessions, and what

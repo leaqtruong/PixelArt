@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class SettingsViewModelTests
 {
@@ -99,7 +99,7 @@ public sealed partial class SettingsViewModelTests
     public async Task Custom_action_opens_the_custom_model_api_editor_without_changing_the_provider()
     {
         using var vm = NewViewModel();
-        var editor = new RuApp.ViewModels.CustomProviderEditorViewModel(new NoCustomProviderBackend());
+        var editor = new PixelForgeApp.ViewModels.CustomProviderEditorViewModel(new NoCustomProviderBackend());
         vm.AttachCustomEditor(editor);
         await vm.AttachAsync(new FakeBackend(), new FakeCatalog());
         var choice = vm.ProviderChoice;
@@ -121,7 +121,7 @@ public sealed partial class SettingsViewModelTests
     public async Task Named_custom_providers_are_listed_and_edited_in_their_own_editor()
     {
         using var vm = NewViewModel();
-        var editor = new RuApp.ViewModels.CustomProviderEditorViewModel(new NoCustomProviderBackend());
+        var editor = new PixelForgeApp.ViewModels.CustomProviderEditorViewModel(new NoCustomProviderBackend());
         vm.AttachCustomEditor(editor);
         var settings = new AppSettingsDto
         {
@@ -143,7 +143,7 @@ public sealed partial class SettingsViewModelTests
         Assert.Equal("Ollama at home", editor.DisplayName);
     }
 
-    private sealed class NoCustomProviderBackend : RuApp.ViewModels.ICustomProviderBackend
+    private sealed class NoCustomProviderBackend : PixelForgeApp.ViewModels.ICustomProviderBackend
     {
         public Task<AppSettingsDto?> GetSettingsAsync() => Task.FromResult<AppSettingsDto?>(null);
         public Task<CustomProviderSaveResult> SaveAsync(IReadOnlyList<CustomProviderDto> providers, string? keyProviderId, string? apiKey) =>

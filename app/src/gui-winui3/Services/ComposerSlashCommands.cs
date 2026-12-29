@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Where a slash command comes from; also the menu's group order.</summary>
 public enum ComposerSlashSource

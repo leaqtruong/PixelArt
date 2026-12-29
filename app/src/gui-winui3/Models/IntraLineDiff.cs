@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     /// <summary>A changed character range inside one diff line.</summary>
     public readonly record struct DiffSpan(int Start, int Length);

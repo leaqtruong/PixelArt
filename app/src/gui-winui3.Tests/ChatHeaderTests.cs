@@ -1,9 +1,9 @@
 using System.Linq;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The conversation header: session title and a read-only permission label.</summary>
 public sealed class ChatHeaderTests
@@ -18,9 +18,9 @@ public sealed class ChatHeaderTests
     }
 
     [Theory]
-    [InlineData(AgentPermissionPreset.Plan, "Plan", "RuInfoBrush")]
-    [InlineData(AgentPermissionPreset.Standard, "Standard", "RuSuccessBrush")]
-    [InlineData(AgentPermissionPreset.FullAccess, "Full Access", "RuWarningBrush")]
+    [InlineData(AgentPermissionPreset.Plan, "Plan", "PfInfoBrush")]
+    [InlineData(AgentPermissionPreset.Standard, "Standard", "PfSuccessBrush")]
+    [InlineData(AgentPermissionPreset.FullAccess, "Full Access", "PfWarningBrush")]
     public void The_permission_label_uses_the_Settings_names_and_says_where_to_change_it(
         AgentPermissionPreset preset, string label, string dotBrush)
     {
@@ -33,7 +33,7 @@ public sealed class ChatHeaderTests
 
     [Theory]
     [InlineData(@"D:\LLM", "LLM")]
-    [InlineData(@"D:\Work\ru-agent\", "ru-agent")]
+    [InlineData(@"D:\Work\pixelforge\", "pixelforge")]
     [InlineData(@"D:\", "D:")]
     [InlineData("", "")]
     [InlineData(null, "")]

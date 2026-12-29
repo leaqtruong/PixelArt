@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentReplyRenderSchedulingTests
 {

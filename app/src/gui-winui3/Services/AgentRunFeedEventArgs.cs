@@ -1,7 +1,7 @@
 using System;
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed class AgentRunActivityEventArgs(
     string runId,

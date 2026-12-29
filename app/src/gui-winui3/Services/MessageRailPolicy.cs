@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>What a rail tick shows on hover: a one-line title and a short plain-text body.</summary>
     public readonly record struct MessageRailPreview(string Title, string Body);

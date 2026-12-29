@@ -1,11 +1,11 @@
 <UserControl
-    x:Class="RuApp.Controls.AgentSidePanelControl"
+    x:Class="PixelForgeApp.Controls.AgentSidePanelControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:RuApp.Controls"
-    xmlns:views="using:RuApp.Views"
-    xmlns:models="using:RuApp.Models"
-    xmlns:services="using:RuApp.Services"
+    xmlns:controls="using:PixelForgeApp.Controls"
+    xmlns:views="using:PixelForgeApp.Views"
+    xmlns:models="using:PixelForgeApp.Models"
+    xmlns:services="using:PixelForgeApp.Services"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
@@ -36,12 +36,12 @@
                                     <VisualState x:Name="Normal" />
                                     <VisualState x:Name="PointerOver">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{StaticResource RuBackdropSurfaceBrush}" />
+                                            <Setter Target="Root.Background" Value="{StaticResource PfBackdropSurfaceBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Pressed">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{StaticResource RuLineBrush}" />
+                                            <Setter Target="Root.Background" Value="{StaticResource PfLineBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Disabled">
@@ -84,7 +84,7 @@
                                     <VisualState x:Name="PointerOver" />
                                     <VisualState x:Name="Pressed">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{StaticResource RuLineBrush}" />
+                                            <Setter Target="Root.Background" Value="{StaticResource PfLineBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Disabled">
@@ -209,12 +209,12 @@
                                     <VisualState x:Name="Normal" />
                                     <VisualState x:Name="PointerOver">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{StaticResource RuBackdropInsetBrush}" />
+                                            <Setter Target="Root.Background" Value="{StaticResource PfBackdropInsetBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Pressed">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{StaticResource RuLineBrush}" />
+                                            <Setter Target="Root.Background" Value="{StaticResource PfLineBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Disabled">
@@ -253,30 +253,30 @@
 
             <Border x:Name="CardHost"
                     Width="280"
-                    Background="{StaticResource RuBackdropSurfaceBrush}"
+                    Background="{StaticResource PfBackdropSurfaceBrush}"
                     CornerRadius="{StaticResource AppModalCornerRadius}"
                     Translation="0,0,16"
-                    Shadow="{StaticResource RuRaisedShadow}"
+                    Shadow="{StaticResource PfRaisedShadow}"
                     Padding="12"
                     AutomationProperties.Name="Session panel">
                 <StackPanel Spacing="4">
                     <Grid ColumnDefinitions="*,Auto" Margin="8,0,0,8">
                         <TextBlock x:Name="CardTitleText"
                                    Text="Session"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize14}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize14}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}"
+                                   Foreground="{StaticResource PfInkBrush}"
                                    TextTrimming="CharacterEllipsis"
                                    VerticalAlignment="Center" />
                         <Button x:Name="ExpandButton"
                                 Grid.Column="1"
                                 Click="OnExpandClick"
-                                Style="{StaticResource RuToolbarButtonStyle}"
+                                Style="{StaticResource PfToolbarButtonStyle}"
                                 CornerRadius="{StaticResource AppControlCornerRadius}"
                                 ToolTipService.ToolTip="Open details panel"
                                 AutomationProperties.Name="Open details panel">
-                            <FontIcon Glyph="&#xE76C;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                            <FontIcon Glyph="&#xE76C;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                         </Button>
                     </Grid>
 
@@ -288,14 +288,14 @@
                             AutomationProperties.Name="Open changes panel">
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
                             <FontIcon Glyph="&#xE70F;"
-                                      FontSize="{StaticResource RuFontSize12}"
-                                      Foreground="{StaticResource RuMutedBrush}"
+                                      FontSize="{StaticResource PfFontSize12}"
+                                      Foreground="{StaticResource PfMutedBrush}"
                                       VerticalAlignment="Center" />
                             <TextBlock x:Name="CardChangesLabel" Grid.Column="1"
                                        Text="No file changes"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12}"
-                                       Foreground="{StaticResource RuInkBrush}"
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12}"
+                                       Foreground="{StaticResource PfInkBrush}"
                                        VerticalAlignment="Center" />
                             <StackPanel x:Name="CardChangeDeltas" Grid.Column="2"
                                         Visibility="Collapsed"
@@ -304,14 +304,14 @@
                                         VerticalAlignment="Center">
                                 <TextBlock x:Name="CardAddedText"
                                            Text="+0"
-                                           FontFamily="{StaticResource RuMonoFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}"
-                                           Foreground="{StaticResource RuSuccessBrush}" />
+                                           FontFamily="{StaticResource PfMonoFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}"
+                                           Foreground="{StaticResource PfSuccessBrush}" />
                                 <TextBlock x:Name="CardRemovedText"
                                            Text="−0"
-                                           FontFamily="{StaticResource RuMonoFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}"
-                                           Foreground="{StaticResource RuDangerBrush}" />
+                                           FontFamily="{StaticResource PfMonoFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}"
+                                           Foreground="{StaticResource PfDangerBrush}" />
                             </StackPanel>
                         </Grid>
                     </Button>
@@ -325,18 +325,18 @@
                             <StackPanel Spacing="6">
                                 <Grid ColumnDefinitions="12,*" ColumnSpacing="6">
                                     <FontIcon Glyph="&#xE716;"
-                                              FontSize="{StaticResource RuFontSize12}"
-                                              Foreground="{StaticResource RuMutedBrush}"
+                                              FontSize="{StaticResource PfFontSize12}"
+                                              Foreground="{StaticResource PfMutedBrush}"
                                               VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
                                                Text="Subagents"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}"
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}"
                                                VerticalAlignment="Center" />
                                 </Grid>
-                                <TextBlock x:Name="CardSubagentsNotice" FontSize="{StaticResource RuFontSize11}"
-                                           TextWrapping="Wrap" Foreground="{StaticResource RuMutedBrush}"
+                                <TextBlock x:Name="CardSubagentsNotice" FontSize="{StaticResource PfFontSize11}"
+                                           TextWrapping="Wrap" Foreground="{StaticResource PfMutedBrush}"
                                            Visibility="Collapsed" />
                             </StackPanel>
                         </Button>
@@ -351,17 +351,17 @@
                                             AutomationProperties.Name="{x:Bind AutomationLabel}">
                                         <Grid ColumnDefinitions="12,*" ColumnSpacing="6">
                                             <ProgressRing Width="10" Height="10" MinWidth="0" MinHeight="0"
-                                                          Foreground="{StaticResource RuInfoBrush}"
+                                                          Foreground="{StaticResource PfInfoBrush}"
                                                           VerticalAlignment="Center"
                                                           IsActive="{x:Bind IsWorking}" />
-                                            <FontIcon Glyph="{x:Bind StateGlyph}" FontSize="{StaticResource RuFontSize12}"
+                                            <FontIcon Glyph="{x:Bind StateGlyph}" FontSize="{StaticResource PfFontSize12}"
                                                       Foreground="{x:Bind StateTone, Converter={StaticResource SubagentStateBrush}}"
                                                       VerticalAlignment="Center"
                                                       Visibility="{x:Bind ShowStateGlyph, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             <TextBlock Grid.Column="1" Text="{x:Bind Title}"
-                                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                                       FontSize="{StaticResource RuFontSize12}"
-                                                       Foreground="{StaticResource RuInkBrush}"
+                                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                                       FontSize="{StaticResource PfFontSize12}"
+                                                       Foreground="{StaticResource PfInkBrush}"
                                                        TextTrimming="CharacterEllipsis"
                                                        TextWrapping="NoWrap"
                                                        VerticalAlignment="Center" />
@@ -379,14 +379,14 @@
                         <StackPanel Spacing="4">
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
                                 <FontIcon Glyph="&#xE7C4;"
-                                          FontSize="{StaticResource RuFontSize12}"
-                                          Foreground="{StaticResource RuMutedBrush}"
+                                          FontSize="{StaticResource PfFontSize12}"
+                                          Foreground="{StaticResource PfMutedBrush}"
                                           VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="1"
                                            Text="Background tasks"
-                                           FontFamily="{StaticResource RuUiFontFamily}"
-                                           FontSize="{StaticResource RuFontSize12}"
-                                           Foreground="{StaticResource RuInkBrush}"
+                                           FontFamily="{StaticResource PfUiFontFamily}"
+                                           FontSize="{StaticResource PfFontSize12}"
+                                           Foreground="{StaticResource PfInkBrush}"
                                            VerticalAlignment="Center" />
                             </Grid>
                         </StackPanel>
@@ -399,26 +399,26 @@
                                           ToolTipService.ToolTip="{x:Bind Label}">
                                         <Grid VerticalAlignment="Top" Margin="0,1,0,0">
                                             <ProgressRing Width="10" Height="10"
-                                                          Foreground="{StaticResource RuMutedBrush}"
+                                                          Foreground="{StaticResource PfMutedBrush}"
                                                           HorizontalAlignment="Left" VerticalAlignment="Top"
                                                           IsActive="{x:Bind IsRunning, Mode=OneWay}" />
-                                            <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource RuFontSize11}"
-                                                      Foreground="{StaticResource RuSuccessBrush}"
+                                            <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource PfFontSize11}"
+                                                      Foreground="{StaticResource PfSuccessBrush}"
                                                       HorizontalAlignment="Left" VerticalAlignment="Top"
                                                       Visibility="{x:Bind ShowSucceeded, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <FontIcon Glyph="&#xEA39;" FontSize="{StaticResource RuFontSize11}"
-                                                      Foreground="{StaticResource RuDangerBrush}"
+                                            <FontIcon Glyph="&#xEA39;" FontSize="{StaticResource PfFontSize11}"
+                                                      Foreground="{StaticResource PfDangerBrush}"
                                                       HorizontalAlignment="Left" VerticalAlignment="Top"
                                                       Visibility="{x:Bind ShowFailed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <FontIcon Glyph="&#xE823;" FontSize="{StaticResource RuFontSize11}"
-                                                      Foreground="{StaticResource RuMutedBrush}"
+                                            <FontIcon Glyph="&#xE823;" FontSize="{StaticResource PfFontSize11}"
+                                                      Foreground="{StaticResource PfMutedBrush}"
                                                       HorizontalAlignment="Left" VerticalAlignment="Top"
                                                       Visibility="{x:Bind ShowStopped, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                         </Grid>
                                         <TextBlock Grid.Column="1" Text="{x:Bind Label}"
-                                                   FontFamily="{StaticResource RuMonoFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize11_5}"
-                                                   Foreground="{StaticResource RuInkBrush}"
+                                                   FontFamily="{StaticResource PfMonoFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize11_5}"
+                                                   Foreground="{StaticResource PfInkBrush}"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center" />
                                     </Grid>
@@ -429,7 +429,7 @@
                             Visibility="Collapsed" HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Left" Margin="18,0,0,4"
                             Style="{StaticResource SidePanelCardRowStyle}"
-                            FontSize="{StaticResource RuFontSize11_5}" Foreground="{StaticResource RuMutedBrush}"
+                            FontSize="{StaticResource PfFontSize11_5}" Foreground="{StaticResource PfMutedBrush}"
                             AutomationProperties.Name="View all background tasks" />
                 </StackPanel>
             </Border>
@@ -437,10 +437,10 @@
             <!-- Quota of the provider in use (ADR 0064): its own card, shown only when there is something to read. -->
             <Border x:Name="QuotaCardHost"
                     Width="280"
-                    Background="{StaticResource RuBackdropSurfaceBrush}"
+                    Background="{StaticResource PfBackdropSurfaceBrush}"
                     CornerRadius="{StaticResource AppModalCornerRadius}"
                     Translation="0,0,16"
-                    Shadow="{StaticResource RuRaisedShadow}"
+                    Shadow="{StaticResource PfRaisedShadow}"
                     Padding="12"
                     Visibility="Collapsed"
                     AutomationProperties.Name="Provider quota">
@@ -451,18 +451,18 @@
                 <StackPanel Spacing="10" Margin="8,0">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                         <TextBlock Text="Quota"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize14}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize14}"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource RuInkBrush}" />
+                                   Foreground="{StaticResource PfInkBrush}" />
                         <TextBlock x:Name="QuotaProviderText"
                                    Grid.Column="1"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize11}"
-                                   Foreground="{StaticResource RuMutedBrush}" />
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize11}"
+                                   Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                     <ItemsControl x:Name="QuotaMetersList" IsTabStop="False" ItemsSource="{x:Bind QuotaRows}">
                         <ItemsControl.ItemsPanel>
@@ -474,29 +474,29 @@
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                         <TextBlock Text="{x:Bind Label}"
                                                    TextWrapping="Wrap"
-                                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize12}"
-                                                   Foreground="{StaticResource RuInkBrush}" />
+                                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize12}"
+                                                   Foreground="{StaticResource PfInkBrush}" />
                                         <TextBlock Grid.Column="1"
                                                    Text="{x:Bind Detail}"
                                                    MaxWidth="170"
                                                    TextWrapping="Wrap"
                                                    TextAlignment="Right"
-                                                   FontFamily="{StaticResource RuMonoFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize11}"
+                                                   FontFamily="{StaticResource PfMonoFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize11}"
                                                    Foreground="{x:Bind controls:AgentSidePanelControl.QuotaTextBrush(Level)}" />
                                     </Grid>
                                     <ProgressBar Value="{x:Bind Percent}"
                                                  Maximum="100"
                                                  Visibility="{x:Bind HasPercent}"
-                                                 Background="{StaticResource RuLineBrush}"
+                                                 Background="{StaticResource PfLineBrush}"
                                                  Foreground="{x:Bind controls:AgentSidePanelControl.QuotaBarBrush(Level)}"
                                                  AutomationProperties.Name="{x:Bind AutomationName, Mode=OneWay}" />
                                     <TextBlock Text="{x:Bind Reset, Mode=OneWay}"
                                                Visibility="{x:Bind HasReset, Mode=OneWay}"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize11}"
-                                               Foreground="{StaticResource RuMutedBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize11}"
+                                               Foreground="{StaticResource PfMutedBrush}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -507,7 +507,7 @@
 
         <Grid x:Name="PanelHost"
               Visibility="Collapsed"
-              Background="{StaticResource RuCanvasBrush}"
+              Background="{StaticResource PfCanvasBrush}"
               AutomationProperties.Name="Details panel">
             <Grid.RenderTransform>
                 <TranslateTransform x:Name="PanelSlide" />
@@ -539,7 +539,7 @@
             <Border x:Name="PanelDivider"
                     Width="1"
                     HorizontalAlignment="Left"
-                    Background="{StaticResource RuLineBrush}"
+                    Background="{StaticResource PfLineBrush}"
                     Opacity="0.6" />
 
             <Grid RowDefinitions="44,*">
@@ -578,12 +578,12 @@
                                     Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="Changes tab">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE70F;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                    <FontIcon Glyph="&#xE70F;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                     <TextBlock x:Name="ChangesTabLabel"
                                                Text="Changes"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="ChangesTabCloseButton"
@@ -592,7 +592,7 @@
                                     Width="24"
                                     Padding="0"
                                     AutomationProperties.Name="Close Changes tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -613,12 +613,12 @@
                                     Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="Background tasks tab">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE7C4;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                    <FontIcon Glyph="&#xE7C4;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                     <TextBlock x:Name="TasksTabLabel"
                                                Text="Tasks"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="TasksTabCloseButton"
@@ -627,7 +627,7 @@
                                     Width="24"
                                     Padding="0"
                                     AutomationProperties.Name="Close Tasks tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -648,12 +648,12 @@
                                     Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="Subagents tab">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE716;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                    <FontIcon Glyph="&#xE716;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                     <TextBlock x:Name="SubagentsTabLabel"
                                                Text="Subagents"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="SubagentsTabCloseButton"
@@ -662,7 +662,7 @@
                                     Width="24"
                                     Padding="0"
                                     AutomationProperties.Name="Close Subagents tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -683,12 +683,12 @@
                                     Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="Files tab">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE8B7;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                     <TextBlock x:Name="FilesTabLabel"
                                                Text="Files"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="FilesTabCloseButton"
@@ -697,7 +697,7 @@
                                     Width="24"
                                     Padding="0"
                                     AutomationProperties.Name="Close Files tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -716,16 +716,16 @@
                             <Button x:Name="PreviewTabButton" Click="OnPreviewTabClick" Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="File preview tab">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE890;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                    <FontIcon Glyph="&#xE890;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                     <TextBlock x:Name="PreviewTabLabel" Text="Preview"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="PreviewTabCloseButton" Click="OnPreviewTabCloseClick" Width="24" Padding="0"
                                     Style="{StaticResource SidePanelChipButtonStyle}"
                                     AutomationProperties.Name="Close Preview tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -752,15 +752,15 @@
                                     <TextBlock Text="&gt;_"
                                                Width="18"
                                                TextAlignment="Center"
-                                               FontFamily="{StaticResource RuMonoFontFamily}"
-                                               FontSize="{StaticResource RuFontSize13}"
-                                               Foreground="{StaticResource RuMutedBrush}"
+                                               FontFamily="{StaticResource PfMonoFontFamily}"
+                                               FontSize="{StaticResource PfFontSize13}"
+                                               Foreground="{StaticResource PfMutedBrush}"
                                                VerticalAlignment="Center" />
                                     <TextBlock x:Name="TerminalTabLabel"
                                                Text="Terminal"
-                                               FontFamily="{StaticResource RuUiFontFamily}"
-                                               FontSize="{StaticResource RuFontSize12}"
-                                               Foreground="{StaticResource RuInkBrush}" />
+                                               FontFamily="{StaticResource PfUiFontFamily}"
+                                               FontSize="{StaticResource PfFontSize12}"
+                                               Foreground="{StaticResource PfInkBrush}" />
                                 </StackPanel>
                             </Button>
                             <Button x:Name="TerminalTabCloseButton"
@@ -769,7 +769,7 @@
                                     Width="24"
                                     Padding="0"
                                     AutomationProperties.Name="Close Terminal tab">
-                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize10}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource PfFontSize10}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </StackPanel>
                     </Border>
@@ -795,7 +795,7 @@
                                 <MenuFlyoutItem Text="Terminal" Tag="Terminal" Click="OnOpenPanelTabClick" AutomationProperties.Name="Open Terminal tab" />
                             </MenuFlyout>
                         </Button.Flyout>
-                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                        <FontIcon Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize11}" Foreground="{StaticResource PfMutedBrush}" />
                     </Button>
 
                     <Button x:Name="FullscreenButton"
@@ -806,7 +806,7 @@
                             Padding="0"
                             ToolTipService.ToolTip="Fullscreen panel"
                             AutomationProperties.Name="Fullscreen panel">
-                        <FontIcon x:Name="FullscreenIcon" Glyph="&#xE740;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                        <FontIcon x:Name="FullscreenIcon" Glyph="&#xE740;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                     </Button>
 
                     <Button x:Name="CollapseButton"
@@ -819,7 +819,7 @@
                             AutomationProperties.Name="Collapse side panel">
                         <Viewbox Width="14" Height="14">
                             <Path Data="M2.5,3.5 H13.5 V12.5 H2.5 Z M10.5,3.5 V12.5"
-                                  Stroke="{StaticResource RuMutedBrush}"
+                                  Stroke="{StaticResource PfMutedBrush}"
                                   StrokeThickness="1.2"
                                   StrokeLineJoin="Miter"
                                   StrokeStartLineCap="Flat"
@@ -831,7 +831,7 @@
                 <Border Grid.Row="0"
                         VerticalAlignment="Bottom"
                         Height="1"
-                        Background="{StaticResource RuLineBrush}"
+                        Background="{StaticResource PfLineBrush}"
                         Opacity="0.7" />
 
                 <Grid Grid.Row="1" Margin="14,10,12,0">
@@ -843,26 +843,26 @@
                         <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6" Margin="6,0,6,8">
                             <TextBlock x:Name="ChangesSummaryText"
                                        Text="No file changes"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12}"
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12}"
                                        FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuInkBrush}"
+                                       Foreground="{StaticResource PfInkBrush}"
                                        TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" />
                             <TextBlock x:Name="PanelAddedText"
                                        Grid.Column="2"
                                        Text="+0"
-                                       FontFamily="{StaticResource RuMonoFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12}"
-                                       Foreground="{StaticResource RuSuccessBrush}"
+                                       FontFamily="{StaticResource PfMonoFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12}"
+                                       Foreground="{StaticResource PfSuccessBrush}"
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center" />
                             <TextBlock x:Name="PanelRemovedText"
                                        Grid.Column="3"
                                        Text="−0"
-                                       FontFamily="{StaticResource RuMonoFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12}"
-                                       Foreground="{StaticResource RuDangerBrush}"
+                                       FontFamily="{StaticResource PfMonoFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12}"
+                                       Foreground="{StaticResource PfDangerBrush}"
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center" />
                             <ToggleButton x:Name="ShowScratchToggle"
@@ -871,8 +871,8 @@
                                           Click="OnShowScratchClick"
                                           Padding="6,2"
                                           MinHeight="0"
-                                          FontFamily="{StaticResource RuUiFontFamily}"
-                                          FontSize="{StaticResource RuFontSize11}"
+                                          FontFamily="{StaticResource PfUiFontFamily}"
+                                          FontSize="{StaticResource PfFontSize11}"
                                           CornerRadius="{StaticResource AppControlCornerRadius}"
                                           ToolTipService.ToolTip="Show or hide the agent's scratch files: probe scripts, patch drafts and backups"
                                           AutomationProperties.Name="Show scratch files" />
@@ -883,22 +883,22 @@
                                     Margin="0,24,0,0"
                                     Spacing="6"
                                     HorizontalAlignment="Center">
-                            <FontIcon Glyph="&#xE70F;" FontSize="{StaticResource RuFontSize20}" Foreground="{StaticResource RuMutedBrush}" Opacity="0.7" />
+                            <FontIcon Glyph="&#xE70F;" FontSize="{StaticResource PfFontSize20}" Foreground="{StaticResource PfMutedBrush}" Opacity="0.7" />
                             <TextBlock Text="No changes yet"
                                        HorizontalAlignment="Center"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize12}"
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize12}"
                                        FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuInkBrush}" />
+                                       Foreground="{StaticResource PfInkBrush}" />
                             <TextBlock x:Name="ChangesEmptyDetail"
                                        Text="Files the agent edits in this session appear here."
                                        HorizontalAlignment="Center"
                                        TextAlignment="Center"
                                        MaxWidth="220"
                                        TextWrapping="Wrap"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize11}"
-                                       Foreground="{StaticResource RuMutedBrush}" />
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize11}"
+                                       Foreground="{StaticResource PfMutedBrush}" />
                         </StackPanel>
 
                         <ListView x:Name="ChangesList"
@@ -946,20 +946,20 @@
                                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
                                                     <FontIcon Glyph="{x:Bind ExpansionGlyph, Mode=OneWay}"
                                                               Visibility="{x:Bind HasPreview, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                              FontSize="{StaticResource RuFontSize10}"
-                                                              Foreground="{StaticResource RuMutedBrush}"
+                                                              FontSize="{StaticResource PfFontSize10}"
+                                                              Foreground="{StaticResource PfMutedBrush}"
                                                               VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="1"
                                                                VerticalAlignment="Center"
                                                                TextTrimming="CharacterEllipsis"
                                                                TextWrapping="NoWrap">
                                                         <Run Text="{x:Bind FileName}"
-                                                             FontFamily="{StaticResource RuMonoFontFamily}"
-                                                             FontSize="{StaticResource RuFontSize12}"
-                                                             Foreground="{StaticResource RuInkBrush}" /><Run Text="{x:Bind FolderSuffix}"
-                                                             FontFamily="{StaticResource RuUiFontFamily}"
-                                                             FontSize="{StaticResource RuFontSize11}"
-                                                             Foreground="{StaticResource RuMutedBrush}" />
+                                                             FontFamily="{StaticResource PfMonoFontFamily}"
+                                                             FontSize="{StaticResource PfFontSize12}"
+                                                             Foreground="{StaticResource PfInkBrush}" /><Run Text="{x:Bind FolderSuffix}"
+                                                             FontFamily="{StaticResource PfUiFontFamily}"
+                                                             FontSize="{StaticResource PfFontSize11}"
+                                                             Foreground="{StaticResource PfMutedBrush}" />
                                                     </TextBlock>
                                                 </Grid>
                                             </Button>
@@ -971,7 +971,7 @@
                                                     HorizontalAlignment="Right"
                                                     Canvas.ZIndex="1"
                                                     Margin="0,0,2,0"
-                                                    Style="{StaticResource RuToolbarButtonStyle}"
+                                                    Style="{StaticResource PfToolbarButtonStyle}"
                                                     Width="28"
                                                     Height="24"
                                                     Padding="0"
@@ -980,7 +980,7 @@
                                                     CornerRadius="{StaticResource AppControlCornerRadius}"
                                                     ToolTipService.ToolTip="File actions"
                                                     AutomationProperties.Name="File actions">
-                                                <FontIcon Glyph="&#xE712;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                                <FontIcon Glyph="&#xE712;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                                                 <Button.Flyout>
                                                     <MenuFlyout AreOpenCloseAnimationsEnabled="False">
                                                         <MenuFlyoutItem Text="Open preview" Tag="{x:Bind}" Click="OnChangeOpenPreviewClick"
@@ -1001,14 +1001,14 @@
                                                     Tapped="OnChangeRowCountsTapped">
                                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                                     <TextBlock Text="{x:Bind AddedDeltaText}"
-                                                               FontFamily="{StaticResource RuMonoFontFamily}"
-                                                               FontSize="{StaticResource RuFontSize12}"
-                                                               Foreground="{StaticResource RuSuccessBrush}" />
+                                                               FontFamily="{StaticResource PfMonoFontFamily}"
+                                                               FontSize="{StaticResource PfFontSize12}"
+                                                               Foreground="{StaticResource PfSuccessBrush}" />
                                                     <TextBlock Text="{x:Bind RemovedColumnText}"
                                                                Visibility="{x:Bind HasRemovedColumn, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                               FontFamily="{StaticResource RuMonoFontFamily}"
-                                                               FontSize="{StaticResource RuFontSize12}"
-                                                               Foreground="{StaticResource RuDangerBrush}" />
+                                                               FontFamily="{StaticResource PfMonoFontFamily}"
+                                                               FontSize="{StaticResource PfFontSize12}"
+                                                               Foreground="{StaticResource PfDangerBrush}" />
                                                 </StackPanel>
                                             </Border>
                                             </Grid>
@@ -1034,22 +1034,22 @@
 
                     <Grid x:Name="TasksBody" Visibility="Collapsed" RowDefinitions="Auto,Auto,*">
                         <Grid ColumnDefinitions="*,Auto,Auto" Margin="6,0,6,8">
-                            <TextBlock Text="Background tasks" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold"
-                                       Foreground="{StaticResource RuInkBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Background tasks" FontSize="{StaticResource PfFontSize12}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PfInkBrush}" VerticalAlignment="Center" />
                             <ProgressRing x:Name="TasksLoadingRing" Grid.Column="1" Width="14" Height="14"
-                                          IsActive="False" Visibility="Collapsed" Foreground="{StaticResource RuMutedBrush}"
+                                          IsActive="False" Visibility="Collapsed" Foreground="{StaticResource PfMutedBrush}"
                                           AutomationProperties.Name="Refreshing background tasks" />
                             <Button Grid.Column="2" x:Name="TasksRefreshButton" Click="OnTasksRefreshClick"
                                     Style="{StaticResource SidePanelStripButtonStyle}" Width="28" Padding="0"
                                     AutomationProperties.Name="Refresh background tasks">
-                                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </Grid>
                         <TextBlock x:Name="PanelTasksStatusText"
                                    Grid.Row="1" Margin="6,0,6,8"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize11}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize11}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    TextWrapping="Wrap" />
 
                         <ListView x:Name="AgentTasksList" Grid.Row="2"
@@ -1065,7 +1065,7 @@
                                     <DataTemplate x:DataType="models:AgentTaskRow">
                                         <Border x:Name="TaskRowSurface" Margin="6,0,6,8" Padding="10,8"
                                                 CornerRadius="{StaticResource AppControlCornerRadius}"
-                                                Background="{StaticResource RuBackdropBubbleBrush}">
+                                                Background="{StaticResource PfBackdropBubbleBrush}">
                                             <StackPanel Spacing="6">
                                                 <Grid ColumnSpacing="8">
                                                 <Grid.ColumnDefinitions>
@@ -1075,27 +1075,27 @@
                                                 </Grid.ColumnDefinitions>
                                                 <Grid VerticalAlignment="Top" Margin="0,2,0,0">
                                                     <ProgressRing Width="10" Height="10"
-                                                                  Foreground="{StaticResource RuMutedBrush}"
+                                                                  Foreground="{StaticResource PfMutedBrush}"
                                                                   HorizontalAlignment="Left" VerticalAlignment="Top"
                                                                   IsActive="{x:Bind IsRunning, Mode=OneWay}" />
-                                                    <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource RuFontSize11}"
-                                                              Foreground="{StaticResource RuSuccessBrush}"
+                                                    <FontIcon Glyph="&#xE73E;" FontSize="{StaticResource PfFontSize11}"
+                                                              Foreground="{StaticResource PfSuccessBrush}"
                                                               HorizontalAlignment="Left" VerticalAlignment="Top"
                                                               Visibility="{x:Bind ShowSucceeded, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                    <FontIcon Glyph="&#xEA39;" FontSize="{StaticResource RuFontSize11}"
-                                                          Foreground="{StaticResource RuDangerBrush}"
+                                                    <FontIcon Glyph="&#xEA39;" FontSize="{StaticResource PfFontSize11}"
+                                                          Foreground="{StaticResource PfDangerBrush}"
                                                           HorizontalAlignment="Left" VerticalAlignment="Top"
                                                           Visibility="{x:Bind ShowFailed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                    <FontIcon Glyph="&#xE823;" FontSize="{StaticResource RuFontSize11}"
-                                                          Foreground="{StaticResource RuMutedBrush}"
+                                                    <FontIcon Glyph="&#xE823;" FontSize="{StaticResource PfFontSize11}"
+                                                          Foreground="{StaticResource PfMutedBrush}"
                                                           HorizontalAlignment="Left" VerticalAlignment="Top"
                                                           Visibility="{x:Bind ShowStopped, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                 </Grid>
                                                 <StackPanel Grid.Column="1" Spacing="3">
                                                 <TextBlock Text="{x:Bind Label}"
-                                                           FontFamily="{StaticResource RuMonoFontFamily}"
-                                                           FontSize="{StaticResource RuFontSize12}"
-                                                           Foreground="{StaticResource RuInkBrush}"
+                                                           FontFamily="{StaticResource PfMonoFontFamily}"
+                                                           FontSize="{StaticResource PfFontSize12}"
+                                                           Foreground="{StaticResource PfInkBrush}"
                                                            TextWrapping="Wrap" MaxLines="2"
                                                            ToolTipService.ToolTip="{x:Bind Label}"
                                                            TextTrimming="CharacterEllipsis" />
@@ -1115,9 +1115,9 @@
                                                           VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                                           Visibility="{x:Bind IsExpanded, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <TextBlock Text="{x:Bind OutputDisplayText, Mode=OneWay}"
-                                                           FontFamily="{StaticResource RuMonoFontFamily}"
-                                                           FontSize="{StaticResource RuFontSize11}"
-                                                           Foreground="{StaticResource RuInkBrush}"
+                                                           FontFamily="{StaticResource PfMonoFontFamily}"
+                                                           FontSize="{StaticResource PfFontSize11}"
+                                                           Foreground="{StaticResource PfInkBrush}"
                                                            TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                             </ScrollViewer>
                                         </StackPanel>
@@ -1131,13 +1131,13 @@
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4" Margin="6,0,0,0">
                             <TextBlock x:Name="FilesRootText"
                                        Text="No workspace"
-                                       FontFamily="{StaticResource RuUiFontFamily}"
-                                       FontSize="{StaticResource RuFontSize11}"
-                                       Foreground="{StaticResource RuMutedBrush}"
+                                       FontFamily="{StaticResource PfUiFontFamily}"
+                                       FontSize="{StaticResource PfFontSize11}"
+                                       Foreground="{StaticResource PfMutedBrush}"
                                        TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" />
                             <ProgressRing x:Name="FilesLoadingRing" Grid.Column="1" Width="14" Height="14"
-                                          IsActive="False" Visibility="Collapsed" Foreground="{StaticResource RuMutedBrush}"
+                                          IsActive="False" Visibility="Collapsed" Foreground="{StaticResource PfMutedBrush}"
                                           AutomationProperties.Name="Refreshing workspace files" />
                             <Button x:Name="FilesRefreshButton"
                                     Grid.Column="2"
@@ -1146,7 +1146,7 @@
                                     Width="28"
                                     Padding="0"
                                     AutomationProperties.Name="Refresh file list">
-                                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon Glyph="&#xE72C;" FontSize="{StaticResource PfFontSize12}" Foreground="{StaticResource PfMutedBrush}" />
                             </Button>
                         </Grid>
 
@@ -1166,26 +1166,26 @@
                                           MinHeight="28"
                                           AutomationProperties.Name="{x:Bind Name}"
                                           ToolTipService.ToolTip="{x:Bind FullPath}">
-                                        <FontIcon Glyph="{x:Bind ExpansionGlyph, Mode=OneWay}" FontSize="{StaticResource RuFontSize9}"
-                                                  Foreground="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
+                                        <FontIcon Glyph="{x:Bind ExpansionGlyph, Mode=OneWay}" FontSize="{StaticResource PfFontSize9}"
+                                                  Foreground="{StaticResource PfMutedBrush}" VerticalAlignment="Center" />
                                         <FontIcon Grid.Column="1" Glyph="{x:Bind IconGlyph}"
-                                                  FontSize="{StaticResource RuFontSize13}"
-                                                  Foreground="{StaticResource RuMutedBrush}"
+                                                  FontSize="{StaticResource PfFontSize13}"
+                                                  Foreground="{StaticResource PfMutedBrush}"
                                                   VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="2"
                                                    Text="{x:Bind Name}"
-                                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize12}"
-                                                   Foreground="{StaticResource RuInkBrush}"
+                                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize12}"
+                                                   Foreground="{StaticResource PfInkBrush}"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center"
                                                    Visibility="{x:Bind NameVisibility}" />
                                         <TextBlock Grid.Column="2"
                                                    Text="{x:Bind Name}"
-                                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                                   FontSize="{StaticResource RuFontSize11}"
+                                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                                   FontSize="{StaticResource PfFontSize11}"
                                                    FontStyle="Italic"
-                                                   Foreground="{StaticResource RuMutedBrush}"
+                                                   Foreground="{StaticResource PfMutedBrush}"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center"
                                                    Visibility="{x:Bind NoteVisibility}" />
@@ -1197,16 +1197,16 @@
                         <TextBlock x:Name="FilesStatusText"
                                    Grid.Row="1"
                                    Margin="0,6,0,0"
-                                   FontFamily="{StaticResource RuUiFontFamily}"
-                                   FontSize="{StaticResource RuFontSize12}"
-                                   Foreground="{StaticResource RuMutedBrush}"
+                                   FontFamily="{StaticResource PfUiFontFamily}"
+                                   FontSize="{StaticResource PfFontSize12}"
+                                   Foreground="{StaticResource PfMutedBrush}"
                                    TextWrapping="Wrap"
                                    Visibility="Collapsed" />
                     </Grid>
 
                     <Grid x:Name="TerminalBody" Visibility="Collapsed" RowDefinitions="Auto,*">
-                        <TextBlock x:Name="TerminalWorkspaceText" Margin="6,0,0,8" FontSize="{StaticResource RuFontSize11}"
-                                   Foreground="{StaticResource RuMutedBrush}" TextTrimming="CharacterEllipsis"
+                        <TextBlock x:Name="TerminalWorkspaceText" Margin="6,0,0,8" FontSize="{StaticResource PfFontSize11}"
+                                   Foreground="{StaticResource PfMutedBrush}" TextTrimming="CharacterEllipsis"
                                    ToolTipService.ToolTip="The terminal follows this workspace. Changing workspace restarts the shell." />
                         <controls:InteractiveTerminalControl x:Name="TerminalTabView" Grid.Row="1"
                                                              HorizontalAlignment="Stretch"

@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Controls;
-using RuApp.Models;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {

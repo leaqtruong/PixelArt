@@ -4,18 +4,18 @@ function Start-ScenarioHost($ScenarioRoot, $ScenarioWorkspace, [DateTimeOffset]$
     $baseUrl = "http://127.0.0.1:$port"
     $token = Get-LoopbackBearerToken
     $start = New-Object System.Diagnostics.ProcessStartInfo
-    $start.FileName = Join-Path $repoRoot "backend-dotnet/RuBackend/bin/Debug/net10.0/RuBackend.exe"
+    $start.FileName = Join-Path $repoRoot "backend-dotnet/PixelForgeBackend/bin/Debug/net10.0/PixelForgeBackend.exe"
     $start.WorkingDirectory = $repoRoot
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $start.RedirectStandardOutput = $true
     $start.RedirectStandardError = $true
     Add-ProcessArguments $start @("--urls", $baseUrl, "--managed-runtime")
-    $start.Environment["RU_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
-    $start.Environment["RU_PROJECT_ROOT"] = $repoRoot
-    $start.Environment["RU_SCRIPTED_MODEL"] = $ScriptPath
-    $start.Environment["RU_DESKTOP_TOKEN"] = $token
-    $start.Environment["RU_LOG_ROOT"] = (Join-Path $ScenarioRoot "logs")
+    $start.Environment["PIXELFORGE_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
+    $start.Environment["PIXELFORGE_PROJECT_ROOT"] = $repoRoot
+    $start.Environment["PIXELFORGE_SCRIPTED_MODEL"] = $ScriptPath
+    $start.Environment["PIXELFORGE_DESKTOP_TOKEN"] = $token
+    $start.Environment["PIXELFORGE_LOG_ROOT"] = (Join-Path $ScenarioRoot "logs")
     $process = [System.Diagnostics.Process]::Start($start)
     try {
         $capture = Enable-BoundedProcessOutput $process $Limits.HostStdoutChars $Limits.HostStderrChars
@@ -29,7 +29,7 @@ function Start-ScenarioHost($ScenarioRoot, $ScenarioWorkspace, [DateTimeOffset]$
 
 function Invoke-ScenarioCli($Scenario, $ScenarioWorkspace, $HostSession, [DateTimeOffset]$Deadline, [string]$Prompt = $Scenario.input, [string]$SessionId) {
     $start = New-Object System.Diagnostics.ProcessStartInfo
-    $start.FileName = Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/bin/Debug/net10.0-windows/RuAgent.Cli.exe"
+    $start.FileName = Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/bin/Debug/net10.0-windows/PixelForge.Cli.exe"
     $start.WorkingDirectory = $repoRoot
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
@@ -39,10 +39,10 @@ function Invoke-ScenarioCli($Scenario, $ScenarioWorkspace, $HostSession, [DateTi
     if (-not [string]::IsNullOrWhiteSpace($SessionId)) { $arguments += @("--session", $SessionId) }
     $arguments += $Prompt
     Add-ProcessArguments $start $arguments
-    $start.Environment["RU_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
-    $start.Environment["RU_PROJECT_ROOT"] = $repoRoot
-    $start.Environment["RU_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
-    $start.Environment["RU_DESKTOP_TOKEN"] = $HostSession.token
+    $start.Environment["PIXELFORGE_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
+    $start.Environment["PIXELFORGE_PROJECT_ROOT"] = $repoRoot
+    $start.Environment["PIXELFORGE_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
+    $start.Environment["PIXELFORGE_DESKTOP_TOKEN"] = $HostSession.token
     $process = [System.Diagnostics.Process]::Start($start)
     try {
         $capture = Enable-BoundedProcessOutput $process
@@ -67,7 +67,7 @@ function Invoke-ScenarioCli($Scenario, $ScenarioWorkspace, $HostSession, [DateTi
 
 function Invoke-ScenarioCliUntilApproval($Scenario, $ScenarioWorkspace, $HostSession, [DateTimeOffset]$Deadline) {
     $start = New-Object System.Diagnostics.ProcessStartInfo
-    $start.FileName = Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/bin/Debug/net10.0-windows/RuAgent.Cli.exe"
+    $start.FileName = Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/bin/Debug/net10.0-windows/PixelForge.Cli.exe"
     $start.WorkingDirectory = $repoRoot
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
@@ -75,10 +75,10 @@ function Invoke-ScenarioCliUntilApproval($Scenario, $ScenarioWorkspace, $HostSes
     $start.RedirectStandardOutput = $true
     $start.RedirectStandardError = $true
     Add-ProcessArguments $start @("agent", "chat", "--preset", $Scenario.preset, "--workspace", $ScenarioWorkspace.workspace, "--json", "--trust-workspace")
-    $start.Environment["RU_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
-    $start.Environment["RU_PROJECT_ROOT"] = $repoRoot
-    $start.Environment["RU_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
-    $start.Environment["RU_DESKTOP_TOKEN"] = $HostSession.token
+    $start.Environment["PIXELFORGE_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
+    $start.Environment["PIXELFORGE_PROJECT_ROOT"] = $repoRoot
+    $start.Environment["PIXELFORGE_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
+    $start.Environment["PIXELFORGE_DESKTOP_TOKEN"] = $HostSession.token
     $process = [System.Diagnostics.Process]::Start($start)
     try {
         $capture = Enable-BoundedProcessOutput $process
@@ -121,17 +121,17 @@ function Invoke-ScenarioCliUntilApproval($Scenario, $ScenarioWorkspace, $HostSes
 
 function Invoke-ScenarioCliControl($ScenarioWorkspace, $HostSession, [string[]]$Arguments, [DateTimeOffset]$Deadline) {
     $start = New-Object System.Diagnostics.ProcessStartInfo
-    $start.FileName = Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/bin/Debug/net10.0-windows/RuAgent.Cli.exe"
+    $start.FileName = Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/bin/Debug/net10.0-windows/PixelForge.Cli.exe"
     $start.WorkingDirectory = $repoRoot
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $start.RedirectStandardOutput = $true
     $start.RedirectStandardError = $true
     Add-ProcessArguments $start $Arguments
-    $start.Environment["RU_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
-    $start.Environment["RU_PROJECT_ROOT"] = $repoRoot
-    $start.Environment["RU_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
-    $start.Environment["RU_DESKTOP_TOKEN"] = $HostSession.token
+    $start.Environment["PIXELFORGE_DATA_ROOT"] = $ScenarioWorkspace.dataRoot
+    $start.Environment["PIXELFORGE_PROJECT_ROOT"] = $repoRoot
+    $start.Environment["PIXELFORGE_SCRIPTED_MODEL"] = $ScenarioWorkspace.scriptPath
+    $start.Environment["PIXELFORGE_DESKTOP_TOKEN"] = $HostSession.token
     $process = [System.Diagnostics.Process]::Start($start)
     $processDisposed = $false
     try {

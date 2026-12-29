@@ -1,8 +1,8 @@
 <UserControl
-    x:Class="RuApp.Controls.TerminalActivityCard"
+    x:Class="PixelForgeApp.Controls.TerminalActivityCard"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Background="{StaticResource RuBackdropSurfaceBrush}"
+    <Border Background="{StaticResource PfBackdropSurfaceBrush}"
             CornerRadius="{StaticResource AppCardCornerRadius}"
             HorizontalAlignment="Stretch" AutomationProperties.Name="Terminal command and output">
         <Grid RowDefinitions="Auto,Auto,Auto">
@@ -10,15 +10,15 @@
                 <Ellipse Width="6" Height="6" VerticalAlignment="Center"
                          Fill="{x:Bind StateBrush(Item.TerminalHasFailed, Item.State), Mode=OneWay}" />
                 <TextBlock Grid.Column="1" Text="{x:Bind Item.TerminalTitle, Mode=OneWay}"
-                           FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
-                           Foreground="{StaticResource RuMutedBrush}" VerticalAlignment="Center"
+                           FontFamily="{StaticResource PfUiFontFamily}" FontSize="{StaticResource PfFontSize11_5}"
+                           Foreground="{StaticResource PfMutedBrush}" VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis" MaxLines="1" />
                 <TextBlock Grid.Column="2" Text="{x:Bind Item.TerminalStatusText, Mode=OneWay}"
-                           FontFamily="{StaticResource RuMonoFontFamily}" FontSize="{StaticResource RuFontSize11}"
+                           FontFamily="{StaticResource PfMonoFontFamily}" FontSize="{StaticResource PfFontSize11}"
                            Foreground="{x:Bind StateBrush(Item.TerminalHasFailed, Item.State), Mode=OneWay}"
                            VerticalAlignment="Center" />
                 <Button Grid.Column="3" Content="Copy" Click="OnCopyClick"
-                        Style="{StaticResource RuToolbarButtonStyle}" Padding="8,4"
+                        Style="{StaticResource PfToolbarButtonStyle}" Padding="8,4"
                         AutomationProperties.Name="Copy terminal command and output"
                         ToolTipService.ToolTip="Copy terminal command and output" />
             </Grid>
@@ -26,21 +26,21 @@
                           HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled"
                           VerticalScrollBarVisibility="Auto" VerticalScrollMode="Enabled">
                 <TextBlock Text="{x:Bind Item.TerminalInputDisplayText, Mode=OneWay}"
-                           FontFamily="{StaticResource RuMonoFontFamily}" FontSize="{StaticResource RuFontSize12}" LineHeight="19"
-                           Foreground="{StaticResource RuInkBrush}" TextWrapping="NoWrap"
+                           FontFamily="{StaticResource PfMonoFontFamily}" FontSize="{StaticResource PfFontSize12}" LineHeight="19"
+                           Foreground="{StaticResource PfInkBrush}" TextWrapping="NoWrap"
                            IsTextSelectionEnabled="True" AutomationProperties.Name="Command preview" />
             </ScrollViewer>
-            <Border Grid.Row="2" BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="0,1,0,0" Padding="12,8,12,10">
+            <Border Grid.Row="2" BorderBrush="{StaticResource PfHairlineBrush}" BorderThickness="0,1,0,0" Padding="12,8,12,10">
                 <StackPanel Spacing="6">
                     <ScrollViewer MaxHeight="220" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled"
                                   VerticalScrollBarVisibility="Auto" VerticalScrollMode="Enabled">
                         <TextBlock Text="{x:Bind Item.TerminalOutputDisplayText, Mode=OneWay}"
-                                   FontFamily="{StaticResource RuMonoFontFamily}" FontSize="{StaticResource RuFontSize12}" LineHeight="19"
-                                   Foreground="{StaticResource RuInkBrush}" TextWrapping="NoWrap"
+                                   FontFamily="{StaticResource PfMonoFontFamily}" FontSize="{StaticResource PfFontSize12}" LineHeight="19"
+                                   Foreground="{StaticResource PfInkBrush}" TextWrapping="NoWrap"
                                    IsTextSelectionEnabled="True" AutomationProperties.Name="Output" />
                     </ScrollViewer>
-                    <TextBlock Text="Output truncated · showing the latest text" FontSize="{StaticResource RuFontSize11}"
-                               Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap"
+                    <TextBlock Text="Output truncated · showing the latest text" FontSize="{StaticResource PfFontSize11}"
+                               Foreground="{StaticResource PfMutedBrush}" TextWrapping="Wrap"
                                Visibility="{x:Bind Item.TerminalOutputTruncated, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
             </Border>

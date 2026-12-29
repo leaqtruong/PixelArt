@@ -100,7 +100,7 @@ def test_retired_local_model_paths_are_classified_as_legacy(relative: str) -> No
         ".venv311",
         "tmp_verify_fresh2",
         "gui-winui3/bin",
-        "backend-dotnet/RuBackend/obj",
+        "backend-dotnet/PixelForgeBackend/obj",
         "gui-winui3/pri_staging",
         "tests/__pycache__",
         "rustup-init.exe",

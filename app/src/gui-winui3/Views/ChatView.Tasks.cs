@@ -5,11 +5,11 @@ using System.Threading;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
-using RuAgent.Client;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForge.Client;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The right side surface's background-task and edit data. Rows come from the

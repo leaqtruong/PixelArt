@@ -1,7 +1,7 @@
 using Windows.Foundation;
 using Windows.Graphics;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The arithmetic between the AppWindow title bar's physical-pixel insets and

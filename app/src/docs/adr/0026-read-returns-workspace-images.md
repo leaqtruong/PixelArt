@@ -111,7 +111,7 @@ The image payload is not bound to a context row (`context_scope` stays NULL), so
 no schema migration is needed and the session handoff store never selects it.
 It is linked to its tool result by a derived identifier: the image payload id is
 `payload_` followed by the first 32 hex characters of
-SHA-256(`ru.tool_image.v1\n` + the `ToolOutput` payload id). A new
+SHA-256(`pixelforge.tool_image.v1\n` + the `ToolOutput` payload id). A new
 `ToolImageReceived` event kind was rejected because it would reach the durable
 SSE feed and every client for no client-visible purpose.
 
@@ -185,5 +185,5 @@ The image bytes stay opaque and exempt from text redaction; only an authenticate
 client of the same profile can read them, the payload keeps its 4 MiB per-image bound
 and the byte-response bound already used by user images, and the model-context bound
 (newest four tool images per request) is unchanged. Reclaim is deleting the session
-or `ru database prune`. A client older than this build drops an activity frame that
+or `pixelforge database prune`. A client older than this build drops an activity frame that
 carries the new optional field, so the Desktop app, CLI and Host upgrade together.

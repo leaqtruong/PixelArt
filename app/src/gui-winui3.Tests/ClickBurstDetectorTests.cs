@@ -1,9 +1,9 @@
 using System;
 using System.Threading.Tasks;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The New Chat black hole easter egg fires only on a real burst of clicks.</summary>
 public sealed class ClickBurstDetectorTests
@@ -29,7 +29,7 @@ public sealed class ClickBurstDetectorTests
     [Fact]
     public async Task The_black_hole_shader_compiles()
     {
-        var shaders = await RuApp.Controls.BlackHoleRenderer.CompileAsync();
+        var shaders = await PixelForgeApp.Controls.BlackHoleRenderer.CompileAsync();
         Assert.All(new[] { shaders.Vertex, shaders.Scene, shaders.Down, shaders.Blur, shaders.Composite }, Assert.NotEmpty);
     }
 

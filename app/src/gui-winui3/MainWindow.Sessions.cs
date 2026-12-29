@@ -7,13 +7,13 @@ using Microsoft.UI.Xaml.Media;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml.Automation;
-using RuAgent.Hosting;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
-using RuApp.Views;
+using PixelForge.Hosting;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
+using PixelForgeApp.Views;
 
-namespace RuApp
+namespace PixelForgeApp
 {
     public sealed partial class MainWindow
     {
@@ -95,7 +95,7 @@ namespace RuApp
                             + "Files stored by PixelForge for those chats are also deleted. "
                             + "The project folder and its files stay on disk. This cannot be undone.",
                     PrimaryButtonText = "Delete",
-                    PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["RuDangerButtonStyle"],
+                    PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["PfDangerButtonStyle"],
                     CloseButtonText = "Cancel",
                     DefaultButton = ContentDialogButton.Close,
                     XamlRoot = ShellRoot.XamlRoot,

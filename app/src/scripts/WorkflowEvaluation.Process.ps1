@@ -16,8 +16,8 @@ function Get-RemainingSeconds([DateTimeOffset]$Deadline) {
 }
 
 function Enable-BoundedProcessOutput([System.Diagnostics.Process]$Process, [int]$StdoutLimit = $Limits.StdoutChars, [int]$StderrLimit = $Limits.StderrChars) {
-    $stdout = [RuWorkflow.BoundedProcessOutput]::new($StdoutLimit)
-    $stderr = [RuWorkflow.BoundedProcessOutput]::new($StderrLimit)
+    $stdout = [PfWorkflow.BoundedProcessOutput]::new($StdoutLimit)
+    $stderr = [PfWorkflow.BoundedProcessOutput]::new($StderrLimit)
     $Process.add_OutputDataReceived($stdout.Handler)
     $Process.add_ErrorDataReceived($stderr.Handler)
     $Process.BeginOutputReadLine()

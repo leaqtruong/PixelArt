@@ -5,12 +5,12 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 
-using RuAgent.Protocol.Harness;
-namespace RuApp.Views
+using PixelForge.Protocol.Harness;
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// Renders <see cref="SettingsViewModel"/>. Decisions about providers, keys, autosave
@@ -164,9 +164,9 @@ namespace RuApp.Views
         /// <summary>Maps a status tone to its theme brush; used by x:Bind.</summary>
         public Brush ToneBrush(string tone) => (Brush)Application.Current.Resources[tone switch
         {
-            ProviderConnectionTest.SuccessTone => "RuSuccessBrush",
-            ProviderConnectionTest.ErrorTone => "RuDangerBrush",
-            _ => "RuMutedBrush",
+            ProviderConnectionTest.SuccessTone => "PfSuccessBrush",
+            ProviderConnectionTest.ErrorTone => "PfDangerBrush",
+            _ => "PfMutedBrush",
         }];
 
         /// <summary>Maps a status tone to its glyph; used by x:Bind.</summary>
@@ -218,10 +218,10 @@ namespace RuApp.Views
                 return;
             }
 
-            var uiFont = (FontFamily)Application.Current.Resources["RuUiFontFamily"];
-            var muted = (Brush)Application.Current.Resources["RuMutedBrush"];
-            var ink = (Brush)Application.Current.Resources["RuInkBrush"];
-            var itemStyle = (Style)Application.Current.Resources["RuDropdownItemButtonStyle"];
+            var uiFont = (FontFamily)Application.Current.Resources["PfUiFontFamily"];
+            var muted = (Brush)Application.Current.Resources["PfMutedBrush"];
+            var ink = (Brush)Application.Current.Resources["PfInkBrush"];
+            var itemStyle = (Style)Application.Current.Resources["PfDropdownItemButtonStyle"];
             TranscriptSizeOptionsPanel.Children.Clear();
             var sizes = TranscriptSizePickerProjection.Sizes();
             for (int index = 0; index < sizes.Count; index++)
@@ -287,10 +287,10 @@ namespace RuApp.Views
         {
             if (TranscriptSizeOptionsPanel == null) return;
             if (TranscriptSizePreview != null) TranscriptSizePreview.FontSize = _transcriptSize;
-            var selectedBrush = (Brush)Application.Current.Resources["RuAccentSoftBrush"];
+            var selectedBrush = (Brush)Application.Current.Resources["PfAccentSoftBrush"];
             var transparent = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-            var accent = (Brush)Application.Current.Resources["RuAccentBrush"];
-            var ink = (Brush)Application.Current.Resources["RuInkBrush"];
+            var accent = (Brush)Application.Current.Resources["PfAccentBrush"];
+            var ink = (Brush)Application.Current.Resources["PfInkBrush"];
             foreach (var child in TranscriptSizeOptionsPanel.Children)
             {
                 if (child is not Button { Tag: double size } option) continue;

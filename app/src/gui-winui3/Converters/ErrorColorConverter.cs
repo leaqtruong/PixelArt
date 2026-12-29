@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Converters
+namespace PixelForgeApp.Converters
 {
     public class ErrorColorConverter : IValueConverter
     {
@@ -12,9 +12,9 @@ namespace RuApp.Converters
         {
             if (value is bool isError && isError)
             {
-                return Application.Current.Resources["RuDangerBrush"];
+                return Application.Current.Resources["PfDangerBrush"];
             }
-            return Application.Current.Resources["RuInkBrush"];
+            return Application.Current.Resources["PfInkBrush"];
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, string language)

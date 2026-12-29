@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {
@@ -175,15 +175,15 @@ public sealed partial class ChatView
         UiMotion.FadeBrush(
             TodoPanelBarFill,
             Border.BackgroundProperty,
-            ThemeBrush("RuAccentBrush"));
+            ThemeBrush("PfAccentBrush"));
         AnimateTodoBarFill(TodoBarWidth * state.BarFraction);
     }
 
     private static Brush? TodoSegmentBrush(TodoSegmentState segment) => segment switch
     {
-        TodoSegmentState.Done => ThemeBrush("RuSuccessBrush"),
-        TodoSegmentState.Active => ThemeBrush("RuAccentBrush"),
-        _ => ThemeBrush("RuLineBrush"),
+        TodoSegmentState.Done => ThemeBrush("PfSuccessBrush"),
+        TodoSegmentState.Active => ThemeBrush("PfAccentBrush"),
+        _ => ThemeBrush("PfLineBrush"),
     };
 
     private void EnsureTodoSegments(int count)
@@ -458,7 +458,7 @@ public sealed partial class ChatView
         TodoPanelSegments.Visibility = Visibility.Collapsed;
         TodoPanelBar.Visibility = Visibility.Collapsed;
         TodoPanelBarFill.Width = 0;
-        TodoPanelBarFill.Background = ThemeBrush("RuAccentBrush");
+        TodoPanelBarFill.Background = ThemeBrush("PfAccentBrush");
         TodoPanelList.Render(null);
         TodoPanelList.Visibility = Visibility.Collapsed;
         TodoPanelScroll.Height = 0;

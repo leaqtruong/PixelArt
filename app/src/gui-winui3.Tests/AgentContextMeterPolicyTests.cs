@@ -1,8 +1,8 @@
 using System.Globalization;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Context-window meter arithmetic: which reading is authoritative, how the share is

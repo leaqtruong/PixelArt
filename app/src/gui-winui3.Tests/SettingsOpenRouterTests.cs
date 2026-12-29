@@ -1,7 +1,7 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The OpenRouter card in Settings (ADR 0062).</summary>
 public sealed partial class SettingsViewModelTests

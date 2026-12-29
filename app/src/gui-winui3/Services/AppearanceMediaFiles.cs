@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The background media library: a picked file is copied under a generated name

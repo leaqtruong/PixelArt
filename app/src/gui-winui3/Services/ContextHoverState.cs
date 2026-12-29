@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Prevents a dismissed hover popup from reopening until the pointer leaves its owner.</summary>
 internal sealed class ContextHoverState

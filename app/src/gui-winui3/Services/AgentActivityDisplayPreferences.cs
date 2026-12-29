@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed class AgentActivityDisplayPreferences : INotifyPropertyChanged
 {

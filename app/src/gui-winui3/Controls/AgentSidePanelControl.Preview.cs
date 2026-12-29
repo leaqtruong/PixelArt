@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class AgentSidePanelControl
 {

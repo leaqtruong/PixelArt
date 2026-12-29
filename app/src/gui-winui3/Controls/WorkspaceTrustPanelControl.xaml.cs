@@ -3,9 +3,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The workspace trust prompt as a card in the chat flow. It only reports the user's

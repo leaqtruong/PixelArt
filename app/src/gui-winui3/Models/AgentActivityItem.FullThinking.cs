@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// A thinking row's whole reasoning. The row's own detail is an excerpt bounded by the

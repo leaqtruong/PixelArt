@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class SettingsView
 {

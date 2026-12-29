@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Providers;
+using PixelForge.Protocol.Providers;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The one row a model fallback shows in the transcript (ADR 0066). The fallback run repeats

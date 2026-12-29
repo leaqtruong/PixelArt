@@ -31,7 +31,7 @@ differently.
 
 ## Decision
 
-1. `RuAgent.Protocol/Tools/AgentToolDescriptorTable.cs` is the one explicit registry of
+1. `PixelForge.Protocol/Tools/AgentToolDescriptorTable.cs` is the one explicit registry of
    model-visible tools, with one row per tool in model order (30 rows). Each row carries
    its ordinal, version, description, primary and extra scopes, risk, approval
    requirement, adapter, workspace requirement, access class, output bound, input schema
@@ -108,9 +108,9 @@ Negative:
 
 ## Verification
 
-Coverage is in `RuAgent.Protocol.Tests/AgentToolGoldenLockTests.cs` (schema digests),
-`RuAgent.Broker.Tests/ToolManifestGoldenLockTests.cs` (manifest security columns),
-`RuAgent.Broker.Tests/ToolDescriptorMappingTests.cs` (unmapped values) and
-`RuBackend.Tests/Harness/ToolAccessClassificationTests.cs` (both gateways). The implementation
+Coverage is in `PixelForge.Protocol.Tests/AgentToolGoldenLockTests.cs` (schema digests),
+`PixelForge.Broker.Tests/ToolManifestGoldenLockTests.cs` (manifest security columns),
+`PixelForge.Broker.Tests/ToolDescriptorMappingTests.cs` (unmapped values) and
+`PixelForgeBackend.Tests/Harness/ToolAccessClassificationTests.cs` (both gateways). The implementation
 record reports that the golden locks keep schema digests and manifest security columns equal to
 the previous code, apart from the scope and access changes listed above.

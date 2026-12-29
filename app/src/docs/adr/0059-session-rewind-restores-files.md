@@ -9,7 +9,7 @@ date: 2026-12-05
 
 Rewind used to remove only the messages after the chosen one. The files the agent
 had changed after that point stayed as they were, so a rewound chat no longer
-matched the workspace. Ru had no durable record of what a file held before a run
+matched the workspace. PixelForge had no durable record of what a file held before a run
 changed it. Tool receipts keep only hashes. `FileMutationJournal` and the delete
 recovery store live in memory. The workspace change journal records the watcher's
 view of a workspace, not a run's own changes.

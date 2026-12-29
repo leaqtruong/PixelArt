@@ -42,7 +42,7 @@ provider, process and memory usage.
 
 At the owner's request the "unlimited execution was rejected" decision above is
 reversed. The runtime loop no longer has a drive-worker limit (formerly sixteen), the
-provider-step bound has no default (formerly four; `RU_MAX_CONCURRENT_MODEL_STEPS` remains
+provider-step bound has no default (formerly four; `PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS` remains
 as an opt-in cap, for example 1 for a single-slot local runtime), and a workspace has no
 membership cap by default (formerly 32). The concurrency API accepts shared mode with
 `max_concurrent_runs` of 0 (no cap, the default) or any cap of two or more; schema v37

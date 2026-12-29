@@ -3,10 +3,10 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// A reopened long run shows its newest activity first. Its older activity loads a page at

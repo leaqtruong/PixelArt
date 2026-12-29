@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The product renders no emoji, including in the dingbat range that can read as

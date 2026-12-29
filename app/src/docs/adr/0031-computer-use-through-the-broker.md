@@ -7,7 +7,7 @@ date: 2026-10-27
 
 ## Context
 
-The owner wants Ru to operate desktop applications: look at the screen, move the
+The owner wants PixelForge to operate desktop applications: look at the screen, move the
 pointer, click and type, the way computer-use agents do. That gives the model the
 user's whole interactive session, so the design starts from the existing
 invariants:
@@ -16,7 +16,7 @@ invariants:
   effects and run only in `BrokerExecutionRuntime` behind `IToolGateway`
   ([ADR 0009](0009-broker-execution-authority.md),
   [ADR 0014](0014-in-process-execution-and-terminal-sandbox.md)).
-- **No self-approval.** Approval prompts live in Ru's own windows: the desktop
+- **No self-approval.** Approval prompts live in PixelForge's own windows: the desktop
   app and the terminal that hosts the TUI. Input that reaches them would let the
   model approve its own requests.
 - **No silent substitution.** A screenshot is an image. Only a pinned model that
@@ -42,7 +42,7 @@ invariants:
    preset (`plan` denies it, `standard` asks per application, protected apps are
    never targets) and by Ctrl+Alt+Backspace. A value an older build saved is
    dropped on read, and a settings save that still sends it is refused.
-2. **One `computer` tool.** `RuAgent.Protocol` gains one definition, `computer`,
+2. **One `computer` tool.** `PixelForge.Protocol` gains one definition, `computer`,
    with an `action` of `list`, `request_access`, `focus`, `screenshot`, `click`,
    `move`, `drag`, `scroll`, `type` or `key`. `focus` (amended 2026-10-27) brings a
    granted app's topmost window to the front, so the model is not stuck when
@@ -74,10 +74,10 @@ invariants:
    controller checks the resolved root again immediately before injection. Drag
    between separately granted applications remains permitted. Cancellation or
    denial releases a held button without injecting another pointer movement.
-5. **Protected applications are never targets.** Ru itself (`RuApp`, `RuBackend`,
-   `RuAgent.Cli`, `ru`), terminal hosts (`WindowsTerminal`, `OpenConsole`,
+5. **Protected applications are never targets.** PixelForge itself (`PixelForgeApp`, `PixelForgeBackend`,
+   `PixelForge.Cli`, `pixelforge`), terminal hosts (`WindowsTerminal`, `OpenConsole`,
    `conhost`), and credential and elevation UI (`consent`, `CredentialUIBroker`,
-   `LogonUI`), and every process that hosts a running Ru CLI (for example an
+   `LogonUI`), and every process that hosts a running PixelForge CLI (for example an
    editor's integrated terminal) cannot be requested or targeted in any preset,
    including
    `full_access` (`computer_app_protected`). This is a deliberate exception to
@@ -175,9 +175,9 @@ behind other windows without taking the user's; owner chose UI Automation and wi
 an explicit mode, and a Broker-drawn cursor):
 
 - **Limit.** One Windows desktop has one pointer and one input queue, and synthetic input goes
-  to the foreground window or the window under the pointer. A pointer and keyboard of Ru's own
+  to the foreground window or the window under the pointer. A pointer and keyboard of PixelForge's own
   for every app needs a separate session (a child session, loopback RDP, Windows Sandbox or a
-  VM), which Windows 11 Home, the owner's edition, does not offer. Ru instead reaches one window
+  VM), which Windows 11 Home, the owner's edition, does not offer. PixelForge instead reaches one window
   at a time, for the apps that support it.
 - **Background mode.** `mode` is `foreground` (default, decisions 4 to 7 unchanged) or
   `background`. Background mode applies to `screenshot`, `inspect`, `click`, `scroll`, `type`,
@@ -204,9 +204,9 @@ an explicit mode, and a Broker-drawn cursor):
 - **No silent substitution.** An app that accepts neither fails with
   `computer_background_unsupported` and nothing is sent; background mode never falls back to
   foreground input. The model chooses foreground mode explicitly.
-- **Focus.** Some apps raise themselves when UI Automation acts on them. Ru then returns the
+- **Focus.** Some apps raise themselves when UI Automation acts on them. PixelForge then returns the
   foreground to the window that held it and reports `focus_taken` and `focus_restored`.
-- **Agent cursor.** The Broker draws Ru's own cursor where computer use acts: a click-through,
+- **Agent cursor.** The Broker draws PixelForge's own cursor where computer use acts: a click-through,
   no-activate, topmost layered window on its own thread, excluded from capture and hit testing,
   so it cannot take input, change decision 4's target resolution or appear in decision 6's
   screenshots. It hides on release, stop and after 20 idle seconds.
@@ -251,7 +251,7 @@ Amendment 2026-12-02 (owner asked to remove part of the security layers and chos
   decision, but "Always allow" now saves a project rule that names `computer:clipboard_read` and
   nothing else; a broad allow rule still never covers it.
 - **Kept, against the owner's first choice.** The owner also asked to drop the protected-app list
-  (decision 5). It stays: Ru's approval buttons live in its own windows and in the terminal that
+  (decision 5). It stays: PixelForge's approval buttons live in its own windows and in the terminal that
   hosts the TUI, so input reaching them would let model output approve its own requests, which
   AGENTS.md forbids ("model output never grants execution authority"). The stop hotkey stays too.
 
@@ -260,13 +260,13 @@ background mode is now the default when `mode` is omitted, which replaces the 20
 of foreground. Foreground input is explicit (`mode: "foreground"`), waits for the user to stop
 typing or moving the mouse, and fails with `computer_user_active` rather than racing them;
 `move`, `drag`, `focus`, modifiers and key combinations without a mode fail with
-`computer_foreground_required`. Ru never falls back from one mode to the other. ADR 0067 also
+`computer_foreground_required`. PixelForge never falls back from one mode to the other. ADR 0067 also
 adds element ids, changes-only inspect and a foreground screenshot of one app's window.
 
 Amendment 2026-12-15, later (owner accepted [ADR 0068](0068-computer-use-notices-the-user-in-its-window-and-names-element-actions.md)):
 - The activity watch now runs while a run controls the desktop.
 - Input to an app fails with `computer_user_in_window` when the user typed or clicked in that
-  app since Ru last observed it.
+  app since PixelForge last observed it.
 - Background input also fails with `computer_activity_unavailable` when the watch cannot
   report.
 - `inspect` lists each element's UI Automation actions, and a new `perform` action runs one of
@@ -286,6 +286,6 @@ Amendment 2026-12-15, later (owner accepted [ADR 0068](0068-computer-use-notices
   terminal scripts anyway; input still goes only through pixels and synthetic events.)
 
 Synthetic input runs with the user's rights. A granted application can do
-anything that application can do, and Ru does not confine it. The grant, the
+anything that application can do, and PixelForge does not confine it. The grant, the
 protected-app list and the stop hotkey are the boundary. The owner accepted this
 decision on 2026-10-27.

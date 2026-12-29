@@ -87,8 +87,8 @@ Empty `winui_callers` is therefore expected for these reserved routes and is not
 ## Verification
 
 ```powershell
-& (Join-Path $env:RU_ROOT ".venv\Scripts\python.exe") scripts\check_aspnetcore_route_matrix.py
-dotnet test backend-dotnet/RuBackend.Tests/RuBackend.Tests.csproj --no-restore `
+& (Join-Path $env:PIXELFORGE_ROOT ".venv\Scripts\python.exe") scripts\check_aspnetcore_route_matrix.py
+dotnet test backend-dotnet/PixelForgeBackend.Tests/PixelForgeBackend.Tests.csproj --no-restore `
   --filter FullyQualifiedName~PublicRouteContractTests
 ```
 

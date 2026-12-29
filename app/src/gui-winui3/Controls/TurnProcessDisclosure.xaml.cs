@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.UI.ViewManagement;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// DSH-style turn-process disclosure. The header sits above a body whose height
@@ -251,17 +251,17 @@ public sealed partial class TurnProcessDisclosure : UserControl
     {
         // Danger belongs to the turn itself failing; a failed step keeps its own red
         // row without repainting this shared summary line.
-        var key = HeaderIsFailed ? "RuDangerBrush"
-            : HeaderIsWaiting ? "RuWarningBrush"
-            : _pointerOver || _focused ? "RuInkBrush" : "RuMutedBrush";
+        var key = HeaderIsFailed ? "PfDangerBrush"
+            : HeaderIsWaiting ? "PfWarningBrush"
+            : _pointerOver || _focused ? "PfInkBrush" : "PfMutedBrush";
         var brush = (Brush)Application.Current.Resources[key];
         LeadingIcon.Foreground = brush;
         ChevronIcon.Foreground = brush;
         // The activity row itself stays ink; only its meta tail is muted.
         HeaderTextBlock.Foreground = HeaderIsFailed || HeaderIsWaiting
-            ? brush : (Brush)Application.Current.Resources["RuInkBrush"];
+            ? brush : (Brush)Application.Current.Resources["PfInkBrush"];
         MetaText.Foreground = HeaderIsFailed || HeaderIsWaiting
-            ? brush : (Brush)Application.Current.Resources["RuMutedBrush"];
+            ? brush : (Brush)Application.Current.Resources["PfMutedBrush"];
     }
 
     private void OnHeaderPointerEntered(object sender, PointerRoutedEventArgs e) =>

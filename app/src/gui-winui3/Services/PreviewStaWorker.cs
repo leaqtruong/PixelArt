@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>COM preview calls run on a pumping STA, never on the WinUI dispatcher.</summary>
 internal sealed class PreviewStaWorker : IDisposable

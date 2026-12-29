@@ -17,9 +17,9 @@ foreach ($product in @('CLI','Desktop')) {
     $package = Join-Path $repoRoot "artifacts\releases\$Version\$product"
     $output = Join-Path $work ($product + '-setup')
     New-Item -ItemType Directory -Path $output | Out-Null
-    & $IsccPath /DLocalSmoke=1 ('/DProduct=' + $product) ('/DReleaseVersion=' + $Version) ('/DPackageRoot=' + $package) ('/DOutputRoot=' + $output) (Join-Path $repoRoot 'installer\Ru.iss')
+    & $IsccPath /DLocalSmoke=1 ('/DProduct=' + $product) ('/DReleaseVersion=' + $Version) ('/DPackageRoot=' + $package) ('/DOutputRoot=' + $output) (Join-Path $repoRoot 'installer\PixelForge.iss')
     if ($LASTEXITCODE -ne 0) { throw 'Local test installer compilation failed.' }
-    $installer = Join-Path $output "Ru-$product-$Version-win-x64-Setup.exe"
+    $installer = Join-Path $output "PixelForge-$product-$Version-win-x64-Setup.exe"
     $destination = Join-Path $work ($product + '-installed fixture')
     $setupArguments = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOCLOSEAPPLICATIONS',('/DIR="' + $destination + '"'))
     $setup = Start-Process -FilePath $installer -ArgumentList $setupArguments -WindowStyle Hidden -Wait -PassThru
@@ -28,7 +28,7 @@ foreach ($product in @('CLI','Desktop')) {
     $marker = Get-Content -LiteralPath $markerPath -Raw | ConvertFrom-Json
     if ($marker.Version -ne $Version) { throw 'Local install version mismatch.' }
     if ($product -eq 'CLI') {
-        $actualVersion = & (Join-Path $destination 'RuAgent.Cli.exe') --version
+        $actualVersion = & (Join-Path $destination 'PixelForge.Cli.exe') --version
         if ($actualVersion -ne $Version -or $LASTEXITCODE -ne 0) { throw 'Installed CLI did not boot its version command.' }
     }
     $marker.Version = '0.0.0-preview.0'
@@ -38,7 +38,7 @@ foreach ($product in @('CLI','Desktop')) {
     Add-Content -LiteralPath (Join-Path $destination 'ru-files.lst') 'obsolete-owned.fixture'
     $unowned = Join-Path $destination 'unowned.fixture'
     Set-Content -LiteralPath $unowned 'keep this file'
-    $lock = [IO.File]::Open((Join-Path $destination 'RuAgent.Updates.dll'),[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
+    $lock = [IO.File]::Open((Join-Path $destination 'PixelForge.Updates.dll'),[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
     try {
         $blocked = Start-Process -FilePath $installer -ArgumentList $setupArguments -WindowStyle Hidden -Wait -PassThru
         if ($blocked.ExitCode -eq 0 -or (Get-Content -LiteralPath $markerPath -Raw | ConvertFrom-Json).Version -ne '0.0.0-preview.0') { throw 'Locked installation was not refused before replacement.' }

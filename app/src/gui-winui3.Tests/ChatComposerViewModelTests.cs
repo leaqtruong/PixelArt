@@ -1,10 +1,10 @@
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
+using PixelForge.Protocol.Harness;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ChatComposerViewModelTests
 {
@@ -310,7 +310,7 @@ public sealed class ChatComposerViewModelTests
         {
             FileName = "big.txt",
             IsImage = false,
-            TextContent = new string('x', RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptChars),
+            TextContent = new string('x', PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptChars),
         };
 
         var prompt = ChatComposerViewModel.BuildEffectivePrompt("go", [document]);
@@ -319,8 +319,8 @@ public sealed class ChatComposerViewModelTests
         Assert.NotNull(status);
         // Both bounds are named: the character bound is the outer UI bound and the UTF-8
         // byte bound is what the Host stores as the prompt payload.
-        Assert.Contains(RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptChars.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), status);
-        Assert.Contains(RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptBytes.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), status);
+        Assert.Contains(PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptChars.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), status);
+        Assert.Contains(PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptBytes.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), status);
         Assert.Contains("Shorten the message or attach a smaller file.", status);
         Assert.Null(ChatComposerViewModel.PromptLimitStatus("short"));
     }
@@ -328,8 +328,8 @@ public sealed class ChatComposerViewModelTests
     [Fact]
     public void A_prompt_under_the_character_bound_but_over_the_utf8_byte_bound_is_refused()
     {
-        const int characters = RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptChars;
-        const int bytes = RuAgent.Protocol.Harness.AgentRunLimits.MaxPromptBytes;
+        const int characters = PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptChars;
+        const int bytes = PixelForge.Protocol.Harness.AgentRunLimits.MaxPromptBytes;
         // One million ASCII characters is the character bound exactly and only 1,000,000
         // bytes: the character bound alone used to accept it.
         Assert.Null(ChatComposerViewModel.PromptLimitStatus(new string('x', characters)));
@@ -727,7 +727,7 @@ public sealed class SteerAttachmentWiringTests
         Assert.DoesNotContain("SendReturnedSteersAsync", code, StringComparison.Ordinal);
         Assert.Contains("RestoreWaitingSteerCopies();", code, StringComparison.Ordinal);
         Assert.Contains("ShowRetainedSteerNotice();", code, StringComparison.Ordinal);
-        Assert.Contains("Ru did not read your message", GuiSource.MethodBody(code, "ShowRetainedSteerNotice"), StringComparison.Ordinal);
+        Assert.Contains("PixelForge did not read your message", GuiSource.MethodBody(code, "ShowRetainedSteerNotice"), StringComparison.Ordinal);
         // A reopened chat asks the session for messages no run has read, so they survive a
         // closed app or a switched chat.
         Assert.Contains("RestoreRetainedSteersAsync(sessionId, generation, openToken);", code, StringComparison.Ordinal);

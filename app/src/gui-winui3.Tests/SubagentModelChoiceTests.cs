@@ -1,9 +1,9 @@
-using RuAgent.Protocol.Subagents;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Subagents;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The subagent composer's model choice for a child's next attempt (ADR 0022 amendment).</summary>
 public sealed class SubagentModelChoiceTests

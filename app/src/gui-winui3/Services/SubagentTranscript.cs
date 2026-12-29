@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
-using RuAgent.Client;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>The attempt the detail view reads: its run, brief, state and recorded instants.</summary>
 internal sealed record SubagentAttemptView(

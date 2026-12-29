@@ -11,7 +11,7 @@ supersedes: part of ADR 0022 (coding requires a Git repository root)
 [ADR 0022](0022-delegated-subagent-runs.md) gives every coding child a private Git
 worktree registered in the parent's own repository, so it required the session
 workspace to be a Git repository root with a commit. A root agent working in a plain
-folder (including a Ru [scratch workspace](0041-scratch-workspaces.md)) could not
+folder (including a PixelForge [scratch workspace](0041-scratch-workspaces.md)) could not
 delegate coding work. In practice it ran `git init` and committed in the user's
 folder to satisfy the prerequisite, which is exactly the side effect the old rule
 was meant to avoid.
@@ -20,7 +20,7 @@ was meant to avoid.
 
 When the parent workspace is not usable as a Git source (no repository, a
 repository root below the workspace, or a repository without a commit), snapshot
-capture builds a **private base repository** inside the snapshot's Ru-owned
+capture builds a **private base repository** inside the snapshot's PixelForge-owned
 directory instead of failing:
 
 1. Enumerate the workspace with Git's own untracked-file rules, read-only, using the

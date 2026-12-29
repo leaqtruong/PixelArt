@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The suggested replies a model may offer in a <c>choices</c> fence (ADR 0065). The block is

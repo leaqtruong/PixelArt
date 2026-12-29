@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed record HealthStatusSnapshot(
     bool BackendRunning,

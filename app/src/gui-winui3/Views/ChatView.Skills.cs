@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// Skills reach the chat from the Customize page: typing <c>/skills</c> opens it, and

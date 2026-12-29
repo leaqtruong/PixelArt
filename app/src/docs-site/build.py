@@ -1,4 +1,4 @@
-"""Builds the Ru documentation site.
+"""Builds the PixelForge documentation site.
 
 The Markdown lives where the code lives (README, ``docs/``, a few package READMEs), so the site
 is assembled from a staged copy that keeps the repository layout: every relative link between
@@ -32,7 +32,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-REPOSITORY = "https://github.com/OniAntou/Ru-Agent"
+REPOSITORY = "https://github.com/leaqtruong/PixelArt"
 BRANCH = "dev"
 
 # Documents the site publishes. Open plans and design drafts stay out: they are work in progress.
@@ -41,8 +41,8 @@ SINGLE_FILES = [
     "CONTRIBUTING.md",
     "CONTEXT.md",
     "AGENTS.md",
-    "backend-dotnet/RuAgent.Cli/README.md",
-    "sdk/ru-agent/README.md",
+    "backend-dotnet/PixelForge.Cli/README.md",
+    "sdk/pixelforge/README.md",
     "tools/coding-benchmark/README.md",
 ]
 DOC_TREES = ["docs"]
@@ -66,14 +66,14 @@ SEO_FILE = HERE / "seo.yml"
 
 # Public search landing pages. Everything else stays crawlable and linkable but is noindex,follow:
 # ADRs, contributor and operator references, and implementation chapters are for people already
-# working on Ru, not for search results. Add a source path here only together with real metadata.
+# working on PixelForge, not for search results. Add a source path here only together with real metadata.
 INDEXABLE_PAGES = frozenset({
     "README.md",
     "docs/README.md",
     "docs/privacy.md",
     "docs/architecture.md",
-    "backend-dotnet/RuAgent.Cli/README.md",
-    "sdk/ru-agent/README.md",
+    "backend-dotnet/PixelForge.Cli/README.md",
+    "sdk/pixelforge/README.md",
 })
 INDEXABLE_PREFIXES = ("docs/guide/", "docs/blog/")
 NOINDEX_ROBOTS = "noindex, follow"
@@ -82,9 +82,9 @@ SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 HASHED_ASSET = re.compile(r"^assets/.*\.[0-9a-f]{8}\.min\.(?:css|js)$")
 VERSIONED_FONT = re.compile(r"^(?:inter|jetbrains-mono)-latin-v\d+-wght\.woff2$")
 TRACKING_ENV = {
-    "google_site_verification": ("RU_GOOGLE_SITE_VERIFICATION", r"[A-Za-z0-9_-]{8,128}"),
-    "bing_site_verification": ("RU_BING_SITE_VERIFICATION", r"[A-Za-z0-9_-]{8,128}"),
-    "cloudflare_analytics_token": ("RU_CF_ANALYTICS_TOKEN", r"[A-Za-z0-9_-]{16,128}"),
+    "google_site_verification": ("PIXELFORGE_GOOGLE_SITE_VERIFICATION", r"[A-Za-z0-9_-]{8,128}"),
+    "bing_site_verification": ("PIXELFORGE_BING_SITE_VERIFICATION", r"[A-Za-z0-9_-]{8,128}"),
+    "cloudflare_analytics_token": ("PIXELFORGE_CF_ANALYTICS_TOKEN", r"[A-Za-z0-9_-]{16,128}"),
 }
 
 LINK = re.compile(r"(?<!\!)\]\(([^)\s]+?)(\s+\"[^\"]*\")?\)")
@@ -366,19 +366,19 @@ def navigation(staged_root: Path) -> list:
 
     sections = [
         ("Get started", [
-            page("Install Ru", "docs/guide/install.md"),
+            page("Install PixelForge", "docs/guide/install.md"),
             page("First task", "docs/guide/first-task.md"),
         ]),
-        ("Use Ru", [
+        ("Use PixelForge", [
             page("Permissions and approvals", "docs/guide/permissions.md"),
             page("Using the terminal UI", "docs/guide/terminal-ui.md"),
-            page("Teach Ru your project", "docs/guide/teach-ru.md"),
+            page("Teach PixelForge your project", "docs/guide/teach-pixelforge.md"),
             page("Subagents", "docs/guide/subagents.md"),
             page("Troubleshooting", "docs/guide/troubleshooting.md"),
         ]),
         ("Reference", [
             page("Agent tools and policy", "docs/operations/agent-tools.md"),
-            page("Terminal UI reference", "backend-dotnet/RuAgent.Cli/README.md"),
+            page("Terminal UI reference", "backend-dotnet/PixelForge.Cli/README.md"),
             page("Subagents in depth", "docs/operations/subagents.md"),
             page("Providers and models", "docs/operations/provider-catalog.md"),
             page("Runtime behavior", "docs/operations/runtime-behavior.md"),
@@ -386,8 +386,8 @@ def navigation(staged_root: Path) -> list:
             page("Agent performance", "docs/operations/agent-performance.md"),
             page("Installing and updating", "docs/operations/distribution-and-updates.md"),
             page("stdio RPC bridge", "docs/operations/rpc.md"),
-            page("TypeScript SDK", "sdk/ru-agent/README.md"),
-            page("Driving Ru without a provider", "docs/operations/scripted-model.md"),
+            page("TypeScript SDK", "sdk/pixelforge/README.md"),
+            page("Driving PixelForge without a provider", "docs/operations/scripted-model.md"),
             page("TUI known limitations", "docs/operations/tui-known-limitations.md"),
         ]),
         ("How it works", [
@@ -467,8 +467,8 @@ MD_NOISE = [
     (re.compile(r"<[^>]+>"), ""),
 ]
 def site_origin() -> str:
-    """The public root URL: ``RU_SITE_URL`` for a deploy to another host, otherwise mkdocs.yml's ``site_url``."""
-    configured = os.environ.get("RU_SITE_URL", "").strip()
+    """The public root URL: ``PIXELFORGE_SITE_URL`` for a deploy to another host, otherwise mkdocs.yml's ``site_url``."""
+    configured = os.environ.get("PIXELFORGE_SITE_URL", "").strip()
     if not configured:
         match = re.search(r"^site_url:\s*(\S+)", (HERE / "mkdocs.yml").read_text(encoding="utf-8"), flags=re.MULTILINE)
         if not match:
@@ -482,12 +482,12 @@ SITE_ORIGIN = site_origin()
 
 def adsense_settings() -> tuple[str, str]:
     """(publisher id, ad unit id) for blog ads; both empty unless the deploy opts in through the environment."""
-    client = os.environ.get("RU_ADSENSE_CLIENT", "").strip()
-    slot = os.environ.get("RU_ADSENSE_SLOT", "").strip()
+    client = os.environ.get("PIXELFORGE_ADSENSE_CLIENT", "").strip()
+    slot = os.environ.get("PIXELFORGE_ADSENSE_SLOT", "").strip()
     if client and not re.fullmatch(r"ca-pub-\d{16}", client):
-        raise ValueError("RU_ADSENSE_CLIENT must look like ca-pub-0000000000000000")
+        raise ValueError("PIXELFORGE_ADSENSE_CLIENT must look like ca-pub-0000000000000000")
     if slot and not re.fullmatch(r"\d+", slot):
-        raise ValueError("RU_ADSENSE_SLOT must be the numeric ad unit id")
+        raise ValueError("PIXELFORGE_ADSENSE_SLOT must be the numeric ad unit id")
     return client, slot if client else ""
 
 
@@ -618,10 +618,10 @@ def write_agent_files(staged_root: Path, out: Path, nav: list) -> int:
     """Publish what agents and crawlers read: Markdown mirrors, llms.txt, llms-full.txt, robots.txt."""
     pages = flatten_nav(nav)
     index_lines = [
-        "# Ru Agent",
+        "# PixelForge",
         "",
         "> Local-first coding agent for Windows: a native desktop app and a terminal UI that read your project, "
-        "edit files and run your checks. Bring your own model provider and API keys; no Ru account.",
+        "edit files and run your checks. Bring your own model provider and API keys; no PixelForge account.",
         "",
         "Every page below is also served as plain Markdown at the same URL with `index.md` instead of the HTML "
         "page. `llms-full.txt` concatenates all of them. Machine-readable contract: "
@@ -630,7 +630,7 @@ def write_agent_files(staged_root: Path, out: Path, nav: list) -> int:
         f"- [Source repository]({REPOSITORY})",
         f"- [Releases (Windows x64 preview)]({REPOSITORY}/releases)",
     ]
-    full: list[str] = ["# Ru Agent documentation (full text)\n"]
+    full: list[str] = ["# PixelForge documentation (full text)\n"]
     section = None
     for group, title, relative in pages:
         source = staged_root / relative
@@ -668,7 +668,7 @@ def write_agent_files(staged_root: Path, out: Path, nav: list) -> int:
 def redirect_page(target: str, script: str) -> str:
     link = html.escape(target)
     return (
-        '<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Ru Agent has moved</title>\n'
+        '<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<title>PixelForge has moved</title>\n'
         f'<link rel="canonical" href="{link}">\n<script>{script}</script>\n'
         f'<meta http-equiv="refresh" content="0; url={link}">\n'
         f'<p>This page has moved to <a href="{link}">{link}</a>.</p>\n</html>\n'
@@ -704,10 +704,10 @@ def write_redirects(site: Path, out: Path) -> int:
     return count
 
 
-API_LATEST = "https://api.github.com/repos/OniAntou/Ru-Agent/releases?per_page=1"
+API_LATEST = "https://api.github.com/repos/PixelForge/PixelForge/releases?per_page=1"
 INSTALL_COMMAND = (
     "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& ([scriptblock]::Create((irm "
-    "'https://raw.githubusercontent.com/OniAntou/Ru-Agent/dev/scripts/install.ps1'))) -Channel Preview\""
+    "'https://raw.githubusercontent.com/PixelForge/PixelForge/dev/scripts/install.ps1'))) -Channel Preview\""
 )
 
 
@@ -744,15 +744,15 @@ def megabytes(size: int) -> str:
 def write_download(staged_root: Path) -> dict | None:
     release = latest_release()
     head = (
-        "---\ntitle: Download Ru Agent for Windows\n"
-        "seo_title: Download Ru Agent for Windows — Desktop App & Terminal UI\n"
+        "---\ntitle: Download PixelForge for Windows\n"
+        "seo_title: Download PixelForge for Windows — Desktop App & Terminal UI\n"
         "seo_schema: WebPage\n"
-        'description: "Download Ru Agent for Windows x64: the native desktop app or terminal UI, with SHA-256 checksums and a one-line CLI installer."\n'
-        "---\n\n# Download Ru Agent for Windows\n\n"
+        'description: "Download PixelForge for Windows x64: the native desktop app or terminal UI, with SHA-256 checksums and a one-line CLI installer."\n'
+        "---\n\n# Download PixelForge for Windows\n\n"
     )
     notice = (
         '!!! warning "Preview, unsigned installers"\n'
-        "    Ru is a Preview and the installers are unsigned, so Windows SmartScreen may warn before you run one. "
+        "    PixelForge is a Preview and the installers are unsigned, so Windows SmartScreen may warn before you run one. "
         "Check the SHA-256 below if you want to verify the file.\n\n"
     )
     if release is None:
@@ -772,21 +772,21 @@ def write_download(staged_root: Path) -> dict | None:
 
         label = release["tag"] + (" (Preview)" if release["prerelease"] else "")
         body = f"Latest: **{label}**, released {release['date']}. [Release notes]({release['url']})\n\n{notice}"
-        body += card("Desktop app", "Ru-Desktop-",
+        body += card("Desktop app", "PixelForge-Desktop-",
                      "Per-user installer with its own backend. No .NET install needed; Windows 10 (build 17763) or newer, x64.")
-        body += card("Terminal UI", "Ru-CLI-", "The full-screen terminal UI, started with `ru`.")
+        body += card("Terminal UI", "PixelForge-CLI-", "The full-screen terminal UI, started with `pixelforge`.")
         body += (
             "### Or install the terminal UI with one command\n\n"
-            "Run it in Command Prompt. It downloads the release, checks its SHA-256 digest and adds `ru` to your `PATH`.\n\n"
+            "Run it in Command Prompt. It downloads the release, checks its SHA-256 digest and adds `pixelforge` to your `PATH`.\n\n"
             f"```cmd\n{INSTALL_COMMAND}\n```\n\n"
         )
         if release["sums"]:
             rows = "".join(f"| `{name}` | `{digest}` |\n" for name, digest in sorted(release["sums"].items()))
             body += "## Verify the download\n\n| File | SHA-256 |\n|---|---|\n" + rows + "\n"
-            body += "```powershell\nGet-FileHash .\\Ru-Desktop-*-Setup.exe -Algorithm SHA256\n```\n\n"
+            body += "```powershell\nGet-FileHash .\\PixelForge-Desktop-*-Setup.exe -Algorithm SHA256\n```\n\n"
     if release is None:
         body += notice
-    body += "Setup steps and first run: [Install Ru](docs/guide/install.md). Older versions: " \
+    body += "Setup steps and first run: [Install PixelForge](docs/guide/install.md). Older versions: " \
             f"[all releases on GitHub]({REPOSITORY}/releases).\n"
     (staged_root / "download.md").write_text(head + body, encoding="utf-8", newline="\n")
     return release

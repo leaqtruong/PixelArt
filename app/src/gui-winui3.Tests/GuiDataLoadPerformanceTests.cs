@@ -1,10 +1,10 @@
 using System.Net;
 using System.Text;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Load-path regressions: session open reuses one run listing and bounded event tails,

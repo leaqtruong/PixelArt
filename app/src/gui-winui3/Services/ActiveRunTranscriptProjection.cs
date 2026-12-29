@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Reattaches a replayed assistant row to the live feed for an adopted run.</summary>
 internal static class ActiveRunTranscriptProjection

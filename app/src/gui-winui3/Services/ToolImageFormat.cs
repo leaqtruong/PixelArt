@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Names the encoding of a stored tool image from its leading bytes, so Save as offers the

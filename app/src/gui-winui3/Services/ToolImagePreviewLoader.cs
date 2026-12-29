@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>A decoded card thumbnail and the size of the image it came from.</summary>
 internal sealed record DecodedToolImage(BitmapImage Image, int Width, int Height, int ByteCount);

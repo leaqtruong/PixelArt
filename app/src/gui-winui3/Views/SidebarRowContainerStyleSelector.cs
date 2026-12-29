@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>Only actionable rows receive the session hover/selection surface.</summary>
 public sealed class SidebarRowContainerStyleSelector : StyleSelector

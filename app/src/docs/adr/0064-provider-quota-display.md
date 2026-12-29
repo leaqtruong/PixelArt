@@ -9,7 +9,7 @@ date: 2026-12-09
 
 Subscription, free-tier and prepaid providers stop answering when a window or a
 balance is used up, and the user could only see how close that was on the provider's
-website. Several providers document a read of it with the same API key Ru already
+website. Several providers document a read of it with the same API key PixelForge already
 holds.
 
 ## Decision
@@ -23,7 +23,7 @@ holds.
 - **Fixed addresses, Host-only key.** The Host holds each address. The client names a
   provider and nothing else, so only the provider in use is asked, and only when its
   key is stored. Nothing comes from the Models.dev catalog, redirects are not
-  followed, and time and bytes are bounded. The response carries only Ru's meter
+  followed, and time and bytes are bounded. The response carries only PixelForge's meter
   fields, never the provider's.
 - **No invented figures.** A prepaid balance has no size, so it has no percentage; its
   bar appears only once it is spent. A currency is shown only when the provider

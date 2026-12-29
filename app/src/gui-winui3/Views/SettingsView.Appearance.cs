@@ -2,9 +2,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.Windows.Storage.Pickers;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// Settings &gt; Appearance. Every control writes through <see cref="AppearanceState"/>,
@@ -17,7 +17,7 @@ namespace RuApp.Views
             string Label,
             Func<AppearanceColorSet, string?> Get,
             Func<AppearanceColorSet, string?, AppearanceColorSet> Set,
-            Func<RuThemePalettes.ThemePalette, Windows.UI.Color> Effective);
+            Func<PfThemePalettes.ThemePalette, Windows.UI.Color> Effective);
 
         private static readonly ColorSlot[] ColorSlots =
         [
@@ -143,7 +143,7 @@ namespace RuApp.Views
                     Height = 16,
                     CornerRadius = UiCornerRadius.MicroPill,
                     BorderThickness = new Thickness(1),
-                    BorderBrush = (Brush)Application.Current.Resources["RuHairlineBrush"],
+                    BorderBrush = (Brush)Application.Current.Resources["PfHairlineBrush"],
                 };
                 var value = new TextBlock
                 {
@@ -188,9 +188,9 @@ namespace RuApp.Views
                 IsColorChannelTextInputVisible = false,
                 IsHexInputVisible = true,
             };
-            var flyout = new Flyout { FlyoutPresenterStyle = (Style)Application.Current.Resources["RuColorFlyoutStyle"] };
-            var apply = new Button { Content = "Apply", Style = (Style)Application.Current.Resources["RuPrimaryButtonStyle"], Padding = new Thickness(12, 5, 12, 5) };
-            var useTheme = new Button { Content = "Use theme color", Style = (Style)Application.Current.Resources["RuSecondaryButtonStyle"], Padding = new Thickness(12, 5, 12, 5) };
+            var flyout = new Flyout { FlyoutPresenterStyle = (Style)Application.Current.Resources["PfColorFlyoutStyle"] };
+            var apply = new Button { Content = "Apply", Style = (Style)Application.Current.Resources["PfPrimaryButtonStyle"], Padding = new Thickness(12, 5, 12, 5) };
+            var useTheme = new Button { Content = "Use theme color", Style = (Style)Application.Current.Resources["PfSecondaryButtonStyle"], Padding = new Thickness(12, 5, 12, 5) };
             apply.Click += (_, _) =>
             {
                 flyout.Hide();
@@ -212,18 +212,18 @@ namespace RuApp.Views
             return flyout;
         }
 
-        private RuThemePalettes.ThemePalette EffectivePalette()
+        private PfThemePalettes.ThemePalette EffectivePalette()
         {
-            bool isDark = RuThemePalettes.IsDark(_appearanceTheme);
+            bool isDark = PfThemePalettes.IsDark(_appearanceTheme);
             return AppearancePalette.Build(
-                RuThemePalettes.PaletteFor(_appearanceTheme),
+                PfThemePalettes.PaletteFor(_appearanceTheme),
                 Appearance.Current.ColorsFor(isDark),
                 isDark);
         }
 
         private void RefreshColorRows(AppearancePreferences current)
         {
-            bool isDark = RuThemePalettes.IsDark(_appearanceTheme);
+            bool isDark = PfThemePalettes.IsDark(_appearanceTheme);
             AppearanceColorsTitle.Text = isDark ? "Colors for dark themes" : "Colors for the light theme";
             var overrides = current.ColorsFor(isDark);
             var palette = EffectivePalette();
@@ -238,13 +238,13 @@ namespace RuApp.Views
 
         private void SetSlotColor(ColorSlot slot, string? hex)
         {
-            bool isDark = RuThemePalettes.IsDark(_appearanceTheme);
+            bool isDark = PfThemePalettes.IsDark(_appearanceTheme);
             SaveAppearance(current => current.WithColors(isDark, slot.Set(current.ColorsFor(isDark), hex)));
         }
 
         private void OnAppearanceResetColorsClick(object sender, RoutedEventArgs e)
         {
-            bool isDark = RuThemePalettes.IsDark(_appearanceTheme);
+            bool isDark = PfThemePalettes.IsDark(_appearanceTheme);
             SaveAppearance(current => current.WithColors(isDark, AppearanceColorSet.Empty));
         }
 

@@ -1,7 +1,7 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class ChatModelPickerViewModelTests
 {

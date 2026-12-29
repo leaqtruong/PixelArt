@@ -1,10 +1,10 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuAgent.Client;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The Skills tab: the workspace skill catalog with enable, automatic-use and run

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// What one run cost, given the prices the catalog currently publishes.
@@ -144,12 +144,12 @@ public static class SessionUsagePricing
     /// <summary>
     /// One run's cost, or null when a part of it cannot be priced. A run with no report
     /// costs nothing; everything else follows the rules the terminal shares
-    /// (<see cref="RuAgent.Client.Usage.UsageCost"/>).
+    /// (<see cref="PixelForge.Client.Usage.UsageCost"/>).
     /// </summary>
     private static decimal? Cost(AgentModelUsage? usage, bool hasUsage, ProviderCatalogCost rate) =>
         usage is null || !hasUsage
             ? 0m
-            : RuAgent.Client.Usage.UsageCost.Price(
+            : PixelForge.Client.Usage.UsageCost.Price(
                 new(usage.InputTokens, usage.OutputTokens, usage.CacheReadInputTokens, usage.CacheWriteInputTokens,
                     usage.InputTokensIncludeCache, IsAggregate: usage.PeakStepTokens is not null),
                 new(rate.Input, rate.Output, rate.CacheRead, rate.CacheWrite));

@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// What the transcript knows about a row only because it watched the row happen: when

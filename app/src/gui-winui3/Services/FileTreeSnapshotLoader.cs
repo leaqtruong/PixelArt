@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Refreshes just the expanded branches of a bounded, presentation-only tree.</summary>
 internal static class FileTreeSnapshotLoader

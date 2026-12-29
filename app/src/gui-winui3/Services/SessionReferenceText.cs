@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One <c>@session:&lt;id&gt;</c> occurrence in draft text, at its UTF-16 offset.</summary>
 public readonly record struct SessionReferenceOccurrence(int Index, int Length, string SessionId);

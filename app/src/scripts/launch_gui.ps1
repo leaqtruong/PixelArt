@@ -30,7 +30,7 @@ try {
     Start-Sleep -Milliseconds $StartupGracePeriodMilliseconds
 
     if ($process.HasExited -and $process.ExitCode -ne 0) {
-        throw "RuApp exited during startup with code $($process.ExitCode)."
+        throw "PixelForgeApp exited during startup with code $($process.ExitCode)."
     }
 }
 catch {

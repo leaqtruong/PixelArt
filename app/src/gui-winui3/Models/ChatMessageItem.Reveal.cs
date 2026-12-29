@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// Opening a long process builds its rows a batch at a time: building hundreds in one

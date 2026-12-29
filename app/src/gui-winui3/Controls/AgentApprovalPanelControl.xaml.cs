@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>Which decision the user made on a pending approval.</summary>
     public sealed class AgentApprovalDecidedEventArgs : EventArgs
@@ -42,7 +42,7 @@ namespace RuApp.Controls
             InitializeComponent();
         }
 
-        public bool IsShown => Panel.Visibility == Visibility.Visible && !RuApp.Services.UiMotion.IsLeaving(Panel);
+        public bool IsShown => Panel.Visibility == Visibility.Visible && !PixelForgeApp.Services.UiMotion.IsLeaving(Panel);
 
         public bool IsDecisionEnabled => ApproveButton.IsEnabled;
 
@@ -134,7 +134,7 @@ namespace RuApp.Controls
                 SessionScopeHint.Visibility = Visibility.Collapsed;
             }
 
-            RuApp.Services.UiMotion.SetVisible(Panel, true);
+            PixelForgeApp.Services.UiMotion.SetVisible(Panel, true);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace RuApp.Controls
         public void Hide(bool handOff = false)
         {
             // The content stays while the card fades, so it does not leave as an empty box.
-            RuApp.Services.UiMotion.SetVisible(Panel, false, animateExit: !handOff, gone: ClearPrompt);
+            PixelForgeApp.Services.UiMotion.SetVisible(Panel, false, animateExit: !handOff, gone: ClearPrompt);
         }
 
         private void ClearPrompt()

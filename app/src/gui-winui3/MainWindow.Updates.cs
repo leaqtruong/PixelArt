@@ -1,4 +1,4 @@
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {

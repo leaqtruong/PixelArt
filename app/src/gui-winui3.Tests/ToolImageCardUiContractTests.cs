@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Xml.Linq;
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The picture card a tool row shows, and the wiring that starts and drops its thumbnail read.
@@ -53,7 +53,7 @@ public sealed class ToolImageCardUiContractTests
         var frame = GuiSource.Require(document, "ExpandedFrame");
         Assert.Equal("280", GuiSource.AttributeValue(frame, "MinWidth"));
         Assert.Equal("140", GuiSource.AttributeValue(frame, "MinHeight"));
-        Assert.Contains("RuCanvasBrush", GuiSource.AttributeValue(frame, "Background")!, StringComparison.Ordinal);
+        Assert.Contains("PfCanvasBrush", GuiSource.AttributeValue(frame, "Background")!, StringComparison.Ordinal);
 
         // The compact line is a fixed small thumbnail.
         Assert.Contains(
@@ -73,7 +73,7 @@ public sealed class ToolImageCardUiContractTests
 
         // The card is a borderless fill in the shared card colour and radius (user decision, 2026-12-06).
         var root = document.Root!.Elements().Single(element => element.Name.LocalName == "Border");
-        Assert.Contains("RuBackdropSurfaceBrush", GuiSource.AttributeValue(root, "Background")!, StringComparison.Ordinal);
+        Assert.Contains("PfBackdropSurfaceBrush", GuiSource.AttributeValue(root, "Background")!, StringComparison.Ordinal);
         Assert.Null(GuiSource.AttributeValue(root, "BorderThickness"));
         Assert.Contains("AppCardCornerRadius", GuiSource.AttributeValue(root, "CornerRadius")!, StringComparison.Ordinal);
     }

@@ -1,0 +1,681 @@
+using System.Collections.Concurrent;
+using System.Collections.ObjectModel;
+using System.Text.Json;
+using PixelForge.Protocol.Harness;
+using PixelForge.Harness.Core.Persistence;
+using PixelForge.Harness.Core.Policy;
+using PixelForge.Harness.Core.Prompting;
+
+namespace PixelForge.Harness.Core;
+
+internal sealed partial class AgentToolExecutionPipeline
+{
+    private const string AskUserToolId = "ask_user";
+    private const string AskUserArgumentHint = "ask_user requires a question string and at most 8 option strings; send one question at a time.";
+    private const int AskUserMaxQuestionLength = 2048;
+    private const int AskUserMaxOptions = 8;
+    private const int AskUserMaxOptionLength = 512;
+
+    private static readonly JsonSerializerOptions ModelContentJson = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
+    private readonly IToolGateway _gateway;
+    private readonly IHarnessEventStore _store;
+    private readonly IIdGenerator _ids;
+    private readonly ITimeProvider _time;
+    private readonly ToolCallScheduler _scheduler;
+    private readonly TransientFrameBuffer _frames;
+    private readonly ITransientContentRedactor _transientRedactor;
+    private readonly IAgentActivitySink? _activitySink;
+    private readonly IRetainedApprovalStash _retainedStash;
+    private readonly bool _allowUserInput;
+    private readonly IAdvisorConsultant? _advisor;
+    private Func<CancellationToken, Task>? _dispatchBarrier;
+
+    internal AgentToolExecutionPipeline(
+        IToolGateway gateway,
+        IHarnessEventStore store,
+        IIdGenerator ids,
+        ITimeProvider time,
+        ToolCallScheduler scheduler,
+        TransientFrameBuffer frames,
+        ITransientContentRedactor transientRedactor,
+        IAgentActivitySink? activitySink = null,
+        IRetainedApprovalStash? retainedStash = null,
+        bool allowUserInput = true,
+        IAdvisorConsultant? advisor = null)
+    {
+        _advisor = advisor;
+        _gateway = gateway;
+        _store = store;
+        _ids = ids;
+        _time = time;
+        _scheduler = scheduler;
+        _frames = frames;
+        _transientRedactor = transientRedactor;
+        _activitySink = activitySink;
+        _retainedStash = retainedStash ?? new InMemoryRetainedApprovalStash(time);
+        _allowUserInput = allowUserInput;
+    }
+
+    /// <summary>
+    /// Work every tool waits for before it is prepared. Preparation precedes the durable
+    /// execution request, so a stop during the wait leaves no request without a receipt.
+    /// </summary>
+    internal void SetDispatchBarrier(Func<CancellationToken, Task>? barrier) => _dispatchBarrier = barrier;
+
+    internal async Task<AgentToolPipelineResult> ExecuteAsync(
+        AgentRun run,
+        ModelStepId modelStepId,
+        IReadOnlyList<ModelToolCall> modelCalls,
+        int modelDroppedCount,
+        CancellationToken cancellationToken,
+        AdvisorConsultationSource? advisorSource = null)
+    {
+        if (modelDroppedCount > 0)
+        {
+            run = await CommitSingleEventAsync(
+                    run,
+                    run.Status,
+                    new HarnessEventIntent(
+                        _ids.NewEventId(),
+                        HarnessEventKind.TransientFramesDropped,
+                        modelStepId: modelStepId,
+                        safeCount: modelDroppedCount),
+                    Array.Empty<HarnessPayloadIntent>(),
+                    cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        var batch = new ProposalBatch(modelCalls.Count)
+        {
+            RejectWaitBatch = modelCalls.Count > 1 && modelCalls.Any(call => call.ToolId == "agent_wait"),
+            CallCount = modelCalls.Count,
+            AdvisorSource = advisorSource,
+        };
+        try
+        {
+            for (var index = 0; index < modelCalls.Count; index++)
+            {
+                var modelCall = modelCalls[index];
+                var proposal = new ToolProposal(
+                    run.RunId, modelStepId, _ids.NewToolCallId(), modelCall.ProviderCallId,
+                    index + 1, modelCall.ToolId, modelCall.ToolVersion, modelCall.Arguments);
+                batch.Proposals.Add(proposal.ModelOrder, proposal);
+                // Keep proposal persistence interleaved with evaluation: gathering the
+                // whole batch first would change durable failure and receipt ordering.
+                run = await PersistProposalAsync(run, modelStepId, proposal, modelCall, cancellationToken)
+                    .ConfigureAwait(false);
+                await EvaluateBatchProposalAsync(run, proposal, batch, cancellationToken).ConfigureAwait(false);
+            }
+
+            return await CompleteBatchAsync(run, modelStepId, batch, cancellationToken).ConfigureAwait(false);
+        }
+        catch
+        {
+            await AbortBatchAsync(batch).ConfigureAwait(false);
+            throw;
+        }
+    }
+
+    private async Task<AgentRun> PersistProposalAsync(
+        AgentRun run,
+        ModelStepId modelStepId,
+        ToolProposal proposal,
+        ModelToolCall modelCall,
+        CancellationToken cancellationToken)
+    {
+        var argumentBytes = SerializeModelToolCall(modelCall);
+        var argumentPayloadId = _ids.NewPayloadId();
+        var argumentPayload = new HarnessPayloadIntent(
+            argumentPayloadId,
+            HarnessPayloadKind.ToolArguments,
+            HarnessPayloadAudience.AuthenticatedClient
+                | HarnessPayloadAudience.ModelContext,
+            HarnessPayloadEncoding.Json,
+            Math.Max(argumentBytes.Length, 1),
+            argumentBytes);
+        return await CommitSingleEventAsync(
+                run,
+                run.Status,
+                new HarnessEventIntent(
+                    _ids.NewEventId(),
+                    HarnessEventKind.ToolProposed,
+                    modelStepId: modelStepId,
+                    toolCallId: proposal.ToolCallId,
+                    providerCallId: proposal.ProviderCallId,
+                    payloadId: argumentPayloadId,
+                    safeCount: proposal.ModelOrder),
+                new[] { argumentPayload },
+                cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    private async Task<ToolProposalDecision> EvaluateProposalAsync(
+        AgentRun run,
+        ToolProposal proposal,
+        List<PreparedToolExecution> prepared,
+        Dictionary<int, DeniedToolExecution> denied,
+        CancellationToken cancellationToken)
+    {
+        AgentActivityProjector.PublishSafe(
+            _activitySink,
+            run.RunId,
+            AgentActivityProjector.ProjectTool(
+                proposal,
+                AgentActivityState.Started,
+                durationMs: null));
+        var decision = await _gateway
+            .EvaluateAsync(proposal, cancellationToken)
+            .ConfigureAwait(false)
+            ?? throw new InvalidOperationException("tool_decision_returned_null");
+        if (decision.Decision == PolicyDecision.Ask)
+        {
+            return decision;
+        }
+
+        if (decision.Decision == PolicyDecision.Deny)
+        {
+            var deniedExecution = CreateDeniedExecution(
+                proposal,
+                _ids.NewExecutionId(),
+                decision.SafeCode,
+                decision.DenyHint);
+            denied.Add(proposal.ModelOrder, deniedExecution);
+            AgentActivityProjector.PublishSafe(
+                _activitySink,
+                run.RunId,
+                AgentActivityProjector.ProjectTool(
+                    proposal,
+                    AgentActivityState.Failed,
+                    deniedExecution.Receipt));
+            return decision;
+        }
+
+        if (decision.Decision != PolicyDecision.Allow
+            || decision.CanonicalIntentToken is null)
+        {
+            throw new InvalidOperationException("invalid_tool_decision");
+        }
+
+        var approved = new ApprovedToolExecution(
+            proposal,
+            _ids.NewExecutionId(),
+            decision.CanonicalIntentToken,
+            decision.GatewayGeneration);
+        if (_dispatchBarrier is { } barrier)
+            await barrier(cancellationToken).ConfigureAwait(false);
+        var preparedCall = await _gateway
+            .PrepareAsync(approved, cancellationToken)
+            .ConfigureAwait(false)
+            ?? throw new InvalidOperationException("tool_prepare_returned_null");
+        prepared.Add(preparedCall);
+        ValidatePrepared(approved, decision.AccessKind, preparedCall);
+        return decision;
+    }
+
+    private async Task<AgentToolPipelineResult> CompleteExecutionsAsync(
+        AgentRun run,
+        ModelStepId modelStepId,
+        List<PreparedToolExecution> prepared,
+        IReadOnlyDictionary<int, ToolProposal> proposals,
+        IReadOnlyDictionary<int, DeniedToolExecution> denied,
+        List<(int ModelOrder, ToolExecutionReceipt Receipt)> orderedReceipts,
+        CancellationToken cancellationToken)
+    {
+        foreach (var call in prepared.OrderBy(call => call.ModelOrder))
+        {
+            var preparationPayloads = call.PreparationPayloads
+                .Select(payload => payload.ToIntent(_ids.NewPayloadId()))
+                .ToArray();
+            run = await CommitSingleEventAsync(
+                    run,
+                    run.Status,
+                    new HarnessEventIntent(
+                        _ids.NewEventId(),
+                        HarnessEventKind.ToolExecutionRequested,
+                        modelStepId: modelStepId,
+                        toolCallId: call.ToolCallId,
+                        providerCallId: proposals[call.ModelOrder].ProviderCallId,
+                        executionId: call.ExecutionId,
+                        safeCode: call.AccessKind == ToolAccessKind.ReadOnly
+                            ? "read_only"
+                            : "side_effects_possible"),
+                    preparationPayloads,
+                    cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        var droppedBeforeExecution = _frames.DroppedCount;
+        var toolDurations = new ConcurrentDictionary<string, int>(StringComparer.Ordinal);
+        var rawReceipts = await _scheduler.ExecuteAsync(
+                prepared,
+                (call, token) => ExecuteTimedAsync(
+                    run.RunId,
+                    call,
+                    proposals,
+                    toolDurations,
+                    token),
+                cancellationToken)
+            .ConfigureAwait(false);
+        var executionDropped = checked((int)(_frames.DroppedCount - droppedBeforeExecution));
+        if (rawReceipts.Any(receipt => receipt.IsDeferredSubagentWait))
+            return await ParkSubagentWaitAsync(run, modelStepId, prepared, proposals, denied, rawReceipts, cancellationToken)
+                .ConfigureAwait(false);
+        if (executionDropped > 0)
+        {
+            AgentActivityProjector.PublishSafe(
+                _activitySink,
+                run.RunId,
+                AgentActivityProjector.ProjectDropped(
+                    modelStepId,
+                    toolFrames: true,
+                    droppedCount: executionDropped));
+        }
+        var rawByOrder = rawReceipts.ToDictionary(
+            receipt => prepared.Single(call => call.ExecutionId == receipt.ExecutionId).ModelOrder);
+        // The scheduler intentionally stops after an ambiguous mutation outcome.
+        // Every earlier ToolExecutionRequested event still needs a terminal receipt;
+        // otherwise skipped calls remain dangling in the durable stream and their
+        // prepared authorization state can be replayed. Mark them as not executed and
+        // discard their preparation state before recording the reconciliation boundary.
+        foreach (var skipped in prepared.Where(call => !rawByOrder.ContainsKey(call.ModelOrder)))
+        {
+            await _gateway.CancelAsync(skipped.ExecutionId, CancellationToken.None).ConfigureAwait(false);
+            rawByOrder[skipped.ModelOrder] = CreateSkippedReceipt(skipped);
+        }
+        var executionDropEventPending = executionDropped > 0;
+        foreach (var modelOrder in rawByOrder.Keys.Concat(denied.Keys).Order())
+        {
+            if (denied.TryGetValue(modelOrder, out var deniedExecution))
+            {
+                var deniedReceipt = deniedExecution.Receipt;
+                run = await CommitSingleEventAsync(
+                        run,
+                        run.Status,
+                        new HarnessEventIntent(
+                            _ids.NewEventId(),
+                            HarnessEventKind.ToolExecutionRequested,
+                            modelStepId: modelStepId,
+                            toolCallId: deniedReceipt.ToolCallId,
+                            providerCallId: deniedReceipt.ProviderCallId,
+                            executionId: deniedReceipt.ExecutionId,
+                            safeCode: deniedExecution.RequestedSafeCode),
+                        Array.Empty<HarnessPayloadIntent>(),
+                        cancellationToken)
+                    .ConfigureAwait(false);
+                run = await CommitSingleEventAsync(
+                        run,
+                        run.Status,
+                        new HarnessEventIntent(
+                            _ids.NewEventId(),
+                            HarnessEventKind.ToolExecutionCompleted,
+                            modelStepId: modelStepId,
+                            toolCallId: deniedReceipt.ToolCallId,
+                            providerCallId: deniedReceipt.ProviderCallId,
+                            executionId: deniedReceipt.ExecutionId,
+                            payloadId: deniedReceipt.ResultPayloadId,
+                            safeCode: deniedReceipt.Code,
+                            toolOutcome: deniedReceipt.Outcome,
+                            sideEffectsPossible: deniedReceipt.SideEffectsPossible),
+                        new[] { deniedExecution.Payload },
+                        cancellationToken)
+                    .ConfigureAwait(false);
+                if (deniedExecution.UsagePayload is { } usagePayload)
+                {
+                    // A consultation bills the advisor's model (ADR 0047); its report carries that
+                    // model's name so usage and cost readers do not price it as the run's model.
+                    run = await CommitSingleEventAsync(
+                            run,
+                            run.Status,
+                            new HarnessEventIntent(
+                                _ids.NewEventId(),
+                                HarnessEventKind.ModelUsageRecorded,
+                                modelStepId: modelStepId,
+                                payloadId: usagePayload.PayloadId,
+                                safeCode: AdvisorCodes.UsageSafeCode),
+                            new[] { usagePayload },
+                            cancellationToken)
+                        .ConfigureAwait(false);
+                }
+                orderedReceipts.Add((modelOrder, deniedReceipt));
+                continue;
+            }
+
+            var receipt = rawByOrder[modelOrder];
+            var call = prepared.Single(item => item.ModelOrder == modelOrder);
+            receipt = receipt.WithProviderCallId(proposals[call.ModelOrder].ProviderCallId);
+            var receiptPayloads = new List<HarnessPayloadIntent>();
+            if (receipt.ResultPayloadId is not null)
+            {
+                throw new InvalidOperationException("gateway_result_payload_id_forbidden");
+            }
+
+            if (!receipt.ModelContent.IsEmpty)
+            {
+                var resultPayloadId = _ids.NewPayloadId();
+                receiptPayloads.Add(new HarnessPayloadIntent(
+                    resultPayloadId,
+                    HarnessPayloadKind.ToolOutput,
+                    HarnessPayloadAudience.AuthenticatedClient
+                        | HarnessPayloadAudience.ModelContext,
+                    receipt.ContentEncoding,
+                    receipt.ModelContent.Length,
+                    receipt.ModelContent));
+                if (receipt.Image is { } image)
+                {
+                    // Client-visible so the transcript can show what the agent saw; the id is
+                    // derived from the result payload, and context assembly finds it the same
+                    // way (ADR 0026, amendment 2026-11-29).
+                    receiptPayloads.Add(new HarnessPayloadIntent(
+                        ToolImagePayloadId.For(resultPayloadId),
+                        HarnessPayloadKind.ToolImage,
+                        HarnessPayloadAudience.AuthenticatedClient | HarnessPayloadAudience.ModelContext,
+                        HarnessPayloadEncoding.Opaque,
+                        image.Bytes.Length,
+                        image.Bytes));
+                }
+
+                receipt = receipt.WithResultPayload(resultPayloadId);
+            }
+
+            orderedReceipts.Add((call.ModelOrder, receipt));
+            var events = new List<HarnessEventIntent>
+            {
+                new(
+                    _ids.NewEventId(),
+                    HarnessEventKind.ToolExecutionCompleted,
+                    modelStepId: modelStepId,
+                    toolCallId: receipt.ToolCallId,
+                    providerCallId: receipt.ProviderCallId,
+                    executionId: receipt.ExecutionId,
+                    payloadId: receipt.ResultPayloadId,
+                    // A completed execution's count is how long it ran, in milliseconds. The
+                    // batch's completions are written together once every execution is done,
+                    // so the event's own time cannot tell a replay how long this one took.
+                    safeCount: toolDurations.TryGetValue(call.ExecutionId.Value, out var ranMs) ? ranMs : null,
+                    safeCode: receipt.Code,
+                    toolOutcome: receipt.Outcome,
+                    sideEffectsPossible: receipt.SideEffectsPossible),
+            };
+            if (executionDropEventPending)
+            {
+                events.Add(new HarnessEventIntent(
+                    _ids.NewEventId(),
+                    HarnessEventKind.TransientFramesDropped,
+                    executionId: receipt.ExecutionId,
+                    safeCount: executionDropped));
+                executionDropEventPending = false;
+            }
+
+            var nextStatus = run.Status;
+            if (proposals.TryGetValue(call.ModelOrder, out var proposal))
+            {
+                var activityState = receipt.Outcome == ToolExecutionOutcome.Succeeded
+                    ? AgentActivityState.Completed
+                    : AgentActivityState.Failed;
+                AgentActivityProjector.PublishSafe(
+                    _activitySink,
+                    run.RunId,
+                    AgentActivityProjector.ProjectTool(
+                        proposal,
+                        activityState,
+                        receipt,
+                        durationMs: toolDurations.TryGetValue(call.ExecutionId.Value, out var elapsedMs)
+                            ? elapsedMs
+                            : null));
+
+                PublishTodoIfPresent(run.RunId, proposal, receipt);
+            }
+
+            var next = run.Advance(
+                nextStatus,
+                run.BudgetWindow,
+                run.ModelStepsInWindow,
+                run.ToolCallsInWindow,
+                events.Count,
+                _time.UtcNow);
+            run = await CommitAsync(
+                    run,
+                    next,
+                    events,
+                    receiptPayloads,
+                    cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        return new AgentToolPipelineResult(
+            run,
+            orderedReceipts
+                .OrderBy(item => item.ModelOrder)
+                .Select(item => item.Receipt)
+                .ToArray(),
+            null);
+    }
+
+    /// <summary>
+    /// Publishes the agent's task list when a todo write succeeds.
+    /// </summary>
+    /// <remarks>
+    /// The list travels as its own activity rather than being inferred by the view from
+    /// the tool result, because the tool-output channel carries display text and this is
+    /// structured data. The pipeline is where the result is in hand, which is why the
+    /// executor does not publish it: the Broker has no activity sink, and handing it one
+    /// would put a presentation concern inside the execution authority.
+    ///
+    /// The rows are read from the receipt's model content, which is the same bytes the
+    /// model receives, so the activity and the model's view of the list cannot disagree.
+    /// A payload that is missing should be absent rather than fatal: the plan is a
+    /// display aid, and failing the run over it would trade a missing checklist for a
+    /// lost turn.
+    /// </remarks>
+    private void PublishTodoIfPresent(RunId runId, ToolProposal proposal, ToolExecutionReceipt receipt)
+    {
+        if (_activitySink is null
+            || proposal.ToolId is not "todo_write"
+            || receipt.Outcome != ToolExecutionOutcome.Succeeded)
+        {
+            return;
+        }
+
+        if (AgentTodoPayload.TryRead(receipt.ModelContent.Span) is not { } rows)
+        {
+            return;
+        }
+
+        AgentActivityProjector.PublishSafe(
+            _activitySink,
+            runId,
+            AgentActivityProjector.ProjectTodos(
+                AgentActivityProjector.ActivityId(proposal.ToolCallId.Value) + "_todos",
+                rows));
+    }
+
+    /// <summary>
+    /// Cancels the prepared executions a failed or superseded batch left
+    /// behind. Never throws: an <see cref="OperationCanceledException"/> from a
+    /// racing gateway would otherwise replace the exception being unwound and
+    /// stop the remaining executions from being cancelled. The gateway still
+    /// fails closed when a stale execution is presented later.
+    /// </summary>
+    private async Task DiscardPreparedAsync(IEnumerable<PreparedToolExecution> prepared)
+    {
+        foreach (var execution in prepared)
+        {
+            try
+            {
+                await _gateway.CancelAsync(execution.ExecutionId, CancellationToken.None)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                // Cleanup is best-effort. The gateway remains responsible for
+                // failing closed when a stale execution is presented later.
+            }
+        }
+    }
+
+    private static ToolExecutionReceipt CreateSkippedReceipt(PreparedToolExecution execution) =>
+        new(
+            execution.ExecutionId,
+            execution.ToolCallId,
+            ToolExecutionOutcome.Cancelled,
+            "not_executed_after_unknown",
+            null,
+            sideEffectsPossible: false,
+            modelContent: JsonSerializer.SerializeToUtf8Bytes(new
+            {
+                error = "tool_not_executed",
+                code = "not_executed_after_unknown",
+            }),
+            contentEncoding: HarnessPayloadEncoding.Json);
+
+    private DeniedToolExecution CreateDeniedExecution(
+        ToolProposal proposal,
+        ExecutionId executionId,
+        string code,
+        string? hint = null)
+    {
+        // The repair hint names the argument shape to change; without it a denied
+        // call is repeated verbatim until the loop guard ends the run.
+        var fields = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["error"] = "tool_denied",
+            ["code"] = code,
+        };
+        if (!string.IsNullOrWhiteSpace(hint))
+        {
+            fields["hint"] = hint;
+        }
+
+        // Model content, never HTML: relaxed escaping keeps quotes and non-ASCII readable.
+        var modelContent = JsonSerializer.SerializeToUtf8Bytes(fields, ModelContentJson);
+        var resultPayloadId = _ids.NewPayloadId();
+        var resultPayload = new HarnessPayloadIntent(
+            resultPayloadId,
+            HarnessPayloadKind.ToolOutput,
+            HarnessPayloadAudience.AuthenticatedClient
+                | HarnessPayloadAudience.ModelContext,
+            HarnessPayloadEncoding.Json,
+            modelContent.Length,
+            modelContent);
+        var receipt = new ToolExecutionReceipt(
+            executionId,
+            proposal.ToolCallId,
+            ToolExecutionOutcome.Failed,
+            code,
+            resultPayloadId,
+            sideEffectsPossible: false,
+            contentEncoding: HarnessPayloadEncoding.Json);
+        return new DeniedToolExecution(
+            resultPayload,
+            receipt.WithProviderCallId(proposal.ProviderCallId));
+    }
+
+    private sealed record AskDecision(
+        ToolProposal Proposal,
+        ToolProposalDecision Decision);
+
+    private sealed record InputAsk(
+        ToolProposal Proposal,
+        string Question,
+        IReadOnlyList<string> Options);
+
+    /// <summary>
+    /// A call the pipeline settles without the gateway: a policy denial, or a Host-answered
+    /// call such as the advisor, whose requested event says it was read-only.
+    /// </summary>
+    private sealed record DeniedToolExecution(
+        HarnessPayloadIntent Payload,
+        ToolExecutionReceipt Receipt,
+        string RequestedSafeCode = "policy_denied",
+        HarnessPayloadIntent? UsagePayload = null);
+
+    private async Task<AgentRun> CommitSingleEventAsync(
+        AgentRun run,
+        HarnessRunStatus status,
+        HarnessEventIntent eventIntent,
+        IReadOnlyList<HarnessPayloadIntent> payloads,
+        CancellationToken cancellationToken)
+    {
+        var next = run.Advance(
+            status,
+            run.BudgetWindow,
+            run.ModelStepsInWindow,
+            run.ToolCallsInWindow,
+            1,
+            _time.UtcNow);
+        return await CommitAsync(
+                run,
+                next,
+                new[] { eventIntent },
+                payloads,
+                cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    private async Task<AgentRun> CommitAsync(
+        AgentRun current,
+        AgentRun next,
+        IReadOnlyList<HarnessEventIntent> events,
+        IReadOnlyList<HarnessPayloadIntent> payloads,
+        CancellationToken cancellationToken)
+    {
+        var result = await _store.CommitAsync(
+                new HarnessCommit(
+                    current.RunId,
+                    current.Version,
+                    next,
+                    events,
+                    payloads,
+                    Array.Empty<ConversationOutboxIntent>()),
+                cancellationToken)
+            .ConfigureAwait(false);
+        return result.Outcome switch
+        {
+            HarnessCommitOutcome.Committed => result.Run!,
+            HarnessCommitOutcome.VersionConflict =>
+                throw new AgentRunStateException("run_version_conflict"),
+            HarnessCommitOutcome.RunNotFound =>
+                throw new KeyNotFoundException("run_not_found"),
+            _ => throw new AgentRunStateException("unknown_commit_outcome"),
+        };
+    }
+
+    private static void ValidatePrepared(
+        ApprovedToolExecution approved,
+        ToolAccessKind accessKind,
+        PreparedToolExecution prepared)
+    {
+        if (prepared.ExecutionId != approved.ExecutionId
+            || prepared.ToolCallId != approved.Proposal.ToolCallId
+            || prepared.ModelOrder != approved.Proposal.ModelOrder
+            || prepared.AccessKind != accessKind
+            || prepared.GatewayGeneration != approved.GatewayGeneration)
+        {
+            throw new InvalidOperationException("prepared_tool_identity_mismatch");
+        }
+    }
+
+    private static byte[] SerializeModelToolCall(ModelToolCall call) =>
+        ToolArgumentsCodec.Serialize(call.ProviderCallId, call.ToolId, call.ToolVersion, call.Arguments);
+}
+
+internal sealed record AgentToolPipelineResult
+{
+    internal AgentToolPipelineResult(
+        AgentRun run,
+        IReadOnlyList<ToolExecutionReceipt> receipts,
+        string? errorCode)
+    {
+        Run = run;
+        Receipts = new ReadOnlyCollection<ToolExecutionReceipt>(receipts.ToArray());
+        ErrorCode = errorCode;
+    }
+
+    internal AgentRun Run { get; }
+    internal IReadOnlyList<ToolExecutionReceipt> Receipts { get; }
+    internal string? ErrorCode { get; }
+}

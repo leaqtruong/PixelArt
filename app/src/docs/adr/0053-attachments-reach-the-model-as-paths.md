@@ -15,7 +15,7 @@ Office text itself. A dropped `.zip` path in the terminal was sent as prompt tex
 
 Other coding agents attach by path and leave the reading to the model and its tools, so
 the user can drop in anything. When their read tool cannot serve a file, the model falls
-back to a shell command. Ru's `read` refused Office files
+back to a shell command. PixelForge's `read` refused Office files
 ([ADR 0050](0050-read-extracts-pdf-and-refuses-other-documents.md)). Its failures gave the
 model nothing to act on: `invalid_utf8` reached it as "Tool arguments were rejected." and
 `outside_workspace` as "Tool access was denied."
@@ -30,7 +30,7 @@ model nothing to act on: `invalid_utf8` reached it as "Tool arguments were rejec
    - The terminal treats any existing file path dropped on its own line as an attachment.
 2. **Outside files are copied into the workspace.**
    - A file outside the workspace is copied by the client into
-     `<workspace>\.ru\attachments\` (`AttachmentStaging`, shared by both clients).
+     `<workspace>\.pixelforge\attachments\` (`AttachmentStaging`, shared by both clients).
    - The copy keeps the file's name (made safe; equal bytes reuse a copy, different bytes
      get `name (2).ext`) and is bounded at 64 MiB.
    - The folder carries its own `.gitignore` (`*`), so the copy never reaches the user's
@@ -39,8 +39,8 @@ model nothing to act on: `invalid_utf8` reached it as "Tool arguments were rejec
      copy no other pending attachment uses. Copies older than 14 days are pruned when
      another file is staged.
    - This is the user's own action on their workspace, made by the client. The Broker's
-     path rules, presets and protected paths are unchanged: `.ru\attachments` is an
-     ordinary workspace folder. Only `.ru\hooks.json` and `.ru\mcp.json` directly under
+     path rules, presets and protected paths are unchanged: `.pixelforge\attachments` is an
+     ordinary workspace folder. Only `.pixelforge\hooks.json` and `.pixelforge\mcp.json` directly under
      `.ru` are protected, and a copy whose name the Broker protects anywhere (harness keys,
      databases, runtime descriptors) is renamed `attached-<name>`.
 3. **A new desktop chat with no folder** asks the Host for its session-scoped scratch
@@ -94,7 +94,7 @@ model nothing to act on: `invalid_utf8` reached it as "Tool arguments were rejec
 ## Alternatives considered
 
 - **Grant `read` access to a Host-owned folder outside the workspace**
-  (`%LOCALAPPDATA%\Ru\attachments`): it widens the Broker's path rules for every run. A
+  (`%LOCALAPPDATA%\PixelForge\attachments`): it widens the Broker's path rules for every run. A
   workspace folder needs no policy change.
 - **Keep extraction in the clients**: the model would get one bounded extract with no way to
   read on, and the terminal would need its own copy of the parser.

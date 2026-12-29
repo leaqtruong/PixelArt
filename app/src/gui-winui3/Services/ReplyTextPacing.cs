@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>The next paced render: <see cref="Text"/> now, with <see cref="Target"/> still owed.</summary>
 internal readonly record struct ReplyTextSlice(ChatMessageItem Message, string Text, string Target);

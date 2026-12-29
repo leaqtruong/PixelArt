@@ -1,8 +1,8 @@
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class CommandPaletteViewModelTests
 {

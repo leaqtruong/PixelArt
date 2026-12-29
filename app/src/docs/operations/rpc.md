@@ -1,16 +1,16 @@
-# The stdio RPC bridge (`ru agent rpc`)
+# The stdio RPC bridge (`pixelforge rpc`)
 
-`ru agent rpc` exposes a Ru run to an external process — an editor extension, a script,
+`pixelforge rpc` exposes a PixelForge run to an external process — an editor extension, a script,
 a program in any language — as a JSON-RPC 2.0 conversation over stdin/stdout. It is a
 thin client on top of the existing CLI: it resolves the same loopback host through
 `runtime_descriptor.json` and the same bearer token, reuses the same HTTP/SSE clients,
 adds no HTTP route, and opens no transport beyond stdio. It runs as the current Windows
 user inside the local same-user trust boundary: anyone who can spawn the CLI can drive
-the host, exactly as `ru agent run` can.
+the host, exactly as `pixelforge run` can.
 
-Run it with no further arguments — `ru agent rpc`. The bridge owns stdin/stdout for its
+Run it with no further arguments — `pixelforge rpc`. The bridge owns stdin/stdout for its
 whole life, so it cannot be re-invoked between the phases of a run. The TypeScript SDK
-at [`sdk/ru-agent`](../../sdk/ru-agent/README.md) wraps the spawn and exposes typed
+at [`sdk/pixelforge`](../../sdk/pixelforge/README.md) wraps the spawn and exposes typed
 host-status, session, run, subagent and policy handles.
 
 ## Framing
@@ -289,27 +289,27 @@ own codes).
 ## TypeScript SDK
 
 ```ts
-import { RuAgent } from "@ru/agent-sdk";
+import { PixelForge } from "@pixelforge/agent-sdk";
 
-const ru = await RuAgent.start();
-const run = await ru.runs.start({ workspace: "C:\\work\\repo", prompt: "fix the failing test" });
+const client = await PixelForge.start();
+const run = await client.runs.start({ workspace: "C:\\work\\repo", prompt: "fix the failing test" });
 
 for await (const event of run.events()) {
   console.log(event.sequence, event.event_type);
 }
 
-await ru.close();
+await client.close();
 ```
 
 The SDK spawns the bridge, manages request ids and cancellation, and surfaces
 `data.ruCode` as a typed error field. It exposes host status, sessions, runs
 (including trust, commands and output), subagent observation and
 policy rules; `policies.import` and `policies.remove` require an explicit
-confirmation. `RuAgent.start()` checks the `methods` handshake list against what
+confirmation. `PixelForge.start()` checks the `methods` handshake list against what
 the wrapper can call and rejects with `bridge_method_missing` on drift. `run.events()` ends on a terminal event and
 throws a bounded `BridgeTransportError` if the subscription ends first
 (`run.detached`) or the bridge shuts down/exits, instead of waiting forever. See
-[`sdk/ru-agent/README.md`](../../sdk/ru-agent/README.md) for the full API.
+[`sdk/pixelforge/README.md`](../../sdk/pixelforge/README.md) for the full API.
 
 Subagent methods are read-only. Only the parent model's orchestration tools send,
 cancel or apply. Generic child run mutations (including approval) are refused.

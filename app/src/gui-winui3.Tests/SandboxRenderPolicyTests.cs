@@ -1,9 +1,9 @@
 using System.Text.Json;
-using RuApp.Controls;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The picture renderer's rules (ADR 0057): it may only reach its own page, its reply
@@ -211,7 +211,7 @@ public sealed class SandboxRenderPolicyTests
     [Fact]
     public void The_renderer_has_its_own_unthrottled_profile()
     {
-        Assert.Equal(Path.Combine("C:\\Local", "Ru", "WebView2Renderer"), SandboxRenderPolicy.UserDataFolder("C:\\Local"));
+        Assert.Equal(Path.Combine("C:\\Local", "PixelForge", "WebView2Renderer"), SandboxRenderPolicy.UserDataFolder("C:\\Local"));
         Assert.Contains("--disable-background-timer-throttling", SandboxRenderPolicy.BrowserArguments, StringComparison.Ordinal);
         Assert.Contains("--disable-renderer-backgrounding", SandboxRenderPolicy.BrowserArguments, StringComparison.Ordinal);
     }

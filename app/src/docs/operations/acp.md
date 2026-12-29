@@ -1,15 +1,15 @@
-# The ACP server (`ru agent acp`)
+# The ACP server (`pixelforge acp`)
 
-`ru agent acp` lets a client that speaks the [Agent Client Protocol](https://agentclientprotocol.com)
-(v1) drive Ru as an agent over stdin/stdout. It is a thin translator beside
-[`ru agent rpc`](rpc.md): same loopback Host, same bearer, same HTTP/SSE clients, no new HTTP
+`pixelforge acp` lets a client that speaks the [Agent Client Protocol](https://agentclientprotocol.com)
+(v1) drive PixelForge as an agent over stdin/stdout. It is a thin translator beside
+[`pixelforge rpc`](rpc.md): same loopback Host, same bearer, same HTTP/SSE clients, no new HTTP
 route, and every tool still runs in the Broker. The decision record is
 [ADR 0072](../adr/0072-an-acp-server-on-stdio.md).
 
 ```powershell
-ru agent acp --trust-workspace
-ru agent acp --preset plan
-ru agent acp --preset full_access --confirm-full-access --trust-workspace
+pixelforge acp --trust-workspace
+pixelforge acp --preset plan
+pixelforge acp --preset full_access --confirm-full-access --trust-workspace
 ```
 
 | Flag | Meaning |
@@ -33,7 +33,7 @@ carries protocol frames only; diagnostics go to stderr.
 | --- | --- |
 | `initialize` | `protocolVersion: 1`, `agentInfo`, `loadSession: false`, text-only `promptCapabilities`, no MCP transports, no `authMethods`. Must come first. |
 | `authenticate` | `{}` (no methods are advertised). |
-| `session/new {cwd, mcpServers}` | `{sessionId}`, a new Ru session. `cwd` must be an existing absolute path; `mcpServers` must be empty. |
+| `session/new {cwd, mcpServers}` | `{sessionId}`, a new PixelForge session. `cwd` must be an existing absolute path; `mcpServers` must be empty. |
 | `session/prompt {sessionId, prompt}` | Starts one run and answers `{stopReason}` when it ends: `end_turn`, or `cancelled` after `session/cancel`. |
 | `session/cancel {sessionId}` (notification) | Cancels the prompt's run and releases an open permission question as denied. |
 
@@ -84,4 +84,4 @@ Errors are JSON-RPC errors whose `data.code` names the reason:
 ## Not supported
 
 Session load, list or resume; images and audio; client file system, terminal and MCP
-servers; steering; answering `ask_user`; subagents and policy. Use `ru agent rpc` for those.
+servers; steering; answering `ask_user`; subagents and policy. Use `pixelforge rpc` for those.

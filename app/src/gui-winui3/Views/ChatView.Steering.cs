@@ -4,12 +4,12 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using RuAgent.Protocol;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Protocol;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// Enter while a run is working (ADR 0056). By default the message, with its files and

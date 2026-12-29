@@ -5,9 +5,10 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     public sealed class PixelForgeSyncState
     {
@@ -17,12 +18,14 @@ namespace RuApp.Services
         public string UserName { get; set; } = "";
         public long DeviceId { get; set; }
         public string LastSyncUtc { get; set; } = "";
-        public int Credits { get; set; }
-        public string PlanName { get; set; } = "";
-        public int ConversationCount { get; set; }
-        public int WorkspaceCount { get; set; }
-        public int CredentialCount { get; set; }
-        public List<string> ConversationTitles { get; set; } = new();
+
+        // Account data stays in PostgreSQL and is refreshed from the API; only the device link is stored on this PC.
+        [JsonIgnore] public int Credits { get; set; }
+        [JsonIgnore] public string PlanName { get; set; } = "";
+        [JsonIgnore] public int ConversationCount { get; set; }
+        [JsonIgnore] public int WorkspaceCount { get; set; }
+        [JsonIgnore] public int CredentialCount { get; set; }
+        [JsonIgnore] public List<string> ConversationTitles { get; set; } = new();
     }
 
     public sealed class PixelForgeSyncResult
@@ -276,7 +279,7 @@ namespace RuApp.Services
                     syncState = new
                     {
                         client = "pixelforge-desktop",
-                        shell = "RuAgent",
+                        shell = "PixelForge",
                         conversations = _state.ConversationCount,
                         workspaces = _state.WorkspaceCount,
                         providerKeys = _state.CredentialCount,

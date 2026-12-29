@@ -5,7 +5,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public partial class ChatMessageItem : INotifyPropertyChanged
     {

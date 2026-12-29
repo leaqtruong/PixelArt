@@ -2,10 +2,10 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>One remembered rule as the Settings list shows it.</summary>
 public sealed record ApprovalRuleRow(string RuleId, string Title, string Detail, string ScopeLabel, string Decision)

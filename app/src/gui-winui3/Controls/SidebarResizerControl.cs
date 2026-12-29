@@ -4,10 +4,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Automation.Provider;
 using Microsoft.UI.Xaml.Input;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.System;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     public sealed class SidebarResizerControl : UserControl
     {

@@ -12,7 +12,7 @@ Harness (DSH) v0.3.0-rc.2, whose `packages/goal` keeps one completion objective 
 
 ## Context
 
-A Ru session already carries a work state (`SessionWorkState`) that survives new runs,
+A PixelForge session already carries a work state (`SessionWorkState`) that survives new runs,
 compaction and handoff. Its `UserGoal` is not a goal in DSH's sense: it holds the latest
 prompt, and every new run moves it into `EarlierUserIntent`. Long work that spans several
 runs ("migrate every service to the new client") has no place to keep its objective and
@@ -55,7 +55,7 @@ continuation is a separate, opt-in package.
    - `/goal` is an Agent command through `run.command`, so the terminal chat, the desktop
      app and RPC clients share it. It reads the session's work state and works on a
      finished run.
-   - It is read-only. The user changes the goal by asking Ru, which calls the tool in the
+   - It is read-only. The user changes the goal by asking PixelForge, which calls the tool in the
      open. A direct user write would need a durable event on an idle session, which the
      event store does not take today.
 

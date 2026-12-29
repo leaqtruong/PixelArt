@@ -1,8 +1,8 @@
 using System.Text.Json;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed record AgentEventModel(
     string EventId,

@@ -42,7 +42,7 @@ bytes, with a separate index and immutable base. Unsupported inputs fail by name
 there is no automatic shared-checkout substitute, setup command, commit or push.
 [ADR 0042](0042-private-base-repository-for-coding-subagents.md) replaces the Git-root
 prerequisite: a workspace without a usable Git source gets a private base repository in
-Ru-owned storage; nothing is written in the workspace.
+PixelForge-owned storage; nothing is written in the workspace.
 
 Worktrees separate coding outputs; they provide no OS filesystem/network
 confinement. Terminal processes retain the current Windows user's ambient access
@@ -213,10 +213,10 @@ Existing child attempts and continuations retain their original pins.
 At the owner's request the family no longer has an identity ceiling (formerly eight)
 or a default admitted-child ceiling (formerly three, tunable 1–8). Every queued child is
 admitted; `subagent_identity_limit` is no longer produced, and `agent_wait.agent_ids` has
-no `maxItems`. `RU_MAX_RUNNABLE_SUBAGENTS` remains as an opt-in cap of any positive size.
+no `maxItems`. `PIXELFORGE_MAX_RUNNABLE_SUBAGENTS` remains as an opt-in cap of any positive size.
 The Host-wide limits were removed with it: the runtime loop drives every registered run
 at once (formerly 16 slots), provider steps are unbounded unless
-`RU_MAX_CONCURRENT_MODEL_STEPS` sets a cap (formerly a default of 4), and a workspace has
+`PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS` sets a cap (formerly a default of 4), and a workspace has
 no run cap unless one is set (schema v37; formerly 32). What pushes back is each
 provider's rate limits and the machine's own resources. Each coding child still owns a
 snapshot/worktree, so disk use grows with the family. Depth (one), attempts per child (three), deadlines, budgets and every

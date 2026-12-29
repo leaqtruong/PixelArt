@@ -9,13 +9,13 @@ using Microsoft.UI.Xaml.Media;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml.Automation;
-using RuAgent.Hosting;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
-using RuApp.Views;
+using PixelForge.Hosting;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
+using PixelForgeApp.Views;
 
-namespace RuApp
+namespace PixelForgeApp
 {
     public sealed partial class MainWindow
     {
@@ -97,7 +97,7 @@ namespace RuApp
                     Title = "Confirm delete chat",
                     Content = "Are you sure you want to permanently delete this chat?",
                     PrimaryButtonText = "Delete",
-                    PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["RuDangerButtonStyle"],
+                    PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["PfDangerButtonStyle"],
                     CloseButtonText = "Cancel",
                     DefaultButton = ContentDialogButton.Close,
                     XamlRoot = window.ShellRoot.XamlRoot,

@@ -9,11 +9,11 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Foundation;
 using Windows.UI;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>One message on the rail: its caption and how to preview it on hover.</summary>
     public readonly record struct MessageRailEntry(Func<MessageRailPreview> Preview, string Caption);
@@ -76,26 +76,26 @@ namespace RuApp.Controls
             _cardCaption = new TextBlock
             {
                 FontSize = AppearanceResources.ScaleFont(11.5),
-                Foreground = Brush("RuMutedBrush", FallbackMutedBrush),
+                Foreground = Brush("PfMutedBrush", FallbackMutedBrush),
                 TextTrimming = TextTrimming.CharacterEllipsis,
             };
             _cardTitle = new TextBlock
             {
                 FontSize = AppearanceResources.ScaleFont(13),
                 FontWeight = FontWeights.SemiBold,
-                Foreground = Brush("RuInkBrush", FallbackInkBrush),
+                Foreground = Brush("PfInkBrush", FallbackInkBrush),
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 MaxLines = 1,
             };
             _cardBody = new TextBlock
             {
                 FontSize = AppearanceResources.ScaleFont(12.5),
-                Foreground = Brush("RuMutedBrush", FallbackMutedBrush),
+                Foreground = Brush("PfMutedBrush", FallbackMutedBrush),
                 TextWrapping = TextWrapping.Wrap,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 MaxLines = 3,
             };
-            if (Application.Current?.Resources.TryGetValue("RuUiFontFamily", out var font) == true && font is FontFamily family)
+            if (Application.Current?.Resources.TryGetValue("PfUiFontFamily", out var font) == true && font is FontFamily family)
             {
                 _cardCaption.FontFamily = family;
                 _cardTitle.FontFamily = family;
@@ -110,8 +110,8 @@ namespace RuApp.Controls
             {
                 Width = CardWidth,
                 Padding = new Thickness(12, 10, 12, 10),
-                Background = Brush("RuBackdropSurfaceBrush", FallbackSurfaceBrush),
-                BorderBrush = Brush("RuHairlineBrush", FallbackLineBrush),
+                Background = Brush("PfBackdropSurfaceBrush", FallbackSurfaceBrush),
+                BorderBrush = Brush("PfHairlineBrush", FallbackLineBrush),
                 BorderThickness = new Thickness(1),
                 CornerRadius = UiCornerRadius.Card,
                 Child = cardText,
@@ -122,7 +122,7 @@ namespace RuApp.Controls
 
             _focusRing = new Border
             {
-                BorderBrush = Brush("RuAccentBrush", FallbackAccentBrush),
+                BorderBrush = Brush("PfAccentBrush", FallbackAccentBrush),
                 BorderThickness = new Thickness(1),
                 CornerRadius = UiCornerRadius.MicroPill,
                 Margin = new Thickness(1, MessageRailPresenter.VerticalInset, 1, MessageRailPresenter.VerticalInset),
@@ -215,8 +215,8 @@ namespace RuApp.Controls
                 Canvas.SetTop(shape, tick.Top);
                 shape.Scale = new Vector3((float)tick.Scale, 1, 1);
                 shape.Fill = tick.Emphasized || tick.Visible
-                    ? Brush("RuInkBrush", FallbackInkBrush)
-                    : Brush("RuMutedBrush", FallbackMutedBrush);
+                    ? Brush("PfInkBrush", FallbackInkBrush)
+                    : Brush("PfMutedBrush", FallbackMutedBrush);
                 shape.Opacity = tick.Emphasized ? 1 : tick.Visible ? 0.75 : RestingOpacity;
             }
             for (var i = ticks.Count; i < _tickShapes.Count; i++) _tickShapes[i].Visibility = Visibility.Collapsed;

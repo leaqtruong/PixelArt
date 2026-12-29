@@ -380,8 +380,8 @@ function Invoke-ScriptedScenario($Scenario, $BuildEvidence) {
     $cleanupFailure = $null
     try {
         $scenarioWorkspace = New-ScenarioWorkspace $Scenario $scenarioRoot
-        $BuildEvidence.Add((Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/RuBackend/RuBackend.csproj") $deadline))
-        $BuildEvidence.Add((Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/RuAgent.Cli.csproj") $deadline))
+        $BuildEvidence.Add((Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj") $deadline))
+        $BuildEvidence.Add((Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/PixelForge.Cli.csproj") $deadline))
         $managedHost = Start-ScenarioHost $scenarioRoot $scenarioWorkspace $deadline
         if ($Scenario.runnerKind -eq "scripted_turn_sequence") {
             $cli = Invoke-ScenarioTurnSequence $Scenario $scenarioWorkspace $managedHost $deadline
@@ -436,6 +436,6 @@ function Invoke-ScriptedScenario($Scenario, $BuildEvidence) {
         tokens = $null
         cost = $null
         failure = $failure
-        invocation_contract = "RuAgent.Cli agent run --preset <fixture-preset> --workspace <temporary-workspace> --json --trust-workspace <fixture-input>"
+        invocation_contract = "PixelForge.Cli agent run --preset <fixture-preset> --workspace <temporary-workspace> --json --trust-workspace <fixture-input>"
     }
 }

@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal enum SubagentDiffOp { Context, Removed, Added }
 

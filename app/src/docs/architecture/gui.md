@@ -103,7 +103,7 @@ Current reference. [System ownership](../architecture.md) · [Domain glossary](.
 
 ## Startup screen
 
-The startup screen is the app icon above "Ru Agent" in Inter on the plain canvas, with the
+The startup screen is the app icon above "PixelForge" in Inter on the plain canvas, with the
 software version in the bottom-left corner. The icon is five rectangles on a 4 × 6 grid
 (`WelcomeOverlay.Mark.cs`), filled with the brand green and grey after an error. While loading,
 a Composition inset clip draws each block along its stroke, holds the mark, retracts each block
@@ -388,7 +388,7 @@ Settings › General › Agent activity offers a two-part **Verbose / Compact** 
 (`SettingsView.ActivityStyle.cs`) rather than an on/off switch, so neither style reads
 as "off". Compact (one grouped process line per turn) is the default for a new
 install; an existing preference file keeps the user's last choice. The device-local
-`Ru/activity-display.json` preference applies to open transcripts and newly loaded
+`PixelForge/activity-display.json` preference applies to open transcripts and newly loaded
 messages; it does not enter backend settings, model context, durable activity records
 or execution policy.
 
@@ -453,7 +453,7 @@ fall back to detailed mode.
 chat (`ShellDestination.Customize`); selecting a session or New Chat returns to the
 chat, and `/skills` typed in the composer opens it. The composer carries no skills
 button. Typing `/` in the composer opens a slash menu (`ComposerSlashCommands`,
-`ChatView.SlashCommands.cs`): up to eight `.ru/commands/*.md` templates from the
+`ChatView.SlashCommands.cs`): up to eight `.pixelforge/commands/*.md` templates from the
 workspace and the user profile, then `/skills`. It is a non-light-dismiss `Popup`, so
 focus stays in the text box; arrow keys move, Tab or Enter completes, Escape closes,
 and it closes at the first space. Send and queue both expand a typed custom command
@@ -475,12 +475,12 @@ reserved names a template cannot replace. The page has three tabs:
   applies to new runs. Computer use has no switch: it is always available to new runs
   ([ADR 0031](../adr/0031-computer-use-through-the-broker.md)).
 - **Instructions** edits the user's own instruction files directly, not through the
-  Host: `%USERPROFILE%\.ru\AGENTS.md` (all projects) and `<workspace>\.ru\AGENTS.md`
+  Host: `%USERPROFILE%\.pixelforge\AGENTS.md` (all projects) and `<workspace>\.pixelforge\AGENTS.md`
   (the open chat's workspace; disabled without one). The project's shared root
-  `AGENTS.md`, `CONTEXT.md` and `.ru/CONTEXT.md` are listed read-only with their
+  `AGENTS.md`, `CONTEXT.md` and `.pixelforge/CONTEXT.md` are listed read-only with their
   presence. `InstructionFileStore` normalizes the text box's line breaks to `\n`,
   writes UTF-8 without a BOM through a temporary file and a replace, and refuses
-  text over the Host's 64 KiB per-file limit (`RuInstructionLoader`), a file or
+  text over the Host's 64 KiB per-file limit (`PfInstructionLoader`), a file or
   folder that is a link, and a file whose stamp changed since it was read unless the
   user confirms the overwrite. The Host reads these files when it composes each
   prompt, so a save applies from the next message.
@@ -504,7 +504,7 @@ applying; a failed read preserves the last toggle state rather than treating it 
 
 ## Notifications
 
-`MainWindow.Notifications` tells the user about runs while Ru is in the background
+`MainWindow.Notifications` tells the user about runs while PixelForge is in the background
 (minimized, or another window in front): a taskbar flash (`FlashWindowEx`), the
 Windows notification sound, and optionally a Windows App SDK app notification whose
 click opens the session after checking it is listed. `AgentNotificationPolicy` is the
@@ -519,37 +519,37 @@ reported by the list's `last_run_status`: finished, stopped (`failed`/`interrupt
 first report of a session is a baseline, and a second wait of the same kind is
 noticed only if a poll sees the run working in between. Text is the session title only, never
 the prompt or `ask_user` question, since banners can reach the lock screen.
-`NotificationPreferenceStore` keeps the choices in `%LOCALAPPDATA%\Ru\notifications.json`
+`NotificationPreferenceStore` keeps the choices in `%LOCALAPPDATA%\PixelForge\notifications.json`
 (defaults: both events, flash and sound on; Windows notifications off). Turning Windows
 notifications on calls `AppNotificationManager.Register()`, which registers the
 unpackaged app for the current user; turning them off calls `Unregister()`. The
 installer does not unregister on uninstall.
 
-A newer release found while Ru is in the background is announced once per version (a
+A newer release found while PixelForge is in the background is announced once per version (a
 flash, or the app notification when enabled, which opens About), unless both events are off.
 
 ## Appearance customization
 
 Settings > Appearance holds the user's look-and-feel choices. They are local GUI
-preferences in `%LOCALAPPDATA%\Ru\appearance.json` (`AppearancePreferenceStore`), kept
+preferences in `%LOCALAPPDATA%\PixelForge\appearance.json` (`AppearancePreferenceStore`), kept
 apart from `ui-preferences.json` because that store rewrites its file with the theme
 alone. Nothing here reaches the Host or the Broker. `AppearanceState` is the single live
 copy: Settings writes through it, every change is saved at once, and `MainWindow`
 repaints on its `Changed` event. `AppearancePreferences.Sanitized` is the one gate for
 loaded and imported values: unknown enum values, malformed colors, font names that look
-like paths or URIs, and background names Ru did not generate fall back to defaults.
+like paths or URIs, and background names PixelForge did not generate fall back to defaults.
 
 - **Background.** A picked image or video is copied by `AppearanceMediaFiles` into
-  `%LOCALAPPDATA%\Ru\backgrounds` under a generated name (32 hex digits plus the
+  `%LOCALAPPDATA%\PixelForge\backgrounds` under a generated name (32 hex digits plus the
   extension); the preferences store only that name, never the source path. Images are
   capped at 40 MB and videos at 300 MB. `AppearanceBackdrop` sits under the whole shell
   with a scrim of the theme canvas at the chosen panel opacity (30-100 %). Only the two
-  root canvases (`RuBackdropCanvasBrush` on the chat root and the docked side panel,
-  `RuBackdropSidebarBrush` on the sidebar) become transparent, and the same panel opacity
-  lowers the fills that sit on them: `RuBackdropSurfaceBrush` (composer, task shelf, side
+  root canvases (`PfBackdropCanvasBrush` on the chat root and the docked side panel,
+  `PfBackdropSidebarBrush` on the sidebar) become transparent, and the same panel opacity
+  lowers the fills that sit on them: `PfBackdropSurfaceBrush` (composer, task shelf, side
   summary card and tabs, message bubbles, terminal and changes cards, approval, question
-  and trust prompts, markdown code blocks and table headers), `RuBackdropInsetBrush` (the
-  canvas-toned insets inside those) and `RuBackdropCodeBrush` (file edit previews). The side panel keeps the opaque
+  and trust prompts, markdown code blocks and table headers), `PfBackdropInsetBrush` (the
+  canvas-toned insets inside those) and `PfBackdropCodeBrush` (file edit previews). The side panel keeps the opaque
   canvas when it is fullscreen or overlays the chat in a narrow window, since it covers
   the transcript there. Popups, menus and other cards keep their opaque brushes, and
   without a background everything is opaque.
@@ -559,10 +559,10 @@ like paths or URIs, and background names Ru did not generate fall back to defaul
   Nebula share the dark set) as `#RRGGBB`. `AppearancePalette.Build` lays them over
   the theme pack, derives the colors the user did not pick, and applies a contrast floor:
   text at 4.5:1 against canvas, cards and sidebar, secondary text and accent at 3:1 against
-  the canvas. The result is written through `RuThemePalettes.Apply(theme, palette)`, so the
+  the canvas. The result is written through `PfThemePalettes.Apply(theme, palette)`, so the
   theme toggle, title bar and Nebula sky still key off the `UiTheme` enum.
   The stock Dark pack is Graphite: cool neutral gray surfaces with a periwinkle accent.
-  Its stock control resources reference the `Ru*` color tokens, so they move with an
+  Its stock control resources reference the `PixelForge*` color tokens, so they move with an
   appearance override; dropdown, menu and flyout rows that sit on Surface step to Raised
   for hover and Line for press. Light and Nebula keep their own palettes
   and interaction steps.
@@ -575,12 +575,12 @@ like paths or URIs, and background names Ru did not generate fall back to defaul
   size, and frames at about 30. It stops while the window is hidden, frees its GPU objects
   when not wanted, shows one still frame without meteors when Windows animations are off,
   and after a GPU failure traces `[Nebula]` and leaves the plain theme.
-- **Fonts and corners.** `AppearanceResources.ApplyAtStartup` replaces `RuUiFontFamily`,
-  `RuDisplayFontFamily`, `RuMonoFontFamily` and the corner tokens before the first window
+- **Fonts and corners.** `AppearanceResources.ApplyAtStartup` replaces `PfUiFontFamily`,
+  `PfDisplayFontFamily`, `PfMonoFontFamily` and the corner tokens before the first window
   is built, because XAML reads them with `StaticResource`. App.xaml styles that already
   resolved a stock value are swapped for derived styles (`BasedOn`) rather than edited,
   since a sealed setter throws inside the XAML runtime. These two apply on the next
-  launch; Settings says so while a restart is pending. A failure here is logged and Ru
+  launch; Settings says so while a restart is pending. A failure here is logged and PixelForge
   starts with the stock look.
 - **Layout.** The sidebar can sit on either edge: `MainWindow.ApplySidebarSide` reorders
   the shell columns and mirrors the sidebar's asymmetric radius. The sidebar edge then
@@ -723,9 +723,9 @@ Enter while a run is working steers it by default (ADR 0056); the presentation f
 DeepSeek Harness. `ChatView.Steering` sends the effective prompt (the typed text with any
 text or code files inlined, as a turn sends them) and the images' data URLs through
 `AgentRunController.SteerAsync`, clears the box and its chips, and shows the message at once at the tail of
-the chat, drawn exactly like the message it becomes, with Ru's work continuing above it. No
+the chat, drawn exactly like the message it becomes, with PixelForge's work continuing above it. No
 status line is shown. When the run's delivered `steer` activity arrives, the waiting copy is
-replaced at that point: Ru's reply so far ends, the user's message follows, and the run
+replaced at that point: PixelForge's reply so far ends, the user's message follows, and the run
 continues in a new reply bubble below it (`ContinueTurnAfterSteer`; the live reply text is
 cumulative for the run, so the new bubble shows only the text after `_replyTextBase`). A steer
 sent from another client appears the same way when it is read. On history reload
@@ -749,7 +749,7 @@ answer belongs to the chat that sent it: if the reader switched chats while the 
 flight, a steer the Host holds is not redrawn or re-drafted there (it is recovered when that
 chat reopens, ADR 0056), and an unsent message returns only to the sending chat's stored
 draft. Waiting copies are scoped to their chat for display, counting and placement. Commands, an
-image still being prepared, and a message over the 1,000,000-character or 1 MiB-UTF-8 prompt bound queue. Settings → General → "Sending while Ru is working"
+image still being prepared, and a message over the 1,000,000-character or 1 MiB-UTF-8 prompt bound queue. Settings → General → "Sending while PixelForge is working"
 (`ComposerSendPreferenceStore`, `composer.json`) can make Enter queue instead. After a turn, steers the run ended without
 reading go back to the composer.
 `ChatComposerViewModel` owns the composer's unsent content: attachments, the
@@ -768,7 +768,7 @@ or code-heavy text is not underlined as misspelled. The implicit `TextBox` style
 `App.xaml` sets it off for any new text box; the prompt box, inline question answer box,
 subagent composer, searches, filters, settings and custom-provider fields, instruction
 editors and the text boxes created in code dialogs also carry it explicitly. The two
-editable font-family ComboBoxes use `RuComboBoxTextBoxStyle` so their inner text box
+editable font-family ComboBoxes use `PfComboBoxTextBoxStyle` so their inner text box
 does not fall back to spell checking.
 The composed prompt (typed text plus every inlined document) is checked against
 `AgentRunLimits.MaxPromptChars` (1,000,000 characters) and `AgentRunLimits.MaxPromptBytes`
@@ -832,12 +832,12 @@ that reads images as an image. Every other file, of any type or size, is attache
 workspace reference: the prompt names its relative path and the agent reads it with
 `read`, which extracts PDF, Office and OpenDocument text and tells the model how to open
 anything else. A file outside the workspace is first copied into
-`<workspace>\.ru\attachments` (`AttachmentStaging`, shared with the terminal; ignored by
+`<workspace>\.pixelforge\attachments` (`AttachmentStaging`, shared with the terminal; ignored by
 git through the folder's own `.gitignore`, at most 64 MiB, equal bytes reuse a copy), and
 removing its chip before Send deletes the copy. The staging folder must be a plain
 directory inside the workspace: `AttachmentStaging` holds canonical handle-backed leases
 and rejects a junction or symlink component, or a reparse-point entry, before writing,
-pruning or deleting, so a redirected `.ru/attachments` cannot act outside the workspace.
+pruning or deleting, so a redirected `.pixelforge/attachments` cannot act outside the workspace.
 An image attached for a model that reads
 no images is sent by path too. Text that is not UTF-8 (nor UTF-16 with a byte-order mark)
 or holds a NUL byte is sent by path instead of being inlined as replacement characters
@@ -932,9 +932,9 @@ shows no permission notice; the conversation header reports the preset.
 `{x:Bind ModelSelection.X}`, `{x:Bind Composer.X}` and `{x:Bind Shell.X}` names a public
 member of the bound view model.
 
-Shared activity and permission-preset enums belong to `RuAgent.Protocol`.
-Client-side display policy belongs to `RuAgent.Client`; the GUI has no project
-reference to the server's `RuAgent.Harness.Core` domain assembly. Behavioral
+Shared activity and permission-preset enums belong to `PixelForge.Protocol`.
+Client-side display policy belongs to `PixelForge.Client`; the GUI has no project
+reference to the server's `PixelForge.Harness.Core` domain assembly. Behavioral
 presenter tests cover ordering, stale completions, failure cleanup and admission;
 source guards remain appropriate for explicit ownership and native markup.
 
@@ -1188,7 +1188,7 @@ sidebar's color wave shares one timer across realized running titles and
 releases row subscriptions on recycling/window close; reduced motion uses a
 static tint and the Running accessibility label remains available.
 Windows animation preference changes are dispatched to the window and refresh
-that static/animated state without restarting Ru. Windows builds before 19041
+that static/animated state without restarting PixelForge. Windows builds before 19041
 use a one-second preference poll because they lack the change event. Window close
 releases both the OS subscription and the fallback timer. Right-side panel
 transitions snapshot the presented opacity/translation before stopping a
@@ -1709,7 +1709,7 @@ Office-like documents use the extension's registered Windows preview handler
 through `CLSCTX_LOCAL_SERVER`, never an in-process handler DLL or Office editing
 automation. COM calls run on a dedicated pumping STA and opening has a 15-second
 UI wait bound. The Windows/Office renderer remains an optional installed
-component; Ru does not install it or kill a user's Office processes. A stalled
+component; PixelForge does not install it or kill a user's Office processes. A stalled
 renderer can delay its STA cleanup, but it does not block the WinUI dispatcher.
 The worker bounds queued work; a timeout disables further Office opens with
 explicit restart feedback, while other preview types remain usable. Non-ZIP

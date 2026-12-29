@@ -1,4 +1,4 @@
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The Terminal tab's host: a real interactive shell (ConPTY plus xterm.js

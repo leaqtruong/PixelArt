@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 /// <summary>
 /// Settings &gt; Appearance in the shell: the background layer, the user's color
@@ -17,7 +17,7 @@ public sealed partial class MainWindow
 
     /// <summary>The fills on the chat and docked side panel that follow the panel opacity over a background.</summary>
     private static readonly string[] BackdropSurfaceBrushKeys =
-        ["RuBackdropSurfaceBrush", "RuBackdropInsetBrush", "RuBackdropCodeBrush", "RuBackdropBubbleBrush"];
+        ["PfBackdropSurfaceBrush", "PfBackdropInsetBrush", "PfBackdropCodeBrush", "PfBackdropBubbleBrush"];
 
     private static AppearanceState Appearance => AppearanceState.Instance;
 
@@ -35,10 +35,10 @@ public sealed partial class MainWindow
         ApplyAppearance();
     }
 
-    private static RuThemePalettes.ThemePalette AppearancePaletteFor(UiTheme theme)
+    private static PfThemePalettes.ThemePalette AppearancePaletteFor(UiTheme theme)
     {
-        bool isDark = RuThemePalettes.IsDark(theme);
-        return AppearancePalette.Build(RuThemePalettes.PaletteFor(theme), Appearance.Current.ColorsFor(isDark), isDark);
+        bool isDark = PfThemePalettes.IsDark(theme);
+        return AppearancePalette.Build(PfThemePalettes.PaletteFor(theme), Appearance.Current.ColorsFor(isDark), isDark);
     }
 
     private void OnAppearanceChanged(object? sender, EventArgs e)
@@ -79,8 +79,8 @@ public sealed partial class MainWindow
         var preferences = Appearance.Current;
         bool showing = AppearanceBackdrop.IsShowing;
         double sky = NebulaSky.Presence;
-        SetBrushOpacity("RuBackdropCanvasBrush", showing || sky > 0 ? 0 : 1);
-        SetBrushOpacity("RuBackdropSidebarBrush",
+        SetBrushOpacity("PfBackdropCanvasBrush", showing || sky > 0 ? 0 : 1);
+        SetBrushOpacity("PfBackdropSidebarBrush",
             showing ? SidebarOpacityOverBackground : 1 - (1 - SidebarOpacityOverSky) * sky);
         double surfaceOpacity = showing ? preferences.PanelOpacity : 1;
         foreach (var key in BackdropSurfaceBrushKeys) SetBrushOpacity(key, surfaceOpacity);

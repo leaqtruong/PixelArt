@@ -1,6 +1,6 @@
 # Browser DOM and DevTools automation through MCP
 
-Ru's built-in `browser` tool ([ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md),
+PixelForge's built-in `browser` tool ([ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md),
 [Agent tools](agent-tools.md#browser)) already drives an installed Chromium browser (Edge, Chrome,
 Brave, Vivaldi, Opera, Chromium, Arc) over CDP, or Firefox over WebDriver BiDi, with no external
 program beyond the browser itself. Use
@@ -12,7 +12,7 @@ is reached through the existing `mcp` tool
 change and no new execution path.
 
 This page is a recipe, not a shipped default: nothing here is enabled until you edit your own
-`%USERPROFILE%\.ru\mcp.json`. The servers are third-party programs that need Node.js; Ru does
+`%USERPROFILE%\.pixelforge\mcp.json`. The servers are third-party programs that need Node.js; PixelForge does
 not bundle or update them. The configurations below follow the servers' published options and
 were not run end to end in this repository.
 
@@ -84,12 +84,12 @@ without giving up the prompts that matter:
   arguments, so approving `browser_navigate` does not show the URL, and an "Always allow" rule
   covers every URL. The arguments are still bound to the single-use approval and recorded in
   the run. The built-in `browser` tool is different: in `standard`, `open` and later page
-  actions are allowed without asking (it runs Ru's own ephemeral profile); only `upload` asks,
+  actions are allowed without asking (it runs PixelForge's own ephemeral profile); only `upload` asks,
   on every call.
 - **`WebPolicy` does not apply.** `web_fetch` refuses loopback and private addresses
   (`web_private_host`). A browser started by an MCP server is a separate program running as
   you: it can open `http://localhost:…` (which is what makes it useful for a dev server) and
-  also any other address your machine can reach. Ru does not confine what either path does
+  also any other address your machine can reach. PixelForge does not confine what either path does
   once it runs, and the built-in browser allows loopback for the same reason.
 - **Origin lists are advisory.** Playwright's `--allowed-origins` and `--blocked-origins` are
   documented by its authors as not a security boundary and not applied to redirects. They

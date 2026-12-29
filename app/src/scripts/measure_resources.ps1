@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Measure the machine-resource cost of a running Ru process tree.
+    Measure the machine-resource cost of a running PixelForge process tree.
 
 .DESCRIPTION
     Samples CPU, memory, and (when a driver exposes it) GPU utilization for one
@@ -19,7 +19,7 @@
     sampling interval and silently produces fewer samples than the duration asks for.
 
 .PARAMETER Name
-    Process name (without .exe) whose tree is measured, e.g. RuBackend.
+    Process name (without .exe) whose tree is measured, e.g. PixelForgeBackend.
 
 .PARAMETER Id
     Root process id to measure instead of a name.
@@ -52,7 +52,7 @@
     set it to 1 when GPU resolution matters more than CPU sample count.
 
 .EXAMPLE
-    .\scripts\measure_resources.ps1 -Name RuBackend -DurationSeconds 30 `
+    .\scripts\measure_resources.ps1 -Name PixelForgeBackend -DurationSeconds 30 `
         -Output artifacts\resources\backend.json -MaxWorkingSetMb 250
 
 .NOTES
@@ -94,8 +94,8 @@ $ErrorActionPreference = 'Stop'
 
 # Process enumeration through ToolHelp. One native call returns the whole table,
 # where a CIM query costs hundreds of milliseconds and drifts the sample cadence.
-if (-not ('Ru.ToolHelp' -as [type])) {
-    Add-Type -Namespace Ru -Name ToolHelp -MemberDefinition @'
+if (-not ('PixelForge.ToolHelp' -as [type])) {
+    Add-Type -Namespace PixelForge -Name ToolHelp -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
 public struct PROCESSENTRY32W {
     public uint dwSize;
@@ -311,7 +311,7 @@ $processCountSamples = [System.Collections.Generic.List[double]]::new()
 
 # Prime the CPU counters, then discard this reading. Without it the first recorded
 # sample has no predecessor to subtract and would report 0% CPU.
-$parents = [Ru.ToolHelp]::SnapshotParents()
+$parents = [PixelForge.ToolHelp]::SnapshotParents()
 $primed = Read-TreeCounters -ProcessIds (Get-DescendantIds -RootId $rootId -Parents $parents)
 $previousCpu = $primed.cpu_seconds
 $previousAt = [datetime]::UtcNow
@@ -337,7 +337,7 @@ while ([datetime]::UtcNow -lt $deadline) {
         exit 1
     }
 
-    $parents = [Ru.ToolHelp]::SnapshotParents()
+    $parents = [PixelForge.ToolHelp]::SnapshotParents()
     $counters = Read-TreeCounters -ProcessIds (Get-DescendantIds -RootId $rootId -Parents $parents)
 
     $totalCpuSeconds = 0.0

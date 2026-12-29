@@ -9,7 +9,7 @@ This plugin lets PixelForge use **Cua Driver**, an open-source desktop driver wi
   `img/logo_black.svg` from that repository. Use of the name and logo is covered by Cua's own
   trademark policy (`legal/TRADEMARKS.md` in their repository).
 
-What is in this folder was written for PixelForge, not by Cua: `ru-plugin.json`, `mcp.json`, `AGENTS.md`
+What is in this folder was written for PixelForge, not by Cua: `pixelforge-plugin.json`, `mcp.json`, `AGENTS.md`
 and the `cua-desktop` skill. This is not an official Cua release. This plugin does not contain Cua
 Driver. When you turn it on, PixelForge downloads one pinned Cua release (cua-driver-rs-v0.70.2) from GitHub,
 checks its SHA-256 and that its programs are signed by Cua AI, Inc., and keeps it in its own folder

@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// Renders <see cref="KeyboardShortcutCatalog"/> as a two-column list, grouped. The
@@ -25,7 +25,7 @@ internal static class KeyboardShortcutList
             {
                 Text = group.Key,
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-                Foreground = Resource<Brush>("RuInkBrush"),
+                Foreground = Resource<Brush>("PfInkBrush"),
                 Margin = new Thickness(0, row == 0 ? 0 : 12, 0, 0),
             };
             Grid.SetRow(header, row++);
@@ -37,14 +37,14 @@ internal static class KeyboardShortcutList
                 var keys = new TextBlock
                 {
                     Text = shortcut.Keys,
-                    FontFamily = Resource<FontFamily>("RuMonoFontFamily"),
-                    Foreground = Resource<Brush>("RuMutedBrush"),
+                    FontFamily = Resource<FontFamily>("PfMonoFontFamily"),
+                    Foreground = Resource<Brush>("PfMutedBrush"),
                 };
                 var description = new TextBlock
                 {
                     Text = shortcut.Description,
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = Resource<Brush>("RuInkBrush"),
+                    Foreground = Resource<Brush>("PfInkBrush"),
                 };
                 Grid.SetRow(keys, row);
                 Grid.SetRow(description, row++);

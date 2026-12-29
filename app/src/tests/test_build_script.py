@@ -17,12 +17,12 @@ def _write_stub_commands(
     bin_dir = root / "bin"
     bin_dir.mkdir()
     gui_publish = (
-        "  mkdir \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\" >nul 2>&1\n"
-        "  echo gui > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\RuApp.exe\"\n"
-        "  echo runtime > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\Microsoft.WindowsAppRuntime.dll\"\n"
-        "  echo xaml > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\Microsoft.UI.Xaml.dll\"\n"
-        "  echo dwrite > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\DWriteCore.dll\"\n"
-        "  echo mrm > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\MRM.dll\"\n"
+        "  mkdir \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\" >nul 2>&1\n"
+        "  echo gui > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\PixelForgeApp.exe\"\n"
+        "  echo runtime > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\Microsoft.WindowsAppRuntime.dll\"\n"
+        "  echo xaml > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\Microsoft.UI.Xaml.dll\"\n"
+        "  echo dwrite > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\DWriteCore.dll\"\n"
+        "  echo mrm > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\MRM.dll\"\n"
         if gui_publish_exists
         else ""
     )
@@ -30,31 +30,31 @@ def _write_stub_commands(
     # runtime, which is the failure the close-out check exists to catch.
     if missing_runtime:
         gui_publish += (
-            f'  del /q "%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0'
+            f'  del /q "%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0'
             f'\\win-x64\\publish\\{missing_runtime}" >nul 2>&1\n'
         )
     omitted_path = {
-        "backend": r"backend-dotnet\RuBackend\bin\Release\net10.0\win-x64\publish\RuBackend.exe",
-        "runtimeconfig": r"gui-winui3\bin\Release\net10.0-windows10.0.26100.0\win-x64\publish\RuApp.runtimeconfig.json",
+        "backend": r"backend-dotnet\PixelForgeBackend\bin\Release\net10.0\win-x64\publish\PixelForgeBackend.exe",
+        "runtimeconfig": r"gui-winui3\bin\Release\net10.0-windows10.0.26100.0\win-x64\publish\PixelForgeApp.runtimeconfig.json",
     }.get(missing_artifact)
     omit_artifact = (
-        f'  del /q "%RU_BUILD_TEST_ROOT%\\{omitted_path}" >nul 2>&1\n'
+        f'  del /q "%PIXELFORGE_BUILD_TEST_ROOT%\\{omitted_path}" >nul 2>&1\n'
         if omitted_path else ""
     )
     # The Broker publish tree is deliberately populated as a stale leftover: the
     # build must neither clean, publish nor flatten it any more.
     (bin_dir / "dotnet.cmd").write_text(
         "@echo off\n"
-        ">>\"%RU_BUILD_TEST_ROOT%\\dotnet.invocations\" echo %*\n"
+        ">>\"%PIXELFORGE_BUILD_TEST_ROOT%\\dotnet.invocations\" echo %*\n"
         "if /I \"%~1\"==\"publish\" (\n"
-        "  mkdir \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuAgent.Broker\\bin\\Release\\net10.0\\win-x64\\publish\" >nul 2>&1\n"
-        "  mkdir \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuBackend\\bin\\Release\\net10.0\\win-x64\\publish\" >nul 2>&1\n"
-        "  mkdir \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuAgent.Cli\\bin\\Release\\net10.0-windows\\win-x64\\publish\" >nul 2>&1\n"
-        "  echo broker > \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuAgent.Broker\\bin\\Release\\net10.0\\win-x64\\publish\\RuAgent.Broker.exe\"\n"
-        "  echo backend > \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuBackend\\bin\\Release\\net10.0\\win-x64\\publish\\RuBackend.exe\"\n"
-        "  echo cli > \"%RU_BUILD_TEST_ROOT%\\backend-dotnet\\RuAgent.Cli\\bin\\Release\\net10.0-windows\\win-x64\\publish\\RuAgent.Cli.exe\"\n"
+        "  mkdir \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForge.Broker\\bin\\Release\\net10.0\\win-x64\\publish\" >nul 2>&1\n"
+        "  mkdir \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForgeBackend\\bin\\Release\\net10.0\\win-x64\\publish\" >nul 2>&1\n"
+        "  mkdir \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForge.Cli\\bin\\Release\\net10.0-windows\\win-x64\\publish\" >nul 2>&1\n"
+        "  echo broker > \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForge.Broker\\bin\\Release\\net10.0\\win-x64\\publish\\PixelForge.Broker.exe\"\n"
+        "  echo backend > \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForgeBackend\\bin\\Release\\net10.0\\win-x64\\publish\\PixelForgeBackend.exe\"\n"
+        "  echo cli > \"%PIXELFORGE_BUILD_TEST_ROOT%\\backend-dotnet\\PixelForge.Cli\\bin\\Release\\net10.0-windows\\win-x64\\publish\\PixelForge.Cli.exe\"\n"
         f"{gui_publish}"
-        "  echo {\"runtimeOptions\":{\"includedFrameworks\":[{\"name\":\"Microsoft.NETCore.App\",\"version\":\"10.0.0\"}]}} > \"%RU_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\RuApp.runtimeconfig.json\"\n"
+        "  echo {\"runtimeOptions\":{\"includedFrameworks\":[{\"name\":\"Microsoft.NETCore.App\",\"version\":\"10.0.0\"}]}} > \"%PIXELFORGE_BUILD_TEST_ROOT%\\gui-winui3\\bin\\Release\\net10.0-windows10.0.26100.0\\win-x64\\publish\\PixelForgeApp.runtimeconfig.json\"\n"
         f"{omit_artifact}"
         ")\n"
         "exit /b 0\n",
@@ -62,7 +62,7 @@ def _write_stub_commands(
     )
     (bin_dir / "powershell.cmd").write_text(
         "@echo off\n"
-        ">>\"%RU_BUILD_TEST_ROOT%\\powershell.invocations\" echo %*\n"
+        ">>\"%PIXELFORGE_BUILD_TEST_ROOT%\\powershell.invocations\" echo %*\n"
         "exit /b 0\n",
         encoding="utf-8",
     )
@@ -87,7 +87,7 @@ def _run_build_script(
         build_root / "scripts" / "check_flat_assembly_identities.ps1",
     )
     (build_root / "gui-winui3").mkdir()
-    (build_root / "gui-winui3" / "RuApp.csproj").write_text("stub\n", encoding="utf-8")
+    (build_root / "gui-winui3" / "PixelForgeApp.csproj").write_text("stub\n", encoding="utf-8")
     for relative in ("Assets/AppIcon.ico", "Assets/Fonts/Inter-Variable.ttf"):
         if relative == missing_asset:
             continue
@@ -101,12 +101,12 @@ def _run_build_script(
         artifact = compiled_xaml / relative
         artifact.parent.mkdir(parents=True, exist_ok=True)
         artifact.write_text(f"compiled {relative}\n", encoding="utf-8")
-    (build_root / "backend-dotnet" / "RuAgent.Broker").mkdir(parents=True)
-    (build_root / "backend-dotnet" / "RuBackend").mkdir(parents=True)
-    (build_root / "backend-dotnet" / "RuAgent.Broker" / "RuAgent.Broker.csproj").write_text(
+    (build_root / "backend-dotnet" / "PixelForge.Broker").mkdir(parents=True)
+    (build_root / "backend-dotnet" / "PixelForgeBackend").mkdir(parents=True)
+    (build_root / "backend-dotnet" / "PixelForge.Broker" / "PixelForge.Broker.csproj").write_text(
         "stub\n", encoding="utf-8"
     )
-    (build_root / "backend-dotnet" / "RuBackend" / "RuBackend.csproj").write_text(
+    (build_root / "backend-dotnet" / "PixelForgeBackend" / "PixelForgeBackend.csproj").write_text(
         "stub\n", encoding="utf-8"
     )
     _write_stub_commands(
@@ -117,7 +117,7 @@ def _run_build_script(
     )
     env = os.environ.copy()
     env["PATH"] = f"{tmp_path / 'bin'}{os.pathsep}{env['PATH']}"
-    env["RU_BUILD_TEST_ROOT"] = str(build_root)
+    env["PIXELFORGE_BUILD_TEST_ROOT"] = str(build_root)
     return subprocess.run(
         ["cmd", "/d", "/c", str(build_root / "build.bat")],
         cwd=build_root,
@@ -144,12 +144,12 @@ def test_publish_order_and_self_contained_gui_flags(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stdout + result.stderr
     commands = (tmp_path / "checkout/dotnet.invocations").read_text(encoding="utf-8").splitlines()
     publishes = [command for command in commands if command.startswith("publish ")]
-    cli = next(i for i, command in enumerate(publishes) if "RuAgent.Cli.csproj" in command)
-    backend = next(i for i, command in enumerate(publishes) if "RuBackend.csproj" in command)
+    cli = next(i for i, command in enumerate(publishes) if "PixelForge.Cli.csproj" in command)
+    backend = next(i for i, command in enumerate(publishes) if "PixelForgeBackend.csproj" in command)
     assert cli < backend
     # The Broker ships as a library: it must not have a publish stage.
-    assert not any("RuAgent.Broker.csproj" in command for command in publishes)
-    gui = next(command for command in publishes if "RuApp.csproj" in command)
+    assert not any("PixelForge.Broker.csproj" in command for command in publishes)
+    gui = next(command for command in publishes if "PixelForgeApp.csproj" in command)
     assert all(flag in gui.split() for flag in (
         "-p:Platform=x64", "-p:RuntimeIdentifier=win-x64", "-p:SelfContained=true",
     ))
@@ -162,8 +162,8 @@ def test_missing_runtime_publish_artifact_stops_release_build(
     result = _run_build_script(tmp_path, missing_artifact=missing_artifact)
     assert result.returncode != 0
     expected_diagnostic = {
-        "backend": "RuBackend.exe was not created.",
-        "runtimeconfig": "RuApp.runtimeconfig.json was not created.",
+        "backend": "PixelForgeBackend.exe was not created.",
+        "runtimeconfig": "PixelForgeApp.runtimeconfig.json was not created.",
     }[missing_artifact]
     assert expected_diagnostic in result.stdout
     assert not (tmp_path / "checkout/powershell.invocations").exists()
@@ -190,14 +190,14 @@ def test_release_flattens_every_executable_into_one_directory(tmp_path: Path) ->
 
     publish = tmp_path / "checkout/gui-winui3/bin/Release/net10.0-windows10.0.26100.0/win-x64/publish"
     for executable in (
-        "RuApp.exe",
-        "RuBackend.exe",
-        "RuAgent.Cli.exe",
+        "PixelForgeApp.exe",
+        "PixelForgeBackend.exe",
+        "PixelForge.Cli.exe",
     ):
         assert (publish / executable).is_file(), f"Missing from the flat layout: {executable}"
     # The Broker is a library now: a stale broker publish tree must never reach
     # the flat layout.
-    assert not (publish / "RuAgent.Broker.exe").exists()
+    assert not (publish / "PixelForge.Broker.exe").exists()
 
 
 def test_flat_layout_stage_does_not_copy_the_destination_into_itself(tmp_path: Path) -> None:
@@ -275,7 +275,7 @@ def test_gui_project_ships_the_windows_app_runtime_self_contained() -> None:
     """The build check fails if this property is dropped; this makes the intent
     explicit where someone would look to change it."""
     repo_root = Path(__file__).resolve().parents[1]
-    project = (repo_root / "gui-winui3" / "RuApp.csproj").read_text(encoding="utf-8")
+    project = (repo_root / "gui-winui3" / "PixelForgeApp.csproj").read_text(encoding="utf-8")
 
     assert "<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>" in project
 
@@ -293,7 +293,7 @@ def test_missing_gui_publish_fails_the_release_build(tmp_path: Path) -> None:
     result = _run_build_script(tmp_path, gui_publish_exists=False)
 
     assert result.returncode != 0
-    assert "RuApp.exe was not created" in result.stdout
+    assert "PixelForgeApp.exe was not created" in result.stdout
     assert "Build complete" not in result.stdout
 
 
@@ -308,7 +308,7 @@ def test_start_dev_rejects_debug_fallback_when_release_is_missing(tmp_path: Path
         / "Debug"
         / "net10.0-windows10.0.26100.0"
         / "win-x64"
-        / "RuApp.exe"
+        / "PixelForgeApp.exe"
     )
     debug.parent.mkdir(parents=True)
     debug.write_text("debug placeholder\n", encoding="utf-8")
@@ -340,10 +340,10 @@ def test_start_dev_passes_uncorrupted_working_directory_to_launcher(tmp_path: Pa
         / "publish"
     )
     release.mkdir(parents=True)
-    (release / "RuApp.exe").write_text("release placeholder\n", encoding="utf-8")
+    (release / "PixelForgeApp.exe").write_text("release placeholder\n", encoding="utf-8")
     for project, executable, target_framework in (
-        ("RuBackend", "RuBackend.exe", "net10.0"),
-        ("RuAgent.Cli", "RuAgent.Cli.exe", "net10.0-windows"),
+        ("PixelForgeBackend", "PixelForgeBackend.exe", "net10.0"),
+        ("PixelForge.Cli", "PixelForge.Cli.exe", "net10.0-windows"),
     ):
         service = (
             tmp_path
@@ -399,10 +399,10 @@ def test_start_dev_accepts_a_layout_without_the_worker_publish(tmp_path: Path) -
         / "publish"
     )
     release.mkdir(parents=True)
-    (release / "RuApp.exe").write_text("release placeholder\n", encoding="utf-8")
+    (release / "PixelForgeApp.exe").write_text("release placeholder\n", encoding="utf-8")
     for project, executable, target_framework in (
-        ("RuBackend", "RuBackend.exe", "net10.0"),
-        ("RuAgent.Cli", "RuAgent.Cli.exe", "net10.0-windows"),
+        ("PixelForgeBackend", "PixelForgeBackend.exe", "net10.0"),
+        ("PixelForge.Cli", "PixelForge.Cli.exe", "net10.0-windows"),
     ):
         service = (
             tmp_path

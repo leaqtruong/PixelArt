@@ -9,10 +9,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The per-session token report: cost, tokens and cache hit rate, where the measured
@@ -233,7 +233,7 @@ namespace RuApp.Controls
 
             var total = SessionUsagePricing.Total(all);
             CostValueText.Text = SessionUsagePricing.FormatDollars(total);
-            CostValueText.Foreground = ThemeBrush(total is null ? "RuMutedBrush" : "RuInkBrush");
+            CostValueText.Foreground = ThemeBrush(total is null ? "PfMutedBrush" : "PfInkBrush");
 
             if (all.Count == 0)
             {
@@ -271,7 +271,7 @@ namespace RuApp.Controls
         {
             double? hit = summary?.CacheHitPercent;
             CacheHitValueText.Text = hit is { } percent ? AgentModelUsage.FormatCacheHitShort(percent) : "-";
-            CacheHitValueText.Foreground = ThemeBrush(hit is null ? "RuMutedBrush" : "RuInfoBrush");
+            CacheHitValueText.Foreground = ThemeBrush(hit is null ? "PfMutedBrush" : "PfInfoBrush");
             CacheHitNoteText.Text = summary?.CacheHitNote ?? string.Empty;
             CacheHitNoteText.Visibility = CacheHitNoteText.Text.Length > 0
                 ? Visibility.Visible
@@ -393,10 +393,10 @@ namespace RuApp.Controls
             SessionUsageRow row,
             SessionRunPrice? price)
         {
-            var ink = ThemeBrush("RuInkBrush");
-            var muted = ThemeBrush("RuMutedBrush");
-            var mono = (FontFamily)Application.Current.Resources["RuMonoFontFamily"];
-            var ui = (FontFamily)Application.Current.Resources["RuUiFontFamily"];
+            var ink = ThemeBrush("PfInkBrush");
+            var muted = ThemeBrush("PfMutedBrush");
+            var mono = (FontFamily)Application.Current.Resources["PfMonoFontFamily"];
+            var ui = (FontFamily)Application.Current.Resources["PfUiFontFamily"];
 
             string started = row.CreatedAt is { } created
                 ? created.ToLocalTime().ToString("HH:mm", CultureInfo.InvariantCulture)
@@ -411,7 +411,7 @@ namespace RuApp.Controls
             // An unpriced run leaves the cell empty: the reason is counted under Cost.
             string cost = price is { IsPriced: true } ? SessionUsagePricing.FormatDollars(price.Dollars) : string.Empty;
 
-            var line = new Grid { ColumnSpacing = 8, Padding = new Thickness(0, 4, 0, 4), Background = ThemeBrush("RuSurfaceBrush") };
+            var line = new Grid { ColumnSpacing = 8, Padding = new Thickness(0, 4, 0, 4), Background = ThemeBrush("PfSurfaceBrush") };
             foreach (var width in new[] { 44d, double.NaN, 64d, 64d, 56d, 56d })
             {
                 line.ColumnDefinitions.Add(new ColumnDefinition
@@ -490,11 +490,11 @@ namespace RuApp.Controls
         /// <summary>The semantic colour for how a run ended.</summary>
         private static string OutcomeBrush(SessionUsageRow row) => row.Status switch
         {
-            "completed" => "RuSuccessBrush",
-            "failed" => "RuDangerBrush",
-            "interrupted" or "cancelled" => "RuWarningBrush",
-            _ when row.IsWaiting => "RuInfoBrush",
-            _ => "RuMutedBrush",
+            "completed" => "PfSuccessBrush",
+            "failed" => "PfDangerBrush",
+            "interrupted" or "cancelled" => "PfWarningBrush",
+            _ when row.IsWaiting => "PfInfoBrush",
+            _ => "PfMutedBrush",
         };
 
         /// <summary>

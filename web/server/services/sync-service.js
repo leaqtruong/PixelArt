@@ -172,7 +172,7 @@ async function attachDevice(user, apiKeyRecord, deviceName, platform, req) {
       apiKeyId: apiKeyRecord.id,
       lastIp: req.ip || null,
       lastSeenAt: new Date(),
-      syncState: { client: 'pixelforge-desktop', shell: 'RuAgent', syncedAt: new Date().toISOString() },
+      syncState: { client: 'pixelforge-desktop', shell: 'PixelForge', syncedAt: new Date().toISOString() },
       createdAt: new Date(),
     })
     .returning();

@@ -9,7 +9,7 @@ using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>Where the sky sits in the window, all in DIPs; the calm zone is relative to the chat area.</summary>
 internal readonly record struct NebulaLayout(Vector2 Origin, Vector2 Area, Vector2 Calm, Vector2 CalmHalf);

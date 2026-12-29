@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
-using RuApp.ViewModels;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Every <c>{x:Bind ViewModel.Member}</c> in a view's markup must name a public member of

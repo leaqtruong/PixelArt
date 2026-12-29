@@ -1,8 +1,8 @@
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentRunPanelViewModelTests
 {
@@ -16,7 +16,7 @@ public sealed class AgentRunPanelViewModelTests
         panel.PropertyChanged += (_, e) => changes.Add(e.PropertyName);
 
         panel.SetRunning(true);
-        // Steering is just messaging: the composer keeps its ordinary hint while Ru works.
+        // Steering is just messaging: the composer keeps its ordinary hint while PixelForge works.
         Assert.Equal(AgentComposerPresentation.MessagePlaceholder, panel.ComposerPlaceholder);
         panel.SetWhileRunning(ComposerWhileRunning.Queue);
         Assert.Equal(AgentComposerPresentation.QueuePlaceholder, panel.ComposerPlaceholder);

@@ -20,7 +20,7 @@ CURRENT_CONTRACT_DOCS = [
     ROOT / "docs/operations/shared-workspace-coordination.md",
     ROOT / "docs/operations/verification.md",
     ROOT / "backend-dotnet/README.md",
-    ROOT / "backend-dotnet/RuAgent.Cli/README.md",
+    ROOT / "backend-dotnet/PixelForge.Cli/README.md",
     ROOT / "docs/adr/0011-model-autonomy-and-workspace-trust-boundary.md",
     *CURRENT_COMPONENT_DOCS,
 ]
@@ -31,7 +31,7 @@ CURRENT_RULE_DOCS = [
 CURRENT_DOCS = list(dict.fromkeys([*CURRENT_CONTRACT_DOCS, *CURRENT_COMPONENT_DOCS, *CURRENT_OPERATIONS_DOCS, *CURRENT_RULE_DOCS]))
 POLICY_OWNER = ROOT / "docs/operations/agent-tools.md"
 POLICY_ENTRYPOINTS = [ROOT / "README.md", ROOT / "docs/architecture.md",
-                      ROOT / "backend-dotnet/README.md", ROOT / "backend-dotnet/RuAgent.Cli/README.md"]
+                      ROOT / "backend-dotnet/README.md", ROOT / "backend-dotnet/PixelForge.Cli/README.md"]
 CURRENT_SECTION_BOUNDARIES = {
     ROOT / "docs/operations/agent-tools.md": ("## Current capability matrix", None),
 }
@@ -59,7 +59,7 @@ def test_current_documentation_local_links_resolve() -> None:
         for path in (
             ROOT / "README.md", ROOT / "CONTEXT.md", ROOT / "TODO.md",
             ROOT / "docs/README.md", ROOT / "docs/architecture.md",
-            ROOT / "backend-dotnet/README.md", ROOT / "backend-dotnet/RuAgent.Cli/README.md",
+            ROOT / "backend-dotnet/README.md", ROOT / "backend-dotnet/PixelForge.Cli/README.md",
             *sorted((ROOT / "docs/operations").glob("*.md")),
             *CURRENT_COMPONENT_DOCS,
             *sorted((ROOT / "docs/adr").glob("*.md")),
@@ -112,7 +112,7 @@ def test_permission_documentation_links_to_one_contract_and_its_runtime_catalog(
         return {(path.parent / unquote(urlsplit(link).path)).resolve()
                 for link in links if not urlsplit(link).scheme and urlsplit(link).path}
 
-    catalog = ROOT / "backend-dotnet/RuAgent.Protocol/Harness/AgentPolicyProfileContracts.cs"
+    catalog = ROOT / "backend-dotnet/PixelForge.Protocol/Harness/AgentPolicyProfileContracts.cs"
     assert catalog.resolve() in targets(POLICY_OWNER), "Canonical policy documentation must link to its executable catalog"
     for path in POLICY_ENTRYPOINTS:
         assert POLICY_OWNER.resolve() in targets(path), f"{path.relative_to(ROOT)} must link to the canonical tool policy"

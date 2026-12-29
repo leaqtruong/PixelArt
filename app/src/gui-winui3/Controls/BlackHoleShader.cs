@@ -1,4 +1,4 @@
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The black hole, as one full-screen HLSL pixel shader run every frame on the GPU.

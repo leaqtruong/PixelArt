@@ -1,10 +1,10 @@
 using System.Text;
 using System.Text.Json;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Diagnostics surface: no emoji in what it renders, typed log rows, and rows that
@@ -118,7 +118,7 @@ public sealed class DiagnosticsViewContractTests
     {
         // A streaming log swaps its visible window every refresh; doing that as N
         // Add/Remove notifications would re-render per line.
-        var rows = new BatchObservableCollection<RuApp.Views.DiagnosticRow>();
+        var rows = new BatchObservableCollection<PixelForgeApp.Views.DiagnosticRow>();
         var notifications = 0;
         rows.CollectionChanged += (_, _) => notifications++;
 
@@ -138,7 +138,7 @@ public sealed class DiagnosticsViewContractTests
     {
         // The backend owns log storage. The view may hand bytes to a picker, but
         // reaching for the filesystem directly would bypass the host's bounds.
-        var view = typeof(RuApp.Views.DiagnosticsView);
+        var view = typeof(PixelForgeApp.Views.DiagnosticsView);
         var methods = view.GetMethods(
             System.Reflection.BindingFlags.Instance
             | System.Reflection.BindingFlags.Static
@@ -193,6 +193,6 @@ public sealed class DiagnosticsViewContractTests
         Assert.Contains("_refreshTimer.Tick -= OnRefreshTimerTick;", body, StringComparison.Ordinal);
     }
 
-    private static RuApp.Views.DiagnosticRow Row(string id) =>
+    private static PixelForgeApp.Views.DiagnosticRow Row(string id) =>
         new(time: "10:40:00", level: "info", component: "host.http", summary: id, detail: string.Empty);
 }

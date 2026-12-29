@@ -38,7 +38,7 @@ reimport old records. No ongoing dual read/write path exists. Repair excluded
 session data through the supported session-import interface after correcting
 the document. There is no automatic downgrade/export to the old stores.
 
-Stop the old Ru Host before upgrading so it cannot write to the legacy files
+Stop the old PixelForge Host before upgrading so it cannot write to the legacy files
 after the new build has imported them. New-build stores coordinate writes
 through SQLite transactions.
 
@@ -49,7 +49,7 @@ retain their existing file stores. The conversation outbox remains necessary for
 history/bootstrap/run-transition recovery; sharing a database alone does not
 make those operations one transaction. The unused activity-file poller is removed.
 
-Back up the database through SQLite's backup API or stop all Ru Host processes
+Back up the database through SQLite's backup API or stop all PixelForge Host processes
 before copying the database and any outstanding WAL. Copying only a live `.db`
 file is insufficient. Technical-log cleanup excludes legacy activity backups.
 ADR 0030 adds paged/search HTTP history routes and explicit maintenance commands;

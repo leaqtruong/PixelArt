@@ -9,10 +9,10 @@ The private worker seam no longer earned its cost. The Public Host was its only
 consumer, the renderer of every field on its wire, and the owner of the
 credential store it read from. We decided that one model step runs inside the
 ASP.NET Core Public Host through `InProcessModelStepRunner`
-(`RuBackend/Harness/ModelRunner/`) behind the existing `IModelStepRunner` seam,
-built on `RuAgent.Runtime.Model` and `RuAgent.Runtime.Adapters`. The typed
-worker WebSocket protocol v2, the `RuAgent.Runtime.Worker.exe` executable and
-the `RuAgent.Runtime.Worker` class library are all retired.
+(`PixelForgeBackend/Harness/ModelRunner/`) behind the existing `IModelStepRunner` seam,
+built on `PixelForge.Runtime.Model` and `PixelForge.Runtime.Adapters`. The typed
+worker WebSocket protocol v2, the `PixelForge.Runtime.Worker.exe` executable and
+the `PixelForge.Runtime.Worker` class library are all retired.
 
 The runner keeps the behavior the loopback transport carried: conversation
 build, bounded five-attempt retry with 2 s/5 s/10 s/20 s backoff and selection feedback,
@@ -53,6 +53,6 @@ restart story.
   in-process with ADR 0014 (and its terminal sandbox was retired by ADR 0015),
   but no second tool-execution path was added; all tool execution still goes
   through `IToolGateway`/`BrokerExecutionRuntime`.
-- The deterministic scripted runner (`RU_SCRIPTED_MODEL`) is the only
-  deterministic path; the `RU_HARNESS_WORKER_TOKEN` branch was removed with the
+- The deterministic scripted runner (`PIXELFORGE_SCRIPTED_MODEL`) is the only
+  deterministic path; the `PIXELFORGE_HARNESS_WORKER_TOKEN` branch was removed with the
   worker.

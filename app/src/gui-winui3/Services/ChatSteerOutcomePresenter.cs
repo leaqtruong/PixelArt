@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>What a steer outcome must do to the chat that is on screen now.</summary>
 internal enum ChatSteerOutcomeAction

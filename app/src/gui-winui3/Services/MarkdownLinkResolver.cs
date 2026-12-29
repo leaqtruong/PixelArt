@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Maps a Markdown link target to a file path inside the open workspace. The

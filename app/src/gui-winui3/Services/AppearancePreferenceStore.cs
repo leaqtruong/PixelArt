@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Persists <see cref="AppearancePreferences"/> as <c>%LOCALAPPDATA%\PixelForge\appearance.json</c>.

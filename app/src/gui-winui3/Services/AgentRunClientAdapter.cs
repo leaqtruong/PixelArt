@@ -1,10 +1,10 @@
 using System.Net.Http;
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Dispatching;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed partial class AgentRunClientAdapter : IAgentRunClient, IDisposable
 {

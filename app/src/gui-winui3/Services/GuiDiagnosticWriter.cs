@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Bounded, privacy-safe diagnostic writer for the desktop process.
@@ -525,7 +525,7 @@ public sealed class GuiDiagnosticWriter : IDisposable
     {
         var configured = !string.IsNullOrWhiteSpace(explicitRoot)
             ? explicitRoot
-            : Environment.GetEnvironmentVariable("RU_LOG_ROOT");
+            : Environment.GetEnvironmentVariable("PIXELFORGE_LOG_ROOT");
         if (!string.IsNullOrWhiteSpace(configured))
         {
             return Path.GetFullPath(configured.Trim());

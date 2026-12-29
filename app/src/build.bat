@@ -8,15 +8,15 @@ echo ============================================
 echo.
 
 set "PROJECT_DIR=%~dp0gui-winui3"
-set "CSPROJ=%PROJECT_DIR%\RuApp.csproj"
-set "HARNESS_CORE_PROJECT=%~dp0backend-dotnet\RuAgent.Harness.Core\RuAgent.Harness.Core.csproj"
-set "HARNESS_PERSISTENCE_PROJECT=%~dp0backend-dotnet\RuAgent.Harness.Persistence\RuAgent.Harness.Persistence.csproj"
-set "HOSTING_PROJECT=%~dp0backend-dotnet\RuAgent.Hosting\RuAgent.Hosting.csproj"
-set "CLIENT_PROJECT=%~dp0backend-dotnet\RuAgent.Client\RuAgent.Client.csproj"
-set "CLI_PROJECT=%~dp0backend-dotnet\RuAgent.Cli\RuAgent.Cli.csproj"
-set "CLI_PUBLISH_DIR=%~dp0backend-dotnet\RuAgent.Cli\bin\Release\net10.0-windows\win-x64\publish"
-set "BACKEND_PROJECT=%~dp0backend-dotnet\RuBackend\RuBackend.csproj"
-set "BACKEND_PUBLISH_DIR=%~dp0backend-dotnet\RuBackend\bin\Release\net10.0\win-x64\publish"
+set "CSPROJ=%PROJECT_DIR%\PixelForgeApp.csproj"
+set "HARNESS_CORE_PROJECT=%~dp0backend-dotnet\PixelForge.Harness.Core\PixelForge.Harness.Core.csproj"
+set "HARNESS_PERSISTENCE_PROJECT=%~dp0backend-dotnet\PixelForge.Harness.Persistence\PixelForge.Harness.Persistence.csproj"
+set "HOSTING_PROJECT=%~dp0backend-dotnet\PixelForge.Hosting\PixelForge.Hosting.csproj"
+set "CLIENT_PROJECT=%~dp0backend-dotnet\PixelForge.Client\PixelForge.Client.csproj"
+set "CLI_PROJECT=%~dp0backend-dotnet\PixelForge.Cli\PixelForge.Cli.csproj"
+set "CLI_PUBLISH_DIR=%~dp0backend-dotnet\PixelForge.Cli\bin\Release\net10.0-windows\win-x64\publish"
+set "BACKEND_PROJECT=%~dp0backend-dotnet\PixelForgeBackend\PixelForgeBackend.csproj"
+set "BACKEND_PUBLISH_DIR=%~dp0backend-dotnet\PixelForgeBackend\bin\Release\net10.0\win-x64\publish"
 set "PUBLISH_DIR=%PROJECT_DIR%\bin\Release\net10.0-windows10.0.26100.0\win-x64\publish"
 set "OBJ_DIR=%PROJECT_DIR%\obj\x64\Release\net10.0-windows10.0.26100.0\win-x64"
 
@@ -49,7 +49,7 @@ for %%D in ("%CLI_PUBLISH_DIR%" "%BACKEND_PUBLISH_DIR%" "%PUBLISH_DIR%") do (
     )
 )
 
-echo [2/11] Building RuAgent.Harness.Core (deterministic, BCL-only, no deps)...
+echo [2/11] Building PixelForge.Harness.Core (deterministic, BCL-only, no deps)...
 call dotnet build "%HARNESS_CORE_PROJECT%" -c Release --nologo
 if errorlevel 1 (
     echo.
@@ -57,7 +57,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [3/11] Building RuAgent.Harness.Persistence (Core + Microsoft.Data.Sqlite)...
+echo [3/11] Building PixelForge.Harness.Persistence (Core + Microsoft.Data.Sqlite)...
 call dotnet build "%HARNESS_PERSISTENCE_PROJECT%" -c Release --nologo
 if errorlevel 1 (
     echo.
@@ -65,7 +65,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [4/11] Building RuAgent.Hosting (runtime descriptor + host lifecycle)...
+echo [4/11] Building PixelForge.Hosting (runtime descriptor + host lifecycle)...
 call dotnet build "%HOSTING_PROJECT%" -c Release --nologo
 if errorlevel 1 (
     echo.
@@ -73,7 +73,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [5/11] Building RuAgent.Client (PublicHost start-or-attach + API/SSE clients)...
+echo [5/11] Building PixelForge.Client (PublicHost start-or-attach + API/SSE clients)...
 call dotnet build "%CLIENT_PROJECT%" -c Release --nologo
 if errorlevel 1 (
     echo.
@@ -81,7 +81,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [6/11] Publishing RuAgent.Cli headless tracer (self-contained, win-x64)...
+echo [6/11] Publishing PixelForge.Cli headless tracer (self-contained, win-x64)...
 call dotnet publish "%CLI_PROJECT%" -c Release -r win-x64 --self-contained true
 if errorlevel 1 (
     echo.
@@ -152,13 +152,13 @@ if not exist "%OBJ_DIR%\MainWindow.xbf" (
     echo BUILD FAILED: Compiled XAML MainWindow.xbf was not created.
     exit /b 1
 )
-set "RU_XBF_FAIL=0"
+set "PIXELFORGE_XBF_FAIL=0"
 for %%f in (App.xbf MainWindow.xbf) do (
     copy /Y "%OBJ_DIR%\%%f" "%PUBLISH_DIR%\"
-    if errorlevel 1 set "RU_XBF_FAIL=1"
-    if not exist "%PUBLISH_DIR%\%%f" set "RU_XBF_FAIL=1"
+    if errorlevel 1 set "PIXELFORGE_XBF_FAIL=1"
+    if not exist "%PUBLISH_DIR%\%%f" set "PIXELFORGE_XBF_FAIL=1"
 )
-if "%RU_XBF_FAIL%"=="1" (
+if "%PIXELFORGE_XBF_FAIL%"=="1" (
     echo BUILD FAILED: Could not publish compiled XAML.
     exit /b 1
 )
@@ -166,38 +166,38 @@ if not exist "%OBJ_DIR%\Views\*.xbf" (
     echo BUILD FAILED: Compiled view XAML was not created.
     exit /b 1
 )
-set "RU_XBF_COUNT=0"
-set "RU_XBF_FAIL=0"
+set "PIXELFORGE_XBF_COUNT=0"
+set "PIXELFORGE_XBF_FAIL=0"
 for %%f in ("%OBJ_DIR%\Views\*.xbf") do (
     copy /Y "%%f" "%PUBLISH_DIR%\Views\"
-    if errorlevel 1 set "RU_XBF_FAIL=1"
-    if not exist "%PUBLISH_DIR%\Views\%%~nxf" set "RU_XBF_FAIL=1"
-    set /a RU_XBF_COUNT+=1
+    if errorlevel 1 set "PIXELFORGE_XBF_FAIL=1"
+    if not exist "%PUBLISH_DIR%\Views\%%~nxf" set "PIXELFORGE_XBF_FAIL=1"
+    set /a PIXELFORGE_XBF_COUNT+=1
 )
-if "%RU_XBF_FAIL%"=="1" (
+if "%PIXELFORGE_XBF_FAIL%"=="1" (
     echo BUILD FAILED: Could not publish compiled view XAML.
     exit /b 1
 )
-echo Published !RU_XBF_COUNT! view XAML files.
+echo Published !PIXELFORGE_XBF_COUNT! view XAML files.
 
 REM A control with its own markup compiles to Controls\*.xbf. Nothing published
 REM that folder while every control was code-only, so the first control with XAML
 REM would have loaded at runtime without its compiled markup and failed.
 if exist "%OBJ_DIR%\Controls\*.xbf" (
     if not exist "%PUBLISH_DIR%\Controls" mkdir "%PUBLISH_DIR%\Controls"
-    set "RU_XBF_FAIL=0"
-    set /a RU_CTRL_XBF_COUNT=0
+    set "PIXELFORGE_XBF_FAIL=0"
+    set /a PIXELFORGE_CTRL_XBF_COUNT=0
     for %%f in ("%OBJ_DIR%\Controls\*.xbf") do (
         copy /Y "%%f" "%PUBLISH_DIR%\Controls\"
-        if errorlevel 1 set "RU_XBF_FAIL=1"
-        if not exist "%PUBLISH_DIR%\Controls\%%~nxf" set "RU_XBF_FAIL=1"
-        set /a RU_CTRL_XBF_COUNT+=1
+        if errorlevel 1 set "PIXELFORGE_XBF_FAIL=1"
+        if not exist "%PUBLISH_DIR%\Controls\%%~nxf" set "PIXELFORGE_XBF_FAIL=1"
+        set /a PIXELFORGE_CTRL_XBF_COUNT+=1
     )
-    if "!RU_XBF_FAIL!"=="1" (
+    if "!PIXELFORGE_XBF_FAIL!"=="1" (
         echo BUILD FAILED: Could not publish compiled control XAML.
         exit /b 1
     )
-    echo Published !RU_CTRL_XBF_COUNT! control XAML files.
+    echo Published !PIXELFORGE_CTRL_XBF_COUNT! control XAML files.
 )
 
 call dotnet build-server shutdown >nul 2>&1
@@ -207,30 +207,30 @@ REM launcher resolves its siblings first and the repository layout second, so
 REM without this step the published GUI only worked from a checkout.
 REM
 echo [10/11] Flattening the runtime into one distributable directory...
-set "RU_FLAT_FAIL=0"
+set "PIXELFORGE_FLAT_FAIL=0"
 REM The GUI is already at the destination, so only the two service trees are
 REM copied. Including %PUBLISH_DIR% here made xcopy copy a directory into itself
 REM and fail with "Cannot perform a cyclic copy".
-set "RU_COPY_SOURCES="%CLI_PUBLISH_DIR%" "%BACKEND_PUBLISH_DIR%""
-if "%RU_RELEASE_SPLIT%"=="1" set "RU_COPY_SOURCES="%BACKEND_PUBLISH_DIR%""
+set "PIXELFORGE_COPY_SOURCES="%CLI_PUBLISH_DIR%" "%BACKEND_PUBLISH_DIR%""
+if "%PIXELFORGE_RELEASE_SPLIT%"=="1" set "PIXELFORGE_COPY_SOURCES="%BACKEND_PUBLISH_DIR%""
 call powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\check_flat_assembly_identities.ps1" -DirectoryList "%PUBLISH_DIR%;%CLI_PUBLISH_DIR%;%BACKEND_PUBLISH_DIR%"
 if errorlevel 1 exit /b 1
-for %%S in (%RU_COPY_SOURCES%) do (
+for %%S in (%PIXELFORGE_COPY_SOURCES%) do (
     if not exist "%%~S" (
         echo BUILD FAILED: publish directory not found: %%~S
-        set "RU_FLAT_FAIL=1"
+        set "PIXELFORGE_FLAT_FAIL=1"
     ) else (
         xcopy /E /I /Y /Q "%%~S\*" "%PUBLISH_DIR%\" >nul
         if errorlevel 1 (
             echo BUILD FAILED: could not copy %%~S into the flat layout.
-            set "RU_FLAT_FAIL=1"
+            set "PIXELFORGE_FLAT_FAIL=1"
         )
     )
 )
-if "!RU_FLAT_FAIL!"=="1" exit /b 1
-set "RU_REQUIRED_EXES=PixelForgeBackend.exe PixelForge.Cli.exe"
-if "%RU_RELEASE_SPLIT%"=="1" set "RU_REQUIRED_EXES=PixelForgeBackend.exe"
-for %%E in (%RU_REQUIRED_EXES%) do (
+if "!PIXELFORGE_FLAT_FAIL!"=="1" exit /b 1
+set "PIXELFORGE_REQUIRED_EXES=PixelForgeBackend.exe PixelForge.Cli.exe"
+if "%PIXELFORGE_RELEASE_SPLIT%"=="1" set "PIXELFORGE_REQUIRED_EXES=PixelForgeBackend.exe"
+for %%E in (%PIXELFORGE_REQUIRED_EXES%) do (
     if not exist "%PUBLISH_DIR%\%%E" (
         echo BUILD FAILED: %%E is missing from the flat layout at "%PUBLISH_DIR%".
         exit /b 1
@@ -260,20 +260,20 @@ echo Published GUI Assets: icons and fonts.
 REM Every source publish directory was checked for matching Microsoft.Extensions
 REM identities before copying. Keep this separate presence check: a matching
 REM identity in one tree does not make up for a DLL missing from the flat layout.
-set "RU_FLAT_MISMATCH=0"
-for %%S in (%RU_COPY_SOURCES%) do (
+set "PIXELFORGE_FLAT_MISMATCH=0"
+for %%S in (%PIXELFORGE_COPY_SOURCES%) do (
     for %%F in ("%%~S\Microsoft.Extensions.*.dll") do (
         if not exist "%PUBLISH_DIR%\%%~nxF" (
             echo BUILD FAILED: flat layout is missing %%~nxF, which %%~S provides.
-            set "RU_FLAT_MISMATCH=1"
+            set "PIXELFORGE_FLAT_MISMATCH=1"
         )
     )
 )
-if "!RU_FLAT_MISMATCH!"=="1" exit /b 1
-if "%RU_RELEASE_SPLIT%"=="1" (
+if "!PIXELFORGE_FLAT_MISMATCH!"=="1" exit /b 1
+if "%PIXELFORGE_RELEASE_SPLIT%"=="1" (
     echo Flattened: Desktop and its backend; CLI published separately.
 ) else (
-    echo Flattened: RuApp, RuBackend, CLI in one directory.
+    echo Flattened: PixelForgeApp, PixelForgeBackend, CLI in one directory.
 )
 
 REM The GUI must carry the Windows App Runtime itself. Without it the publish
@@ -284,7 +284,7 @@ REM mode, which makes them the check that the property is still in effect.
 for %%R in (Microsoft.WindowsAppRuntime.dll Microsoft.UI.Xaml.dll DWriteCore.dll MRM.dll) do (
     if not exist "%PUBLISH_DIR%\%%R" (
         echo BUILD FAILED: %%R is missing, so the GUI would need the Windows App Runtime installed.
-        echo   WindowsAppSDKSelfContained must stay true in gui-winui3\RuApp.csproj.
+        echo   WindowsAppSDKSelfContained must stay true in gui-winui3\PixelForgeApp.csproj.
         exit /b 1
     )
 )

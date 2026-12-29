@@ -1,9 +1,9 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ImageAttachmentStreamTests
 {

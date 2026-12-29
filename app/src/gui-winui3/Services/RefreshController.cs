@@ -2,9 +2,9 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed class RefreshController<T> : IAsyncDisposable
 {

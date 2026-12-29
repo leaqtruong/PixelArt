@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One tick the rail should draw this pass: where it sits and how it reads.</summary>
 internal readonly record struct MessageRailTickPlacement(
@@ -15,7 +15,7 @@ internal readonly record struct MessageRailTickPlacement(
 /// Owns the message rail's view state: the clipped tick window, its scroll
 /// offset, viewport-follow latch, pointer hit testing, and hover/card geometry.
 /// Kept free of WinUI types so scrolling, snapping and hover behaviour can be
-/// driven directly by tests; <see cref="RuApp.Controls.MessageRailControl"/>
+/// driven directly by tests; <see cref="PixelForgeApp.Controls.MessageRailControl"/>
 /// only draws the placements and hosts the card.
 /// </summary>
 internal sealed class MessageRailPresenter

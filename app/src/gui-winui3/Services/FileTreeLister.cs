@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One directory level's listing and whether the cap cut it short.</summary>
 public sealed record FileTreeListing(IReadOnlyList<FileTreeRow> Rows, bool Truncated, bool InstallationFilesHidden = false);

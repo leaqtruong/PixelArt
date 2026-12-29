@@ -2,23 +2,23 @@
 date: 2026-12-17
 updated: 2026-12-18
 seo_title: "We Built a Sandbox for Our Coding Agent, Then Removed It"
-description: "Ru once ran commands in a Windows AppContainer sandbox, then removed it: what the sandbox took to run, what we gave up, and how to get isolation now."
+description: "PixelForge once ran commands in a Windows AppContainer sandbox, then removed it: what the sandbox took to run, what we gave up, and how to get isolation now."
 ---
 
 # We built a sandbox for our coding agent, then removed it
 
 *17 December 2026 · Engineering notes*
 
-"Is it sandboxed?" is the right first question to ask about any coding agent. For Ru the answer is
+"Is it sandboxed?" is the right first question to ask about any coding agent. For PixelForge the answer is
 **no**. It used to be partly yes. This post is about that decision, including what it costs.
 
 ## What we built
 
 A coding agent touches your machine in two quite different ways:
 
-1. **Structured file tools**: read this path, replace this text in that file. Ru sees the exact path
+1. **Structured file tools**: read this path, replace this text in that file. PixelForge sees the exact path
    before anything happens and can check it.
-2. **Terminal commands**: `npm test`, `dotnet build`, `git status`. Ru sees a command line, and then an
+2. **Terminal commands**: `npm test`, `dotnet build`, `git status`. PixelForge sees a command line, and then an
    arbitrary program runs.
 
 The first kind is easy to police. The second is not, so in October 2026 we put terminal commands in
@@ -49,7 +49,7 @@ We chose **coding reliability over OS confinement** and retired it. The record i
 [ADR 0015](../adr/0015-retire-terminal-os-sandbox.md), and the original design is still there to read
 in [ADR 0014](../adr/0014-in-process-execution-and-terminal-sandbox.md).
 
-![Diagram of what checks each kind of action in Ru: file tools get path and protected-path checks, terminal commands get a classifier and approval rules and then run as your Windows user with no OS sandbox](images/permission-layers.svg)
+![Diagram of what checks each kind of action in PixelForge: file tools get path and protected-path checks, terminal commands get a classifier and approval rules and then run as your Windows user with no OS sandbox](images/permission-layers.svg)
 
 ## What we kept
 
@@ -65,11 +65,11 @@ in [ADR 0014](../adr/0014-in-process-execution-and-terminal-sandbox.md).
 
 This is the part that should not be softened:
 
-- A command Ru runs **can read and write anything your Windows user can**, including outside the
+- A command PixelForge runs **can read and write anything your Windows user can**, including outside the
   project.
 - It **can use the network**.
 - Redaction is not a boundary. A program that wants to read a file and send it somewhere does not need
-  Ru's cooperation.
+  PixelForge's cooperation.
 - So an approval prompt protects you from **mistakes**. It does not protect you from a command that
   was written to get around it, for example one suggested by a model that was misled by text it read.
 
@@ -82,5 +82,5 @@ Put the boundary where it can actually hold:
 
 ## Read more
 
-- [What can a coding agent do on your PC?](what-ru-can-do-on-your-pc.md)
+- [What can a coding agent do on your PC?](what-pixelforge-can-do-on-your-pc.md)
 - [Permissions and approvals](../guide/permissions.md)

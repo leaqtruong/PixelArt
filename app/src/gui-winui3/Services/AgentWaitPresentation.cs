@@ -1,6 +1,6 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// What a waiting activity row says. The row used to read "Waiting for confirmation"

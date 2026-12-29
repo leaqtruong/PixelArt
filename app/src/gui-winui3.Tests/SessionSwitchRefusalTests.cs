@@ -1,8 +1,8 @@
 using System.Reflection;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Regression tests for a session switch refused because the composer draft cannot
@@ -36,7 +36,7 @@ public sealed class SessionSwitchRefusalTests
     {
         string open = GuiSource.MethodBody(GuiSource.ViewText("ChatView"), "OpenSessionAsync");
         string chatView = GuiSource.ViewText("ChatView");
-        var method = typeof(RuApp.Views.ChatView).GetMethod(
+        var method = typeof(PixelForgeApp.Views.ChatView).GetMethod(
             "OpenSessionAsync",
             BindingFlags.Instance | BindingFlags.Public);
         Assert.NotNull(method);

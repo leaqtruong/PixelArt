@@ -1,8 +1,8 @@
 using System.Xml.Linq;
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Welcome overlay and background animation contract. Markup is read as XML so the
@@ -22,8 +22,8 @@ public sealed class WelcomeOverlayContractTests
         var overlay = named["WelcomeOverlay"];
         Assert.Equal("WelcomeOverlay", overlay.Name.LocalName);
 
-        // It is the Ru control, not a same-named template in the default namespace.
-        Assert.Equal("using:RuApp.Controls", overlay.Name.NamespaceName);
+        // It is the PixelForge control, not a same-named template in the default namespace.
+        Assert.Equal("using:PixelForgeApp.Controls", overlay.Name.NamespaceName);
 
         // It covers the shell rather than sharing a row with it.
         Assert.Equal("2", GuiSource.AttributeValue(overlay, "RowSpan"));
@@ -106,8 +106,8 @@ public sealed class WelcomeOverlayContractTests
     public void GUI_brand_pairs_the_icon_mark_with_native_type_not_terminal_art()
     {
         var source = GuiSource.ViewText("WelcomeOverlay");
-        Assert.Contains("RuUiFontFamily", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("RuMonoFontFamily", source, StringComparison.Ordinal);
+        Assert.Contains("PfUiFontFamily", source, StringComparison.Ordinal);
+        Assert.DoesNotContain("PfMonoFontFamily", source, StringComparison.Ordinal);
         Assert.DoesNotContain("SvgImageSource", source, StringComparison.Ordinal);
         Assert.DoesNotContain("_giantGlyph", source, StringComparison.Ordinal);
         Assert.Contains("Open app", source, StringComparison.Ordinal);

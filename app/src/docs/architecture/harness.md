@@ -198,8 +198,8 @@ records no tool request.
 
 For every accepted model step, the Host rebuilds a bounded context and the
 in-process step service composes exactly one `system` message. The seven ordered
-blocks are the neutral Ru Agent runtime contract, Agent execution contract,
-environment, profile plus canonical effective policy, root-selected Ru/skill
+blocks are the neutral PixelForge runtime contract, Agent execution contract,
+environment, profile plus canonical effective policy, root-selected PixelForge/skill
 instruction blocks, host-derived capabilities, and runtime context. The neutral
 coding contract covers reuse, preserving unrelated edits, root-cause repair,
 honest error reporting and focused behavioral verification. Requests use
@@ -222,19 +222,19 @@ records which instruction bytes the step was composed against; it is not an
 attestation of the rendered system message (see the in-process model runner
 note above).
 
-The bounded instruction loader first reads the optional user-wide `~/.ru/AGENTS.md` (origin `User`,
+The bounded instruction loader first reads the optional user-wide `~/.pixelforge/AGENTS.md` (origin `User`,
 followed by the workspace guidance), then the fixed `AGENTS.md`, `CONTEXT.md`,
-`.ru/AGENTS.md`, and `.ru/CONTEXT.md` candidates below the selected run root,
+`.pixelforge/AGENTS.md`, and `.pixelforge/CONTEXT.md` candidates below the selected run root,
 with `AGENTS.md` content inlined as workflow guidance. The two `CONTEXT.md`
 files become short workspace-relative documentation references containing the
 normalized source SHA-256; their bodies are read through advertised file tools
 when relevant. The receipt binds the normalized reference text, including that
 source hash. Source-file containment, decoding and size checks still apply.
 The loader then discovers direct-child skill directories from
-`RuAgent.Protocol.SkillRoots` in precedence order:
-`<workspace-root>/skills`, `<workspace-root>/.ru/skills`, `<workspace-root>/.agents/skills`,
-`RU_SKILLS_ROOT` when set, `~/.ru/skills`, `~/.agents/skills`, and
-`%LOCALAPPDATA%\Ru\skills`, followed by roots registered for this workspace.
+`PixelForge.Protocol.SkillRoots` in precedence order:
+`<workspace-root>/skills`, `<workspace-root>/.pixelforge/skills`, `<workspace-root>/.agents/skills`,
+`PIXELFORGE_SKILLS_ROOT` when set, `~/.pixelforge/skills`, `~/.agents/skills`, and
+`%LOCALAPPDATA%\PixelForge\skills`, followed by roots registered for this workspace.
 The prompt listing, the `skill` tool and `/skills` share that catalog. A package is recognized only when it contains a
 case-insensitive `SKILL.md`; for example:
 
@@ -304,7 +304,7 @@ are rejected and Bing redirect links are decoded. Fetch uses an in-process
 AngleSharp parser with no resource loader or JavaScript execution, reads PDF
 text through PdfPig (parse only, at most 500 pages), preserves code and plain
 text, and pages extracted text through optional `offset`/`limit`. Requests name
-Ru in the User-Agent rather than posing as a browser.
+PixelForge in the User-Agent rather than posing as a browser.
 The default download bound is 4 MiB; output defaults to 32000 UTF-16 characters
 with `next_offset`/`truncated` metadata. Pages refetch the source rather than
 retaining a snapshot. Structured Host projection retains the untrusted web
@@ -478,11 +478,11 @@ single process (ADR-0014), so no Broker or worker child exists. Test tooling
 observes the shipped contract and is not a second execution path.
 
 The GUI Harness extends that ownership boundary through an explicit
-RuAppComposition: production uses the managed backend provider, while a
+PixelForgeAppComposition: production uses the managed backend provider, while a
 short-lived loopback descriptor selects an external Harness edge and a bounded
 JSONL event sink. The WinUI shell, API clients, Agent SSE client, session
 history path, and reply lifecycle remain the same. Harness mode never takes over
-an existing RuApp instance and drives only the `agent-*` scenarios.
+an existing PixelForgeApp instance and drives only the `agent-*` scenarios.
 
 
 The parent model's Broker-authorized tools are the only way to message, apply or
@@ -526,7 +526,7 @@ next-attempt model/effort controls above are the only child mutations offered to
 ## Data ownership
 
 ASP.NET Core owns business persistence in the existing
-`%LOCALAPPDATA%\Ru\agent_harness.db` SQLite WAL database; `RU_DATA_ROOT`
+`%LOCALAPPDATA%\PixelForge\agent_harness.db` SQLite WAL database; `PIXELFORGE_DATA_ROOT`
 selects an isolated root. Schema v18 adds settings, conversation sessions and
 Activity Timeline records alongside runs, events, workspaces and work state.
 The v18-to-v29 upgrade converts exclusive/single-slot workspace coordinators to shared
@@ -535,7 +535,7 @@ membership has no cap by default (schema v37); the existing concurrency API acce
 shared mode with no cap (0) or a cap of two or more, and cannot disable parallel
 sessions. Runnable work beyond a cap waits for a lease. The runtime loop drives every
 registered run at once, and provider steps are unbounded unless
-`RU_MAX_CONCURRENT_MODEL_STEPS` sets a cap. One session still owns at most one active run. GUI and CLI use the same admission policy.
+`PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS` sets a cap. One session still owns at most one active run. GUI and CLI use the same admission policy.
 Since schema v30, messages live in `business_session_messages` with absolute per-session
 indices, source fingerprints in `business_session_source_receipts`, and small
 metadata/summary rows in `business_sessions`. FTS5 is a transactional message-search
@@ -563,7 +563,7 @@ last one.
 (null when the session has no runs or the workspace identity changed), so WinUI
 can group the sidebar by workspace without a second round trip.
 
-Session creation and import accept optional `X-Ru-Client-Source: gui|cli`; unknown values
+Session creation and import accept optional `X-PixelForge-Client-Source: gui|cli`; unknown values
 return HTTP 400. The source is durable session metadata in the existing SQLite
 metadata/summary rows and is returned as `client_source` by session listings.
 It is a presentation label, never execution authority. GUI and CLI creation
@@ -626,7 +626,7 @@ the request's ten-image/4 MiB decoded-per-image/16 MiB decoded-total boundary
 (at most four images for a model on this machine or the local network).
 
 The canonical data-location contract is documented in
-[ADR 0004](../adr/0004-canonical-ru-data-location.md).
+[ADR 0004](../adr/0004-canonical-pixelforge-data-location.md).
 
 
 
@@ -1154,7 +1154,7 @@ spent, the run completes with its verification state reported as `unverified`.
 ## Agent Persona Source
 
 The root-selected `AGENTS.md` instruction is the sole Agent persona/style source; an optional
-user-wide `~/.ru/AGENTS.md` is read before it, so workspace guidance wins where they disagree.
+user-wide `~/.pixelforge/AGENTS.md` is read before it, so workspace guidance wins where they disagree.
 The built-in prompt is a neutral execution contract. Root instructions may
 guide persona and workflow but cannot grant tools, folders, network access, or
 override Broker policy.

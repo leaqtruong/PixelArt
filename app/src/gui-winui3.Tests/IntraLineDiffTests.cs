@@ -1,7 +1,7 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Inside a changed line the diff marks only the words that changed, and stays

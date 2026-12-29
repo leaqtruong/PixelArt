@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ComposerSlashCommandsTests : IDisposable
 {
@@ -113,7 +113,7 @@ public sealed class ComposerSlashCommandsTests : IDisposable
         Write(_home, "explain", "body");
 
         var groups = ComposerSlashCommands.Group(ComposerSlashCommands.Suggest("/", _workspace, _home));
-        Assert.Equal(["Workspace", "Personal", "Ru"], groups.Select(group => group.Label));
+        Assert.Equal(["Workspace", "Personal", "PixelForge"], groups.Select(group => group.Label));
         Assert.Equal(["/review", "/explain", "/advisor", "/goal", "/skills"], groups.SelectMany(group => group).Select(row => row.Command));
 
         Assert.Single(ComposerSlashCommands.Group(ComposerSlashCommands.Suggest("/sk", _workspace, _home)));

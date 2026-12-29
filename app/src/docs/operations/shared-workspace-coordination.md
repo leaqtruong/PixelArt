@@ -1,11 +1,11 @@
 # Shared workspace coordination
 
-Ru always uses `shared` workspace coordination. Different sessions can run in
+PixelForge always uses `shared` workspace coordination. Different sessions can run in
 one workspace without a toggle or an extra approval; each session still owns
 at most one non-terminal run. `PUT /agent/v1/workspaces/{workspaceId}/concurrency`
 accepts only shared mode, with `max_concurrent_runs` of 0 (no cap, the default)
 or any cap of two or more. The runtime loop has no Host-wide drive-worker limit:
-every registered run gets its own worker. `RU_MAX_CONCURRENT_MODEL_STEPS`
+every registered run gets its own worker. `PIXELFORGE_MAX_CONCURRENT_MODEL_STEPS`
 remains an optional cap on concurrent provider model steps; without it,
 provider, process and memory use are not bounded by the scheduler. See
 [ADR 0020](../adr/0020-always-parallel-workspace-sessions.md).
@@ -14,7 +14,7 @@ preserving runs, trust, grants, lease settings and shared capacities above one;
 schema v37 later moves rows at the old 32 ceiling to no cap while keeping smaller
 user caps.
 The coordinator persists a monotonic commit sequence in SQLite and uses a
-renewable membership lease for each active Ru run.
+renewable membership lease for each active PixelForge run.
 
 ## Trust and preset boundary
 
@@ -34,7 +34,7 @@ mutation deny outright, read-only; external structured access asks), `standard`
 (bounded-local in-workspace mutation auto; external/escape ask; terminal uses
 the existing classifier and approval rules), and
 `full_access` (external structured files, arbitrary terminal, and structured
-protected paths — harness key/database files, runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record — are
+protected paths — harness key/database files, runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record — are
 automatic). Full Access terminal runs as
 the current Windows user and may access paths and network resources available
 to that user; there is no OS sandbox. Hard timeout, output cap, cancellation,
@@ -43,7 +43,7 @@ active runs through membership leases and journals authoritative external
 changes, but it cannot infer every side effect of an arbitrary command.
 
 External tools such as Codex, Opencode, editors, and build processes are not
-identified by process name. Ru detects their file changes by comparing an
+identified by process name. PixelForge detects their file changes by comparing an
 authoritative SHA-256 hash with the expected workspace hash and records the
 event as `workspace_external_change_detected` with `writer_kind=unknown_external`.
 
@@ -53,7 +53,7 @@ or setup failure only releases that drive's lease. The final release stops the
 watcher and clears its baseline, so a later drive captures fresh content.
 The first drive captures the baseline in the background while its first model
 step runs; a tool request waits for the capture and watcher before it is
-prepared, so no Ru tool writes into a workspace without a baseline. A failed
+prepared, so no PixelForge tool writes into a workspace without a baseline. A failed
 capture is retried once, and peer drives share that retry; a second failure
 ends the run with `workspace_baseline_unavailable`. As before, an
 external edit made while the capture is still running is not journaled.
@@ -68,11 +68,11 @@ The encrypted journal is visible through:
 
 During the next Agent model step, the host also adds a bounded, explicitly
 untrusted summary of recent external journal entries to the system-prompt
-runtime references. Ru therefore knows that a file changed, its sequence, and
+runtime references. PixelForge therefore knows that a file changed, its sequence, and
 the before/observed hashes without being told an unverified process identity.
 
 Use `after_sequence` and `limit` for bounded polling. A `run_id` is present for
-Ru-owned changes; an absent `run_id` identifies an external writer. Restore
+PixelForge-owned changes; an absent `run_id` identifies an external writer. Restore
 verifies the current hash before replacing bytes, writes an authenticated
 restore journal entry, and is safe to retry. An absent target is represented by
 64 zero characters; an empty file has the normal SHA-256 of empty bytes. After
@@ -94,7 +94,7 @@ or automatic merging of competing terminal writes.
 
 What the journal keeps is bounded. The baseline taken when a run starts skips files that churn
 on their own (database files and their `-wal`/`-shm`/`-journal` companions, `.log`, `.tmp` and `.lock`
-files, and `.git`, `node_modules`, `__pycache__` and `.vs` folders, plus the Ru profile when the
+files, and `.git`, `node_modules`, `__pycache__` and `.vs` folders, plus the PixelForge profile when the
 workspace is a home folder), so those never enter the journal. A baseline keeps a file's previous
 content only up to 1 MiB; a larger file keeps its hash, and a restore of it reports that the content
 is not retained. A retention pass runs shortly after the Host starts and every six hours: it removes
@@ -109,9 +109,9 @@ sequence numbers without inferring external process identity.
 
 ## Acceptance checklist
 
-- Ru + editor/Codex/Opencode: mutate a file outside the Ru process; expect
+- PixelForge + editor/Codex/Opencode: mutate a file outside the PixelForge process; expect
   `workspace_external_change_detected`, `unknown_external`, and a changed hash.
-- Two Ru sessions in the same workspace with no configuration: both
+- Two PixelForge sessions in the same workspace with no configuration: both
   memberships remain active and their sequences are monotonic.
 - Crash/restart: startup reconciliation expires leases and rejects abandoned
   prepared journal rows without duplicating a sequence.

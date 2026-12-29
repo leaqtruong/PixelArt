@@ -10,7 +10,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The New Chat easter egg. The window is snapshotted and handed to a GPU shader
@@ -85,7 +85,7 @@ public sealed class BlackHoleOverlay : Grid
         catch (Exception error) when (error is COMException or SharpGen.Runtime.SharpGenException or InvalidOperationException)
         {
             // No GPU path (remote session, driver trouble): the easter egg simply does not play.
-            RuApp.Services.GuiDiagnosticWriter.AppendTraceLine($"[BlackHole] Skipped: {error.GetType().Name} 0x{error.HResult:X8}");
+            PixelForgeApp.Services.GuiDiagnosticWriter.AppendTraceLine($"[BlackHole] Skipped: {error.GetType().Name} 0x{error.HResult:X8}");
         }
         finally
         {
@@ -150,7 +150,7 @@ public sealed class BlackHoleOverlay : Grid
             {
                 CompositionTarget.Rendering -= OnFrame;
                 CompositionTarget.Rendering -= Count;
-                RuApp.Services.GuiDiagnosticWriter.AppendTraceLine(
+                PixelForgeApp.Services.GuiDiagnosticWriter.AppendTraceLine(
                     $"[BlackHole] {frames / Math.Max(clock.Elapsed.TotalSeconds, 0.001):0} fps at {renderer.Width}x{renderer.Height}");
             }
         }

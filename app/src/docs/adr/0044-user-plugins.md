@@ -12,15 +12,15 @@ Accepted by the owner on 2026-11-06 (user-level only; no plugin slash commands).
 ## Context
 
 The owner wants users to create, share and install plugins: one folder that bundles
-the extension points Ru already has. Today each lives in its own fixed place:
+the extension points PixelForge already has. Today each lives in its own fixed place:
 
-- Skills: `SkillRoots.For/ForUser` (project, user and `%LOCALAPPDATA%\Ru\skills` roots),
+- Skills: `SkillRoots.For/ForUser` (project, user and `%LOCALAPPDATA%\PixelForge\skills` roots),
   GitHub packages under ADR 0036.
-- Instructions: `RuInstructionLoader` (`~/.ru/AGENTS.md`, then workspace files).
+- Instructions: `PfInstructionLoader` (`~/.pixelforge/AGENTS.md`, then workspace files).
 - Slash commands: `CustomPromptCommands`, expanded by the CLI only.
-- Hooks: `HookConfiguration.Load` over `~/.ru/hooks.json` and, once trusted,
-  `<workspace>/.ru/hooks.json`.
-- MCP servers: `McpConfiguration`, the user's `~/.ru/mcp.json` only (ADR 0025).
+- Hooks: `HookConfiguration.Load` over `~/.pixelforge/hooks.json` and, once trusted,
+  `<workspace>/.pixelforge/hooks.json`.
+- MCP servers: `McpConfiguration`, the user's `~/.pixelforge/mcp.json` only (ADR 0025).
 
 Several documents state that plugins are not loaded or discoverable
 (`runtime-behavior.md`, `harness.md`, `CONTEXT.md`).
@@ -29,15 +29,15 @@ and needs the boundaries the owner chose: full contents, with consent.
 
 ## Decision
 
-1. **A plugin is a folder with `ru-plugin.json`.** The manifest is strict (unknown
+1. **A plugin is a folder with `pixelforge-plugin.json`.** The manifest is strict (unknown
    fields rejected): `id` (`^[a-z][a-z0-9-]{0,23}$`, so `<id>-<server>` still fits the
    MCP name limit), `name`, `description`, `version`. Optional parts are found by
    fixed names: `skills/`, `AGENTS.md`, `hooks.json`, `mcp.json`, each with the same
    format and limits as today. Plugins carry no slash commands: reusable prompts are
    skills, which the model loads on demand.
 
-2. **User-level only.** Plugins live in `~/.ru/plugins/<id>` (local and created) and
-   `%LOCALAPPDATA%\Ru\plugins\<id>` (managed GitHub installs). There are no project
+2. **User-level only.** Plugins live in `~/.pixelforge/plugins/<id>` (local and created) and
+   `%LOCALAPPDATA%\PixelForge\plugins\<id>` (managed GitHub installs). There are no project
    plugins: they would reopen workspace-declared MCP servers (ADR 0025) and
    trust-gated workspace hooks. A plugin is off until the user enables it, and the
    enabled set is stored on the Host side, never inside the plugin folder.
@@ -48,10 +48,10 @@ and needs the boundaries the owner chose: full contents, with consent.
      caps roots at 16). A plugin skill shadowed by a user or project skill is reported
      in Customize, not dropped silently.
    - Instructions: a new `PromptInstructionOrigin.Plugin`, source id `plugin:<id>`, read
-     after `~/.ru/AGENTS.md` and before workspace files; within the existing 64/256 KiB
+     after `~/.pixelforge/AGENTS.md` and before workspace files; within the existing 64/256 KiB
      limits and block cap.
    - Hooks: plugin hooks are user-level sources, behaving exactly like
-     `~/.ru/hooks.json` at all three `HookConfiguration.Load` call sites.
+     `~/.pixelforge/hooks.json` at all three `HookConfiguration.Load` call sites.
    - MCP: servers merge into `McpServerHost` as `<id>-<server>`. A name the user's own
      file already declares wins; the plugin's server is refused with a diagnostic.
      Per-call approval (ExternalTerminal) is unchanged.
@@ -63,7 +63,7 @@ and needs the boundaries the owner chose: full contents, with consent.
    a plugin with an executable surface shows that list and records its SHA-256 once the
    user allows it; the approval request carries the digest the user was shown and fails
    with `plugin_changed` if the plugin changed meanwhile. A plugin hook receives its
-   folder as `RU_PLUGIN_ROOT`; a plugin MCP server starts in its plugin folder unless
+   folder as `PIXELFORGE_PLUGIN_ROOT`; a plugin MCP server starts in its plugin folder unless
    its `cwd` says otherwise. Every load recomputes the digest; on a mismatch the hooks and MCP
    servers of that plugin are suspended (fail closed) and Customize shows "changed,
    approve again". Skills, commands and instructions need only enable, like today's
@@ -76,12 +76,12 @@ and needs the boundaries the owner chose: full contents, with consent.
    the same boundary as today.
 
 6. **Creating a plugin.**
-   - Customize → Plugins → **New plugin** scaffolds `~/.ru/plugins/<id>` from a short
+   - Customize → Plugins → **New plugin** scaffolds `~/.pixelforge/plugins/<id>` from a short
      form (id, name, description, parts) and opens the folder.
    - A built-in `create-plugin` skill lets the user describe a plugin in chat. Because
      installed roots are protected, the skill writes a draft folder inside the
      workspace (a non-dot folder); the user imports it with **Add plugin from folder**,
-     which copies it into `~/.ru/plugins` and goes through enable and consent. A
+     which copies it into `~/.pixelforge/plugins` and goes through enable and consent. A
      plugin the agent wrote is never enabled automatically.
 
 7. **Installing from GitHub.** A `PluginPackageInstaller` reuses ADR 0036's mechanics:
@@ -100,7 +100,7 @@ and needs the boundaries the owner chose: full contents, with consent.
 - Safe-only plugins (no hooks or MCP) were the owner's alternative; they chose full
   contents with consent.
 - Plugin slash commands were dropped: the owner wants the model, not a composer
-  shortcut, to use a plugin's prompts, which skills already provide. `.ru/commands`
+  shortcut, to use a plugin's prompts, which skills already provide. `.pixelforge/commands`
   stays a CLI feature.
 - Skill ids stay un-namespaced to keep `/skill <id>` and existing preferences
   working; shadowing is reported instead.
@@ -119,15 +119,15 @@ Each phase is built, tested and committed on its own.
 2. Hooks and MCP with the consent digest and path protection (policy change: full
    matrix). Done.
 3. GitHub install and update (new routes: full matrix and route guards). Done:
-   `SkillPackageInstaller` takes a package kind; a plugin package needs `ru-plugin.json`
+   `SkillPackageInstaller` takes a package kind; a plugin package needs `pixelforge-plugin.json`
    (whose id must match the folder), writes `.ru-plugin-package.json`, reports `plugin_*`
-   codes, and installs under `%LOCALAPPDATA%\Ru\plugins`. A local plugin with the same id
+   codes, and installs under `%LOCALAPPDATA%\PixelForge\plugins`. A local plugin with the same id
    refuses the install (`plugin_target_exists`).
-4. `create-plugin` skill and Add plugin from folder. Done: Ru ships built-in skills in
+4. `create-plugin` skill and Add plugin from folder. Done: PixelForge ships built-in skills in
    `skills-builtin` next to the Host (`BuiltInSkills.Root`), searched after plugin skills so
    any other skill with the same id wins. `create-plugin` writes a draft under
    `ru-plugin-drafts\<id>` in the workspace. The `import` action on
-   `POST /agent/v1/plugins/settings` (no new route) copies a draft into `~/.ru/plugins/<id>`
+   `POST /agent/v1/plugins/settings` (no new route) copies a draft into `~/.pixelforge/plugins/<id>`
    after checking the manifest, refusing links, more than 256 files or 64 MiB, and any id
    already installed locally or managed; it skips `.git` and installer metadata, copies through
    a staging folder, and never enables the plugin: importing (or freshly installing from GitHub)
@@ -144,14 +144,14 @@ deleted. Only the user reaches this route; the agent still cannot write the plug
 ## Amendment 2026-12-01: a pinned program a plugin's MCP server runs
 
 Context: a plugin that wraps an existing tool (the Cua Driver plugin) is useless until the user has installed
-that tool by hand. The owner chose that turning the plugin on should be enough, which means Ru fetches a program.
+that tool by hand. The owner chose that turning the plugin on should be enough, which means PixelForge fetches a program.
 
 Decision:
 
 1. **The pin lives in Host code.** `PluginRuntimes` holds, per runtime name and CPU, the version, the https URL,
    the archive size and SHA-256, the publisher whose Authenticode signature every executable must carry, and the
    executable's name. A plugin's `mcp.json` can only refer to a name, as `${ru_runtime:name}` in a server's command
-   or arguments. A plugin can never supply a URL or a hash, so an imported or agent-drafted plugin cannot make Ru
+   or arguments. A plugin can never supply a URL or a hash, so an imported or agent-drafted plugin cannot make PixelForge
    download anything. An unknown name, or a name with no build for this CPU, leaves the server out with a reason.
    The first runtime is Cua Driver 0.70.2 (`cua-driver-rs-v0.70.2`, a GitHub pre-release by Cua AI, Inc., MIT):
    x64 was run end to end; the arm64 pin is the release's published digest and has not been run.
@@ -168,19 +168,19 @@ Decision:
    pinned size and SHA-256; every `.exe` must pass `WinVerifyTrust` (no UI, no revocation lookup) and be signed by the
    pinned publisher. The archive unpack accepts plain files only, refuses rooted, `..`, drive and reserved paths, and
    is capped in file count and unpacked size. The result is staged and renamed into
-   `%LOCALAPPDATA%\Ru\runtimes\<name>\<version>-<arch>`; other builds of that runtime are removed.
+   `%LOCALAPPDATA%\PixelForge\runtimes\<name>\<version>-<arch>`; other builds of that runtime are removed.
 5. **Check before use.** A receipt records every file's size and SHA-256. Servers that run a runtime start only
    while every file still matches it (hashing is skipped when names, sizes and write times are unchanged since the
-   last pass in the process). A missing or changed runtime suspends the server. Ru never runs a program of the same
+   last pass in the process). A missing or changed runtime suspends the server. PixelForge never runs a program of the same
    name found on `PATH`. The runtimes folder is a protected path, so the model cannot write it in `plan` or `standard`.
-6. **No installer, no system change.** Ru does not run the vendor's installer or its `connect`, `test`, autostart or
+6. **No installer, no system change.** PixelForge does not run the vendor's installer or its `connect`, `test`, autostart or
    update commands, creates no scheduled task and does not touch `PATH`. Cua Driver's product telemetry is on by
-   default; Ru starts its server with `CUA_DRIVER_RS_TELEMETRY_ENABLED=0` (checked with `cua-driver telemetry status`).
+   default; PixelForge starts its server with `CUA_DRIVER_RS_TELEMETRY_ENABLED=0` (checked with `cua-driver telemetry status`).
 
-Consequences: Ru can now download an executable, which ADR 0036 does not allow for packages. The surface is narrow
+Consequences: PixelForge can now download an executable, which ADR 0036 does not allow for packages. The surface is narrow
 (pinned names, hosts, size, hash and signer; user action only) but it is real, and each new runtime needs its pin
 reviewed and checked by hand, as Cua Driver's was with `scripts/check_cua_driver.ps1`. Cua publishes new releases
-almost daily and marks them pre-release, so Ru stays on the pinned build until a person bumps it. Cua Driver's own
+almost daily and marks them pre-release, so PixelForge stays on the pinned build until a person bumps it. Cua Driver's own
 tools (`install_ffmpeg`, `install_extension`, `check_for_update`) can fetch more, but only when called through the
 `mcp` tool, which takes the `ExternalTerminal` decision: `plan` denies, `standard` asks each call.
 
@@ -190,7 +190,7 @@ tools (`install_ffmpeg`, `install_extension`, `check_for_update`) can fetch more
    `mcp.json` is read from Windows Credential Manager when the server starts. Until now a plugin could name any entry,
    including a provider key or another program's login, and receive its value as an environment variable; the consent
    shows only environment variable names. A server whose credential name does not match `^ru-mcp-[a-z0-9][a-z0-9-]{0,47}$`
-   is now left out with a reason. (The user's own `~/.ru/mcp.json` is unchanged: it is the user's own file.)
+   is now left out with a reason. (The user's own `~/.pixelforge/mcp.json` is unchanged: it is the user's own file.)
 2. **The page stores those secrets, write-only.** `POST /agent/v1/plugins/settings` with `action: "set_credential"` or
    `"clear_credential"` and `name` writes or deletes one entry, only if that plugin's current servers declare it,
    under the account `mcp`, up to 1024 characters. The value is never returned; the plugin list reports only
@@ -200,9 +200,9 @@ tools (`install_ffmpeg`, `install_extension`, `check_for_update`) can fetch more
    the only check"). GitHub MCP Server 2.3.0 is the first such pin (`github/github-mcp-server`, a stable release;
    the executable is `NotSigned`; x64 was run end to end with `stdio --read-only`, arm64 was not).
 4. **Node-based servers are not pinned by hash.** The Chrome DevTools plugin runs `npx -y chrome-devtools-mcp@1.14.0`, so
-   Node downloads that exact version from npm on first start and npm's own integrity check applies; Ru adds no hash. It is
+   Node downloads that exact version from npm on first start and npm's own integrity check applies; PixelForge adds no hash. It is
    a package with no dependencies, started with `--isolated` (fresh profile) and with usage statistics, Chrome UX Report
-   lookups and update checks off. It is launched as `cmd.exe /c npx …` because a bare `npx.cmd` started by Ru's launcher
+   lookups and update checks off. It is launched as `cmd.exe /c npx …` because a bare `npx.cmd` started by PixelForge's launcher
    resolves its own folder from the working directory and fails (seen with a plugin; the MCP documentation's `npx.cmd`
    example probably fails the same way, which has not been tested). Node.js 20.19+ and Google Chrome must be installed.
 5. **Defaults.** The GitHub plugin starts with `--read-only` (27 read tools were listed and none that writes); making it

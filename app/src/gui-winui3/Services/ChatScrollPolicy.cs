@@ -1,6 +1,6 @@
 using Windows.System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Decides follow behaviour from one observed transcript viewport.</summary>
 public static class ChatScrollPolicy

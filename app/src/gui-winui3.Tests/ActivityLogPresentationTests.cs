@@ -1,8 +1,8 @@
 using System.Text.Json;
-using RuApp.Views;
+using PixelForgeApp.Views;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ActivityLogPresentationTests
 {
@@ -18,7 +18,7 @@ public sealed class ActivityLogPresentationTests
 
         Assert.True(LogView.IsChatType(type));
         Assert.Equal("CHAT", LogView.GetActivityBadge(type));
-        Assert.Equal("Ru: Đã sửa xong lỗi build", LogView.Summarize(type, assistant.RootElement));
+        Assert.Equal("PixelForge: Đã sửa xong lỗi build", LogView.Summarize(type, assistant.RootElement));
         Assert.Equal("You: Sửa lỗi build giúp mình", LogView.Summarize(type, user.RootElement));
     }
 

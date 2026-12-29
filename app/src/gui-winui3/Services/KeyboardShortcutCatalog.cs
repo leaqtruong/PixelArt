@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The app's keyboard shortcuts, in one place. The shell's key handler, the command

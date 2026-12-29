@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Shared, bindable conversation typography: message size 14-17 (default 14),
 /// activity lines the same size. XAML binds via the registered instance.</summary>

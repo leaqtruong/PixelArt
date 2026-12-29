@@ -1,10 +1,10 @@
 using Markdig.Extensions.Tables;
-using RuApp.Controls;
-using RuApp.Services;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Services;
+using PixelForge.Protocol.Harness;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class GuiReviewRegressionTests
 {
@@ -87,13 +87,13 @@ public sealed class GuiReviewRegressionTests
 
     private static string ComposerPrompt()
     {
-        var document = new RuApp.Models.ImageAttachmentItem
+        var document = new PixelForgeApp.Models.ImageAttachmentItem
         {
             FileName = "Untitled1.cpp", IsImage = false, MimeType = "text/plain",
             TextContent = "#include <iostream>"+"\r\n"+"int main() { return 0; }",
         };
         document.ByteSize = System.Text.Encoding.UTF8.GetByteCount(document.TextContent);
-        return RuApp.ViewModels.ChatComposerViewModel.BuildEffectivePrompt("em đọc được file này không?", [document]);
+        return PixelForgeApp.ViewModels.ChatComposerViewModel.BuildEffectivePrompt("em đọc được file này không?", [document]);
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public sealed class GuiReviewRegressionTests
     public async Task Queue_keeps_unaccepted_turns_after_exceptions_and_removes_accepted_turns()
     {
         var queue = new AgentTurnQueue();
-        var attachment = new RuApp.Models.ImageAttachmentItem { FileName = "keep.png" };
+        var attachment = new PixelForgeApp.Models.ImageAttachmentItem { FileName = "keep.png" };
         queue.TryEnqueue("prompt", "prompt", [attachment], new CreateRunProviderSelection("models.dev:openai", "gpt-test"));
         var turn = Assert.Single(queue.Items);
         await Assert.ThrowsAsync<IOException>(() => queue.DrainAsync((_, _) => throw new IOException()));
@@ -150,8 +150,8 @@ public sealed class GuiReviewRegressionTests
     [Fact]
     public void Live_turn_gets_saved_indices_without_replacing_its_visible_reply()
     {
-        var user = new RuApp.Models.ChatMessageItem { Role = "user" };
-        var assistant = new RuApp.Models.ChatMessageItem { Role = "assistant", Content = "streamed reply" };
+        var user = new PixelForgeApp.Models.ChatMessageItem { Role = "user" };
+        var assistant = new PixelForgeApp.Models.ChatMessageItem { Role = "assistant", Content = "streamed reply" };
         SessionTranscriptBuilder.BindPersistedLiveTurn(
             [new("user", "ask", "run-a", 3), new("assistant", "saved", "run-a", 6)],
             "run-a", user, assistant);
@@ -163,7 +163,7 @@ public sealed class GuiReviewRegressionTests
     [Fact]
     public void A_hidden_machine_envelope_cannot_become_the_live_reply_rewind_target()
     {
-        var assistant = new RuApp.Models.ChatMessageItem { Role = "assistant" };
+        var assistant = new PixelForgeApp.Models.ChatMessageItem { Role = "assistant" };
         SessionTranscriptBuilder.BindPersistedLiveTurn(
             [new("assistant", "<tool_call>{\"tool\":\"read\",\"arguments\":{\"path\":\"README.md\"}}</tool_call>", "run-a", 4)],
             "run-a", null, assistant);

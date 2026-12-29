@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SidebarSessionPresenterTests
 {
@@ -12,7 +12,7 @@ public sealed class SidebarSessionPresenterTests
     public void Scratch_chat_renders_in_recents_and_respects_its_expansion(bool isExpanded)
     {
         var scratch = new SessionInfo { Id = "scratch", Title = "Hello", MessageCount = 2,
-            WorkspaceKind = "scratch", WorkspacePath = @"C:\RuData\workspaces\one" };
+            WorkspaceKind = "scratch", WorkspacePath = @"C:\PfData\workspaces\one" };
         var project = new SessionInfo { Id = "project", MessageCount = 2, WorkspacePath = @"C:\project" };
         var result = SidebarSessionPresenter.Build(
             [scratch, project], null, new SidebarOrganizationPreferences(), [], "scratch",

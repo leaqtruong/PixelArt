@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Globalization;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Content-free stage timings for one submitted chat turn, in milliseconds.</summary>
 internal readonly record struct AgentTurnTimingSample(
@@ -76,7 +76,7 @@ internal sealed class AgentTurnTiming
 /// <summary>Local histogram and bounded trace-line sink for client-side first-token timing.</summary>
 internal static class AgentTurnTimingMetrics
 {
-    internal const string MeterName = "RuAgent.Gui.Performance";
+    internal const string MeterName = "PixelForge.Gui.Performance";
     private static readonly Meter Meter = new(MeterName);
     private static readonly Histogram<double> SubmitToAccepted = Meter.CreateHistogram<double>(
         "ru.gui.turn.submit_to_accepted", "ms", "Submit action to accepted run response handled by the view.");

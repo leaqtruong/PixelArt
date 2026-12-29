@@ -9,7 +9,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>
     /// Shared shell motion for surfaces that appear, leave and swap content: a

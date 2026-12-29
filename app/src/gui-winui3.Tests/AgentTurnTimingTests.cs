@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AgentTurnTimingTests
 {
@@ -61,7 +61,7 @@ public sealed class AgentTurnTimingTests
     [Fact]
     public void Metric_names_are_stable_and_use_milliseconds()
     {
-        Assert.Equal("RuAgent.Gui.Performance", AgentTurnTimingMetrics.MeterName);
+        Assert.Equal("PixelForge.Gui.Performance", AgentTurnTimingMetrics.MeterName);
     }
 
     [Fact]

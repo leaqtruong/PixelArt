@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// A clicked suggested reply is the user's own message (ADR 0065): it goes through the

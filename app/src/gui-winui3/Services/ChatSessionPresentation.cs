@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal readonly record struct ChatSessionOpen(long Generation, CancellationToken Cancellation);
 internal readonly record struct ChatTurnCompletion(long SessionGeneration, long TurnGeneration);

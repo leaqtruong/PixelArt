@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed class ProviderModelSelectionEventArgs : EventArgs
     {
@@ -336,20 +336,20 @@ namespace RuApp.Views
             {
                 var resources = Application.Current.Resources;
                 return new PickerBrushes(
-                    (FontFamily)resources["RuUiFontFamily"],
-                    (Brush)resources["RuInkBrush"],
-                    (Brush)resources["RuMutedBrush"],
-                    (Brush)resources["RuLineBrush"],
-                    (Brush)resources["RuAccentBrush"],
-                    (Brush)resources["RuWarningBrush"],
-                    (Brush)resources["RuDangerBrush"],
-                    (Brush)resources["RuCanvasBrush"],
+                    (FontFamily)resources["PfUiFontFamily"],
+                    (Brush)resources["PfInkBrush"],
+                    (Brush)resources["PfMutedBrush"],
+                    (Brush)resources["PfLineBrush"],
+                    (Brush)resources["PfAccentBrush"],
+                    (Brush)resources["PfWarningBrush"],
+                    (Brush)resources["PfDangerBrush"],
+                    (Brush)resources["PfCanvasBrush"],
                     new SolidColorBrush(Microsoft.UI.Colors.Transparent),
                     // The app already uses this for a hovered dropdown row, so the
                     // keyboard cursor is the colour a pointer row has always been
                     // rather than a fifth grey introduced for the keys.
-                    (Brush)resources["RuAccentSoftBrush"],
-                    (Style)resources["RuOptionRowStyle"]);
+                    (Brush)resources["PfAccentSoftBrush"],
+                    (Style)resources["PfOptionRowStyle"]);
             }
         }
 

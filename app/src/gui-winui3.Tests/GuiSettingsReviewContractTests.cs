@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class GuiSettingsReviewContractTests
 {
@@ -9,10 +9,10 @@ public sealed class GuiSettingsReviewContractTests
     public async Task Settings_load_retains_the_hidden_cloudflare_account_for_form_hydration()
     {
         var presenter = new SettingsPresenter();
-        var settings = new RuApp.Models.AppSettingsDto { CloudflareAccountId = "account-123" };
+        var settings = new PixelForgeApp.Models.AppSettingsDto { CloudflareAccountId = "account-123" };
         long request = presenter.BeginLoad();
 
-        var result = await presenter.LoadAsync(request, () => Task.FromResult<RuApp.Models.AppSettingsDto?>(settings));
+        var result = await presenter.LoadAsync(request, () => Task.FromResult<PixelForgeApp.Models.AppSettingsDto?>(settings));
 
         Assert.Equal("account-123", result?.Settings.CloudflareAccountId);
     }

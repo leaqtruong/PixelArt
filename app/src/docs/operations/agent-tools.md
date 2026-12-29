@@ -1,19 +1,19 @@
 # Agent tools and truthful execution
 
-This document is the operating contract for Ru's in-process tool authority,
+This document is the operating contract for PixelForge's in-process tool authority,
 session policy and headless Agent surfaces, updated 2026-12-22. It is also
 embedded read-only as the `agent-tools` document returned by the `help` tool.
 It distinguishes a Broker binding that can execute from a capability the model
 is actually allowed to select. Those states are not interchangeable.
 
 This page owns the operating permission matrix; the executable source is the
-[Protocol policy catalog](../../backend-dotnet/RuAgent.Protocol/Harness/AgentPolicyProfileContracts.cs).
+[Protocol policy catalog](../../backend-dotnet/PixelForge.Protocol/Harness/AgentPolicyProfileContracts.cs).
 Other guides link here instead of maintaining a separate preset matrix.
 
 This checkpoint includes declarative Skills, bounded headless terminal execution
 (`powershell` and `run_process`), session rewind and dynamic model context
 compaction. MCP servers the user
-declares in `~/.ru/mcp.json` are reached through one `mcp` tool (see
+declares in `~/.pixelforge/mcp.json` are reached through one `mcp` tool (see
 [MCP servers](#mcp-servers)); connector libraries are not advertised Agent tools.
 
 ## Tool reference
@@ -26,7 +26,7 @@ own the exact authority, approval, paging and failure rules.
 | --- | --- | --- |
 | `read` | Read one workspace file: text bytes, PDF/Office text, or an image when the model accepts images. | `path`; optional `offset`, `limit`, `pages` |
 | `list` | List one existing directory with entry metadata. | `path`; optional `max_entries` (default 512) |
-| `help` | Search or read Ru's five bundled offline documents. Never reads workspace files. | optional `query`, `doc_id`, `section`, `max_results` (at least one selector) |
+| `help` | Search or read PixelForge's five bundled offline documents. Never reads workspace files. | optional `query`, `doc_id`, `section`, `max_results` (at least one selector) |
 | `todo_write` | Replace the session task list; use it to plan and show progress. | `todos` (complete list; `content`, `status`) |
 | `grep` | Search workspace file contents with glob filter, regex, context lines and paged modes. | `query`; optional `path`, `file_glob`, `is_regex`, `case_sensitive`, `context_lines`, `output_mode`, `offset`, `max_results` |
 | `glob` | Find workspace files by name/path pattern. | `pattern`; optional `path`, `max_results` |
@@ -85,7 +85,7 @@ New runs use `coding_v3` (32 definitions): the coding tools plus `apply_patch`
 and `run_code` ([ADR 0043](../adr/0043-single-default-coding-profile.md)). Runs
 already pinned to `coding_v2` (30) keep it; `patch_v2` and `coding_code_v1` are
 retired. Changing the Host setting does not alter an existing run. Set
-`RU_AGENT_TOOL_PROFILE=coding_v2|coding_v3` in a dedicated Host process to choose
+`PIXELFORGE_TOOL_PROFILE=coding_v2|coding_v3` in a dedicated Host process to choose
 the profile for new runs. Persisted provider selections must
 include a valid profile pin: a missing pin fails as `tool_profile_required`, and
 an explicit retired or unknown profile fails as `tool_profile_invalid`. Run
@@ -258,14 +258,14 @@ directory; `powershell` takes a script. Both use the same Broker terminal
 policy and bounded process lifecycle. `terminal_read` pages retained output and
 `terminal_stop` stops a running task.
 
-Ru has no Git tool. Run `git` through `run_process` or `powershell` like any other
+PixelForge has no Git tool. Run `git` through `run_process` or `powershell` like any other
 command; the terminal policy above decides whether it may run, and it does what Git
 does. `git commit` commits what is staged, including anything the user staged, and
 runs the repository's hooks.
 
 Every running terminal task reserves a per-session slot when launched, including
 foreground tasks that may later move to background. Promotion keeps that slot;
-it does not admit another process. `RU_MAX_BACKGROUND_TERMINAL_TASKS` sets this
+it does not admit another process. `PIXELFORGE_MAX_BACKGROUND_TERMINAL_TASKS` sets this
 Broker capacity at initialization (default 16, valid 1–64). Invalid explicit values
 fail initialization. When full, a new launch returns
 `background_task_limit_reached`; existing tasks keep running. Lifetime, output,
@@ -311,8 +311,8 @@ and honor explicit `site:` restrictions before accepting a winner. All discarded
 candidates produce `web_search_irrelevant_results`; the race continues to other
 engines. This is a lexical sanity check, not a factual accuracy score.
 For a configured structured search service, set
-`RU_AGENT_BROKER_WEB_SEARCH_MODE=configured_json` and an explicit public
-`RU_AGENT_BROKER_WEB_SEARCH_ENDPOINT`. Existing query parameters (for example
+`PIXELFORGE_BROKER_WEB_SEARCH_MODE=configured_json` and an explicit public
+`PIXELFORGE_BROKER_WEB_SEARCH_ENDPOINT`. Existing query parameters (for example
 `format=json`) are retained and `q` is appended. The endpoint must return JSON,
 canonically `{ "results": [{ "title": "...", "url": "https://...", "snippet": "..." }] }`;
 `content` is also accepted for snippets. This mode uses only that endpoint,
@@ -361,7 +361,7 @@ and an unsupported content type points to an HTML version of the document.
 
 Web downloads default to 4 MiB, with a configurable 16 MiB ceiling.
 Compressed responses are decoded before that bound is counted. `web_fetch`
-identifies itself as `RuAgent/<version> (+https://github.com/OniAntou/Ru-Agent)`
+identifies itself as `PixelForge/<version> (+https://github.com/leaqtruong/PixelArt)`
 and sends `Accept` and `Accept-Language`; without them ordinary sites such as
 Wikipedia refused the request. It never presents a browser user agent, so a site
 that turns away automated clients still fails with its HTTP status.
@@ -417,9 +417,9 @@ they do not make a retired public identity executable.
 | `skill` (workspace SKILL.md body) | always advertised (`system.read`) | loads one name + description-listed body as untrusted prompt guidance; grants nothing |
 | `ask_user` | always advertised (`user.input`) | Host-intercepted: the Broker never receives the call. Parks the run in `WaitingUser` with a durable `input.requested` event; the client answers through `POST /agent/v1/runs/{runId}/inputs/{inputId}`, a replayed or foreign id fails as `input_stale`, and the answer completes the parked call durably before the run resumes |
 | `advisor` (optional `model`, `effort`) | advertised only to a root run pinned with the advisor marker; never to subagents | Host-intercepted: the Broker never receives the call. One tool-less request to the pinned advisor model with the run quoted as a transcript; the advice is an ordinary read-only receipt, and every failure is a named `advisor_*` result the run continues past. See [Advisor](#advisor) |
-| `mcp` (`op=list_servers`, `list_tools`, `call`) | advertised while `~/.ru/mcp.json` declares an enabled server; never to subagents | `list_servers` reads the user's file and is automatic; `list_tools` and `call` start or call a server and take the `ExternalTerminal` decision: `plan` deny, `standard` ask (`mcp_call_requires_approval`), `full_access` automatic; "Always allow" remembers one server and op/tool (`call` with its tool name, or `list_tools`), never a whole server or another op; the card names the server and tool. See [MCP servers](#mcp-servers) |
+| `mcp` (`op=list_servers`, `list_tools`, `call`) | advertised while `~/.pixelforge/mcp.json` declares an enabled server; never to subagents | `list_servers` reads the user's file and is automatic; `list_tools` and `call` start or call a server and take the `ExternalTerminal` decision: `plan` deny, `standard` ask (`mcp_call_requires_approval`), `full_access` automatic; "Always allow" remembers one server and op/tool (`call` with its tool name, or `list_tools`), never a whole server or another op; the card names the server and tool. See [MCP servers](#mcp-servers) |
 | `computer` (`action=list`, `request_access`, `focus`, `screenshot`, `zoom`, `inspect`, `click`, `move`, `drag`, `scroll`, `type`, `key`, `set_value`, `perform`, `wait`, `batch`, `clipboard_read`, `clipboard_write`; `mode=foreground` or `background`) | advertised only to a root run that pinned computer use, which needs image input; never to subagents or `run_code` | every action is a mutation, so `plan` denies all of them; `request_access` takes the `ExternalTerminal` decision: `standard` ask (`computer_access_requires_approval`), `full_access` automatic; other actions are allowed by policy and checked against the session's app grants when they run; `clipboard_read` asks (`computer_clipboard_read_requires_approval`) until an "Always allow" rule names it; screenshots show the whole monitor in every preset. Protected apps are refused in every preset (`computer_app_protected`). See [Computer use](#computer-use) |
-| `browser` (`action=open`, `navigate`, `back`, `forward`, `reload`, `snapshot`, `find`, `screenshot`, `click`, `hover`, `type`, `fill`, `select`, `press`, `scroll`, `dialog`, `eval`, `wait`, `console`, `network`, `tabs`, `new_tab`, `switch_tab`, `close_tab`, `upload`, `close`, `batch`) | advertised to a root run that pinned the built-in browser marker; never to subagents or `run_code` | every action is a mutation, so `plan` denies all of them; `open` and later actions take the `WorkspaceTerminal` decision (`standard` and `full_access` allow); actions other than `open` fail closed with `browser_not_open` until this session opened a page; `upload` asks on every call (`browser_upload_requires_approval`). Chromium family over CDP, Firefox over WebDriver BiDi; `RU_BROWSER_EXE` pins one. See [Browser](#browser) |
+| `browser` (`action=open`, `navigate`, `back`, `forward`, `reload`, `snapshot`, `find`, `screenshot`, `click`, `hover`, `type`, `fill`, `select`, `press`, `scroll`, `dialog`, `eval`, `wait`, `console`, `network`, `tabs`, `new_tab`, `switch_tab`, `close_tab`, `upload`, `close`, `batch`) | advertised to a root run that pinned the built-in browser marker; never to subagents or `run_code` | every action is a mutation, so `plan` denies all of them; `open` and later actions take the `WorkspaceTerminal` decision (`standard` and `full_access` allow); actions other than `open` fail closed with `browser_not_open` until this session opened a page; `upload` asks on every call (`browser_upload_requires_approval`). Chromium family over CDP, Firefox over WebDriver BiDi; `PIXELFORGE_BROWSER_EXE` pins one. See [Browser](#browser) |
 | connector libraries | not advertised | experimental/unwired |
 
 Large structured tool results are projected into bounded prompt references while
@@ -654,8 +654,8 @@ targets (`external_directory_rule_allow`); deny and ask rules keep precedence,
 the plan read-only gate still applies, and no grant ever authorizes terminal
 intent. Full Access instead selects an ephemeral nearest external
 ancestor for that structured call and does not persist a folder grant.
-Structured protected paths (harness key/database files, runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record,
-plus user-added `RU_PROTECTED_PATHS` entries) are denied in `plan` and
+Structured protected paths (harness key/database files, runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record,
+plus user-added `PIXELFORGE_PROTECTED_PATHS` entries) are denied in `plan` and
 `standard` and allowed in `full_access`, and canonical, symlink, junction, and
 hard-link checks stay active. An ambiguous
 mutation reaches the model as a failed result with `sideEffectsPossible`.
@@ -716,7 +716,7 @@ Mutations and terminal calls are sequential and act as barriers; an unknown
 mutation outcome stops later work until reconciliation. A model cannot claim
 success before durable receipts.
 
-Use the `help` tool when the user asks how Ru's own features, architecture,
+Use the `help` tool when the user asks how PixelForge's own features, architecture,
 configuration, tools, providers, or operating boundaries work. It searches the
 five current bundled documents (`ru-overview`, `architecture`, `runtime`,
 `agent-tools`, and `provider-catalog`) and returns bounded excerpts. Narrow with
@@ -763,7 +763,7 @@ without an exclusive workspace lock. The compatibility `409 workspace_busy`
 (or the session-scoped variant) for a second run in the same session
 names the run that owns that session in `blocking_run_id`/`blocking_run_status`,
 so a client can point the operator at the exact run to cancel
-(`ru agent cancel <run-id>`) or attach to (`ru agent attach <run-id>`), which
+(`pixelforge cancel <run-id>`) or attach to (`pixelforge attach <run-id>`), which
 answers a waiting approval or question.
 
 While a run is actively driven, a dedicated heartbeat renews its workspace
@@ -834,7 +834,7 @@ A non-success outcome, including a failure or clarification, is also kept as
 one bounded in-memory value. It is isolated by session, consumed once by the
 next Agent turn, and removed on session replacement, disconnect, or deletion.
 It is never written to conversation history, reviewed
-examples, or public payload metadata. This lets Ru answer an immediate “why?” from
+examples, or public payload metadata. This lets PixelForge answer an immediate “why?” from
 the verified reason without asking the model to reconstruct or invent the
 previous action state.
 
@@ -851,7 +851,7 @@ sockets, including outside the workspace; terminal execution has no OS
 filesystem/network confinement. Repository
 cleanliness is irrelevant. Full Access still has hard timeout, output cap,
 cancellation, redaction, and process-tree cleanup. The structured protected
-paths (harness key/database files, runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record) are denied in `plan`
+paths (harness key/database files, runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record) are denied in `plan`
 and `standard` and allowed in `full_access`, but they never re-impose terminal
 confinement.
 
@@ -901,8 +901,8 @@ capability. Relative references resolve against the returned `resource_base`,
 then use normal file/terminal tools under their existing policy. Nothing in the
 package executes automatically.
 
-An optional `~/.ru/AGENTS.md` carries user-wide preferences and is read before the
-workspace files. `AGENTS.md`, `CONTEXT.md`, `.ru/AGENTS.md`, and `.ru/CONTEXT.md`
+An optional `~/.pixelforge/AGENTS.md` carries user-wide preferences and is read before the
+workspace files. `AGENTS.md`, `CONTEXT.md`, `.pixelforge/AGENTS.md`, and `.pixelforge/CONTEXT.md`
 are the fixed instruction candidates below the run root. Their final-path,
 UTF-8, per-file and combined instruction checks remain separate from catalog
 metadata and skill-body budgets. These files also grant no execution authority.
@@ -998,7 +998,7 @@ external structured targets and external terminal cwd ask. Terminal/git children
 in both execution presets run as the current Windows user without OS
 filesystem/network confinement. Full
 Access is the skip-all mode: external structured files, arbitrary terminal, and
-structured protected paths (harness key/database files, runtime descriptors and Ru hook and MCP configuration files, user plugins and their consent record)
+structured protected paths (harness key/database files, runtime descriptors and PixelForge hook and MCP configuration files, user plugins and their consent record)
 are automatic, while hard-invalid requests remain denied.
 
 Workspace trust is not a preset. It is explicit once per canonical identity:
@@ -1008,7 +1008,7 @@ requires its GUI confirmation or CLI `--confirm-full-access`. Host and UI only
 display the server-selected pending approval kind with one bounded message per
 reason code:
 
-- `external_directory_required` — Ru cần dùng một file/thư mục ngoài project.
+- `external_directory_required` — PixelForge cần dùng một file/thư mục ngoài project.
   `allow_once` chỉ cấp một token dùng một lần cho đúng lời gọi đã hỏi: không
   tạo folder grant, nên file khác cùng thư mục vẫn hỏi lại. Chọn
   `allow_session_directory` (hoặc `allow_always`) mới mở session-scoped
@@ -1027,7 +1027,7 @@ reason code:
   readable in stored activity; profile v2 no longer emits them as fallback asks.
 - `terminal_protected_path_requires_approval` — Lệnh terminal này trỏ vào một
   **file tự bảo vệ của harness** (`agent_harness*`, `harness_key*`, runtime
-  descriptor) hoặc một path user tự thêm qua `RU_PROTECTED_PATHS`. Terminal vốn
+  descriptor) hoặc một path user tự thêm qua `PIXELFORGE_PROTECTED_PATHS`. Terminal vốn
   **không** bị protected-path confinement — `full_access` vẫn chạy như user
   hiện tại, đúng như `README.md` đã ghi — nên reason này **không** nâng quyền
   lên deny; nó chỉ để người duyệt thấy đúng câu hỏi thay vì một thư mục "ngoài"
@@ -1258,7 +1258,7 @@ device.
 
 [ADR 0025](../adr/0025-mcp-servers-through-the-broker.md) and
 [ADR 0035](../adr/0035-mcp-streamable-http.md) define this surface. Servers are
-declared only in the user's own `%USERPROFILE%\.ru\mcp.json` or by an enabled user plugin whose
+declared only in the user's own `%USERPROFILE%\.pixelforge\mcp.json` or by an enabled user plugin whose
 commands the user approved (named `<plugin>-<server>`; the user's own name wins, see
 [ADR 0044](../adr/0044-user-plugins.md)); a workspace file is never read,
 and the file is a structured protected path, so the agent cannot change it in `plan` or
@@ -1290,7 +1290,7 @@ are returned within the shared 256 KB bound and marked `untrusted`; images and
 other unsupported content are counted, not returned. Failures are named:
 `mcp_server_unknown`, `mcp_server_unavailable` (with the server's last stderr, redacted),
 `mcp_credential_missing`, `mcp_arguments_invalid`, `mcp_timeout`, `mcp_error` and
-`mcp_unavailable`. Ru does not confine what a server does once it runs.
+`mcp_unavailable`. PixelForge does not confine what a server does once it runs.
 
 An explicit remote declaration instead uses:
 
@@ -1322,13 +1322,13 @@ The Marketplace's **Cua Driver** plugin ([ADR 0044](../adr/0044-user-plugins.md)
 path: an MCP server reached through the `mcp` tool, not this tool. It follows MCP policy
 (`plan` denies, `standard` asks for each call) but not the app grants, protected-app list or
 `computer` stop chord described here, and Cua's own permission mode applies inside it. The plugin's
-program is a pinned Cua Driver release that Ru downloads when the user turns the plugin on, checks
-against a SHA-256 and Cua AI, Inc.'s signature, and keeps under `%LOCALAPPDATA%\Ru\runtimes`.
+program is a pinned Cua Driver release that PixelForge downloads when the user turns the plugin on, checks
+against a SHA-256 and Cua AI, Inc.'s signature, and keeps under `%LOCALAPPDATA%\PixelForge\runtimes`.
 
 Plugin MCP servers follow the same MCP policy. A plugin may read only Credential Manager entries named `ru-mcp-…`
 (its page stores them), may run a pinned download (Cua Driver, GitHub MCP Server) or a pinned-version `npx` package
-(Chrome DevTools, launched as `cmd.exe /c npx`, where Node's own integrity check applies and Ru adds no hash), and a
-bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.ru/mcp.json`).
+(Chrome DevTools, launched as `cmd.exe /c npx`, where Node's own integrity check applies and PixelForge adds no hash), and a
+bare `npx.cmd` command failed under PixelForge's launcher in a plugin (untested for `~/.pixelforge/mcp.json`).
 
 - `list` returns monitors (primary first) and apps with visible windows, each marked
   `granted`, `not_granted`, `full_access` or `protected`; window titles appear only for apps
@@ -1339,11 +1339,11 @@ bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.
 - Actions run in the [background](#background-mode) unless they pass `mode: "foreground"`
   (ADR 0067 decision 5, 2026-12-15). Foreground mode takes over the user's pointer and keyboard;
   `move`, `drag`, `focus`, `modifiers` and key combinations exist only there, and without a mode
-  they fail with `computer_foreground_required` before anything is sent. Ru never switches
+  they fail with `computer_foreground_required` before anything is sent. PixelForge never switches
   modes by itself. Input without `app` and without a mode is refused with a hint that
   `mode=foreground` takes the pointer; `screenshot` without `app` is still the whole monitor.
 - `focus` (foreground only) takes one `app` and brings its topmost window to the front, restoring it when
-  minimized. In `standard` the app needs a grant. Ru activates the window without sending
+  minimized. In `standard` the app needs a grant. PixelForge activates the window without sending
   any input to the window it replaces. Use it when another window covers the app.
 - `screenshot` returns a PNG of one monitor, at most 1,280 px on the long edge, through the
   [image read](#image-reads) path, so only a model that accepts images receives it and only
@@ -1416,7 +1416,7 @@ bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.
 - **Waiting for the user** (ADR 0067 decision 1). Before the first event of foreground input
   (pointer actions, `type`, `key`, `focus`, and `request_access` with `launch`), the Broker waits
   until the user has not typed or moved the mouse for 500 ms, at most 2 s, and otherwise fails
-  with `computer_user_active` before sending anything. Ru reads the user's input through Raw Input
+  with `computer_user_active` before sending anything. PixelForge reads the user's input through Raw Input
   on a message-only window while a run controls the desktop, and tells its own injected input
   apart by a tag in `dwExtraInfo`. If that watch cannot start or stops reporting, foreground input
   fails with `computer_activity_unavailable`. Background input, observation, `set_value`, `wait`
@@ -1429,7 +1429,7 @@ bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.
     capture; wheel turns follow the system's routing. Pointer movement alone is not recorded,
     and neither are keys or positions.
   - **When input fails.** Input to an app fails with `computer_user_in_window` before anything
-    is sent if the user acted in any of that app's windows since Ru last observed it. Input here
+    is sent if the user acted in any of that app's windows since PixelForge last observed it. Input here
     means `click`, `move`, `drag`, `scroll`, `type`, `key`, `set_value` and `perform`, in either
     mode and in a batch.
   - **What counts as observing.** A `screenshot` or `inspect` of the app, or a monitor
@@ -1442,11 +1442,11 @@ bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.
     `explorer.exe`.
   - **No watch.** If the watch cannot report, every input action fails with
     `computer_activity_unavailable`. Observation still works.
-  - **Minimized windows.** When an app Ru acted in turns up minimized,
-    `computer_window_minimized` says the user may have minimized it to stop Ru there.
+  - **Minimized windows.** When an app PixelForge acted in turns up minimized,
+    `computer_window_minimized` says the user may have minimized it to stop PixelForge there.
 - `wait` pauses for `ms` (100 to 10,000, default 1,000) and reports the focused app, with its
   title only when the app has access. The stop hotkey ends a wait at once. With `app`, a granted
-  app, it also reports `user_acted`: whether the user typed or clicked in that app since Ru last
+  app, it also reports `user_acted`: whether the user typed or clicked in that app since PixelForge last
   observed it. This does not count as observing, so input still needs a new screenshot or
   inspect after the user acted.
 - `zoom` takes `x`, `y`, `w`, `h` (at least 8 px each) in pixels of a monitor's latest
@@ -1458,7 +1458,7 @@ bare `npx.cmd` command failed under Ru's launcher in a plugin (untested for `~/.
 - `request_access` with `launch: true` also starts each requested app that is not running,
   with no arguments, and waits up to ten seconds for its window; the result lists `launched`,
   `launch_failed` and `not_running`. The executable is found through App Paths, the Windows
-  directories, absolute PATH entries and app execution aliases, never Ru's working directory.
+  directories, absolute PATH entries and app execution aliases, never PixelForge's working directory.
   Shells, interpreters and script or installer hosts (for example `python`, `node`, `wsl`,
   `wscript`, `mshta`, `msiexec`) are never started (`computer_launch_refused`). A launching
   request is approved separately from a plain grant, and "Always allow" on one does not cover
@@ -1503,10 +1503,10 @@ focus (ADR 0031, amendment 2026-12-01). It applies to `screenshot`, `inspect`, `
   background often has none, so pass the point. Text goes in at that field's caret.
 - The result's `via` names the mechanism (`ui_automation:invoke`, `ui_automation:set_value`,
   `window_message`, …). Some apps raise themselves when UI Automation acts on them (a WinForms
-  button, the UWP Calculator); Ru then gives the focus back to the window that had it and reports
+  button, the UWP Calculator); PixelForge then gives the focus back to the window that had it and reports
   `focus_taken` and `focus_restored`.
 - An app that accepts neither fails with `computer_background_unsupported` and nothing is sent;
-  Ru never falls back to foreground input. UWP and WinUI input windows
+  PixelForge never falls back to foreground input. UWP and WinUI input windows
   (`Windows.UI.Core.CoreWindow`, `InputSiteWindowClass`, …) and Chromium windows
   (`Chrome_WidgetWin_1` and its relatives, as in Electron apps) ignore posted messages, so only their UI Automation controls
   work in the background. A Chromium browser started normally exposes only its own toolbar to UI
@@ -1534,7 +1534,7 @@ measured.
 
 ### Agent cursor
 
-While a run uses computer use, Ru draws its own cursor where it acts: a round-cornered arrow about the size of the system pointer, with a white rim and soft shadow, and a
+While a run uses computer use, PixelForge draws its own cursor where it acts: a round-cornered arrow about the size of the system pointer, with a white rim and soft shadow, and a
 pill-shaped tag with the app's name in the same colour; violet in foreground mode and teal in background mode, gliding to each new point and ringing
 on a click. It is a click-through, no-activate, topmost layered window owned by the Broker (its own
 thread, like the stop hotkey), excluded from screen capture (`WDA_EXCLUDEFROMCAPTURE`) and from
@@ -1545,7 +1545,7 @@ working without it.
 
 ### Agent border
 
-Ru also lights a glowing border around the window it works in ([ADR 0073](../adr/0073-a-glowing-border-marks-the-window-computer-use-works-in.md)),
+PixelForge also lights a glowing border around the window it works in ([ADR 0073](../adr/0073-a-glowing-border-marks-the-window-computer-use-works-in.md)),
 after DeepSeek Harness's computer-use border: every action or observation of a granted window lights it, in
 the cursor's colour for the mode (violet in foreground, teal in background). A dark border enters in two
 seconds, the outline drawing from the side midpoints to the top and bottom centres before the glow spreads;
@@ -1561,8 +1561,8 @@ UWP apps such as Calculator are named by their own executable, not by
 `ApplicationFrameHost.exe`, which can never be granted. The Windows 11 Start menu belongs to
 `StartMenuExperienceHost.exe`, so typing into it after `win` needs that app's access too.
 
-Named failures: `computer_app_not_granted`, `computer_app_protected` (Ru, terminal hosts,
-`cmd`/`powershell`/`pwsh`, sign-in and elevation UI, and any process that hosts a running Ru
+Named failures: `computer_app_not_granted`, `computer_app_protected` (PixelForge, terminal hosts,
+`cmd`/`powershell`/`pwsh`, sign-in and elevation UI, and any process that hosts a running PixelForge
 CLI, such as an editor's terminal, in every preset), `computer_target_changed` (the window
 under the pointer or in front changed during a click or while typing),
 `computer_target_elevated`, `computer_key_not_allowed` (the Windows key without
@@ -1591,36 +1591,36 @@ model never to do that, but this is guidance, not confinement (see ADR 0031, ame
 
 **Ctrl+Alt+Backspace** (or **Ctrl+Alt+Pause** on keyboards that have it) stops computer use at any time: it cancels the action in flight and
 cancels the controlling run. Observation actions report no side effects and may repeat;
-input actions are not structured source edits and do not change verification (ADR 0039). Ru does not confine
+input actions are not structured source edits and do not change verification (ADR 0039). PixelForge does not confine
 what a granted application does with the input.
 
 ## Browser
 
-[ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md) defines this surface. Ru
+[ADR 0055](../adr/0055-built-in-browser-tool-through-the-broker.md) defines this surface. PixelForge
 launches an installed Chromium browser (Microsoft Edge, Google Chrome, Brave, Vivaldi, Opera,
 Chromium or Arc) and drives it over the Chrome DevTools Protocol, or launches Mozilla Firefox
 (129 or newer) and drives it over WebDriver BiDi, so the Agent can read a page and act on it
 without an external MCP browser server. The Chromium family is preferred when several browsers
-are installed; `RU_BROWSER_EXE` pins one browser explicitly. The tool is advertised to a new
+are installed; `PIXELFORGE_BROWSER_EXE` pins one browser explicitly. The tool is advertised to a new
 root run that pinned the built-in marker; a run pinned before the marker never sees it, and
 subagents and `run_code` never receive it.
 
 - `open` starts the browser with an ephemeral `--user-data-dir` under
-  `%LOCALAPPDATA%\Ru\browser` (Chromium family) or `-profile` under the same root (Firefox) and,
+  `%LOCALAPPDATA%\PixelForge\browser` (Chromium family) or `-profile` under the same root (Firefox) and,
   optionally, navigates to `url`. The profile holds no cookies or sign-ins and is deleted on
   `close` and on Host exit. One browser process serves the Host, and each agent session has
   its own tabs. With **Customize → Plugins → Keep browser sign-ins** on,
-  new runs use Ru's persistent profile under `%LOCALAPPDATA%\Ru\browser-profile\<family>`
-  instead: Ru's own profile, never your browser's, kept between sessions so sites signed in
-  there stay signed in. `open` then reports `profile: persistent`. To sign in yourself, ask Ru to
+  new runs use PixelForge's persistent profile under `%LOCALAPPDATA%\PixelForge\browser-profile\<family>`
+  instead: PixelForge's own profile, never your browser's, kept between sessions so sites signed in
+  there stay signed in. `open` then reports `profile: persistent`. To sign in yourself, ask PixelForge to
   open the browser with `headless: false`: when no page is open the browser restarts with a
   visible window, and you sign in there. A visible browser closes when its last page closes,
-  so no window stays behind. Only one Ru Host can run the profile at a time
+  so no window stays behind. Only one PixelForge Host can run the profile at a time
   (`browser_profile_in_use`); delete that folder to sign out of everything.
 - The Chromium family (Edge, Chrome, Brave, Vivaldi, Opera, Chromium, Arc) is preferred when
   several browsers are installed and is driven over CDP. Firefox 129 or newer is driven over
   its built-in WebDriver BiDi server (no geckodriver or Selenium); an older Firefox fails as
-  `browser_launch_failed`. `RU_BROWSER_EXE` pins a specific executable when needed.
+  `browser_launch_failed`. `PIXELFORGE_BROWSER_EXE` pins a specific executable when needed.
 - `navigate` loads an absolute `http` or `https` URL. `file:`, `javascript:`, `data:` and other
   schemes are refused (`browser_invalid_url`). Loopback and private addresses are allowed so a
   local development server can be driven.
@@ -1675,7 +1675,7 @@ subagents and `run_code` never receive it.
   receives them, so check which page is open before you approve. An allow rule covers uploads only
   when it names `browser:upload`; a broader allow rule never does.
 - A browser that dies while starting fails with `browser_launch_failed` naming the executable, the
-  exit code, how long it lived, whether it used Ru's persistent profile, and the last characters it
+  exit code, how long it lived, whether it used PixelForge's persistent profile, and the last characters it
   wrote to stdout or stderr; Chromium starts with `--enable-logging=stderr --log-level=2` so its
   errors land there.
 - Named failures include `browser_unavailable` (no Edge/Chrome found), `browser_launch_failed`,
@@ -1687,11 +1687,11 @@ subagents and `run_code` never receive it.
   `browser_upload_file_too_large` and `browser_profile_in_use`.
 
 `plan` denies every browser action. In `standard`, `open` runs without asking (since
-2026-12-02, the owner's choice; it runs Ru's own isolated profile, never the user's) and starts
+2026-12-02, the owner's choice; it runs PixelForge's own isolated profile, never the user's) and starts
 the session's page; later actions are allowed by policy and fail closed until that page exists.
 `upload` asks every time. The browser runs with the user's rights, and `eval` runs arbitrary page
 JavaScript, so treat a snapshot or a page's content as untrusted; the `standard` and `plan`
-presets are the boundary. Ru does not confine what
+presets are the boundary. PixelForge does not confine what
 a visited page does. The MCP recipe below still exists for Playwright's full API, Chrome
 performance traces and Lighthouse audits.
 
@@ -1716,7 +1716,7 @@ open: the run ends as it always does ([ADR 0048](../adr/0048-no-continue-gate.md
 
 The user reads the goal with `/goal` in the terminal UI or the desktop composer. The command
 answers `goal` with `goal`, `status` (`open`, `completed` or `none`) and `set_in_run`, works
-on a finished run, and takes no arguments: the user changes the goal by asking Ru.
+on a finished run, and takes no arguments: the user changes the goal by asking PixelForge.
 
 ## Presented files
 
@@ -1745,14 +1745,14 @@ When the model calls `advisor`, the Host builds a quoted transcript from the run
 history (the agent's model, preset, tool purposes, instructions and runtime references, then
 user messages, the agent's text, tool calls and their bounded results, runtime snapshots and
 compaction summaries), sends it in one tool-less request, and returns the advice as the tool
-result. Ru's base agent prompt is the request's system prompt, so it is not quoted twice. Each
+result. PixelForge's base agent prompt is the request's system prompt, so it is not quoted twice. Each
 consultation's tokens are recorded as a usage report under the advisor's model: the desktop
 usage view bills them on that model's rates and never counts them as the run's context. Provider-native blocks (reasoning, encrypted content, provider
 search blocks) and images never cross; each omitted image leaves a placeholder line. The
 advisor's provider therefore receives the file contents, terminal and MCP output the run has
 read: selecting an advisor is consent to that for new runs.
 
-Ru sets no cap on consultations or advice length. The remaining bounds are the advisor
+PixelForge sets no cap on consultations or advice length. The remaining bounds are the advisor
 model's context window (older entries between the task and the newest stretch are dropped
 first, the user's latest request is always kept, and the result says `history_shortened`),
 the 1,000,000-character prompt bound,
@@ -1779,7 +1779,7 @@ consultation carries the run's session, so providers that route by conversation 
 accept it.
 Advice is untrusted model output: it grants nothing and is not verification evidence.
 
-The model decides when to consult; Ru recommends once. When a root run whose user selected an
+The model decides when to consult; PixelForge recommends once. When a root run whose user selected an
 advisor (one that resolved when the run was pinned) is about to finish, and the latest tool step
 was not an `advisor` call, the final reply is held once with an `advisor_recommended` note
 recommending a consultation. The model may call `advisor` or give its final reply again, which
@@ -1788,7 +1788,7 @@ tool work and runs with no advisor selected are never held.
 
 ## Hooks
 
-`~/.ru/hooks.json` and `<workspace>/.ru/hooks.json` can bind shell commands to tool calls:
+`~/.pixelforge/hooks.json` and `<workspace>/.pixelforge/hooks.json` can bind shell commands to tool calls:
 
 ```json
 {"hooks":{"PreToolUse":[{"matcher":"powershell|run_process|edit_file","command":"scripts\\check.cmd","timeout_seconds":30}],
@@ -1797,9 +1797,9 @@ tool work and runs with no advisor selected are never held.
 
 `matcher` is a case-insensitive regular expression over the whole tool id (omit or `*` for all tools); `timeout_seconds` is 1-120 (default 30). The Host decorates the tool gateway: a **PreToolUse** hook runs before policy evaluation, and exit code `2` rejects the call with the code `hook_blocked` and its stderr (first 200 characters) as the model-visible hint, so no approval is requested. Any other non-zero exit, a timeout or a start failure never blocks. A **PostToolUse** hook runs after the receipt and cannot change it.
 
-Two run-level events use the same file. **UserPromptSubmit** runs when a run is created, before anything of it is written; exit code `2` refuses the prompt with HTTP 422 `prompt_blocked_by_hook` and the hook's stderr (first 200 characters) as the message, so no run exists. It also runs for a steer sent into a working run (ADR 0056), before the steer is stored; exit code `2` refuses the steer the same way and the run is unchanged. Its stdin carries `event`, `session_id`, `workspace`, `workspace_trusted` and `prompt` (null with `prompt_omitted: true` above 32 KB). Until the workspace is trusted only the user's own `~/.ru/hooks.json` prompt hooks run, and they start in the user's profile folder so `cmd.exe` cannot resolve a bare program name against workspace files. A `plan` run never runs the workspace's prompt or Stop hooks, even when trusted, and its user hooks start in the profile folder too; stdin's `workspace` still names the workspace. **Stop** runs once when a run finishes, without being waited for, with `event`, `run_id`, `session_id`, `workspace`, `workspace_trusted`, `status` and `terminal_error_code`; it cannot change the run. Trust is checked when the hook fires: a run that finished because trust was declined or expired, or whose trust cannot be read, runs only the user's own Stop hooks, from the profile folder. Both ignore `matcher`.
+Two run-level events use the same file. **UserPromptSubmit** runs when a run is created, before anything of it is written; exit code `2` refuses the prompt with HTTP 422 `prompt_blocked_by_hook` and the hook's stderr (first 200 characters) as the message, so no run exists. It also runs for a steer sent into a working run (ADR 0056), before the steer is stored; exit code `2` refuses the steer the same way and the run is unchanged. Its stdin carries `event`, `session_id`, `workspace`, `workspace_trusted` and `prompt` (null with `prompt_omitted: true` above 32 KB). Until the workspace is trusted only the user's own `~/.pixelforge/hooks.json` prompt hooks run, and they start in the user's profile folder so `cmd.exe` cannot resolve a bare program name against workspace files. A `plan` run never runs the workspace's prompt or Stop hooks, even when trusted, and its user hooks start in the profile folder too; stdin's `workspace` still names the workspace. **Stop** runs once when a run finishes, without being waited for, with `event`, `run_id`, `session_id`, `workspace`, `workspace_trusted`, `status` and `terminal_error_code`; it cannot change the run. Trust is checked when the hook fires: a run that finished because trust was declined or expired, or whose trust cannot be read, runs only the user's own Stop hooks, from the profile folder. Both ignore `matcher`.
 
-The hook runs through `cmd.exe` in the workspace root (in the user's profile folder for a run that loads no workspace hooks) with the same credential-stripped environment as agent terminal children plus `RU_HOOK_EVENT`; it receives one JSON object on stdin (`event`, `tool_id`, `tool_call_id`, `run_id`, `workspace`, `arguments` unless larger than 32 KB, and for PostToolUse `outcome` and `code`). The hook starts suspended inside a kill-on-close Job Object, so a process it spawns belongs to that tree and cannot outlive the hook; a descendant that keeps the hook's pipes open ends the call as a timeout instead of a silent success. Files over 64 KB, links and malformed JSON are ignored; at most 32 hooks per event are read. A workspace `hooks.json` is workspace-supplied code that runs as your Windows user once tools are evaluated, so open only workspaces you trust. A `plan` run loads no workspace hooks even in a trusted workspace, so the read-only preset never runs hooks a repository declares; the user's and approved plugins' hooks still run, from the user's profile folder so `cmd.exe` cannot resolve a bare program name against workspace files (stdin's `workspace` still names the workspace). Hooks are loaded when a run's gateway is created, apply to subagents, and are not a security boundary. Because a hook's command runs outside terminal policy, `.ru\hooks.json` (in the workspace or the user profile) is a structured protected path: the model's `write_file`/`edit_file` are denied in `plan` and `standard`. A terminal command in `standard` can still write the file; that residual is the terminal launch authority `standard` already grants.
+The hook runs through `cmd.exe` in the workspace root (in the user's profile folder for a run that loads no workspace hooks) with the same credential-stripped environment as agent terminal children plus `PIXELFORGE_HOOK_EVENT`; it receives one JSON object on stdin (`event`, `tool_id`, `tool_call_id`, `run_id`, `workspace`, `arguments` unless larger than 32 KB, and for PostToolUse `outcome` and `code`). The hook starts suspended inside a kill-on-close Job Object, so a process it spawns belongs to that tree and cannot outlive the hook; a descendant that keeps the hook's pipes open ends the call as a timeout instead of a silent success. Files over 64 KB, links and malformed JSON are ignored; at most 32 hooks per event are read. A workspace `hooks.json` is workspace-supplied code that runs as your Windows user once tools are evaluated, so open only workspaces you trust. A `plan` run loads no workspace hooks even in a trusted workspace, so the read-only preset never runs hooks a repository declares; the user's and approved plugins' hooks still run, from the user's profile folder so `cmd.exe` cannot resolve a bare program name against workspace files (stdin's `workspace` still names the workspace). Hooks are loaded when a run's gateway is created, apply to subagents, and are not a security boundary. Because a hook's command runs outside terminal policy, `.pixelforge\hooks.json` (in the workspace or the user profile) is a structured protected path: the model's `write_file`/`edit_file` are denied in `plan` and `standard`. A terminal command in `standard` can still write the file; that residual is the terminal launch authority `standard` already grants.
 
 ### Declaring terminal checks
 
@@ -1868,7 +1868,7 @@ results retain their native receipt metadata.
 
 ## Registering a model-visible tool
 
-A model-visible tool is one row in `RuAgent.Protocol/Tools/AgentToolDescriptorTable.cs`
+A model-visible tool is one row in `PixelForge.Protocol/Tools/AgentToolDescriptorTable.cs`
 ([ADR 0038](../adr/0038-tool-descriptor-table.md)). Its Protocol definition, Broker manifest,
 trusted adapter, session scopes and access class derive from that row. To add a tool:
 

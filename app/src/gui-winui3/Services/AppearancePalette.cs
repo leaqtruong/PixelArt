@@ -1,7 +1,7 @@
 using Windows.UI;
-using static RuApp.Services.RuThemePalettes;
+using static PixelForgeApp.Services.PfThemePalettes;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Builds the palette PixelForge paints with from a base theme pack and the user's color
@@ -41,7 +41,7 @@ public static class AppearancePalette
 
         bool accentChanged = AppearanceColor.TryParse(set.Accent, out var accent);
         if (!accentChanged) accent = basePalette.Accent;
-        // Accent fills carry canvas-colored text (RuOnAccentBrush), so the floor is
+        // Accent fills carry canvas-colored text (PfOnAccentBrush), so the floor is
         // measured against the canvas.
         accent = EnsureContrast(accent, MinimumSecondaryContrast, canvas);
         bool accentDerived = accentChanged || canvasChanged;

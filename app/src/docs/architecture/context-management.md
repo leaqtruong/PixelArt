@@ -273,7 +273,7 @@ exists (a new run, a compaction, an image, a rewritten prefix or an expired anch
 heuristic is scaled by that ratio, and the anchored path scales only the appended delta.
 It never lowers an estimate. Without it a tokenizer that bytes/4 undercounts (DeepSeek
 by about 25% on a long coding run) pushed the 80% compaction trigger to about the full
-window, so the provider rejected the request before Ru compacted.
+window, so the provider rejected the request before PixelForge compacted.
 
 ### What a context meter shows
 

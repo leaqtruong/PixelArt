@@ -1,10 +1,10 @@
 using System.Text.Json;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The GUI side of the user's model fallback chain (ADR 0066).</summary>
 public sealed class ModelFallbackPresentationTests

@@ -1,18 +1,18 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class UpdateStatusPresentationTests
 {
     [Theory]
     [InlineData(UpdateUiState.Idle, null, "Not checked yet")]
     [InlineData(UpdateUiState.Checking, null, "Checking for updates…")]
-    [InlineData(UpdateUiState.Available, "0.9.5", "Ru 0.9.5 is available")]
+    [InlineData(UpdateUiState.Available, "0.9.5", "PixelForge 0.9.5 is available")]
     [InlineData(UpdateUiState.Available, null, "An update is available")]
-    [InlineData(UpdateUiState.UpToDate, null, "Ru is up to date")]
+    [InlineData(UpdateUiState.UpToDate, null, "PixelForge is up to date")]
     [InlineData(UpdateUiState.Failed, null, "Couldn't check for updates")]
-    [InlineData(UpdateUiState.Downloading, "0.9.5", "Downloading Ru 0.9.5")]
+    [InlineData(UpdateUiState.Downloading, "0.9.5", "Downloading PixelForge 0.9.5")]
     [InlineData(UpdateUiState.Downloading, " ", "Downloading the update")]
     [InlineData(UpdateUiState.Installing, null, "Installing the update")]
     [InlineData(UpdateUiState.Cancelled, null, "Update cancelled")]

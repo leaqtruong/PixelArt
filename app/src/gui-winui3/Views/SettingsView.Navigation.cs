@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class SettingsView
     {
@@ -107,9 +107,9 @@ namespace RuApp.Views
         {
             var resources = Application.Current.Resources;
             var background = active
-                ? (Microsoft.UI.Xaml.Media.Brush)resources["RuSelectionBrush"]
+                ? (Microsoft.UI.Xaml.Media.Brush)resources["PfSelectionBrush"]
                 : new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
-            var foreground = (Microsoft.UI.Xaml.Media.Brush)resources[active ? "RuInkBrush" : "RuMutedBrush"];
+            var foreground = (Microsoft.UI.Xaml.Media.Brush)resources[active ? "PfInkBrush" : "PfMutedBrush"];
             if (animate)
             {
                 UiMotion.FadeBrush(button, Control.BackgroundProperty, background);

@@ -34,7 +34,7 @@ New generic runs use `coding_v2`: `write_file`, atomic same-file `edit_file`,
 `terminal_stop`, and line-based `read_file`. The explicitly selected experimental
 `patch_v2` uses `apply_patch` instead of `write_file`/`edit_file`; it is not
 automatically selected from a model name without matched quality evidence.
-`RU_AGENT_TOOL_PROFILE` explicitly selects a profile for new runs, supporting
+`PIXELFORGE_TOOL_PROFILE` explicitly selects a profile for new runs, supporting
 matched evaluation without changing existing runs. Both modern profiles retain
 `read` for images and byte paging. No profile changes the provider or model.
 

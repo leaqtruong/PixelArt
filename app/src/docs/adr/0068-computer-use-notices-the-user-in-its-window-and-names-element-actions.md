@@ -12,7 +12,7 @@ DSH could teach and left the choice of what to adopt to the agent. This ADR is t
 
 Measured on Windows 11 on 2026-12-15:
 - Live input showed the attribution working: an untagged key reached the process of the
-  focused window and no other, and Ru's own tagged key was ignored.
+  focused window and no other, and PixelForge's own tagged key was ignored.
 - Reading actions cost about 3 ms per element, for example 50 ms for the 15 elements of the
   Claude desktop app. It added about 30 characters per element that offers an action. The
   reader stops at 300 elements, so the worst case is about one second; the 150 listed
@@ -37,9 +37,9 @@ decisions stand alone and are listed in order of value.
 
 - **Background input does not notice the user in the same window.** Since ADR 0067,
   background mode is the default. ADR 0067's activity gate guards only foreground input,
-  where Ru and the user share one pointer and keyboard. In the background they can still
-  share a window. If the user types into Notepad while Ru sets a field in it, or the user
-  clicks a dialog Ru is about to answer, both actions land and neither side is told. DSH
+  where PixelForge and the user share one pointer and keyboard. In the background they can still
+  share a window. If the user types into Notepad while PixelForge sets a field in it, or the user
+  clicks a dialog PixelForge is about to answer, both actions land and neither side is told. DSH
   attributes the user's raw input to its top-level window (`WindowInputMonitor.cs`) and keeps
   a watch on each window it acts on (`WindowActivity.cs`). A hit becomes a notice to the
   model, and DSH's guidance tells the model to stop and ask.
@@ -50,21 +50,21 @@ decisions stand alone and are listed in order of value.
   cannot be set. `inspect` does not say what an element supports, so the model learns only
   from the result's `via`. DSH lists each element's supported actions and runs one by name
   (`performAction`, `PatternActions.cs`).
-- **Some of DSH's guidance is cheap and fits Ru.** ADR 0067 kept DSH's long skill out. Three
+- **Some of DSH's guidance is cheap and fits PixelForge.** ADR 0067 kept DSH's long skill out. Three
   of its rules are each one sentence and guard the user's own work. They are listed in
   decision 3.
 
 ## Decision (proposed)
 
-### 1. Notice the user in the window Ru acts on
+### 1. Notice the user in the window PixelForge acts on
 
 - **Watch lifetime.** The watch starts when a run takes control of the desktop, before its
   first observation. It stops when the run releases the desktop or goes idle, as in ADR 0067
   decision 1. If the watch restarts after going idle, the user's input during the gap is
-  unknown, so every app counts as touched by the user until Ru observes it again.
+  unknown, so every app counts as touched by the user until PixelForge observes it again.
 - **What it records.** For each input event, the watch records only its time and the process
-  of the top-level window it reached. It never records keys, characters or positions. Ru's
-  own tagged input is ignored. Ru's background input is posted messages and UI Automation
+  of the top-level window it reached. It never records keys, characters or positions. PixelForge's
+  own tagged input is ignored. PixelForge's background input is posted messages and UI Automation
   calls, which never reach Raw Input.
 - **Attribution**, as in DSH:
   - A key goes to the root of the focused window (`GetGUIThreadInfo`).
@@ -76,7 +76,7 @@ decisions stand alone and are listed in order of value.
 - **The app is the unit.** Input counts for an app when it reaches any top-level window of
   that app's process, so the user answering the app's own dialog counts too. Another app's
   window does not.
-- **What observing an app means.** Ru observes an app when it takes a `screenshot` or
+- **What observing an app means.** PixelForge observes an app when it takes a `screenshot` or
   `inspect` of it, in either mode. A monitor `screenshot` observes every app that has a
   visible window on that monitor. Each app's baseline is the time of its latest observation.
   An app not observed since the watch started has the watch's start as its baseline, except
@@ -84,7 +84,7 @@ decisions stand alone and are listed in order of value.
 - **The target of an action.**
   - An action that names `app` targets that app.
   - A foreground pointer action without `app` targets the app of the window under the point,
-    which Ru already resolves.
+    which PixelForge already resolves.
   - Foreground `type` or `key` without `app` targets the app of the foreground window.
 - **Input fails when the user acted in the target app after its baseline.** Such a `click`,
   `scroll`, `move`, `drag`, `type`, `key`, `set_value` or `perform` (decision 2) fails with
@@ -96,7 +96,7 @@ decisions stand alone and are listed in order of value.
     changing what they are working on.
 - **A new observation moves the baseline**, because the model then works from what the user
   left. The observation's result carries `user_acted: true` when the user acted in the app
-  since its previous baseline. If the user keeps working, the next input fails again, so Ru
+  since its previous baseline. If the user keeps working, the next input fails again, so PixelForge
   never races them in the app.
 - **No watch, no input.** If the watch cannot start or stops reporting, every input action
   fails with `computer_activity_unavailable`, as foreground input already does. A guard that
@@ -136,18 +136,18 @@ decisions stand alone and are listed in order of value.
 
 ### 3. Guard the user's own work through hints
 
-DSH's guidance has three rules that guard the user's own work. Ru gives each one where it
+DSH's guidance has three rules that guard the user's own work. PixelForge gives each one where it
 applies, not as a standing rule, because the tool description has only 16 characters left
 under the catalog's 2,048-character limit:
 
 - **Undo and redo.** The description gains one sentence: do not press undo or redo
   (`ctrl+z`, `ctrl+y`) in the user's apps, because they can revert the user's own edits;
   undo your own change by editing it back. Copy and paste stay allowed, because `ctrl+v`
-  after `clipboard_write` is Ru's documented route for long text. Text elsewhere in the
+  after `clipboard_write` is PixelForge's documented route for long text. Text elsewhere in the
   description is shortened to make room for this sentence and for `perform`.
 - **A window the user minimized.** The Broker knows whether it acted in an app during the
   run. When an app it acted in is minimized, `computer_window_minimized` says that the user
-  may have minimized it to stop Ru there. Ru does the rest of the task and reports the step
+  may have minimized it to stop PixelForge there. PixelForge does the rest of the task and reports the step
   as not done.
 - **The user's changes stay.** The `computer_user_in_window` message (decision 1) carries
   this rule.
@@ -156,7 +156,7 @@ These are guidance, not enforcement. The model can still undo its own typing.
 
 ## Not adopted from DSH, for now
 
-- **A live preview of the window Ru works on** (DSH's app-cast). It is valuable now that
+- **A live preview of the window PixelForge works on** (DSH's app-cast). It is valuable now that
   background is the default, because the user cannot see a covered window. It is desktop-app
   work with its own design choices, such as where the preview sits, its size and when it
   closes. Windows' DWM thumbnails (`DwmRegisterThumbnail`) could draw it without capturing
@@ -174,7 +174,7 @@ These are guidance, not enforcement. The model can still undo its own typing.
 ## Consequences
 
 - Background input may now fail with `computer_user_in_window` where it used to act. That is
-  the intended trade: when Ru and the user share a window, Ru loses.
+  the intended trade: when PixelForge and the user share a window, PixelForge loses.
 - The Raw Input watch runs for every computer-use run that names an app, not only for
   foreground input. It is one message-only window on its own thread, and it stops when the
   run releases the desktop.

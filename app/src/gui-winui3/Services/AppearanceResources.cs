@@ -1,11 +1,11 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Puts the user's fonts and corner style into the application resources before the
-/// first window is built. XAML reads <c>RuUiFontFamily</c> and the corner tokens with
+/// first window is built. XAML reads <c>PfUiFontFamily</c> and the corner tokens with
 /// <c>StaticResource</c>, which resolves once, so this runs at launch: views built
 /// afterwards pick up the replaced resources, and each App.xaml style that already
 /// resolved a stock value is swapped for a derived style that sets the user's value.
@@ -15,8 +15,8 @@ public static class AppearanceResources
     private const string UiFallback = "Segoe UI Variable, Segoe UI, Segoe UI Emoji";
     private const string CodeFallback = "Cascadia Code, Consolas";
 
-    private static readonly string[] UiFontKeys = ["RuUiFontFamily", "RuDisplayFontFamily"];
-    private static readonly string[] CodeFontKeys = ["RuMonoFontFamily"];
+    private static readonly string[] UiFontKeys = ["PfUiFontFamily", "PfDisplayFontFamily"];
+    private static readonly string[] CodeFontKeys = ["PfMonoFontFamily"];
 
     private static readonly string[] CornerKeys =
     [
@@ -28,7 +28,7 @@ public static class AppearanceResources
     ];
 
     /// <summary>
-    /// The stock font sizes the interface uses. Each is a <c>RuFontSize*</c> resource (the size
+    /// The stock font sizes the interface uses. Each is a <c>PfFontSize*</c> resource (the size
     /// with the dot written as an underscore) that XAML reads with <c>StaticResource</c>, so a
     /// scale applied at startup reaches every view built afterwards.
     /// </summary>
@@ -39,7 +39,7 @@ public static class AppearanceResources
     public static double FontScale { get; private set; } = 1.0;
 
     public static string FontSizeKey(double size) =>
-        "RuFontSize" + size.ToString(System.Globalization.CultureInfo.InvariantCulture).Replace('.', '_');
+        "PfFontSize" + size.ToString(System.Globalization.CultureInfo.InvariantCulture).Replace('.', '_');
 
     /// <summary>A stock size under the launch's font scale, in half-point steps. Scale 1 returns the stock size.</summary>
     public static double ScaleFont(double stock) =>
@@ -96,7 +96,7 @@ public static class AppearanceResources
         if (resources.TryGetValue("AppControlCornerRadius", out var control)) resources["ControlCornerRadius"] = control;
         if (resources.TryGetValue("AppFlyoutCornerRadius", out var overlay)) resources["OverlayCornerRadius"] = overlay;
 
-        if (resources.TryGetValue("RuUiFontFamily", out var uiFont)) resources["ContentControlThemeFontFamily"] = uiFont;
+        if (resources.TryGetValue("PfUiFontFamily", out var uiFont)) resources["ContentControlThemeFontFamily"] = uiFont;
 
         if (replacements.Count == 0 && corners.Count == 0 && !scaleFonts) return;
         RewriteStyles(resources, replacements, corners, scaleFonts);

@@ -1,9 +1,9 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ContextPanelPresenterTests
 {
@@ -13,7 +13,7 @@ public sealed class ContextPanelPresenterTests
         var meter = new RetainedContextMeterPresenter();
         var run = new AgentRunModel("run", "session", "workspace", "running", null, "standard", 1, "hash", 1, 0, "", "", null, null, null, null);
         meter.ScopeToRun(run, "session");
-        var usage = new RuApp.Models.AgentModelUsage(900, null, null, null, null) { ContextTokens = new(100, 200, 600) };
+        var usage = new PixelForgeApp.Models.AgentModelUsage(900, null, null, null, null) { ContextTokens = new(100, 200, 600) };
         Assert.True(meter.ObserveUsage("run", "session", 1, "chat_completions", usage));
         Assert.NotNull(meter.ContextTokens);
         Assert.True(meter.ObserveUsage("run", "session", 2, "chat_completions", usage with { ContextTokens = null }));

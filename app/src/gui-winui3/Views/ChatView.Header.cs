@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>
     /// The conversation header above the transcript: a workspace › title

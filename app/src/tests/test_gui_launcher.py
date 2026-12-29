@@ -19,7 +19,7 @@ def test_startup_probe_rejects_only_an_early_nonzero_exit(
     tmp_path: Path, has_exited: bool, exit_code: int, expected_result: int,
 ) -> None:
     # The real helper runs, but Start-Process never launches an executable.
-    executable = tmp_path / "RuApp.exe"
+    executable = tmp_path / "PixelForgeApp.exe"
     executable.write_bytes(b"test-only placeholder")
     helper = ROOT / "scripts/launch_gui.ps1"
     def quote(value: Path) -> str:

@@ -78,7 +78,7 @@ Failure, approval and activity copy resolve through the shared client tables
 (`AgentFailureCopy`, `AgentApprovalCopy`): the transcript never prints a bare wire
 token such as `checkpoint_incomplete` or `external_directory_required`. A code the
 copy table does not know gets a human sentence with a log pointer;
-the token itself stays in the Host log and `RU_TUI_DEBUG` diagnostics. Protocol
+the token itself stays in the Host log and `PIXELFORGE_TUI_DEBUG` diagnostics. Protocol
 mismatch, run-cancel failure and session-replay notices follow the same rule.
 `--json`, NDJSON and RPC are machine surfaces and keep their codes.
 
@@ -411,8 +411,8 @@ Dropped files follow the desktop rules
 ([ADR 0053](../adr/0053-attachments-reach-the-model-as-paths.md)): any existing file path
 on its own line attaches, whatever its type. UTF-8 text of at most 8 KiB is inlined;
 every other file is sent as a workspace path the agent reads with `read`, and a file
-outside the workspace is first copied into `.ru\attachments` (`AttachmentStaging`,
-labelled `copied to .ru/attachments/<name>`; Backspace on an empty prompt deletes the
+outside the workspace is first copied into `.pixelforge\attachments` (`AttachmentStaging`,
+labelled `copied to .pixelforge/attachments/<name>`; Backspace on an empty prompt deletes the
 copy again). An image is sent by path when the Host's catalog says the active model reads
 no images. A folder fails as `attachment_is_folder`, a copy over 64 MiB as
 `attachment_too_large`, and a file that would push the composed prompt past
@@ -774,7 +774,7 @@ outside that raster. Main particle count is bounded at 43,200, plus a halo/core
 fraction and sparse background stars, without retained particle objects. Glyph strings and palette
 attributes are cached. The raster itself allocates no managed memory per steady
 frame; the Terminal.Gui draw pass still walks the landing cells and its driver
-owns terminal output diffing. Narrow windows retain the compact Ru Agent fallback.
+owns terminal output diffing. Narrow windows retain the compact PixelForge fallback.
 The command-hint row is excluded from sky painting across the full viewport,
 including beyond the centered hint view, so background stars cannot trail the hint.
 
@@ -906,7 +906,7 @@ path, query and fragment do not enter the fetched-host label.
 
 ## Bell and update notice
 
-`TerminalBell` writes BEL when a turn of ten seconds or more ends, or Ru waits on an
+`TerminalBell` writes BEL when a turn of ten seconds or more ends, or PixelForge waits on an
 approval or a question; never for `--json` or redirected output, and not with
-`RU_BELL=0`. In the TUI an installed release with a newer one shows one hint line at
+`PIXELFORGE_BELL=0`. In the TUI an installed release with a newer one shows one hint line at
 start; it only reads, and `/update` stays the way to install.

@@ -16,15 +16,15 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {
@@ -348,7 +348,7 @@ namespace RuApp.Views
             var dialogHeight = Math.Max(240, window.Height);
             var viewWidth = Math.Max(1, dialogWidth - 48);
             var viewHeight = Math.Max(1, dialogHeight - 56);
-            var iconBrush = (Brush)Application.Current.Resources["RuInkBrush"];
+            var iconBrush = (Brush)Application.Current.Resources["PfInkBrush"];
             var preview = new Image
             {
                 Source = image,
@@ -367,8 +367,8 @@ namespace RuApp.Views
                     FontSize = AppearanceResources.ScaleFont(12),
                     Foreground = iconBrush,
                 },
-                Style = (Style)Application.Current.Resources["RuQuietButtonStyle"],
-                Background = (Brush)Application.Current.Resources["RuSurfaceBrush"],
+                Style = (Style)Application.Current.Resources["PfQuietButtonStyle"],
+                Background = (Brush)Application.Current.Resources["PfSurfaceBrush"],
                 Foreground = iconBrush,
                 Padding = new Thickness(4),
                 Width = 32,
@@ -1377,7 +1377,7 @@ namespace RuApp.Views
                 Text = "Changes made by terminal or git commands are not undone.",
                 TextWrapping = TextWrapping.Wrap,
                 FontSize = AppearanceResources.ScaleFont(12),
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuMutedBrush"],
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfMutedBrush"],
             });
             var dialog = new ContentDialog
             {

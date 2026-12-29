@@ -1,6 +1,6 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>One skill as the Customize page lists it.</summary>
 public sealed class CustomizeSkillRow

@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public readonly record struct MessageRailSelection(int FirstMessage, int LastMessage)
 {

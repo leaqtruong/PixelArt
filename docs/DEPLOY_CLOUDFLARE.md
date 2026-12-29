@@ -3,10 +3,10 @@
 The repository is split into two deployables:
 
 ```
-web/frontend/    static multi-page site (13 HTML pages incl. Account + Admin, CSS, ES modules, assets, fonts)
+web/frontend/    static multi-page site (20 HTML pages: home, features, tools, showcase, pricing, faq, desktop, tool pages, Account, Sync, Admin + CSS, ES modules, assets, fonts)
 backend/     Express API + Diffusers engine
 database/    PostgreSQL schema (8 schemas, 89 tables), migration/validation script, docs
-client/      PixelForge desktop client source (based on Ru-Agent, MIT)
+client/      PixelForge desktop client source (based on PixelForge, MIT)
 web/frontend/_worker.js   Cloudflare Pages worker that proxies /api and /outputs to the API
 ```
 

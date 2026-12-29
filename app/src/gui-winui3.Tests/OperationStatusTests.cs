@@ -1,8 +1,8 @@
 using System.ComponentModel;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The busy flag and status line the run controller composes: the sequencing of an

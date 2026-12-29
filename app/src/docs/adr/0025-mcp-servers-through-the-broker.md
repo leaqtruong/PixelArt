@@ -12,8 +12,8 @@ date: 2026-10-22
 ## Context
 
 Power users coming from Claude Code and Codex expect to attach Model Context
-Protocol (MCP) servers. Ru has a tested stdio MCP client and tool bridge, but
-only in `RuAgent.Broker.Tests`; [tool policy](../operations/agent-tools.md)
+Protocol (MCP) servers. PixelForge has a tested stdio MCP client and tool bridge, but
+only in `PixelForge.Broker.Tests`; [tool policy](../operations/agent-tools.md)
 lists MCP as unwired until a production trust and credential design exists.
 
 Four existing constraints shape that design:
@@ -23,19 +23,19 @@ Four existing constraints shape that design:
   ([ADR 0009](0009-broker-execution-authority.md),
   [ADR 0014](0014-in-process-execution-and-terminal-sandbox.md)). An MCP server
   is an arbitrary local program, so starting it and calling it are side effects.
-- **Fixed tool catalog.** Tool definitions belong to `RuAgent.Protocol` and the
+- **Fixed tool catalog.** Tool definitions belong to `PixelForge.Protocol` and the
   Broker manifest digests must agree. The catalog already holds its maximum of
   18 definitions (13 built-in plus 5 `agent_*`), so per-server tools cannot be
   added to it one by one.
 - **Workspace content grants nothing.** A configuration file inside the
-  workspace can be written by the model in `standard`. `<workspace>/.ru/hooks.json`
+  workspace can be written by the model in `standard`. `<workspace>/.pixelforge/hooks.json`
   already shows the risk: a hook runs a command outside terminal policy.
 - **Credentials stay in Windows Credential Manager** and out of logs.
 
 ## Decision
 
 1. **Configuration is user-level only.** Servers are declared in
-   `%USERPROFILE%\.ru\mcp.json` (name, executable, arguments, working directory,
+   `%USERPROFILE%\.pixelforge\mcp.json` (name, executable, arguments, working directory,
    environment names, enabled flag, call timeout). A workspace file is never
    read. The file joins the protected path catalog, so structured tools cannot
    change it in `plan` or `standard`. Secret environment values are references to
@@ -50,7 +50,7 @@ Four existing constraints shape that design:
    killed on timeout, Host shutdown or idle exit. A failing server produces a
    named code (`mcp_server_unavailable`, `mcp_tool_unknown`, `mcp_timeout`,
    `mcp_error`, `mcp_output_too_large`) and never fails over to another server.
-4. **The model sees one `mcp` tool.** `RuAgent.Protocol` gains a single
+4. **The model sees one `mcp` tool.** `PixelForge.Protocol` gains a single
    definition, `mcp`, with `{server, tool, arguments}`; the catalog maximum
    becomes 19 and the manifest digest changes once. The tool is advertised only
    when at least one enabled server is configured. Like skills, the prompt lists
@@ -77,7 +77,7 @@ Four existing constraints shape that design:
 - Registering every server tool as a native provider tool would give providers
   exact schemas, but it makes the catalog dynamic per Host, breaks the fixed
   manifest digest, and lets a server's tool names collide with built-in tools.
-- Reading `.ru/mcp.json` from the workspace would match some other agents, but a
+- Reading `.pixelforge/mcp.json` from the workspace would match some other agents, but a
   model in `standard` could then add a server and run any program the next time
   the tool list loads.
 - Running servers from the Host outside the Broker would recreate the parallel
@@ -86,5 +86,5 @@ Four existing constraints shape that design:
 The single tool costs some schema precision: providers see `arguments` as an
 object, and argument errors come back from the Broker instead of the provider.
 Each server runs with the user's full rights, so an approval in `standard` and
-the user-level file are the trust boundary; Ru does not confine what a server
+the user-level file are the trust boundary; PixelForge does not confine what a server
 does once it runs. The owner accepted this decision on 2026-10-22.

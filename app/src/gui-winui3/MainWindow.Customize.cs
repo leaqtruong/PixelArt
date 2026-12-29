@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
-using RuApp.Views;
+using PixelForgeApp.Views;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 /// <summary>
 /// The Customize page (skills and plugins), opened from the sidebar entry under New

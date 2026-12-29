@@ -1,4 +1,4 @@
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 public sealed record ProviderGroupDefinition(
     string Backend,

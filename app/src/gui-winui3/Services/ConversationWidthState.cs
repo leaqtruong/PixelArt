@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The user-draggable width of the conversation column, ported from DSH's

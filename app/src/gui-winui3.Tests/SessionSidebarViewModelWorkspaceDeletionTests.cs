@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class SessionSidebarViewModelTests
 {

@@ -4,9 +4,9 @@ using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// GUI startup identity: the app icon is drawn stroke by stroke, on a loop, above the Inter wordmark. Status text
@@ -34,7 +34,7 @@ public sealed partial class WelcomeOverlay : Grid, IDisposable
         HorizontalAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalAlignment.Stretch;
         AutomationProperties.SetName(this, "PixelForge startup");
-        var font = (FontFamily)Application.Current.Resources["RuUiFontFamily"];
+        var font = (FontFamily)Application.Current.Resources["PfUiFontFamily"];
         BuildMark();
         _wordmark = new TextBlock
         {
@@ -89,7 +89,7 @@ public sealed partial class WelcomeOverlay : Grid, IDisposable
         Children.Add(contentScroller);
         _versionLabel = new TextBlock
         {
-            Text = RuAgent.Updates.InstalledRelease.SoftwareVersion, FontFamily = font, FontSize = AppearanceResources.ScaleFont(11),
+            Text = PixelForge.Updates.InstalledRelease.SoftwareVersion, FontFamily = font, FontSize = AppearanceResources.ScaleFont(11),
             HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(16, 0, 0, 12),
         };
@@ -106,15 +106,15 @@ public sealed partial class WelcomeOverlay : Grid, IDisposable
 
     private void ApplyTheme()
     {
-        Background = ThemeBrush("RuCanvasBrush");
+        Background = ThemeBrush("PfCanvasBrush");
         ApplyMarkTheme();
-        _wordmark.Foreground = ThemeBrush("RuInkBrush");
-        _versionLabel.Foreground = ThemeBrush("RuMutedBrush");
-        _statusLabel.Foreground = ThemeBrush(_hasError ? "RuDangerBrush" : "RuMutedBrush");
-        _slowHint.Foreground = ThemeBrush("RuMutedBrush");
-        _continueButton.Foreground = ThemeBrush("RuInkBrush");
-        _continueButton.Background = ThemeBrush("RuSurfaceBrush");
-        _continueButton.BorderBrush = ThemeBrush("RuLineBrush");
+        _wordmark.Foreground = ThemeBrush("PfInkBrush");
+        _versionLabel.Foreground = ThemeBrush("PfMutedBrush");
+        _statusLabel.Foreground = ThemeBrush(_hasError ? "PfDangerBrush" : "PfMutedBrush");
+        _slowHint.Foreground = ThemeBrush("PfMutedBrush");
+        _continueButton.Foreground = ThemeBrush("PfInkBrush");
+        _continueButton.Background = ThemeBrush("PfSurfaceBrush");
+        _continueButton.BorderBrush = ThemeBrush("PfLineBrush");
     }
 
     private void SetStatusText(string text)

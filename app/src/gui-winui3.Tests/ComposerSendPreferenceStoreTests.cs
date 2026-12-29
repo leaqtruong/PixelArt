@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>What Enter does while a run is working (ADR 0056): steer unless Settings says queue.</summary>
 public sealed class ComposerSendPreferenceStoreTests : IDisposable

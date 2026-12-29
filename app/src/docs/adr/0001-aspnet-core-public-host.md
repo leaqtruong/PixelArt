@@ -3,9 +3,9 @@ status: accepted
 date: 2026-08-13
 ---
 
-# ASP.NET Core is Ru's only public host
+# ASP.NET Core is PixelForge's only public host
 
-Ru keeps the authenticated public contract in ASP.NET Core. The route count
+PixelForge keeps the authenticated public contract in ASP.NET Core. The route count
 lives in `backend-dotnet/public-route-contract.json`, not in this record; the
 Python documentation guards fail when docs and contract drift. There is no
 WebSocket route; the media surfaces were removed on 2026-09-13. Python product
@@ -14,7 +14,7 @@ HTTP fallback, because dual public ownership previously added latency, route
 drift, and ambiguous lifecycle ownership.
 
 The ASP.NET Core process is the only public host. It composes the Broker
-in-process (ADR 0014); there is no Broker child process. RuApp starts or
+in-process (ADR 0014); there is no Broker child process. PixelForgeApp starts or
 attaches to that host through its validated descriptor. The Broker is the
 execution boundary for local action adapters, not a second public host.
 Unknown public paths fail in ASP.NET Core rather than being forwarded to Python.

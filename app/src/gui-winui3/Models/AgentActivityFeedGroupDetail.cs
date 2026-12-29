@@ -1,4 +1,4 @@
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// One original activity line inside an expanded read/list group. The source row

@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One character's leading and trailing edge from a TextBox character rectangle.</summary>
 public readonly record struct ReferenceCharRect(double Left, double Right, double Top, double Bottom);

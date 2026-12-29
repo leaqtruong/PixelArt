@@ -1,8 +1,8 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Foundation;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class TitleBarLayoutTests
 {

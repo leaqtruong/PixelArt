@@ -1,6 +1,6 @@
-# AGENTS.md — working on Ru
+# AGENTS.md — working on PixelForge
 
-Ru is a native Windows coding agent: WinUI 3 desktop app, Terminal.Gui CLI,
+PixelForge is a native Windows coding agent: WinUI 3 desktop app, Terminal.Gui CLI,
 in-process Broker execution authority, and an ASP.NET Core Public Host. Read the
 code and tests you change; [CONTEXT.md](CONTEXT.md) owns domain terms,
 [CONTRIBUTING.md](CONTRIBUTING.md) owns setup and verification commands, and

@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// The image a tool returned: a workspace image the agent read, a browser screenshot, or a

@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.IO;
 using System.Text;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One row of the composer's @ picker; only <see cref="Title"/> is drawn, the rest is state and accessibility.</summary>
 public sealed record SessionReferenceCandidate(

@@ -1,8 +1,8 @@
 using System.Globalization;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal sealed record ContextPanelReading(string System, string Tools, string Messages,
     long SystemWeight, long ToolWeight, long MessageWeight, string Note, bool HasBreakdown, bool NextRequestOnly);

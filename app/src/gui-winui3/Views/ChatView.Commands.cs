@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// Entry points for the shell's command palette and shortcuts. Each one calls the

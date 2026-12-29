@@ -1,6 +1,6 @@
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Owns submission snapshot and accepted-draft commit rules.</summary>
 internal static class ChatSubmissionPresenter

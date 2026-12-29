@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text.RegularExpressions;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>One model row as the editor holds it, before validation.</summary>
     public readonly record struct CustomProviderModelDraft(string Id, string ContextWindow);
@@ -177,7 +177,7 @@ namespace RuApp.Services
 
         /// <summary>
         /// The codes this editor phrases; a parity test keeps them cataloged in
-        /// <see cref="RuAgent.Client.AgentFailureCopy"/> so the run-level table and the
+        /// <see cref="PixelForge.Client.AgentFailureCopy"/> so the run-level table and the
         /// editing surfaces cannot drift apart.
         /// </summary>
         internal static IReadOnlyCollection<string> PhrasedCodes => FailureMessages.Keys;

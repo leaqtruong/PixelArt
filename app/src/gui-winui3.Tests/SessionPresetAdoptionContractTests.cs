@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Opening a session must adopt its stored permission preset before the user

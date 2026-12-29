@@ -31,19 +31,19 @@ function Compare-ReleaseVersion($Left,$Right) {
 }
 function Test-DownloadOrigin([Uri]$Uri) {
     return $Uri.IsAbsoluteUri -and $Uri.Scheme -eq 'https' -and $Uri.Port -eq 443 -and -not $Uri.UserInfo -and (
-        ($Uri.Host -eq 'github.com' -and $Uri.AbsolutePath.StartsWith('/OniAntou/Ru-Agent/releases/download/')) -or
+        ($Uri.Host -eq 'github.com' -and $Uri.AbsolutePath.StartsWith('/PixelForge/PixelForge/releases/download/')) -or
         $Uri.Host -in @('release-assets.githubusercontent.com','objects.githubusercontent.com'))
 }
 
 $handler = [Net.Http.HttpClientHandler]::new(); $handler.AllowAutoRedirect = $false
 $http = [Net.Http.HttpClient]::new($handler); $http.Timeout = [TimeSpan]::FromMinutes(10)
-$http.DefaultRequestHeaders.UserAgent.ParseAdd('Ru-Install/1.0')
+$http.DefaultRequestHeaders.UserAgent.ParseAdd('PixelForge-Install/1.0')
 $deadline = [Threading.CancellationTokenSource]::new()
 $deadline.CancelAfter([TimeSpan]::FromSeconds(30))
 $staging = Join-Path $env:TEMP ('ru-install-' + [guid]::NewGuid().ToString('N'))
 $stream = $null; $output = $null; $response = $null
 try {
-    $response = $http.GetAsync('https://api.github.com/repos/OniAntou/Ru-Agent/releases?per_page=100',[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$deadline.Token).GetAwaiter().GetResult()
+    $response = $http.GetAsync('https://api.github.com/repos/PixelForge/PixelForge/releases?per_page=100',[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$deadline.Token).GetAwaiter().GetResult()
     if (-not $response.IsSuccessStatusCode) { throw 'release_check_failed' }
     $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
     $memory = [IO.MemoryStream]::new(); $buffer = New-Object byte[] 8192
@@ -57,12 +57,12 @@ try {
         $version = Parse-ReleaseVersion $release.tag_name
         if (-not $version -or ($Channel -eq 'Stable' -and ($release.prerelease -or $version.Pre))) { continue }
         if ($selectedVersion -and (Compare-ReleaseVersion $version $selectedVersion) -le 0) { continue }
-        $name = 'Ru-CLI-' + $version.Text + '-win-x64-Setup.exe'
+        $name = 'PixelForge-CLI-' + $version.Text + '-win-x64-Setup.exe'
         $assets = @($release.assets | Where-Object name -eq $name)
         if ($assets.Count -ne 1) { continue }
         $asset=$assets[0]
         if ($asset.digest -notmatch '^sha256:[0-9a-fA-F]{64}\z' -or $asset.size -le 0 -or $asset.size -gt 1073741824) { throw 'release_asset_invalid' }
-        if ($asset.browser_download_url -cne ('https://github.com/OniAntou/Ru-Agent/releases/download/' + $release.tag_name + '/' + $name)) { throw 'release_origin_invalid' }
+        if ($asset.browser_download_url -cne ('https://github.com/leaqtruong/PixelArt/releases/download/' + $release.tag_name + '/' + $name)) { throw 'release_origin_invalid' }
         $selected=$asset; $selectedVersion=$version
     }
     if (-not $selected) { throw "No CLI release is available on $Channel yet." }
@@ -84,7 +84,7 @@ try {
     $stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
     $output=[IO.File]::Open($path,[IO.FileMode]::CreateNew)
     $buffer=New-Object byte[] 81920; $written=0L
-    Write-Host "Downloading Ru CLI $($selectedVersion.Text)..."
+    Write-Host "Downloading PixelForge CLI $($selectedVersion.Text)..."
     $downloadTimer = [Diagnostics.Stopwatch]::StartNew()
     $lastDraw = -100L
     while (($count=$stream.ReadAsync($buffer,0,$buffer.Length,$deadline.Token).GetAwaiter().GetResult()) -gt 0) {
@@ -105,10 +105,10 @@ try {
     $output.Dispose(); $output=$null
     Write-Host 'Verifying SHA-256...'
     if ($written -ne $selected.size -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $selected.digest.Substring(7)) { throw 'download_verification_failed' }
-    Write-Host "Verified Ru CLI $($selectedVersion.Text). Installing for the current user."
+    Write-Host "Verified PixelForge CLI $($selectedVersion.Text). Installing for the current user."
     $setup = Start-Process -FilePath $path -WindowStyle Hidden -Wait -PassThru -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOCLOSEAPPLICATIONS')
     if ($setup.ExitCode -ne 0) { throw ('installation_failed_' + $setup.ExitCode) }
-    $preferences = Join-Path $env:LOCALAPPDATA 'Ru\updates'
+    $preferences = Join-Path $env:LOCALAPPDATA 'PixelForge\updates'
     New-Item -ItemType Directory -Path $preferences -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $preferences 'channel.txt') -Value $Channel.ToLowerInvariant() -Encoding ascii
     Write-Host 'Installed. Open a new terminal and run ru. Future updates: ru update.'

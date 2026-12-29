@@ -1,7 +1,7 @@
 using System.Globalization;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Words a provider's quota meters for the quota card (ADR 0064).</summary>
 internal static class ProviderQuotaText

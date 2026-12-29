@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Why a fallback model in Settings would be skipped (ADR 0066). The Host skips a model it

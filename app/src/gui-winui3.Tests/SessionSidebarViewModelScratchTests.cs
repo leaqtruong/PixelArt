@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class SessionSidebarViewModelTests
 {
@@ -20,7 +20,7 @@ public sealed partial class SessionSidebarViewModelTests
         backend.Rows.Add(new SessionInfo
         {
             Id = draft.Id, Title = "Hello", MessageCount = 2, ClientSource = "gui",
-            WorkspaceKind = "scratch", WorkspacePath = @"C:\RuData\workspaces\chat",
+            WorkspaceKind = "scratch", WorkspacePath = @"C:\PfData\workspaces\chat",
         });
 
         Assert.True(await viewModel.RefreshAsync());

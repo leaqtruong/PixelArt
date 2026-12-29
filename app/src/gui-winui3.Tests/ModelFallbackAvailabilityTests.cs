@@ -1,10 +1,10 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
-/// <summary>Settings names why Ru would skip a fallback model, from firm signals only (ADR 0066).</summary>
+/// <summary>Settings names why PixelForge would skip a fallback model, from firm signals only (ADR 0066).</summary>
 public sealed class ModelFallbackAvailabilityTests
 {
     private const string Provider = "OpenCode Go";

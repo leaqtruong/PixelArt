@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The Notifications card. The window owns delivery and the saved preferences; the

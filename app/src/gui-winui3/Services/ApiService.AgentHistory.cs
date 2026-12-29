@@ -5,11 +5,11 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>
     /// Replays durable run activity for transcript rebuilds. Session messages persist
@@ -455,7 +455,7 @@ namespace RuApp.Services
         /// The images a run's user messages carried, each with the steer that brought it
         /// (none for the run's own prompt). Null when the run has none or cannot be read.
         /// </summary>
-        internal async Task<IReadOnlyList<RuAgent.Protocol.Harness.AgentRunImagePayload>?> GetRunImagePayloadsAsync(
+        internal async Task<IReadOnlyList<PixelForge.Protocol.Harness.AgentRunImagePayload>?> GetRunImagePayloadsAsync(
             string runId, CancellationToken cancellationToken)
         {
             try
@@ -464,7 +464,7 @@ namespace RuApp.Services
                     $"{_baseUrl}/agent/v1/runs/{Uri.EscapeDataString(runId)}", cancellationToken);
                 if (!response.IsSuccessStatusCode) return null;
                 var body = await BoundedHttpResponseReader.ReadAsync(response.Content, cancellationToken);
-                var run = JsonSerializer.Deserialize<RuAgent.Protocol.Harness.GetAgentRunResponse>(body);
+                var run = JsonSerializer.Deserialize<PixelForge.Protocol.Harness.GetAgentRunResponse>(body);
                 return run?.ImagePayloads;
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

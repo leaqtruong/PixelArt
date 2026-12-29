@@ -7,7 +7,7 @@ date: 2026-12-06
 
 ## Context
 
-A user with a ChatGPT Plus or Pro plan wants Ru's runs to be paid by that plan
+A user with a ChatGPT Plus or Pro plan wants PixelForge's runs to be paid by that plan
 rather than by an OpenAI API key. OpenAI offers this to open-source and locally run
 apps through "Sign in with ChatGPT" token sharing
 (<https://developers.openai.com/siwc/token-sharing-open-source>):
@@ -30,7 +30,7 @@ apps through "Sign in with ChatGPT" token sharing
   `subscription_sharing_usage_limit_exceeded` (429). OpenAI never falls back to
   another billing path.
 
-Ru's constraints: one pinned provider, model and protocol per run, with no silent
+PixelForge's constraints: one pinned provider, model and protocol per run, with no silent
 substitution; failures end with bounded named codes; and credentials stay in
 Windows Credential Manager and out of logs and history.
 
@@ -65,9 +65,9 @@ browser, and poll `GET /settings/provider/sign-in/{flowId}`. The shared
 `https://auth.openai.com`. Sign-out reuses `POST /settings/provider/remove`: it
 tries to revoke the refresh token at the issuer's published `revocation_endpoint`,
 then forgets it. If the issuer does not confirm the revocation, sign-out returns
-`chatgpt_revocation_unconfirmed` so the user can disconnect Ru in ChatGPT settings.
+`chatgpt_revocation_unconfirmed` so the user can disconnect PixelForge in ChatGPT settings.
 
-**Storage.** Two Credential Manager accounts under service `Ru`:
+**Storage.** Two Credential Manager accounts under service `PixelForge`:
 
 - `chatgpt_plan_refresh` holds the refresh token. It is the provider's credential
   account, so it decides "signed in" and is deleted on sign-out.
@@ -91,7 +91,7 @@ token under the unchanged pin.
 |---|---|
 | `chatgpt_sign_in_required` | Signed out, or a refresh refusal that means the sign-in is gone. The refresh token is forgotten; the registration stays. |
 | `chatgpt_token_unavailable` | The token endpoint failed transiently. A still-valid cached token keeps working. |
-| `chatgpt_client_invalid` | The issuer refused the issued client id. Ru forgets it with the sign-in, so the next sign-in registers anew under the same host id. |
+| `chatgpt_client_invalid` | The issuer refused the issued client id. PixelForge forgets it with the sign-in, so the next sign-in registers anew under the same host id. |
 | `chatgpt_session_too_large` | The refresh token does not fit the vault. |
 | `quota_exhausted` → `provider_quota_exhausted` | `subscription_sharing_usage_limit_exceeded`. Waiting for a retry does not lift a plan limit. |
 
@@ -100,13 +100,13 @@ Sign-in failures are named `chatgpt_sign_in_denied`, `chatgpt_sign_in_failed`,
 `chatgpt_tokens_incomplete` (no refresh or ID token) and `chatgpt_plan_not_granted`.
 The last one means the user signed in but OpenAI did not grant
 `chatgpt.tokens.use.direct`, for example on a Free plan. OpenAI's docs say not to run
-inference without that scope, so Ru stores nothing. A failure also carries a bounded
+inference without that scope, so PixelForge stores nothing. A failure also carries a bounded
 `detail`: OpenAI's OAuth error, or `http_<status>` when it named none. The detail is
 shown to the user and logged, never a token.
 
 The loopback page answers the browser only after the code exchange ends, so it shows
 the real outcome. The issued client id is stored as soon as the callback brings it, so
-a failed first sign-in reauthorizes on retry instead of registering Ru again.
+a failed first sign-in reauthorizes on retry instead of registering PixelForge again.
 
 **Clients.**
 
@@ -123,9 +123,9 @@ hosted tool is covered, and an unsupported capability would fail the run.
 
 ## Consequences
 
-- A ChatGPT Plus or Pro user can run Ru on their plan with no API key, and usage
+- A ChatGPT Plus or Pro user can run PixelForge on their plan with no API key, and usage
   counts against the plan's own limits.
-- The plan is eligible only while Ru is an open-source or personal, locally run app.
+- The plan is eligible only while PixelForge is an open-source or personal, locally run app.
   A paid or remotely hosted distribution must join OpenAI's waitlist first.
 - The flow needs a browser on the same machine as the Host. OpenAI does not offer a
   device-code flow for this program.

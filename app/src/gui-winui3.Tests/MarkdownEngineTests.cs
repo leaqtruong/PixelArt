@@ -4,10 +4,10 @@ using Markdig.Extensions.Footnotes;
 using Markdig.Extensions.Mathematics;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Chat rendering runs on a full Markdown engine, not the old hand-rolled

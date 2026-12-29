@@ -10,13 +10,13 @@
 {% if page.meta.seo_title %}
   {% set seo_title = page.meta.seo_title %}
 {% elif page.is_homepage %}
-  {% set seo_title = "Ru Agent: the coding agent that lives on your Windows desktop" %}
+  {% set seo_title = "PixelForge: the coding agent that lives on your Windows desktop" %}
 {% else %}
   {% set seo_title = page.title | striptags ~ " · " ~ config.site_name %}
 {% endif %}
 {% set seo_image = config.site_url ~ "_manual/shots/desktop-result.png" %}
-{% set seo_org = {"@type": "Organization", "name": "Ru Agent", "url": config.site_url, "sameAs": [config.repo_url]} %}
-{% set seo_site = {"@type": "WebSite", "name": "Ru Agent", "url": config.site_url, "inLanguage": "en"} %}
+{% set seo_org = {"@type": "Organization", "name": "PixelForge", "url": config.site_url, "sameAs": [config.repo_url]} %}
+{% set seo_site = {"@type": "WebSite", "name": "PixelForge", "url": config.site_url, "inLanguage": "en"} %}
 {% if page.meta.seo_robots %}
 <meta name="robots" content="{{ page.meta.seo_robots }}">
 {% endif %}
@@ -27,7 +27,7 @@
 <meta name="msvalidate.01" content="{{ config.extra.bing_site_verification }}">
 {% endif %}
 <meta property="og:type" content="{{ 'article' if page.meta.seo_schema in ['BlogPosting', 'TechArticle'] else 'website' }}">
-<meta property="og:site_name" content="Ru Agent">
+<meta property="og:site_name" content="PixelForge">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{{ seo_title | forceescape }}">
 <meta property="og:description" content="{{ seo_desc | forceescape }}">
@@ -36,7 +36,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1584">
 <meta property="og:image:height" content="992">
-<meta property="og:image:alt" content="The Ru Agent desktop app showing its activity feed and a finished result.">
+<meta property="og:image:alt" content="The PixelForge desktop app showing its activity feed and a finished result.">
 {% if page.meta.seo_date_published %}
 <meta property="article:published_time" content="{{ page.meta.seo_date_published }}">
 <meta property="article:modified_time" content="{{ page.meta.seo_date_modified }}">
@@ -45,7 +45,7 @@
 <meta name="twitter:title" content="{{ seo_title | forceescape }}">
 <meta name="twitter:description" content="{{ seo_desc | forceescape }}">
 <meta name="twitter:image" content="{{ seo_image }}">
-<meta name="twitter:image:alt" content="The Ru Agent desktop app showing its activity feed and a finished result.">
+<meta name="twitter:image:alt" content="The PixelForge desktop app showing its activity feed and a finished result.">
 <link rel="alternate" type="text/plain" href="{{ config.site_url }}llms.txt" title="llms.txt">
 {% if not page.is_homepage %}
 <link rel="alternate" type="text/markdown" href="{{ seo_url }}index.md">
@@ -54,8 +54,8 @@
 {% set app = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Ru Agent",
-  "alternateName": "Ru",
+  "name": "PixelForge",
+  "alternateName": "PixelForge",
   "description": seo_desc,
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "AI coding agent",

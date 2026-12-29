@@ -1,8 +1,8 @@
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Shell navigation behaviour. These assertions read the shipped XAML as XML and

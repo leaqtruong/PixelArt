@@ -214,7 +214,7 @@ def test_blog_navigation_lists_the_index_then_posts_newest_first(tmp_path):
     build = _load_build()
     blog = tmp_path / "docs" / "blog"
     blog.mkdir(parents=True)
-    (blog / "README.md").write_text("# Ru blog\n", encoding="utf-8")
+    (blog / "README.md").write_text("# PixelForge blog\n", encoding="utf-8")
     (blog / "a-older.md").write_text("---\ndate: 2026-01-02\ndescription: Old.\n---\n\n# Older\n", encoding="utf-8")
     (blog / "b-newer.md").write_text("---\ndate: 2026-03-04\ndescription: New.\n---\n\n# Newer\n", encoding="utf-8")
 
@@ -245,18 +245,18 @@ def test_every_blog_post_is_listed_on_the_blog_index():
 
 
 def test_site_origin_comes_from_mkdocs_unless_the_deploy_overrides_it(monkeypatch):
-    monkeypatch.delenv("RU_SITE_URL", raising=False)
-    assert _load_build().SITE_ORIGIN == "https://ruagent.pages.dev/"
+    monkeypatch.delenv("PIXELFORGE_SITE_URL", raising=False)
+    assert _load_build().SITE_ORIGIN == "https://pixelforge.pages.dev/"
 
-    monkeypatch.setenv("RU_SITE_URL", "https://ru.example")
+    monkeypatch.setenv("PIXELFORGE_SITE_URL", "https://ru.example")
     assert _load_build().SITE_ORIGIN == "https://ru.example/"
 
 
 @pytest.mark.parametrize(("client", "expected"), [("", None), ("ca-pub-1234567890123456", "pub-1234567890123456")])
 def test_ads_txt_is_written_only_when_a_publisher_is_configured(tmp_path, monkeypatch, client, expected):
     build = _load_build()
-    monkeypatch.setenv("RU_ADSENSE_CLIENT", client)
-    monkeypatch.delenv("RU_ADSENSE_SLOT", raising=False)
+    monkeypatch.setenv("PIXELFORGE_ADSENSE_CLIENT", client)
+    monkeypatch.delenv("PIXELFORGE_ADSENSE_SLOT", raising=False)
 
     build.write_agent_files(tmp_path, tmp_path, [])
 
@@ -272,15 +272,15 @@ def test_ads_txt_is_written_only_when_a_publisher_is_configured(tmp_path, monkey
 )
 def test_adsense_settings_refuse_malformed_ids(monkeypatch, client, slot):
     build = _load_build()
-    monkeypatch.setenv("RU_ADSENSE_CLIENT", client)
-    monkeypatch.setenv("RU_ADSENSE_SLOT", slot)
+    monkeypatch.setenv("PIXELFORGE_ADSENSE_CLIENT", client)
+    monkeypatch.setenv("PIXELFORGE_ADSENSE_SLOT", slot)
 
-    with pytest.raises(ValueError, match="RU_ADSENSE"):
+    with pytest.raises(ValueError, match="PIXELFORGE_ADSENSE"):
         build.adsense_settings()
 
 
 def test_redirects_send_every_built_page_to_the_same_path_on_the_new_host(tmp_path, monkeypatch):
-    monkeypatch.setenv("RU_SITE_URL", "https://ru.example")
+    monkeypatch.setenv("PIXELFORGE_SITE_URL", "https://ru.example")
     build = _load_build()
     site = tmp_path / "site"
     for name in ["index.html", "docs/blog/post/index.html", "404.html", "llms.txt"]:
@@ -299,7 +299,7 @@ def test_redirects_send_every_built_page_to_the_same_path_on_the_new_host(tmp_pa
     assert '<link rel="canonical" href="https://ru.example/docs/blog/post/">' in post
     assert 'location.replace("https://ru.example/docs/blog/post/" + location.search + location.hash)' in post
     assert "noindex" not in post
-    assert 'r = "/Ru-Agent"' in (out / "404.html").read_text(encoding="utf-8")
+    assert 'r = "/PixelForge"' in (out / "404.html").read_text(encoding="utf-8")
 
 
 def test_only_public_landing_pages_are_indexable():
@@ -313,8 +313,8 @@ def test_only_public_landing_pages_are_indexable():
         "docs/guide/install.md",
         "docs/blog/what-is-mcp.md",
         "docs/blog/README.md",
-        "backend-dotnet/RuAgent.Cli/README.md",
-        "sdk/ru-agent/README.md",
+        "backend-dotnet/PixelForge.Cli/README.md",
+        "sdk/pixelforge/README.md",
     ]:
         assert build.is_indexable(relative), relative
 
@@ -333,7 +333,7 @@ def test_only_public_landing_pages_are_indexable():
 
 
 def test_sitemap_drops_noindex_pages_and_refreshes_the_gzip(tmp_path, monkeypatch):
-    monkeypatch.setenv("RU_SITE_URL", "https://ru.example")
+    monkeypatch.setenv("PIXELFORGE_SITE_URL", "https://ru.example")
     build = _load_build()
     out = tmp_path / "site"
     pages = {
@@ -360,7 +360,7 @@ def test_sitemap_drops_noindex_pages_and_refreshes_the_gzip(tmp_path, monkeypatc
 
 
 def test_sitemap_refuses_an_entry_without_a_built_page(tmp_path, monkeypatch):
-    monkeypatch.setenv("RU_SITE_URL", "https://ru.example")
+    monkeypatch.setenv("PIXELFORGE_SITE_URL", "https://ru.example")
     build = _load_build()
     out = tmp_path / "site"
     out.mkdir()
@@ -412,7 +412,7 @@ def test_cover_is_a_standalone_lightweight_document_with_lazy_islands():
 
     assert "{% extends" not in template
     assert "super()" not in template
-    for own in ["fonts.css", "ru-app.css", "landing.css", "ru-app.js", "landing.js"]:
+    for own in ["fonts.css", "pixelforge-app.css", "landing.css", "pixelforge-app.js", "landing.js"]:
         assert own in template
     assert "assets/stylesheets/main." not in template
     assert "bundle." not in template
@@ -441,17 +441,17 @@ def test_tracking_settings_are_optional_and_validate_their_format(monkeypatch):
         monkeypatch.delenv(env_name, raising=False)
     assert build.tracking_settings() == dict.fromkeys(build.TRACKING_ENV, "")
 
-    monkeypatch.setenv("RU_GOOGLE_SITE_VERIFICATION", "gsc_token-1234")
-    monkeypatch.setenv("RU_BING_SITE_VERIFICATION", "A1B2C3D4E5F60718293A4B5C6D7E8F90")
-    monkeypatch.setenv("RU_CF_ANALYTICS_TOKEN", "0123456789abcdef0123456789abcdef")
+    monkeypatch.setenv("PIXELFORGE_GOOGLE_SITE_VERIFICATION", "gsc_token-1234")
+    monkeypatch.setenv("PIXELFORGE_BING_SITE_VERIFICATION", "A1B2C3D4E5F60718293A4B5C6D7E8F90")
+    monkeypatch.setenv("PIXELFORGE_CF_ANALYTICS_TOKEN", "0123456789abcdef0123456789abcdef")
     assert build.tracking_settings() == {
         "google_site_verification": "gsc_token-1234",
         "bing_site_verification": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
         "cloudflare_analytics_token": "0123456789abcdef0123456789abcdef",
     }
 
-    monkeypatch.setenv("RU_CF_ANALYTICS_TOKEN", '"><script>alert(1)</script>')
-    with pytest.raises(ValueError, match="RU_CF_ANALYTICS_TOKEN"):
+    monkeypatch.setenv("PIXELFORGE_CF_ANALYTICS_TOKEN", '"><script>alert(1)</script>')
+    with pytest.raises(ValueError, match="PIXELFORGE_CF_ANALYTICS_TOKEN"):
         build.tracking_settings()
 
 

@@ -7,7 +7,7 @@ date: 2026-12-10
 
 ## Context
 
-Ru connects many providers at once, and a turn that hits a quota, a payment limit or a
+PixelForge connects many providers at once, and a turn that hits a quota, a payment limit or a
 lasting rate limit simply ended. The user then had to pick another model and send the
 same request again. Before this ADR, AGENTS.md forbade falling back to another
 identity: a silent switch would hide which model answered. This ADR changes that rule.
@@ -76,7 +76,7 @@ identity: a silent switch would hide which model answered. This ADR changes that
   levels the model's catalog offers, as the chat does; picking another model resets it
   to Default. A row says why the Host would skip its model, from firm catalog signals
   only: no working key or sign-in, a provider that was removed or does not resolve, a
-  model the catalog no longer lists or Ru cannot run, or a level it no longer offers. A
+  model the catalog no longer lists or PixelForge cannot run, or a level it no longer offers. A
   catalog that timed out or failed otherwise says nothing.
   The TUI follows a chain but adds no slash command. `GET/POST /settings` read and write
   the field.
@@ -85,7 +85,7 @@ identity: a silent switch would hide which model answered. This ADR changes that
 
 - A fallback happens only while the desktop app or the interactive TUI has the session
   open; the Host never starts one on its own.
-- One-shot `ru agent run`, the RPC dispatcher and `--json` chat never fall back. Their
+- One-shot `pixelforge run`, the RPC dispatcher and `--json` chat never fall back. Their
   run ends with its limit code as before.
 - Anthropic reports an empty balance as HTTP 400 "credit balance is too low". The
   adapters name that body, and the same text relayed by a gateway, as

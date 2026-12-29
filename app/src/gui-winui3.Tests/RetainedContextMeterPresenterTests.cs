@@ -1,9 +1,9 @@
-using RuAgent.Client;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class RetainedContextMeterPresenterTests
 {
@@ -147,7 +147,7 @@ public sealed class RetainedContextMeterPresenterTests
         presenter.ScopeToRun(Run() with { ProviderModel = model }, "session-1");
         var reported = new AgentModelUsage(18_000, 300, null, 0, null, model, InputTokensIncludeCache: true)
         {
-            ContextTokens = new RuAgent.Protocol.Harness.ContextTokenBreakdown(10_000, 10_000, 0),
+            ContextTokens = new PixelForge.Protocol.Harness.ContextTokenBreakdown(10_000, 10_000, 0),
         };
         Assert.True(presenter.ObserveUsage(RunId, "session-1", 6, "openai_responses", reported));
 
@@ -176,7 +176,7 @@ public sealed class RetainedContextMeterPresenterTests
         presenter.ScopeToRun(Run(), "session-1");
         var reported = new AgentModelUsage(123_600, 300, null, 0, null, "model", InputTokensIncludeCache: true)
         {
-            ContextTokens = new RuAgent.Protocol.Harness.ContextTokenBreakdown(6_900, 11_400, 105_300),
+            ContextTokens = new PixelForge.Protocol.Harness.ContextTokenBreakdown(6_900, 11_400, 105_300),
         };
         Assert.True(presenter.ObserveUsage(RunId, "session-1", 1, "openai_responses", reported));
         Assert.Equal(123_600, presenter.Measure([], null, 0).UsedTokens);

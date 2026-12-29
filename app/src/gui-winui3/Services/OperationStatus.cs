@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// The busy flag and status line for an operation a controller runs on the user's

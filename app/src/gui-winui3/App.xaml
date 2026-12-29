@@ -1,9 +1,9 @@
 <Application
-    x:Class="RuApp.App"
+    x:Class="PixelForgeApp.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:services="using:RuApp.Services"
-    xmlns:converters="using:RuApp.Converters">
+    xmlns:services="using:PixelForgeApp.Services"
+    xmlns:converters="using:PixelForgeApp.Converters">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -13,23 +13,23 @@
             <!-- Studio Minimalist palette (Clean Light & Graphite Dark) -->
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <Color x:Key="RuCanvasColor">#ECECEC</Color>
-                    <Color x:Key="RuSidebarColor">#E2E2E2</Color>
-                    <Color x:Key="RuSurfaceColor">#F5F5F5</Color>
-                    <Color x:Key="RuInkColor">#0F172A</Color>
-                    <Color x:Key="RuMutedColor">#586579</Color>
-                    <Color x:Key="RuLineColor">#CCCCCC</Color>
-                    <Color x:Key="RuAccentColor">#1E293B</Color>
-                    <Color x:Key="RuAccentSoftColor">#DEDEDE</Color>
-                    <Color x:Key="RuAccentHoverColor">#334155</Color>
-                    <Color x:Key="RuAccentPressedColor">#0B1220</Color>
-                    <Color x:Key="RuSuccessColor">#047857</Color>
-                    <Color x:Key="RuWarningColor">#9A5B00</Color>
-                    <Color x:Key="RuDangerColor">#B91C1C</Color>
-                    <Color x:Key="RuInfoColor">#075985</Color>
-                    <Color x:Key="RuBrandGreenColor">#137A3D</Color>
-                    <Color x:Key="RuVioletColor">#7E22CE</Color>
-                    <Color x:Key="RuPinkColor">#BE123C</Color>
+                    <Color x:Key="PfCanvasColor">#ECECEC</Color>
+                    <Color x:Key="PfSidebarColor">#E2E2E2</Color>
+                    <Color x:Key="PfSurfaceColor">#F5F5F5</Color>
+                    <Color x:Key="PfInkColor">#0F172A</Color>
+                    <Color x:Key="PfMutedColor">#586579</Color>
+                    <Color x:Key="PfLineColor">#CCCCCC</Color>
+                    <Color x:Key="PfAccentColor">#1E293B</Color>
+                    <Color x:Key="PfAccentSoftColor">#DEDEDE</Color>
+                    <Color x:Key="PfAccentHoverColor">#334155</Color>
+                    <Color x:Key="PfAccentPressedColor">#0B1220</Color>
+                    <Color x:Key="PfSuccessColor">#047857</Color>
+                    <Color x:Key="PfWarningColor">#9A5B00</Color>
+                    <Color x:Key="PfDangerColor">#B91C1C</Color>
+                    <Color x:Key="PfInfoColor">#075985</Color>
+                    <Color x:Key="PfBrandGreenColor">#137A3D</Color>
+                    <Color x:Key="PfVioletColor">#7E22CE</Color>
+                    <Color x:Key="PfPinkColor">#BE123C</Color>
 
                     <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#1E293B" />
                     <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#334155" />
@@ -116,110 +116,110 @@
                     <CornerRadius x:Key="ComboBoxItemCornerRadius">6</CornerRadius>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <Color x:Key="RuCanvasColor">#151619</Color>
-                    <Color x:Key="RuSidebarColor">#0D0E10</Color>
-                    <Color x:Key="RuSurfaceColor">#24262C</Color>
-                    <Color x:Key="RuInkColor">#E3E5E9</Color>
-                    <Color x:Key="RuMutedColor">#9DA3AE</Color>
-                    <Color x:Key="RuLineColor">#3A3E47</Color>
-                    <Color x:Key="RuAccentColor">#7AA2F7</Color>
-                    <Color x:Key="RuAccentSoftColor">#30333B</Color>
-                    <Color x:Key="RuAccentHoverColor">#93B4F9</Color>
-                    <Color x:Key="RuAccentPressedColor">#5F87DB</Color>
-                    <Color x:Key="RuSuccessColor">#34D399</Color>
-                    <Color x:Key="RuWarningColor">#FBBF24</Color>
-                    <Color x:Key="RuDangerColor">#F87171</Color>
-                    <Color x:Key="RuInfoColor">#38BDF8</Color>
-                    <Color x:Key="RuBrandGreenColor">#4ADE80</Color>
-                    <Color x:Key="RuVioletColor">#C084FC</Color>
-                    <Color x:Key="RuPinkColor">#F472B6</Color>
+                    <Color x:Key="PfCanvasColor">#151619</Color>
+                    <Color x:Key="PfSidebarColor">#0D0E10</Color>
+                    <Color x:Key="PfSurfaceColor">#24262C</Color>
+                    <Color x:Key="PfInkColor">#E3E5E9</Color>
+                    <Color x:Key="PfMutedColor">#9DA3AE</Color>
+                    <Color x:Key="PfLineColor">#3A3E47</Color>
+                    <Color x:Key="PfAccentColor">#7AA2F7</Color>
+                    <Color x:Key="PfAccentSoftColor">#30333B</Color>
+                    <Color x:Key="PfAccentHoverColor">#93B4F9</Color>
+                    <Color x:Key="PfAccentPressedColor">#5F87DB</Color>
+                    <Color x:Key="PfSuccessColor">#34D399</Color>
+                    <Color x:Key="PfWarningColor">#FBBF24</Color>
+                    <Color x:Key="PfDangerColor">#F87171</Color>
+                    <Color x:Key="PfInfoColor">#38BDF8</Color>
+                    <Color x:Key="PfBrandGreenColor">#4ADE80</Color>
+                    <Color x:Key="PfVioletColor">#C084FC</Color>
+                    <Color x:Key="PfPinkColor">#F472B6</Color>
 
-                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="{ThemeResource RuAccentHoverColor}" />
-                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="{ThemeResource RuAccentPressedColor}" />
-                    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="{ThemeResource RuAccentHoverColor}" />
-                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="{ThemeResource RuAccentPressedColor}" />
-                    <SolidColorBrush x:Key="SliderTrackValueFill" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{ThemeResource RuAccentHoverColor}" />
-                    <SolidColorBrush x:Key="SliderThumbBackground" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{ThemeResource RuAccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="{ThemeResource PfAccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="{ThemeResource PfAccentPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="{ThemeResource PfAccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="{ThemeResource PfAccentPressedColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFill" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{ThemeResource PfAccentHoverColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackground" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{ThemeResource PfAccentHoverColor}" />
 
                     <!-- Universal Button & Control Hover/Pressed Theme Resources (Clean & Flicker-free) -->
-                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource RuSurfaceColor}" />
-                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{ThemeResource RuInkColor}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource PfSurfaceColor}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{ThemeResource PfInkColor}" />
                     <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
                     <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
 
-                    <SolidColorBrush x:Key="SubtleFillColorSecondary" Color="{ThemeResource RuSurfaceColor}" />
-                    <SolidColorBrush x:Key="SubtleFillColorTertiary" Color="{ThemeResource RuAccentSoftColor}" />
+                    <SolidColorBrush x:Key="SubtleFillColorSecondary" Color="{ThemeResource PfSurfaceColor}" />
+                    <SolidColorBrush x:Key="SubtleFillColorTertiary" Color="{ThemeResource PfAccentSoftColor}" />
 
                     <!-- ListViewItem Hover & Selected -->
-                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{ThemeResource RuSurfaceColor}" />
-                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="{ThemeResource RuInkColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{ThemeResource PfSurfaceColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="{ThemeResource PfInkColor}" />
 
                     <!-- ComboBox (PixelForge theme: Canvas input-well on Surface cards) -->
-                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{ThemeResource RuCanvasColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="{ThemeResource RuCanvasColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundUnfocused" Color="{ThemeResource RuCanvasColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{ThemeResource RuCanvasColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundBorderBrushFocused" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundBorderBrushUnfocused" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForeground" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForegroundPointerOver" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForegroundPressed" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxForegroundFocusedPressed" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundFocused" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownForeground" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{ThemeResource RuSurfaceColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForeground" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundPressed" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundDisabled" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForegroundPressed" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{ThemeResource RuInkColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemForegroundDisabled" Color="{ThemeResource RuMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{ThemeResource PfCanvasColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="{ThemeResource PfCanvasColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundUnfocused" Color="{ThemeResource PfCanvasColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{ThemeResource PfCanvasColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundBorderBrushFocused" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundBorderBrushUnfocused" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForeground" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundPointerOver" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundPressed" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocusedPressed" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundFocused" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownForeground" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{ThemeResource PfSurfaceColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForeground" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundPointerOver" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundPressed" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundDisabled" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceHolderForegroundFocused" Color="{ThemeResource PfMutedColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPressed" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{ThemeResource PfInkColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundDisabled" Color="{ThemeResource PfMutedColor}" />
                     <SolidColorBrush x:Key="ComboBoxItemBackground" Color="Transparent" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedUnfocused" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{ThemeResource RuLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedUnfocused" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{ThemeResource PfLineColor}" />
                     <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled" Color="Transparent" />
                     <!-- Pill + popup hover: unmistakably PixelForge (not default blue accent) -->
-                    <SolidColorBrush x:Key="ComboBoxItemPillFillBrush" Color="{ThemeResource RuAccentColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownBackgroundPointerOver" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="ComboBoxDropDownBackgroundPointerPressed" Color="{ThemeResource RuLineColor}" />
-                    <!-- Flyout rows sit on RuSurfaceBrush: hover and press step up to Raised and Line in Dark. -->
-                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundPointerOver" Color="{ThemeResource RuAccentSoftColor}" />
-                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundPressed" Color="{ThemeResource RuLineColor}" />
-                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundSubMenuOpened" Color="{ThemeResource RuAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxItemPillFillBrush" Color="{ThemeResource PfAccentColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackgroundPointerOver" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackgroundPointerPressed" Color="{ThemeResource PfLineColor}" />
+                    <!-- Flyout rows sit on PfSurfaceBrush: hover and press step up to Raised and Line in Dark. -->
+                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundPointerOver" Color="{ThemeResource PfAccentSoftColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundPressed" Color="{ThemeResource PfLineColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundSubMenuOpened" Color="{ThemeResource PfAccentSoftColor}" />
                     <CornerRadius x:Key="ComboBoxHighlightBorderCornerRadius">6</CornerRadius>
                     <CornerRadius x:Key="ComboBoxDropDownButtonBackgroundCornerRadius">6</CornerRadius>
                     <CornerRadius x:Key="ComboBoxItemCornerRadius">6</CornerRadius>
@@ -227,26 +227,26 @@
             </ResourceDictionary.ThemeDictionaries>
 
             <!-- Stock font sizes; AppearanceResources scales them at startup (Settings > Appearance > Text size). -->
-            <x:Double x:Key="RuFontSize8">8</x:Double>
-            <x:Double x:Key="RuFontSize9">9</x:Double>
-            <x:Double x:Key="RuFontSize10">10</x:Double>
-            <x:Double x:Key="RuFontSize10_5">10.5</x:Double>
-            <x:Double x:Key="RuFontSize11">11</x:Double>
-            <x:Double x:Key="RuFontSize11_5">11.5</x:Double>
-            <x:Double x:Key="RuFontSize12">12</x:Double>
-            <x:Double x:Key="RuFontSize12_5">12.5</x:Double>
-            <x:Double x:Key="RuFontSize13">13</x:Double>
-            <x:Double x:Key="RuFontSize13_5">13.5</x:Double>
-            <x:Double x:Key="RuFontSize14">14</x:Double>
-            <x:Double x:Key="RuFontSize15">15</x:Double>
-            <x:Double x:Key="RuFontSize16">16</x:Double>
-            <x:Double x:Key="RuFontSize18">18</x:Double>
-            <x:Double x:Key="RuFontSize19">19</x:Double>
-            <x:Double x:Key="RuFontSize20">20</x:Double>
-            <x:Double x:Key="RuFontSize22">22</x:Double>
-            <x:Double x:Key="RuFontSize24">24</x:Double>
-            <x:Double x:Key="RuFontSize28">28</x:Double>
-            <x:Double x:Key="RuFontSize30">30</x:Double>
+            <x:Double x:Key="PfFontSize8">8</x:Double>
+            <x:Double x:Key="PfFontSize9">9</x:Double>
+            <x:Double x:Key="PfFontSize10">10</x:Double>
+            <x:Double x:Key="PfFontSize10_5">10.5</x:Double>
+            <x:Double x:Key="PfFontSize11">11</x:Double>
+            <x:Double x:Key="PfFontSize11_5">11.5</x:Double>
+            <x:Double x:Key="PfFontSize12">12</x:Double>
+            <x:Double x:Key="PfFontSize12_5">12.5</x:Double>
+            <x:Double x:Key="PfFontSize13">13</x:Double>
+            <x:Double x:Key="PfFontSize13_5">13.5</x:Double>
+            <x:Double x:Key="PfFontSize14">14</x:Double>
+            <x:Double x:Key="PfFontSize15">15</x:Double>
+            <x:Double x:Key="PfFontSize16">16</x:Double>
+            <x:Double x:Key="PfFontSize18">18</x:Double>
+            <x:Double x:Key="PfFontSize19">19</x:Double>
+            <x:Double x:Key="PfFontSize20">20</x:Double>
+            <x:Double x:Key="PfFontSize22">22</x:Double>
+            <x:Double x:Key="PfFontSize24">24</x:Double>
+            <x:Double x:Key="PfFontSize28">28</x:Double>
+            <x:Double x:Key="PfFontSize30">30</x:Double>
 
             <!-- Converters -->
             <converters:ErrorColorConverter x:Key="ErrorColorConverter" />
@@ -254,59 +254,59 @@
             <converters:NoticeGlyphConverter x:Key="NoticeGlyphConverter" />
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
 
-            <SolidColorBrush x:Key="RuCanvasBrush" Color="{ThemeResource RuCanvasColor}" />
+            <SolidColorBrush x:Key="PfCanvasBrush" Color="{ThemeResource PfCanvasColor}" />
             <!-- The dim behind a modal. Its translucency lives on the brush, not on the
                  backdrop element, so a modal's entrance can fade the whole overlay without
                  ever touching the scrim's own 0.75. -->
-            <SolidColorBrush x:Key="RuModalScrimBrush" Color="{ThemeResource RuCanvasColor}" Opacity="0.75" />
-            <SolidColorBrush x:Key="RuSidebarBrush" Color="{ThemeResource RuSidebarColor}" />
+            <SolidColorBrush x:Key="PfModalScrimBrush" Color="{ThemeResource PfCanvasColor}" Opacity="0.75" />
+            <SolidColorBrush x:Key="PfSidebarBrush" Color="{ThemeResource PfSidebarColor}" />
             <!-- The canvases a custom background shows through. Separate from the
                  brushes above so popups, menus and inputs stay opaque; the shell
                  lowers only these two (AppearanceBackdrop draws the scrim). -->
-            <SolidColorBrush x:Key="RuBackdropCanvasBrush" Color="{ThemeResource RuCanvasColor}" />
-            <SolidColorBrush x:Key="RuBackdropSidebarBrush" Color="{ThemeResource RuSidebarColor}" />
+            <SolidColorBrush x:Key="PfBackdropCanvasBrush" Color="{ThemeResource PfCanvasColor}" />
+            <SolidColorBrush x:Key="PfBackdropSidebarBrush" Color="{ThemeResource PfSidebarColor}" />
             <!-- The fills that sit on the chat canvas and the docked side panel: surfaces
                  (composer, task shelf, side card, message bubbles, transcript cards, tabs),
                  canvas-toned insets inside them, and code. Over a background the shell
                  lowers all three to the panel opacity. They are their own brushes so
                  flyouts, menus and popups on the stock brushes stay opaque. -->
-            <SolidColorBrush x:Key="RuBackdropSurfaceBrush" Color="{ThemeResource RuSurfaceColor}" />
-            <SolidColorBrush x:Key="RuBackdropInsetBrush" Color="{ThemeResource RuCanvasColor}" />
+            <SolidColorBrush x:Key="PfBackdropSurfaceBrush" Color="{ThemeResource PfSurfaceColor}" />
+            <SolidColorBrush x:Key="PfBackdropInsetBrush" Color="{ThemeResource PfCanvasColor}" />
             <!-- The user's own message: one step off the canvas, so it needs no outline. -->
-            <SolidColorBrush x:Key="RuBackdropBubbleBrush" Color="{ThemeResource RuAccentSoftColor}" />
-            <SolidColorBrush x:Key="RuBackdropCodeBrush" Color="{ThemeResource RuSidebarColor}" />
-            <SolidColorBrush x:Key="RuSurfaceBrush" Color="{ThemeResource RuSurfaceColor}" />
-            <SolidColorBrush x:Key="RuInkBrush" Color="{ThemeResource RuInkColor}" />
-            <SolidColorBrush x:Key="RuMutedBrush" Color="{ThemeResource RuMutedColor}" />
-            <SolidColorBrush x:Key="RuLineBrush" Color="{ThemeResource RuLineColor}" />
+            <SolidColorBrush x:Key="PfBackdropBubbleBrush" Color="{ThemeResource PfAccentSoftColor}" />
+            <SolidColorBrush x:Key="PfBackdropCodeBrush" Color="{ThemeResource PfSidebarColor}" />
+            <SolidColorBrush x:Key="PfSurfaceBrush" Color="{ThemeResource PfSurfaceColor}" />
+            <SolidColorBrush x:Key="PfInkBrush" Color="{ThemeResource PfInkColor}" />
+            <SolidColorBrush x:Key="PfMutedBrush" Color="{ThemeResource PfMutedColor}" />
+            <SolidColorBrush x:Key="PfLineBrush" Color="{ThemeResource PfLineColor}" />
             <!-- Card edges, dividers and soft outlines: the theme's line colour, softened, so a user's
-                 "Borders" override still applies. ComboBox and dropdown triggers keep RuLineBrush. -->
-            <SolidColorBrush x:Key="RuHairlineBrush" Color="{ThemeResource RuLineColor}" Opacity="0.6" />
+                 "Borders" override still applies. ComboBox and dropdown triggers keep PfLineBrush. -->
+            <SolidColorBrush x:Key="PfHairlineBrush" Color="{ThemeResource PfLineColor}" Opacity="0.6" />
             <!-- Row selection: translucent ink, visible on any theme's fill. -->
-            <SolidColorBrush x:Key="RuSelectionBrush" Color="{ThemeResource RuInkColor}" Opacity="0.1" />
+            <SolidColorBrush x:Key="PfSelectionBrush" Color="{ThemeResource PfInkColor}" Opacity="0.1" />
             <!-- The fill behind an inline code span in a reply (MarkdownBlock.CodeChips). -->
-            <SolidColorBrush x:Key="RuInlineCodeBrush" Color="{ThemeResource RuInkColor}" Opacity="0.1" />
-            <SolidColorBrush x:Key="RuInlineCodeEdgeBrush" Color="{ThemeResource RuInkColor}" Opacity="0.12" />
+            <SolidColorBrush x:Key="PfInlineCodeBrush" Color="{ThemeResource PfInkColor}" Opacity="0.1" />
+            <SolidColorBrush x:Key="PfInlineCodeEdgeBrush" Color="{ThemeResource PfInkColor}" Opacity="0.12" />
             <!-- Inline @session titles in the composer: a soft readable tint plus a stronger accent rule. -->
-            <SolidColorBrush x:Key="RuMentionFillBrush" Color="{ThemeResource RuAccentColor}" Opacity="0.10" />
-            <SolidColorBrush x:Key="RuMentionHoverFillBrush" Color="{ThemeResource RuAccentColor}" Opacity="0.18" />
-            <SolidColorBrush x:Key="RuMentionWarningFillBrush" Color="{ThemeResource RuDangerColor}" Opacity="0.12" />
-            <SolidColorBrush x:Key="RuAccentBrush" Color="{ThemeResource RuAccentColor}" />
-            <SolidColorBrush x:Key="RuAccentSoftBrush" Color="{ThemeResource RuAccentSoftColor}" />
-            <SolidColorBrush x:Key="RuAccentHoverBrush" Color="{ThemeResource RuAccentHoverColor}" />
-            <SolidColorBrush x:Key="RuAccentPressedBrush" Color="{ThemeResource RuAccentPressedColor}" />
-            <SolidColorBrush x:Key="RuOnAccentBrush" Color="{ThemeResource RuCanvasColor}" />
-            <SolidColorBrush x:Key="RuSuccessBrush" Color="{ThemeResource RuSuccessColor}" />
-            <SolidColorBrush x:Key="RuWarningBrush" Color="{ThemeResource RuWarningColor}" />
-            <SolidColorBrush x:Key="RuDangerBrush" Color="{ThemeResource RuDangerColor}" />
-            <SolidColorBrush x:Key="RuInfoBrush" Color="{ThemeResource RuInfoColor}" />
-            <SolidColorBrush x:Key="RuBrandGreenBrush" Color="{ThemeResource RuBrandGreenColor}" />
-            <SolidColorBrush x:Key="RuVioletBrush" Color="{ThemeResource RuVioletColor}" />
-            <SolidColorBrush x:Key="RuPinkBrush" Color="{ThemeResource RuPinkColor}" />
+            <SolidColorBrush x:Key="PfMentionFillBrush" Color="{ThemeResource PfAccentColor}" Opacity="0.10" />
+            <SolidColorBrush x:Key="PfMentionHoverFillBrush" Color="{ThemeResource PfAccentColor}" Opacity="0.18" />
+            <SolidColorBrush x:Key="PfMentionWarningFillBrush" Color="{ThemeResource PfDangerColor}" Opacity="0.12" />
+            <SolidColorBrush x:Key="PfAccentBrush" Color="{ThemeResource PfAccentColor}" />
+            <SolidColorBrush x:Key="PfAccentSoftBrush" Color="{ThemeResource PfAccentSoftColor}" />
+            <SolidColorBrush x:Key="PfAccentHoverBrush" Color="{ThemeResource PfAccentHoverColor}" />
+            <SolidColorBrush x:Key="PfAccentPressedBrush" Color="{ThemeResource PfAccentPressedColor}" />
+            <SolidColorBrush x:Key="PfOnAccentBrush" Color="{ThemeResource PfCanvasColor}" />
+            <SolidColorBrush x:Key="PfSuccessBrush" Color="{ThemeResource PfSuccessColor}" />
+            <SolidColorBrush x:Key="PfWarningBrush" Color="{ThemeResource PfWarningColor}" />
+            <SolidColorBrush x:Key="PfDangerBrush" Color="{ThemeResource PfDangerColor}" />
+            <SolidColorBrush x:Key="PfInfoBrush" Color="{ThemeResource PfInfoColor}" />
+            <SolidColorBrush x:Key="PfBrandGreenBrush" Color="{ThemeResource PfBrandGreenColor}" />
+            <SolidColorBrush x:Key="PfVioletBrush" Color="{ThemeResource PfVioletColor}" />
+            <SolidColorBrush x:Key="PfPinkBrush" Color="{ThemeResource PfPinkColor}" />
 
-            <FontFamily x:Key="RuUiFontFamily">ms-appx:///Assets/Fonts/Inter-Variable.ttf#Inter, Segoe UI Variable, Segoe UI, Segoe UI Emoji</FontFamily>
-            <FontFamily x:Key="RuDisplayFontFamily">ms-appx:///Assets/Fonts/Inter-Variable.ttf#Inter, Segoe UI Variable, Segoe UI, Segoe UI Emoji</FontFamily>
-            <FontFamily x:Key="RuMonoFontFamily">Cascadia Code, Consolas</FontFamily>
+            <FontFamily x:Key="PfUiFontFamily">ms-appx:///Assets/Fonts/Inter-Variable.ttf#Inter, Segoe UI Variable, Segoe UI, Segoe UI Emoji</FontFamily>
+            <FontFamily x:Key="PfDisplayFontFamily">ms-appx:///Assets/Fonts/Inter-Variable.ttf#Inter, Segoe UI Variable, Segoe UI, Segoe UI Emoji</FontFamily>
+            <FontFamily x:Key="PfMonoFontFamily">Cascadia Code, Consolas</FontFamily>
 
             <!-- CornerRadius scale. One value per step, so two panels of the
                  same kind never end up with different roundness:
@@ -325,20 +325,20 @@
             <CornerRadius x:Key="AppFlyoutCornerRadius">10</CornerRadius>
 
             <!-- Elevation: shared theme shadows; depth comes from shadow, not borders -->
-            <ThemeShadow x:Key="RuRestShadow" />
-            <ThemeShadow x:Key="RuRaisedShadow" />
+            <ThemeShadow x:Key="PfRestShadow" />
+            <ThemeShadow x:Key="PfRaisedShadow" />
 
             <!-- Card Border Style -->
             <Style x:Key="FluentCardStyle" TargetType="Border">
-                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppCardCornerRadius}" />
                 <Setter Property="Padding" Value="24,20" />
-                <Setter Property="Shadow" Value="{StaticResource RuRestShadow}" />
+                <Setter Property="Shadow" Value="{StaticResource PfRestShadow}" />
             </Style>
 
             <!-- Toolbar pill-button: transparent rest, canvas hover, soft pressed -->
-            <Style x:Key="RuToolbarButtonStyle" TargetType="Button">
+            <Style x:Key="PfToolbarButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="Padding" Value="6,4" />
@@ -387,11 +387,11 @@
                                         <ScaleTransform x:Name="PressScale" />
                                     </Grid.RenderTransform>
                                     <Border x:Name="HoverLayer"
-                                            Background="{ThemeResource RuCanvasBrush}"
+                                            Background="{ThemeResource PfCanvasBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <Border x:Name="PressLayer"
-                                            Background="{ThemeResource RuAccentSoftBrush}"
+                                            Background="{ThemeResource PfAccentSoftBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <ContentPresenter Content="{TemplateBinding Content}"
@@ -407,13 +407,13 @@
             </Style>
 
             <!-- Secondary CTA: transparent well, accent outline, soft hover -->
-            <Style x:Key="RuSecondaryButtonStyle" TargetType="Button">
+            <Style x:Key="PfSecondaryButtonStyle" TargetType="Button">
                 <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="{StaticResource RuLineBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource PfLineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
@@ -451,11 +451,11 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <Grid>
                                     <Border x:Name="HoverLayer"
-                                            Background="{StaticResource RuAccentSoftBrush}"
+                                            Background="{StaticResource PfAccentSoftBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <Border x:Name="PressLayer"
-                                            Background="{StaticResource RuLineBrush}"
+                                            Background="{StaticResource PfLineBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <ContentPresenter Content="{TemplateBinding Content}"
@@ -471,12 +471,12 @@
             </Style>
 
             <!-- Primary CTA: solid accent fill, canvas glyph, tonal hover/pressed -->
-            <Style x:Key="RuPrimaryButtonStyle" TargetType="Button">
+            <Style x:Key="PfPrimaryButtonStyle" TargetType="Button">
                 <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
-                <Setter Property="Background" Value="{StaticResource RuAccentBrush}" />
+                <Setter Property="Background" Value="{StaticResource PfAccentBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Foreground" Value="{StaticResource RuOnAccentBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfOnAccentBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
@@ -499,7 +499,7 @@
                                         <VisualState x:Name="PointerOver">
                                             <Storyboard>
                                                 <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="Background">
-                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource RuAccentHoverBrush}" />
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PfAccentHoverBrush}" />
                                                 </ObjectAnimationUsingKeyFrames>
                                                 <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.1" />
                                                 <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.1" />
@@ -508,7 +508,7 @@
                                         <VisualState x:Name="Pressed">
                                             <Storyboard>
                                                 <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="Background">
-                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource RuAccentPressedBrush}" />
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PfAccentPressedBrush}" />
                                                 </ObjectAnimationUsingKeyFrames>
                                                 <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.96" Duration="0:0:0.08" />
                                                 <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.96" Duration="0:0:0.08" />
@@ -537,12 +537,12 @@
             </Style>
 
             <!-- PixelForge Dropdown Button: input-well trigger mirroring the prompt ModelPicker trigger -->
-            <Style x:Key="RuDropdownButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="{StaticResource RuCanvasBrush}" />
-                <Setter Property="BorderBrush" Value="{StaticResource RuLineBrush}" />
+            <Style x:Key="PfDropdownButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource PfCanvasBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource PfLineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="FontWeight" Value="Medium" />
                 <Setter Property="Padding" Value="12,0" />
@@ -585,11 +585,11 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <Grid>
                                     <Border x:Name="HoverLayer"
-                                            Background="{StaticResource RuAccentSoftBrush}"
+                                            Background="{StaticResource PfAccentSoftBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <Border x:Name="PressLayer"
-                                            Background="{StaticResource RuLineBrush}"
+                                            Background="{StaticResource PfLineBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <ContentPresenter Content="{TemplateBinding Content}"
@@ -605,9 +605,9 @@
             </Style>
 
             <!-- PixelForge Dropdown Flyout: same presenter chrome as the prompt ModelPicker -->
-            <Style x:Key="RuDropdownFlyoutStyle" TargetType="FlyoutPresenter">
-                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
-                <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+            <Style x:Key="PfDropdownFlyoutStyle" TargetType="FlyoutPresenter">
+                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource PfHairlineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
                 <Setter Property="Padding" Value="4" />
@@ -621,7 +621,7 @@
             </Style>
 
             <!-- The colour picker needs more room than a dropdown. -->
-            <Style x:Key="RuColorFlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource RuDropdownFlyoutStyle}">
+            <Style x:Key="PfColorFlyoutStyle" TargetType="FlyoutPresenter" BasedOn="{StaticResource PfDropdownFlyoutStyle}">
                 <Setter Property="Padding" Value="12" />
                 <Setter Property="Width" Value="340" />
                 <Setter Property="MinWidth" Value="340" />
@@ -629,7 +629,7 @@
                 <Setter Property="MaxHeight" Value="640" />
             </Style>
 
-            <!-- Stock WinUI controls in PixelForge's shape. Their colors come from RuControlColors. -->
+            <!-- Stock WinUI controls in PixelForge's shape. Their colors come from PfControlColors. -->
             <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
             <x:Boolean x:Key="ListViewItemSelectionIndicatorVisualEnabled">False</x:Boolean>
             <x:Double x:Key="SliderHorizontalThumbWidth">12</x:Double>
@@ -638,15 +638,15 @@
 
             <!-- WinUI underlines Vietnamese, other languages and code as misspelled; no PixelForge text box wants that. -->
             <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
-                <Setter Property="services:RuTextMenu.Enabled" Value="True" />
+                <Setter Property="services:PfTextMenu.Enabled" Value="True" />
                 <Setter Property="IsSpellCheckEnabled" Value="False" />
             </Style>
             <!-- The editable text inside ComboBox uses its own template style, not the implicit one. -->
-            <Style x:Key="RuComboBoxTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource ComboBoxTextBoxStyle}">
+            <Style x:Key="PfComboBoxTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource ComboBoxTextBoxStyle}">
                 <Setter Property="IsSpellCheckEnabled" Value="False" />
             </Style>
             <Style TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
-                <Setter Property="services:RuTextMenu.Enabled" Value="True" />
+                <Setter Property="services:PfTextMenu.Enabled" Value="True" />
             </Style>
 
             <!-- A selected option is marked with a check, not the accent pill. -->
@@ -716,8 +716,8 @@
                                 <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
                                                   Foreground="{TemplateBinding Foreground}"
                                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
-                                <FontIcon x:Name="CheckGlyph" Grid.Column="1" Glyph="&#xE73E;" FontSize="{ThemeResource RuFontSize12}" Opacity="0" Margin="16,0,0,0"
-                                          Foreground="{StaticResource RuMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <FontIcon x:Name="CheckGlyph" Grid.Column="1" Glyph="&#xE73E;" FontSize="{ThemeResource PfFontSize12}" Opacity="0" Margin="16,0,0,0"
+                                          Foreground="{StaticResource PfMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -725,9 +725,9 @@
             </Style>
 
             <!-- A text link: ink with a hairline underline. Opt-in, because picture links share the control. -->
-            <Style x:Key="RuLinkStyle" TargetType="HyperlinkButton">
+            <Style x:Key="PfLinkStyle" TargetType="HyperlinkButton">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
                 <Setter Property="FontWeight" Value="Medium" />
                 <Setter Property="Padding" Value="0" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
@@ -740,7 +740,7 @@
                                         <VisualState x:Name="Normal" />
                                         <VisualState x:Name="PointerOver">
                                             <VisualState.Setters>
-                                                <Setter Target="Underline.BorderBrush" Value="{ThemeResource RuInkBrush}" />
+                                                <Setter Target="Underline.BorderBrush" Value="{ThemeResource PfInkBrush}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Pressed">
@@ -755,7 +755,7 @@
                                         </VisualState>
                                     </VisualStateGroup>
                                 </VisualStateManager.VisualStateGroups>
-                                <Border x:Name="Underline" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource RuLineBrush}">
+                                <Border x:Name="Underline" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource PfLineBrush}">
                                     <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
                                                       Foreground="{TemplateBinding Foreground}" />
                                 </Border>
@@ -767,7 +767,7 @@
 
             <!-- PixelForge Dropdown Item: hover/pressed owned by the style so every
                  row (including runtime-built Models.dev rows) reacts alike -->
-            <Style x:Key="RuDropdownItemButtonStyle" TargetType="Button">
+            <Style x:Key="PfDropdownItemButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="Padding" Value="8,3,8,3" />
@@ -811,11 +811,11 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <Grid>
                                     <Border x:Name="HoverLayer"
-                                            Background="{StaticResource RuAccentSoftBrush}"
+                                            Background="{StaticResource PfAccentSoftBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <Border x:Name="PressLayer"
-                                            Background="{StaticResource RuLineBrush}"
+                                            Background="{StaticResource PfLineBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <ContentPresenter Content="{TemplateBinding Content}"
@@ -835,15 +835,15 @@
                  hairline on hover, then dimmed it on press so it read as disabled. Here one layer
                  fades in on hover, the content turns to ink, and press darkens it. Size, padding
                  and corners stay with each button. -->
-            <Style x:Key="RuQuietButtonStyle" TargetType="Button">
+            <Style x:Key="PfQuietButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource RuMutedBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfMutedBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
-                <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource RuAccentBrush}" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource PfAccentBrush}" />
                 <Setter Property="FocusVisualSecondaryBrush" Value="Transparent" />
                 <Setter Property="Template">
                     <Setter.Value>
@@ -865,7 +865,7 @@
                                                 </DoubleAnimation>
                                             </Storyboard>
                                             <VisualState.Setters>
-                                                <Setter Target="Content.Foreground" Value="{StaticResource RuInkBrush}" />
+                                                <Setter Target="Content.Foreground" Value="{StaticResource PfInkBrush}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Pressed">
@@ -874,7 +874,7 @@
                                                 <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
                                             </Storyboard>
                                             <VisualState.Setters>
-                                                <Setter Target="Content.Foreground" Value="{StaticResource RuInkBrush}" />
+                                                <Setter Target="Content.Foreground" Value="{StaticResource PfInkBrush}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Disabled">
@@ -886,11 +886,11 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <Grid>
                                     <Border x:Name="HoverLayer"
-                                            Background="{StaticResource RuAccentSoftBrush}"
+                                            Background="{StaticResource PfAccentSoftBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <Border x:Name="PressLayer"
-                                            Background="{StaticResource RuLineBrush}"
+                                            Background="{StaticResource PfLineBrush}"
                                             CornerRadius="{TemplateBinding CornerRadius}"
                                             Opacity="0" />
                                     <ContentPresenter x:Name="Content"
@@ -909,12 +909,12 @@
 
             <!-- PixelForge Option Row: one row of a flyout that the keyboard can walk.
                  Deliberately has no PointerOver visual state, unlike
-                 RuDropdownItemButtonStyle above. A visual state ends when the pointer
+                 PfDropdownItemButtonStyle above. A visual state ends when the pointer
                  leaves, and a keyboard cursor has to outlive the pointer: the whole
                  point is that the row Enter will pick stays marked after the mouse has
                  moved off it. A template cannot express that, so the row's background
                  is painted from code by the cursor controller. -->
-            <Style x:Key="RuOptionRowStyle" TargetType="Button">
+            <Style x:Key="PfOptionRowStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="Padding" Value="0,6,8,6" />
@@ -947,7 +947,7 @@
             <!-- PixelForge's own menus: flat, borderless, text only; groups are separated by space.
                  The controls stay WinUI's, so keyboard, submenus and screen readers do too. -->
             <Style TargetType="MenuFlyoutPresenter">
-                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                 <Setter Property="Padding" Value="6" />
@@ -979,8 +979,8 @@
             </Style>
             <Style TargetType="MenuFlyoutItem">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="Padding" Value="12,6" />
                 <Setter Property="MinHeight" Value="32" />
@@ -1023,7 +1023,7 @@
                                 <TextBlock x:Name="TextBlock" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}"
                                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                 <TextBlock x:Name="ShortcutText" Grid.Column="1" Text="{TemplateBinding KeyboardAcceleratorTextOverride}" VerticalAlignment="Center"
-                                           Foreground="{StaticResource RuMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                           Foreground="{StaticResource PfMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -1031,8 +1031,8 @@
             </Style>
             <Style TargetType="ToggleMenuFlyoutItem">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="Padding" Value="12,6" />
                 <Setter Property="MinHeight" Value="32" />
@@ -1074,8 +1074,8 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <TextBlock x:Name="TextBlock" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}"
                                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                <FontIcon x:Name="CheckGlyph" Grid.Column="1" Glyph="&#xE73E;" FontSize="{ThemeResource RuFontSize12}" Opacity="0" Margin="16,0,0,0"
-                                          Foreground="{StaticResource RuMutedBrush}" />
+                                <FontIcon x:Name="CheckGlyph" Grid.Column="1" Glyph="&#xE73E;" FontSize="{ThemeResource PfFontSize12}" Opacity="0" Margin="16,0,0,0"
+                                          Foreground="{StaticResource PfMutedBrush}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -1083,8 +1083,8 @@
             </Style>
             <Style TargetType="MenuFlyoutSubItem">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="Padding" Value="12,6" />
                 <Setter Property="MinHeight" Value="32" />
@@ -1123,8 +1123,8 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <TextBlock x:Name="TextBlock" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}"
                                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                <FontIcon Grid.Column="1" Glyph="&#xE974;" FontSize="{ThemeResource RuFontSize10}" Margin="16,0,0,0" MirroredWhenRightToLeft="True"
-                                          Foreground="{StaticResource RuMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE974;" FontSize="{ThemeResource PfFontSize10}" Margin="16,0,0,0" MirroredWhenRightToLeft="True"
+                                          Foreground="{StaticResource PfMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -1140,18 +1140,18 @@
                 </Setter>
             </Style>
             <Style TargetType="ToolTip" BasedOn="{StaticResource DefaultToolTipStyle}">
-                <Setter Property="Background" Value="{StaticResource RuAccentSoftBrush}" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+                <Setter Property="Background" Value="{StaticResource PfAccentSoftBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
             </Style>
 
             <!-- The primary button of a dialog that deletes or overwrites. -->
-            <Style x:Key="RuDangerButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="{StaticResource RuDangerBrush}" />
-                <Setter Property="Foreground" Value="{StaticResource RuOnAccentBrush}" />
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+            <Style x:Key="PfDangerButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource PfDangerBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfOnAccentBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
                 <Setter Property="Padding" Value="12,5" />
                 <Setter Property="MinHeight" Value="32" />
@@ -1187,22 +1187,22 @@
                 </Setter>
             </Style>
 
-            <Style x:Key="RuDialogButtonStyle" TargetType="Button" BasedOn="{StaticResource RuDangerButtonStyle}">
-                <Setter Property="Background" Value="{StaticResource RuAccentSoftBrush}" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+            <Style x:Key="PfDialogButtonStyle" TargetType="Button" BasedOn="{StaticResource PfDangerButtonStyle}">
+                <Setter Property="Background" Value="{StaticResource PfAccentSoftBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
             </Style>
 
             <!-- Compact dialog: one surface, muted body, buttons at the right with the action last.
                  The template is WinUI's DefaultContentDialogStyle with only layout and type changed. -->
-            <Style x:Key="RuDialogStyle" TargetType="ContentDialog">
-                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+            <Style x:Key="PfDialogStyle" TargetType="ContentDialog">
+                <Setter Property="Background" Value="{StaticResource PfSurfaceBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
                 <Setter Property="IsTabStop" Value="False" />
-                <Setter Property="PrimaryButtonStyle" Value="{StaticResource RuDialogButtonStyle}" />
-                <Setter Property="SecondaryButtonStyle" Value="{StaticResource RuDialogButtonStyle}" />
-                <Setter Property="CloseButtonStyle" Value="{StaticResource RuDialogButtonStyle}" />
+                <Setter Property="PrimaryButtonStyle" Value="{StaticResource PfDialogButtonStyle}" />
+                <Setter Property="SecondaryButtonStyle" Value="{StaticResource PfDialogButtonStyle}" />
+                <Setter Property="CloseButtonStyle" Value="{StaticResource PfDialogButtonStyle}" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ContentDialog">
@@ -1388,7 +1388,7 @@
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="*" />
                                             </Grid.RowDefinitions>
-                                            <ContentControl x:Name="Title" Margin="0,0,0,8" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" FontSize="{ThemeResource RuFontSize16}" FontFamily="{StaticResource RuUiFontFamily}" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Left" VerticalAlignment="Top" IsTabStop="False">
+                                            <ContentControl x:Name="Title" Margin="0,0,0,8" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" FontSize="{ThemeResource PfFontSize16}" FontFamily="{StaticResource PfUiFontFamily}" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Left" VerticalAlignment="Top" IsTabStop="False">
                                                 <ContentControl.Template>
                                                     <ControlTemplate TargetType="ContentControl">
                                                         <ContentPresenter Content="{TemplateBinding Content}"
@@ -1402,7 +1402,7 @@
                                                     </ControlTemplate>
                                                 </ContentControl.Template>
                                             </ContentControl>
-                                            <ContentPresenter x:Name="Content" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" FontSize="{ThemeResource RuFontSize13}" FontFamily="{StaticResource RuUiFontFamily}" Foreground="{StaticResource RuMutedBrush}" Grid.Row="1" TextWrapping="Wrap" />
+                                            <ContentPresenter x:Name="Content" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" FontSize="{ThemeResource PfFontSize13}" FontFamily="{StaticResource PfUiFontFamily}" Foreground="{StaticResource PfMutedBrush}" Grid.Row="1" TextWrapping="Wrap" />
                                         </Grid>
                                     </ScrollViewer>
                                     <StackPanel x:Name="CommandSpace" Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" XYFocusKeyboardNavigation="Enabled" Margin="24,0,24,24">
@@ -1422,19 +1422,19 @@
                 </Setter>
             </Style>
 
-            <Style x:Key="RuNavLabelStyle" TargetType="TextBlock">
-                <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+            <Style x:Key="PfNavLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource PfUiFontFamily}" />
                 <Setter Property="FontSize" Value="13.5" />
                 <Setter Property="FontWeight" Value="Medium" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
 
-            <Style x:Key="RuViewHeaderStyle" TargetType="TextBlock">
-                <Setter Property="FontFamily" Value="{StaticResource RuDisplayFontFamily}" />
+            <Style x:Key="PfViewHeaderStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource PfDisplayFontFamily}" />
                 <Setter Property="FontSize" Value="22" />
                 <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="{StaticResource RuInkBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PfInkBrush}" />
             </Style>
 
         </ResourceDictionary>

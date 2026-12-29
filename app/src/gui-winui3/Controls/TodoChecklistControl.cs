@@ -8,12 +8,12 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Shapes;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.Foundation;
 using Windows.UI;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The agent's task list, drawn as a read-only checklist.
@@ -160,7 +160,7 @@ namespace RuApp.Controls
             {
                 Width = 7,
                 Height = 7,
-                Fill = Brush("RuAccentBrush", FallbackAccentBrush),
+                Fill = Brush("PfAccentBrush", FallbackAccentBrush),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 Opacity = 0,
@@ -169,7 +169,7 @@ namespace RuApp.Controls
             {
                 Width = 8,
                 Height = 8,
-                Stroke = Brush("RuMutedBrush", FallbackMutedBrush),
+                Stroke = Brush("PfMutedBrush", FallbackMutedBrush),
                 StrokeThickness = 1,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -179,7 +179,7 @@ namespace RuApp.Controls
             {
                 Glyph = TodoItemModel.CompletedGlyph,
                 FontSize = Math.Max(10, activitySize - 3),
-                Foreground = Brush("RuSuccessBrush", FallbackSuccessBrush),
+                Foreground = Brush("PfSuccessBrush", FallbackSuccessBrush),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 Opacity = 0,
@@ -216,11 +216,11 @@ namespace RuApp.Controls
 
         private static void ApplyState(TodoRowView view, TodoItemModel todo, int ordinal, bool animate)
         {
-            Brush accent = Brush("RuAccentBrush", FallbackAccentBrush);
-            Brush muted = Brush("RuMutedBrush", FallbackMutedBrush);
-            Brush ink = Brush("RuInkBrush", FallbackInkBrush);
-            Brush success = Brush("RuSuccessBrush", FallbackSuccessBrush);
-            Brush tint = Brush("RuAccentSoftBrush", FallbackInsetBrush);
+            Brush accent = Brush("PfAccentBrush", FallbackAccentBrush);
+            Brush muted = Brush("PfMutedBrush", FallbackMutedBrush);
+            Brush ink = Brush("PfInkBrush", FallbackInkBrush);
+            Brush success = Brush("PfSuccessBrush", FallbackSuccessBrush);
+            Brush tint = Brush("PfAccentSoftBrush", FallbackInsetBrush);
 
             bool active = todo.IsInProgress;
             bool done = todo.IsCompleted;
@@ -379,7 +379,7 @@ namespace RuApp.Controls
             get
             {
                 if (Application.Current?.Resources is { } resources
-                    && resources.TryGetValue("RuMonoFontFamily", out object? value)
+                    && resources.TryGetValue("PfMonoFontFamily", out object? value)
                     && value is FontFamily font)
                 {
                     return font;

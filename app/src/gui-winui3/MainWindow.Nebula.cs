@@ -1,10 +1,10 @@
 using System.Numerics;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Controls;
-using RuApp.Services;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Services;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {
@@ -12,7 +12,7 @@ public sealed partial class MainWindow
     {
         NebulaSky.LayoutProvider = ReadNebulaLayout;
         NebulaSky.CanvasProvider = () =>
-            ((SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["RuCanvasBrush"]).Color;
+            ((SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["PfCanvasBrush"]).Color;
         NebulaSky.PresenceChanged += (_, _) => ApplySurfaceOpacity();
         ContentFrame.RegisterPropertyChangedCallback(ContentControl.ContentProperty, (_, _) => NebulaSky.Refresh());
         ContentFrame.SizeChanged += (_, _) => NebulaSky.Refresh();

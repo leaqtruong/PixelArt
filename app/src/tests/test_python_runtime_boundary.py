@@ -14,8 +14,8 @@ from scripts.check_python_runtime_boundary import (
 
 def test_inventory_identifies_known_entrypoints_without_claiming_reachability(tmp_path: Path) -> None:
     files = {
-        "backend-dotnet/RuBackend/Program.cs": 'Launch("ru_runtime.worker.server");',
-        "backend-dotnet/RuBackend/Business/BusinessEndpoints.cs": "// bounded public endpoint",
+        "backend-dotnet/PixelForgeBackend/Program.cs": 'Launch("ru_runtime.worker.server");',
+        "backend-dotnet/PixelForgeBackend/Business/BusinessEndpoints.cs": "// bounded public endpoint",
         "scripts/probe.py": "pass",
     }
     for relative, text in files.items():
@@ -25,9 +25,9 @@ def test_inventory_identifies_known_entrypoints_without_claiming_reachability(tm
     records = scan_runtime_boundary(tmp_path)
     payloads = {item.path: item.to_payload() for item in records}
     assert set(payloads) == set(files)
-    assert payloads["backend-dotnet/RuBackend/Program.cs"].get("is_known_managed_startup") is True
-    assert payloads["backend-dotnet/RuBackend/Business/BusinessEndpoints.cs"].get("is_known_managed_startup") is False
-    assert payloads["backend-dotnet/RuBackend/Business/BusinessEndpoints.cs"]["classification"] == "product"
+    assert payloads["backend-dotnet/PixelForgeBackend/Program.cs"].get("is_known_managed_startup") is True
+    assert payloads["backend-dotnet/PixelForgeBackend/Business/BusinessEndpoints.cs"].get("is_known_managed_startup") is False
+    assert payloads["backend-dotnet/PixelForgeBackend/Business/BusinessEndpoints.cs"]["classification"] == "product"
     assert payloads["scripts/probe.py"]["classification"] == "tooling"
     assert all("reachable_from_managed_startup" not in item for item in payloads.values())
     summary = _summary(records)
@@ -79,7 +79,7 @@ def test_the_product_tree_ships_no_interpreter(tmp_path: Path) -> None:
     interpreter file) under a product root is the regression this fails on.
     """
     files = [
-        "backend-dotnet/RuBackend/Program.cs",
+        "backend-dotnet/PixelForgeBackend/Program.cs",
         "gui-winui3/Views/ChatView.xaml.cs",
         "scripts/check_something.py",
         "tools/probe.py",
@@ -98,7 +98,7 @@ def test_the_product_tree_ships_no_interpreter(tmp_path: Path) -> None:
 
 def test_a_python_file_inside_a_product_root_is_reported(tmp_path: Path) -> None:
     for relative in (
-        "backend-dotnet/RuBackend/helper.py",
+        "backend-dotnet/PixelForgeBackend/helper.py",
         "gui-winui3/Services/bridge.js",
         "scripts/tooling.py",
     ):
@@ -109,7 +109,7 @@ def test_a_python_file_inside_a_product_root_is_reported(tmp_path: Path) -> None
     records = scan_runtime_boundary(tmp_path)
 
     assert interpreter_files_in_product(records) == [
-        "backend-dotnet/RuBackend/helper.py",
+        "backend-dotnet/PixelForgeBackend/helper.py",
         "gui-winui3/Services/bridge.js",
     ]
 

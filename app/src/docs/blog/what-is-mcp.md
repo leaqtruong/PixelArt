@@ -79,17 +79,17 @@ So treat it like any other executable:
 - give it the narrowest folder and the weakest token that still works
 - remove it when you stop using it
 
-## In Ru
+## In PixelForge
 
-Ru reads MCP servers from your own `%USERPROFILE%\.ru\mcp.json`, or from a plugin whose commands you
+PixelForge reads MCP servers from your own `%USERPROFILE%\.pixelforge\mcp.json`, or from a plugin whose commands you
 approved. It never reads them from the project folder, so cloning a repository cannot add one. `plan`
-mode refuses MCP calls. Once a server is running, Ru does not confine what it does. Details are in
+mode refuses MCP calls. Once a server is running, PixelForge does not confine what it does. Details are in
 [Agent tools and policy](../operations/agent-tools.md#mcp-servers).
 
 ## Read more
 
-- [Permissions and approvals](../guide/permissions.md), what Ru asks before it acts and where approvals stop
-- [Download Ru](https://github.com/OniAntou/Ru-Agent/releases), for Windows x64
+- [Permissions and approvals](../guide/permissions.md), what PixelForge asks before it acts and where approvals stop
+- [Download PixelForge](https://github.com/leaqtruong/PixelArt/releases), for Windows x64
 
 ## Sources
 

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The picture renderer (ADR 0057) ships its page and libraries, reaches no network,
@@ -25,7 +25,7 @@ public sealed class SandboxRendererContractTests
 
         Assert.True(new FileInfo(Path.Combine(root, "mermaid.min.js")).Length > 1_000_000, "mermaid.min.js looks truncated");
         Assert.True(new FileInfo(Path.Combine(root, "tex-svg.js")).Length > 1_000_000, "tex-svg.js looks truncated");
-        Assert.Contains("Assets\\render\\**", GuiSource.Text("RuApp.csproj"), StringComparison.Ordinal);
+        Assert.Contains("Assets\\render\\**", GuiSource.Text("PixelForgeApp.csproj"), StringComparison.Ordinal);
     }
 
     /// <summary>

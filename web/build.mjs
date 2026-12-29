@@ -19,11 +19,33 @@ for (const required of ['web/server/index.js', 'web/frontend/index.html', 'datab
 }
 
 const htmlFiles = fs.readdirSync(frontendDir).filter((name) => name.endsWith('.html'));
-check('html pages present', htmlFiles.length === 14, `count=${htmlFiles.length}`);
+const requiredPages = [
+  'index.html', 'features.html', 'tools.html', 'showcase.html', 'pricing.html', 'faq.html', 'desktop.html',
+  'studio.html', 'character.html', 'background.html', 'rotations.html', 'civitai.html', 'animate.html',
+  'tileset.html', 'edit.html', 'convert.html', 'utility.html', 'account.html', 'sync.html', 'admin.html',
+];
+const missingPages = requiredPages.filter((name) => !htmlFiles.includes(name));
+check('html pages present', missingPages.length === 0 && htmlFiles.length === requiredPages.length, `count=${htmlFiles.length}${missingPages.length ? ' missing=' + missingPages.join(',') : ''}`);
 
 let missingRefs = 0;
+let shellGaps = 0;
+const bannedCopy = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(frontendDir, file), 'utf8');
+  if (!html.includes('<nav class="topnav"') || !html.includes('class="lp-footer"')) {
+    shellGaps += 1;
+    failures.push(`${file} missing shared nav/footer`);
+  }
+  const visible = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  if (visible.includes('—') || visible.includes('–')) bannedCopy.push(`${file}: em/en dash`);
+  for (const word of ['local', 'locally', 'demo', 'offline', 'unavailable', 'real', 'output']) {
+    const pattern = new RegExp(`\\b${word}\\b`, 'i');
+    if (pattern.test(visible)) bannedCopy.push(`${file}: ${word}`);
+  }
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = match[1];
     if (/^(https?:|#|data:|mailto:)/i.test(url)) continue;
@@ -36,7 +58,9 @@ for (const file of htmlFiles) {
     }
   }
 }
+check('shared header and footer on every page', shellGaps === 0, `gaps=${shellGaps}`);
 check('local asset and page references', missingRefs === 0, `missing=${missingRefs}`);
+check('site copy rules', bannedCopy.length === 0, bannedCopy.slice(0, 8).join('; '));
 
 function walk(dir, ext) {
   const out = [];

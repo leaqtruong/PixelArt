@@ -40,7 +40,7 @@ The PowerShell AST approval classifier and its Microsoft.PowerShell.SDK
 dependency are removed; the installed shell validates and executes scripts.
 Sanitized absolute PATH search remains; executable identity and canonical intent
 are re-resolved and bound to a one-use Broker token before execution. The
-`RU_TRUSTED_EXECUTABLE_DIRS` setting and its dependency plumbing are retired.
+`PIXELFORGE_TRUSTED_EXECUTABLE_DIRS` setting and its dependency plumbing are retired.
 The public tool IDs and schemas remain unchanged. Analyzer classes remain only
 metadata and compatibility behavior for legacy adapter callers (the retired
 Python-file exception no longer auto-authorizes legacy calls); production v2

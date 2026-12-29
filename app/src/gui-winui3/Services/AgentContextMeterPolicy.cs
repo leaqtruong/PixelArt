@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>How loaded the model context is, and therefore how the meter is painted.</summary>
 public enum AgentContextMeterSeverity

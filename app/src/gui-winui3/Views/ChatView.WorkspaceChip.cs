@@ -4,9 +4,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The folder chip above the composer. While the chat is empty it opens a menu of
@@ -48,7 +48,7 @@ public sealed partial class ChatView
         bool hasFolder = !WorkspaceChoicePresenter.HasNoWorkspace(_agentWorkspace, _agentWorkspaceIsScratch);
 
         WorkspaceChipText.Text = label;
-        WorkspaceChipText.Foreground = (Brush)Application.Current.Resources[hasFolder ? "RuInkBrush" : "RuMutedBrush"];
+        WorkspaceChipText.Foreground = (Brush)Application.Current.Resources[hasFolder ? "PfInkBrush" : "PfMutedBrush"];
         ToolTipService.SetToolTip(WorkspaceChipButton, hasFolder ? _agentWorkspace : "No folder chosen");
         AutomationProperties.SetName(WorkspaceChipButton, "Workspace: " + label);
     }
@@ -56,9 +56,9 @@ public sealed partial class ChatView
     private void OnWorkspaceChipFlyoutOpening(object? sender, object e)
     {
         var resources = Application.Current.Resources;
-        var font = (FontFamily)resources["RuUiFontFamily"];
-        var ink = (Brush)resources["RuInkBrush"];
-        var muted = (Brush)resources["RuMutedBrush"];
+        var font = (FontFamily)resources["PfUiFontFamily"];
+        var ink = (Brush)resources["PfInkBrush"];
+        var muted = (Brush)resources["PfMutedBrush"];
 
         WorkspaceChipOptions.Children.Clear();
         IReadOnlyList<WorkspaceChoice> choices = WorkspaceChoicesProvider?.Invoke() ?? [];
@@ -79,7 +79,7 @@ public sealed partial class ChatView
             {
                 Height = 1,
                 Margin = new Thickness(6, 4, 6, 4),
-                Background = (Brush)resources["RuHairlineBrush"],
+                Background = (Brush)resources["PfHairlineBrush"],
             });
         }
 
@@ -140,7 +140,7 @@ public sealed partial class ChatView
 
         var button = new Button
         {
-            Style = (Style)Application.Current.Resources["RuOptionRowStyle"],
+            Style = (Style)Application.Current.Resources["PfOptionRowStyle"],
             Padding = new Thickness(10, 6, 10, 6),
             IsTabStop = true,
             Content = row,

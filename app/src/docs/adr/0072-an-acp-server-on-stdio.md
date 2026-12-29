@@ -13,7 +13,7 @@ Protocol drive it as an agent.
 
 ## Context
 
-`ru agent rpc` (see [the RPC bridge](../operations/rpc.md)) is Ru's own JSON-RPC surface:
+`pixelforge rpc` (see [the RPC bridge](../operations/rpc.md)) is PixelForge's own JSON-RPC surface:
 complete, but every client has to be written for it. The Agent Client Protocol (ACP, v1) is
 a published JSON-RPC protocol that several editors and automation tools already speak. An
 ACP agent answers `initialize`, creates sessions, takes prompts, streams `session/update`
@@ -21,12 +21,12 @@ notifications, and asks the client `session/request_permission` before a gated a
 ACP also lets a client lend the agent its own file system, terminal and MCP servers, and
 send images, audio and embedded resources.
 
-Ru's non-negotiables bound what an ACP server may take from the client: one execution
+PixelForge's non-negotiables bound what an ACP server may take from the client: one execution
 authority, no silent substitution, explicit scoped approvals, and no authority from content.
 
 ## Decision
 
-1. **`ru agent acp` is a thin translator, beside `ru agent rpc`.** It speaks ACP v1 as NDJSON
+1. **`pixelforge acp` is a thin translator, beside `pixelforge rpc`.** It speaks ACP v1 as NDJSON
    on stdin/stdout and drives the same loopback Public Host through the same descriptor,
    bearer and HTTP/SSE clients as every other CLI command. It adds no HTTP route, no
    transport beyond stdio, and no tool semantics: every tool still runs in the Broker.
@@ -36,7 +36,7 @@ authority, no silent substitution, explicit scoped approvals, and no authority f
    `--confirm-full-access` are read once at start; `full_access` without the confirm flag is
    refused before the server starts. The client chooses each session's `cwd`: with
    `--trust-workspace` the server trusts whatever folder that is on first use, exactly as
-   `ru agent run --trust-workspace` does; without it an untrusted folder refuses the prompt
+   `pixelforge run --trust-workspace` does; without it an untrusted folder refuses the prompt
    with `workspace_trust_required`. Nothing in a session or prompt can change the preset or
    approve a tool call.
 3. **Only what is wired is advertised.** `initialize` answers protocol version 1, no
@@ -44,15 +44,15 @@ authority, no silent substitution, explicit scoped approvals, and no authority f
    The methods are `initialize`, `authenticate` (a no-op), `session/new`, `session/prompt`
    and `session/cancel`; the server sends `session/update` and
    `session/request_permission`. Anything else is `method_not_found`.
-4. **What Ru does not accept is refused by name, never dropped.**
+4. **What PixelForge does not accept is refused by name, never dropped.**
    - `session/new` with a relative or missing `cwd` is `invalid_cwd`; with any `mcpServers`
-     it is `mcp_servers_unsupported` — Ru uses the user's own MCP configuration.
+     it is `mcp_servers_unsupported` — PixelForge uses the user's own MCP configuration.
    - A prompt block other than `text` or `resource_link` is `prompt_content_unsupported`;
      an empty prompt is `prompt_empty`. A resource link becomes the text
      `[resource_link name=… uri=…]` for the model to open with its own tools.
    - A second prompt while one is in progress in the session is `prompt_in_progress`; it is
      never turned into steering.
-5. **A prompt is one run in the session's Ru session.** The server starts the run, follows
+5. **A prompt is one run in the session's PixelForge session.** The server starts the run, follows
    its events, and answers `session/prompt` when the run ends:
    - each committed reply (`model.step_completed` with assistant text) is an
      `agent_message_chunk`; a suppressed reply (`*_advised`) is never shown;
@@ -75,7 +75,7 @@ authority, no silent substitution, explicit scoped approvals, and no authority f
    grant. The question carries the reason in plain words. The safe event names no tool
    call, so the question is tied to the tool row that waits when exactly one does (its id
    and title, the command or file); otherwise it stands on its own under the approval id.
-7. **States that need a person end the prompt.** ACP has no way to carry Ru's `ask_user`
+7. **States that need a person end the prompt.** ACP has no way to carry PixelForge's `ask_user`
    question or a reconciliation review, so `input.requested` cancels the run and answers
    `input_unsupported`, and `reconciliation.required` cancels it and answers
    `reconciliation_required`, instead of waiting forever.
@@ -90,13 +90,13 @@ authority, no silent substitution, explicit scoped approvals, and no authority f
 
 ## Consequences
 
-- An ACP client drives Ru without a Ru-specific integration, under the preset and trust the
+- An ACP client drives PixelForge without a PixelForge-specific integration, under the preset and trust the
   user chose when spawning it, with every tool still in the Broker.
 - ACP clients get less than RPC clients: no session load or history, no images, no steering,
   no `ask_user` answers, no subagent or policy surface, and tool rows carry no diff or
-  output content. `ru agent rpc` remains the complete surface.
-- A client that relies on its own MCP servers or file system must be configured to use Ru's
+  output content. `pixelforge rpc` remains the complete surface.
+- A client that relies on its own MCP servers or file system must be configured to use PixelForge's
   instead; the refusal names why.
 - Tested with a scripted ACP client against a fake host, and live against a Host running the
-  scripted model (`RU_SCRIPTED_MODEL`), including a real approval. It has not been tested
+  scripted model (`PIXELFORGE_SCRIPTED_MODEL`), including a real approval. It has not been tested
   with a third-party editor.

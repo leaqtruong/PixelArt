@@ -16,7 +16,7 @@ long builds, repository-wide reviews, or a coding attempt the user wants to insp
 later.
 
 Cloud coding agents offer this as a separate background-agent product, usually with
-vendor-side execution, storage and pull-request creation. Ru is local-first: the Host,
+vendor-side execution, storage and pull-request creation. PixelForge is local-first: the Host,
 Broker and workspace are on the user's machine, and this repository's authority model
 does not permit a second execution path. This ADR records the bounded local version
 and explicitly leaves automatic PR creation out.
@@ -105,8 +105,8 @@ and explicitly leaves automatic PR creation out.
 
 ### Manual PR integration
 
-After a result is applied, Ru may prepare a **manual** integration artifact: a
-bounded unified patch and a branch/commit suggestion. Ru does not create a GitHub
+After a result is applied, PixelForge may prepare a **manual** integration artifact: a
+bounded unified patch and a branch/commit suggestion. PixelForge does not create a GitHub
 pull request, push a branch, or write remote state. The user applies or exports the
 patch and creates the PR in their own Git hosting flow. This keeps credentials,
 network authority and repository history outside the model path.

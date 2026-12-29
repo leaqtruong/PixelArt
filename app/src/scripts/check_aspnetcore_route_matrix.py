@@ -18,7 +18,7 @@ LEGACY_OWNERSHIP_FIELDS = {
 # register. Reading the registrations is what makes this a contract check rather than
 # a self-consistency check of the JSON: the contract previously could not notice a
 # route the app maps but never declared.
-_ENDPOINT_SOURCE_DIR = ("backend-dotnet", "RuBackend")
+_ENDPOINT_SOURCE_DIR = ("backend-dotnet", "PixelForgeBackend")
 # Any route registration, so an unrecognised shape can fail loudly instead of
 # being skipped: a guard that ignores what it cannot parse cannot see a route.
 _ANY_MAP_CALL = re.compile(
@@ -95,8 +95,8 @@ def validate_route_contract(repo_root: Path) -> tuple[int, int]:
             raise ValueError(f"legacy ownership metadata remains: {identity!r}")
 
         source = Path(entry["source"])
-        if source.is_absolute() or source.parts[:2] != ("backend-dotnet", "RuBackend"):
-            raise ValueError(f"public route is not owned by RuBackend: {identity!r}")
+        if source.is_absolute() or source.parts[:2] != ("backend-dotnet", "PixelForgeBackend"):
+            raise ValueError(f"public route is not owned by PixelForgeBackend: {identity!r}")
         source_path = repo_root / source
         if not source_path.is_file():
             raise ValueError(f"route source does not exist: {source.as_posix()}")

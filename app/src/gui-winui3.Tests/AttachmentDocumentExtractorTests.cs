@@ -1,10 +1,10 @@
 using System.IO;
 using System.IO.Compression;
 using System.Text;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AttachmentDocumentExtractorTests
 {

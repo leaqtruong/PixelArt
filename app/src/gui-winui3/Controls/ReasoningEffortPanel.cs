@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The composer's reasoning panel: one segmented choice, built into a flyout's container.
@@ -55,9 +55,9 @@ internal sealed class ReasoningEffortPanel(StackPanel container)
         bool adjustable = options.Count > 1;
 
         var resources = Application.Current.Resources;
-        var font = (FontFamily)resources["RuUiFontFamily"];
-        var muted = (Brush)resources["RuMutedBrush"];
-        var rowStyle = (Style)resources["RuOptionRowStyle"];
+        var font = (FontFamily)resources["PfUiFontFamily"];
+        var muted = (Brush)resources["PfMutedBrush"];
+        var rowStyle = (Style)resources["PfOptionRowStyle"];
 
         container.Children.Add(new TextBlock
         {
@@ -72,7 +72,7 @@ internal sealed class ReasoningEffortPanel(StackPanel container)
         var segments = new Grid();
         var pill = new Border
         {
-            Background = (Brush)resources["RuAccentSoftBrush"],
+            Background = (Brush)resources["PfAccentSoftBrush"],
             CornerRadius = UiCornerRadius.Control,
             HorizontalAlignment = HorizontalAlignment.Left,
             IsHitTestVisible = false,
@@ -125,7 +125,7 @@ internal sealed class ReasoningEffortPanel(StackPanel container)
         segments.SizeChanged += OnSegmentsSizeChanged;
         container.Children.Add(new Border
         {
-            Background = (Brush)resources["RuCanvasBrush"],
+            Background = (Brush)resources["PfCanvasBrush"],
             CornerRadius = UiCornerRadius.Inset,
             Padding = new Thickness(3),
             Opacity = adjustable ? 1 : 0.55,
@@ -241,8 +241,8 @@ internal sealed class ReasoningEffortPanel(StackPanel container)
     private void OnCursorChanged(int index)
     {
         var resources = Application.Current.Resources;
-        var ink = (Brush)resources["RuInkBrush"];
-        var muted = (Brush)resources["RuMutedBrush"];
+        var ink = (Brush)resources["PfInkBrush"];
+        var muted = (Brush)resources["PfMutedBrush"];
         for (int i = 0; i < _labels.Count; i++)
         {
             _labels[i].Foreground = i == index ? ink : muted;

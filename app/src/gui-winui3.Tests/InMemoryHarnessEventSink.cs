@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Test double for <see cref="HarnessEventSink"/>: no event file, so the tests

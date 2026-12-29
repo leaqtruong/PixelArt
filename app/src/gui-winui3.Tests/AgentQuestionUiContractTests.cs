@@ -7,12 +7,12 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Inline question card: what the user is told, and the bounded surface that
@@ -120,11 +120,11 @@ public sealed class AgentQuestionUiContractTests
     {
         // The control raises the answer; the view is what talks to the run
         // controller, so the prompt cannot grow its own transport.
-        var answer = typeof(RuApp.Controls.AgentQuestionPanelControl).GetEvent("AnswerRequested");
+        var answer = typeof(PixelForgeApp.Controls.AgentQuestionPanelControl).GetEvent("AnswerRequested");
 
         Assert.NotNull(answer);
         var args = answer!.EventHandlerType!.GetMethod("Invoke")!.GetParameters()[1].ParameterType;
-        Assert.Equal(typeof(RuApp.Controls.AgentQuestionAnsweredEventArgs), args);
+        Assert.Equal(typeof(PixelForgeApp.Controls.AgentQuestionAnsweredEventArgs), args);
         Assert.NotNull(args.GetProperty("Answer"));
     }
 

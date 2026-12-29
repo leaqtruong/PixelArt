@@ -3,11 +3,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The user's background picture or video, under the whole window, with a scrim of
@@ -31,7 +31,7 @@ public sealed class AppearanceBackdrop : Grid
         IsHitTestVisible = false;
         Visibility = Visibility.Collapsed;
         _image.ImageFailed += (_, _) => Fail();
-        _scrim.Background = (Brush)Application.Current.Resources["RuCanvasBrush"];
+        _scrim.Background = (Brush)Application.Current.Resources["PfCanvasBrush"];
         Children.Add(_image);
         Children.Add(_scrim);
     }

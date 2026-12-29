@@ -6,11 +6,11 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// WinUI's spell checker underlines Vietnamese, other languages and code-heavy input
-/// as misspelled. Every Ru text box turns it off; this guard covers the XAML, the
+/// as misspelled. Every PixelForge text box turns it off; this guard covers the XAML, the
 /// shared implicit style and the dialogs that create their text boxes in C#.
 /// </summary>
 public sealed class TextInputSpellCheckContractTests
@@ -54,7 +54,7 @@ public sealed class TextInputSpellCheckContractTests
         var app = GuiSource.Xml("App.xaml");
         var style = app.Descendants().FirstOrDefault(element =>
             element.Name.LocalName == "Style"
-            && (string?)element.Attribute(GuiSource.Xaml + "Key") == "RuComboBoxTextBoxStyle");
+            && (string?)element.Attribute(GuiSource.Xaml + "Key") == "PfComboBoxTextBoxStyle");
 
         Assert.NotNull(style);
         var setter = style!.Elements().FirstOrDefault(element =>
@@ -74,7 +74,7 @@ public sealed class TextInputSpellCheckContractTests
                          && GuiSource.AttributeValue(element, "IsEditable") == "True"))
             {
                 count++;
-                if (GuiSource.AttributeValue(combo, "TextBoxStyle") != "{StaticResource RuComboBoxTextBoxStyle}")
+                if (GuiSource.AttributeValue(combo, "TextBoxStyle") != "{StaticResource PfComboBoxTextBoxStyle}")
                 {
                     missing.Add(Relative(file));
                 }

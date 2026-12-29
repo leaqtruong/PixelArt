@@ -1,9 +1,9 @@
 using System.Net;
 using System.Text;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The GUI reads a tool's stored image through the existing payload route. Tool images are

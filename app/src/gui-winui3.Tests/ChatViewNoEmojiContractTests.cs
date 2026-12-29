@@ -1,7 +1,7 @@
 using System.Text;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The chat surface ships no emoji. The invariant is about what the user sees, so

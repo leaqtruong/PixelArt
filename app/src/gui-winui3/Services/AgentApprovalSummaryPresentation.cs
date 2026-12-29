@@ -1,10 +1,10 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Turns an approval reason code into the sentence the user reads in the inline
 /// approval panel.
 ///
-/// The reason codes are the ones RuAgentBroker emits on the wire, so this list has
+/// The reason codes are the ones PixelForgeBroker emits on the wire, so this list has
 /// to stay in step with the Broker's policy: a new ask reason that is not mapped
 /// here would fall through to the raw token, which tells the user nothing about why
 /// their action is being held.

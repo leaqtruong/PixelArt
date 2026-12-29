@@ -1,7 +1,7 @@
 # Subagents
 
-For a big task, Ru can hand part of the work to a **subagent**: a helper that works on its own and
-reports back. Ru decides when this helps, or you can ask for it:
+For a big task, PixelForge can hand part of the work to a **subagent**: a helper that works on its own and
+reports back. PixelForge decides when this helps, or you can ask for it:
 
 > Use a subagent to check `parser.cs` for boundary errors, then summarize what it found.
 
@@ -27,11 +27,11 @@ can wait for, stop or apply them. Stopping the main task stops its subagents.
 
 The same as the main agent. To use another, name it in your message: "use Claude Opus for the
 subagent"; the child's detail view also lets you pick the model and reasoning effort for its next
-attempt. If you do not have access to that model, Ru tells you instead of picking another.
+attempt. If you do not have access to that model, PixelForge tells you instead of picking another.
 
 ## Limits
 
 Subagents cannot create more subagents. There is no limit on how many run at once. If you hit your
-provider's rate limit, set the `RU_MAX_RUNNABLE_SUBAGENTS` environment variable to a number.
+provider's rate limit, set the `PIXELFORGE_MAX_RUNNABLE_SUBAGENTS` environment variable to a number.
 
 More in [Subagents in depth](../operations/subagents.md).

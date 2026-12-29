@@ -1,6 +1,6 @@
 # Agent performance diagnostics
 
-The Host exposes the `RuAgent.Performance` .NET meter. The
+The Host exposes the `PixelForge.Performance` .NET meter. The
 `ru.agent.phase.duration` histogram uses milliseconds and exactly one bounded
 `phase` tag. Subscribe with a .NET metrics collector, or use the existing explicit
 `OTEL_EXPORTER_OTLP_ENDPOINT` configuration for OTLP metrics alongside traces.
@@ -28,7 +28,7 @@ session ids, model output, prompts, arguments, paths, key stamps or credentials.
 Metrics/listener failures do not change execution outcomes.
 
 The desktop client measures the user-visible half in its own
-`RuAgent.Gui.Performance` meter, in milliseconds, with no tags or identifiers:
+`PixelForge.Gui.Performance` meter, in milliseconds, with no tags or identifiers:
 
 | Histogram | What is measured |
 | --- | --- |
@@ -69,9 +69,9 @@ for the per-source run, memory, lifetime and revision bounds.
 Parsed values stay in managed memory only, scoped to the source lifetime;
 there is no plaintext checkpoint on disk. This is not a memory-zeroization claim.
 
-## Ru-side work between model steps
+## PixelForge-side work between model steps
 
-On a real workspace most wall time is the provider stream. Ru's own share is
+On a real workspace most wall time is the provider stream. PixelForge's own share is
 kept off the critical path:
 
 - The workspace baseline (file hashes for the external-change journal) is

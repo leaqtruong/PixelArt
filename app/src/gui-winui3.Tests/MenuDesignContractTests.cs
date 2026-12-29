@@ -1,11 +1,11 @@
 using System.Numerics;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.Foundation;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
-/// <summary>Ru's menus are text only, drawn by its own templates, and grow from the press.</summary>
+/// <summary>PixelForge's menus are text only, drawn by its own templates, and grow from the press.</summary>
 public sealed class MenuDesignContractTests
 {
     [Theory]

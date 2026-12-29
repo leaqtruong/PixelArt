@@ -2,7 +2,7 @@ using System.Text.Json;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>Identifies the unchanged block prefix, including resolved reference links.</summary>
 internal sealed record MarkdownRenderKey(Type Kind, string Source, string Links);

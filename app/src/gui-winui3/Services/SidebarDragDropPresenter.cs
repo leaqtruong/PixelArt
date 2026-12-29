@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal sealed record SidebarDropIntent(string Key, string? Path, string? BeforeId, bool InsertAbove);
 

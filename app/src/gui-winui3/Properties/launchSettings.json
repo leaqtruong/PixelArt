@@ -1,9 +1,9 @@
 {
   "profiles": {
-    "RuApp (Package)": {
+    "PixelForgeApp (Package)": {
       "commandName": "MsixPackage"
     },
-    "RuApp (Unpackaged)": {
+    "PixelForgeApp (Unpackaged)": {
       "commandName": "Project"
     }
   }

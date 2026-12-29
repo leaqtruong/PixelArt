@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Where the reader was: a screen and, on the chat screen, the session it showed.</summary>
 public readonly record struct NavLocation(ShellDestination Destination, string? SessionId);

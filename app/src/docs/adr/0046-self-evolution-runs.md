@@ -7,10 +7,10 @@ date: 2026-12-12
 
 ## Decision
 
-The owner dropped self-evolution on 2026-12-12. Ru will not run Evolution Runs,
+The owner dropped self-evolution on 2026-12-12. PixelForge will not run Evolution Runs,
 produce `evolve/<id>` candidate branches, record Evolution Evidence or launch a
 Host-initiated fitness gate. The proposal (2026-11-14) was never implemented: no
 setting, route, schema, scope-guard manifest or gate script exists.
 
-Improvements to Ru's own source stay ordinary owner-directed work, reviewed and
+Improvements to PixelForge's own source stay ordinary owner-directed work, reviewed and
 merged like any other change. The original proposal remains in Git history.

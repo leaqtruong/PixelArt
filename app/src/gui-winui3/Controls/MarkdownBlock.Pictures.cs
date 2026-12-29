@@ -5,9 +5,9 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     public sealed partial class MarkdownBlock
     {
@@ -79,8 +79,8 @@ namespace RuApp.Controls
                 frame.Children.Add(body);
                 var card = new Border
                 {
-                    Background = (Brush?)Application.Current?.Resources["RuBackdropSurfaceBrush"],
-                    BorderBrush = ThemeBrush("RuHairlineBrush", 203, 213, 225),
+                    Background = (Brush?)Application.Current?.Resources["PfBackdropSurfaceBrush"],
+                    BorderBrush = ThemeBrush("PfHairlineBrush", 203, 213, 225),
                     BorderThickness = new Thickness(1),
                     CornerRadius = Services.UiCornerRadius.Inset,
                     Child = frame,

@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// App and composer messages in the transcript. They used to share one status line above

@@ -1,13 +1,13 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
 
-namespace RuApp.Converters;
+namespace PixelForgeApp.Converters;
 
 /// <summary>A transcript notice's colour: danger for an error, muted for anything else.</summary>
 public sealed class NoticeColorConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
-        => Application.Current.Resources[value is true ? "RuDangerBrush" : "RuMutedBrush"];
+        => Application.Current.Resources[value is true ? "PfDangerBrush" : "PfMutedBrush"];
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => DependencyProperty.UnsetValue;

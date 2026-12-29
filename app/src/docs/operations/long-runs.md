@@ -36,7 +36,7 @@ bounds stay), so the run rarely waits on the 24-hour approval lifetime.
 | One request's memory | 64 MiB | Request is refused by name | `ModelInputLimits.MaxRequestBytes` |
 | Activity replay when a run is reopened | pages of 500 rows, newest first | Older pages load on demand (`before_sequence`); nothing is cut | `AgentActivitiesService.MaxReplayedActivities` |
 | GUI live feed reconnects | 3 consecutive reconnects without durable progress | An event that advances the durable cursor refills the budget | `AgentRunFeedOptions.MaxResumeAttempts`, `AgentRunClientAdapter` (`ResetResumeBudgetOnProgress`) |
-| Host idle shutdown | 10 min without requests | Every registered run, parked ones included, keeps the Host up | `RuAgent.Hosting` idle policy |
+| Host idle shutdown | 10 min without requests | Every registered run, parked ones included, keeps the Host up | `PixelForge.Hosting` idle policy |
 
 ## Per-call bounds (each call, not the run)
 
@@ -47,7 +47,7 @@ bounds stay), so the run rarely waits on the 24-hour approval lifetime.
 | Retained terminal output | 256 Ki characters in memory, older spools evicted past 32 per session | `TerminalLimits.MaxSpoolChars`, `TerminalOutputSpool.MaxSpoolsPerSession` |
 | One structured file mutation | 64 files / 32 MiB per atomic call | `FileMutationJournal` |
 | MCP tool call | 60 s default, up to 30 min per server entry | `McpConfiguration.MaxCallTimeout` |
-| Subagents | No runnable ceiling by default (optional `RU_MAX_RUNNABLE_SUBAGENTS`), 3 attempts, 10 min per wait (the root parks, it does not fail) | `SubagentLimits`, `SubagentConcurrencyOptions` |
+| Subagents | No runnable ceiling by default (optional `PIXELFORGE_MAX_RUNNABLE_SUBAGENTS`), 3 attempts, 10 min per wait (the root parks, it does not fail) | `SubagentLimits`, `SubagentConcurrencyOptions` |
 
 `TerminalLimits` values appear in tool schemas, so changing one also updates
 `AgentToolGoldenLockTests` (schema JSON and digest).
@@ -56,16 +56,16 @@ bounds stay), so the run rarely waits on the 24-hour approval lifetime.
 
 The soak runs the real Host (SQLite stores, coordinator, compaction, in-process runner,
 continuation replay) against a fake DeepSeek-style provider. It is off unless
-`RU_SOAK_STEPS` is set:
+`PIXELFORGE_SOAK_STEPS` is set:
 
 ```powershell
-$env:RU_SOAK_STEPS = '600'; $env:RU_SOAK_ASSERT = '1'
-$env:RU_SOAK_MIX = '1'            # rotate read, write_file and powershell
-$env:RU_SOAK_REASONING_KB = '50'  # replayed reasoning per step
-$env:RU_SOAK_MINUTES = '60'       # wait for the run
-dotnet test backend-dotnet\RuBackend.Tests\RuBackend.Tests.csproj --filter "FullyQualifiedName~Soak_long_run"
+$env:PIXELFORGE_SOAK_STEPS = '600'; $env:PIXELFORGE_SOAK_ASSERT = '1'
+$env:PIXELFORGE_SOAK_MIX = '1'            # rotate read, write_file and powershell
+$env:PIXELFORGE_SOAK_REASONING_KB = '50'  # replayed reasoning per step
+$env:PIXELFORGE_SOAK_MINUTES = '60'       # wait for the run
+dotnet test backend-dotnet\PixelForgeBackend.Tests\PixelForgeBackend.Tests.csproj --filter "FullyQualifiedName~Soak_long_run"
 ```
 
-With `RU_SOAK_ASSERT=1` the run must complete, no request may reach the history window, a
+With `PIXELFORGE_SOAK_ASSERT=1` the run must complete, no request may reach the history window, a
 reopened run must replay its newest activity, and in mixed mode every write must land and
 every tool call (terminal launches included) must succeed without an approval.

@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using RuApp.Models;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// One turn typed while a run was in hand, waiting to be sent when that run ends.

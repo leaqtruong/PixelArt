@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Text.Json.Serialization;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     /// <summary>A named custom provider as Settings stores it (ADR 0034); never carries a key.</summary>
     public sealed class CustomProviderDto

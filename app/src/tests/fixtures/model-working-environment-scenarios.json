@@ -4,7 +4,7 @@
   "workspaceFiles": [
     {
       "path": "README.md",
-      "content": "Fixture workspace for Ru Agent workflow evaluation.\n"
+      "content": "Fixture workspace for PixelForge workflow evaluation.\n"
     },
     {
       "path": "src/core.cs",

@@ -1,7 +1,7 @@
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The preview header's second line is built from pure rules, so its wording and its

@@ -7,7 +7,7 @@ date: 2026-10-28
 
 ## Context
 
-Ru talks to one self-hosted or relay endpoint through the single "Custom OpenAI"
+PixelForge talks to one self-hosted or relay endpoint through the single "Custom OpenAI"
 slot: one URL, one optional key (`custom_api_key`), one model, Chat Completions
 only. A review of that slot on 2026-10-28 found:
 
@@ -107,7 +107,7 @@ Custom providers are never eligible for provider-hosted web search (ADR 0033).
 Their catalog declares no image input, so image input follows the same model-name
 check as any provider without a declaration. Native tool calling stays the only calling mode. A Chat
 Completions error that says the model or server does not support tools becomes
-`model_tools_unsupported`, so the user can choose another model. Ru does not retry
+`model_tools_unsupported`, so the user can choose another model. PixelForge does not retry
 without tools.
 
 ### Transport rule

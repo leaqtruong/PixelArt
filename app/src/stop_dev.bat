@@ -3,7 +3,7 @@ setlocal
 echo Stopping PixelForge Desktop and backend processes...
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-    "$names = @('RuApp', 'RuBackend', 'RuAgent.Cli');" ^
+    "$names = @('PixelForgeApp', 'PixelForgeBackend', 'PixelForge.Cli');" ^
     "$root = '%~dp0'.TrimEnd('\') + '\';" ^
     "$mine = { param($p) $p.Path -and $p.Path.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) };" ^
     "$targets = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $names -contains $_.ProcessName -and (& $mine $_) });" ^

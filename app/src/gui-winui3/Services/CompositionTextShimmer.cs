@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Prototype Composition shimmer for one activity-row label: a translating linear
@@ -161,14 +161,14 @@ public sealed class CompositionTextShimmer : IDisposable
 
     private static Windows.UI.Color ResolveBaseColor()
     {
-        var brush = Application.Current?.Resources.TryGetValue("RuMutedBrush", out var value) == true
+        var brush = Application.Current?.Resources.TryGetValue("PfMutedBrush", out var value) == true
             ? value as SolidColorBrush
             : null;
         return brush?.Color ?? Windows.UI.Color.FromArgb(255, 157, 163, 174);
     }
 
     private static Brush ResolveBaseBrush(Windows.UI.Color fallback) =>
-        Application.Current?.Resources.TryGetValue("RuMutedBrush", out var value) == true && value is Brush brush
+        Application.Current?.Resources.TryGetValue("PfMutedBrush", out var value) == true && value is Brush brush
             ? brush
             : new SolidColorBrush(fallback);
 

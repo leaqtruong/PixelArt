@@ -98,7 +98,7 @@ def test_git_dirty_paths_includes_both_sides_of_rename_and_untracked(tmp_path: P
 
 def test_discovery_is_bounded_and_collapses_candidate_ancestors(tmp_path: Path) -> None:
     (tmp_path / ".venv311" / "Lib").mkdir(parents=True)
-    (tmp_path / "backend-dotnet" / "RuBackend" / "bin" / "nested").mkdir(
+    (tmp_path / "backend-dotnet" / "PixelForgeBackend" / "bin" / "nested").mkdir(
         parents=True
     )
     (tmp_path / "gui-winui3" / "pri_staging").mkdir(parents=True)
@@ -116,8 +116,8 @@ def test_discovery_is_bounded_and_collapses_candidate_ancestors(tmp_path: Path) 
     candidates = discover_candidate_paths(tmp_path, tracked)
 
     assert ".venv311" in candidates
-    assert "backend-dotnet/RuBackend/bin" in candidates
-    assert "backend-dotnet/RuBackend/bin/nested" not in candidates
+    assert "backend-dotnet/PixelForgeBackend/bin" in candidates
+    assert "backend-dotnet/PixelForgeBackend/bin/nested" not in candidates
     assert "gui-winui3/pri_staging" in candidates
     assert "logs" in candidates
     assert ".tmp/lfm-smoke.err.log" in candidates

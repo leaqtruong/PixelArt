@@ -1,10 +1,10 @@
 using System.Linq;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The "Custom model API" editor for named custom providers (ADR 0034).</summary>
 public sealed class CustomProviderEditorTests

@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using RuAgent.Updates;
+using PixelForge.Updates;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Owns periodic update checks, their deadline, and their lifetime.</summary>
 internal sealed class UpdateAvailabilityMonitor : IDisposable

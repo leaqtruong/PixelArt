@@ -16,9 +16,10 @@ Press **`Build.exe`** in this folder. It turns on the whole PixelForge system:
 
 1. Install Node dependencies on the first run (`npm install`).
 2. Start PostgreSQL 16 on `127.0.0.1:5433` if it is not already running and create the
-   `pixelforge` database when missing. Binaries default to `C:\Users\Dat\pgsql\bin` and the
-   cluster to `C:\Users\Dat\pixelforge-pgdata`; override with `PIXELFORGE_PG_BIN` and
-   `PIXELFORGE_PG_DATA`.
+   `pixelforge` database when missing. Portable binaries live in `pgsql\` and the cluster in
+   `pixelforge-pgdata\` inside the project folder; override with `PIXELFORGE_PG_BIN` and
+   `PIXELFORGE_PG_DATA`. On first run it also creates `.env` from `.env.example` with generated
+   admin and demo passwords and prints them in the launcher window.
 3. Start the web API from `web/server/index.js` on `http://127.0.0.1:4310` and verify through
    `/api/health` that it is connected to PostgreSQL with the full schema. If `DATABASE_URL` is
    set but PostgreSQL is unreachable, the API fails fast instead of silently switching databases.
@@ -44,9 +45,9 @@ It starts PostgreSQL, the API, the engine and the desktop app, verifies `/api/he
 engine, tables and foreign keys) and the PixelForge window title, prints `BUILD_CHECK_OK`, then
 stops everything.
 
-**Data ownership:** PostgreSQL is the single source of truth. The homepage reads hero and pricing
-copy, plans, FAQs, dock shortcuts, showcase characters/worlds, styles, items and tools from
-`GET /api/content`; gallery metadata lives in `studio.gallery_items`; accounts, credits, device
+**Data ownership:** PostgreSQL is the single source of truth. The marketing pages (home, features,
+tools, showcase, pricing, FAQ) read copy, plans, FAQs, dock shortcuts, showcase characters/worlds,
+styles, items and tools from `GET /api/content`; gallery metadata lives in `studio.gallery_items`; accounts, credits, device
 sync and encrypted provider keys live in the database. The web folder and desktop app do not embed
 business data. Full mapping: [`docs/DATA_OWNERSHIP.md`](docs/DATA_OWNERSHIP.md).
 
@@ -259,15 +260,15 @@ AI Pixel Art Creator/
 │   ├── Build.exe              web-only launcher (PostgreSQL + API + engine + browser)
 │   ├── build.mjs              web build check (pages, refs, server syntax)
 │   ├── README.md
-│   ├── frontend/              static site: index, studio, tools, account, sync, admin, CSS, JS, assets, fonts
+│   ├── frontend/              static site (20 pages): index, features, tools, showcase, pricing, faq, desktop,
+│   │                          studio, tool pages, account, sync, admin + CSS/JS/assets/fonts
 │   └── server/                Express API
 │       ├── index.js / app.js / config.js / logger.js
 │       ├── db/                PostgreSQL/Drizzle schema, seeds, credentials validation
 │       ├── routes/            health, content, auth, account, admin, generate, tools, jobs, gallery, sync, client, civitai, download
 │       ├── services/          billing, generation, gallery-store (DB), tools, sync, civitai, providers, imaging
 │       └── utils/
-│   ├── engine/                Python FastAPI + Diffusers (server.py, pipeline.py, postprocess.py, config.py)
-│   └── frontend/              homepage renders all catalog data from /api/content
+│   └── engine/                Python FastAPI + Diffusers (server.py, pipeline.py, postprocess.py, config.py)
 ├── app/
 │   ├── Build.exe              builds app/src into app/dist and launches the desktop app
 │   ├── Start-PixelForge.cmd
@@ -285,6 +286,8 @@ AI Pixel Art Creator/
 ├── docs/                      DATA_OWNERSHIP.md, DEPLOY_CLOUDFLARE.md, ARCHITECTURE.md, MODELS.md
 ├── training/                  custom LoRA pipeline (dataset/ and output/ gitignored)
 ├── scripts/                   setup-engine.ps1, start-engine.ps1, start/stop-postgres.ps1
+├── pgsql/                     portable PostgreSQL binaries (gitignored)
+├── pixelforge-pgdata/         PostgreSQL cluster for local runs (gitignored)
 └── logs/                      created by launchers (gitignored)
 ```
 

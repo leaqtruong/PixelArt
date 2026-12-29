@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {

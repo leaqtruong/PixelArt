@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class MarkdownQuoteBarContractTests
 {
@@ -30,7 +30,7 @@ public sealed class MarkdownQuoteBarContractTests
         Assert.DoesNotContain("\\u2009", GuiSource.Text("Controls", "MarkdownBlock.cs"), StringComparison.Ordinal);
 
         var bars = GuiSource.Text("Controls", "MarkdownBlock.QuoteBars.cs");
-        Assert.Contains("\"RuInlineCodeBrush\"", bars, StringComparison.Ordinal);
-        Assert.Contains("x:Key=\"RuInlineCodeBrush\"", GuiSource.Text("App.xaml"), StringComparison.Ordinal);
+        Assert.Contains("\"PfInlineCodeBrush\"", bars, StringComparison.Ordinal);
+        Assert.Contains("x:Key=\"PfInlineCodeBrush\"", GuiSource.Text("App.xaml"), StringComparison.Ordinal);
     }
 }

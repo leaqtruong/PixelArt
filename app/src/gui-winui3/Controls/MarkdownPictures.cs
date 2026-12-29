@@ -1,6 +1,6 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// What a Markdown render may draw as a picture. <see cref="Settled"/> is false for the

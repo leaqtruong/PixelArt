@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Pure image/text/code attachment classification and bounded reads shared by
@@ -9,7 +9,7 @@ internal static class ChatAttachmentPolicy
     internal const int MaxImageAttachmentBytes = ImageAttachmentResizer.DefaultMaxInputBytes;
     internal const int MaxTextAttachmentBytes = 5 * 1024 * 1024;
     internal const int MaxDocumentAttachmentBytes = 16 * 1024 * 1024;
-    internal const int MaxImageCount = RuAgent.Protocol.Harness.AgentRunLimits.MaxImages;
+    internal const int MaxImageCount = PixelForge.Protocol.Harness.AgentRunLimits.MaxImages;
 
     /// <summary>
     /// The line shown when a turn carries too many images. Composed from
@@ -53,17 +53,17 @@ internal static class ChatAttachmentPolicy
         string.IsNullOrWhiteSpace(workspace) && !IsImageFile(name);
 
     internal static bool IsTextOrCodeFile(string name) =>
-        RuAgent.Client.Attachments.AttachmentFileTypes.IsTextOrCodeFile(name);
+        PixelForge.Client.Attachments.AttachmentFileTypes.IsTextOrCodeFile(name);
 
     /// <summary>
     /// The file as prompt text, or null when it is not text: invalid UTF-8 without a
-    /// byte-order mark, or a NUL byte (<see cref="RuAgent.Client.Attachments.TextAttachmentDecoder"/>,
+    /// byte-order mark, or a NUL byte (<see cref="PixelForge.Client.Attachments.TextAttachmentDecoder"/>,
     /// shared with the terminal). A binary file renamed to .txt used to be inlined as U+FFFD.
     /// </summary>
     internal static string? DecodeText(byte[] bytes)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        return RuAgent.Client.Attachments.TextAttachmentDecoder.TryDecode(bytes, out var text, out _) ? text : null;
+        return PixelForge.Client.Attachments.TextAttachmentDecoder.TryDecode(bytes, out var text, out _) ? text : null;
     }
 
     internal static string MimeForExtension(string name)

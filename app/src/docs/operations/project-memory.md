@@ -1,6 +1,6 @@
 # Project memory
 
-Ru reads `<workspace>/.ru/memory/MEMORY.md` into a bounded runtime context note
+PixelForge reads `<workspace>/.pixelforge/memory/MEMORY.md` into a bounded runtime context note
 for new and continued turns in that exact workspace. It can retain conventions,
 user preferences and links to longer notes across conversations. It does not
 automatically curate memory or share notes across workspace roots.

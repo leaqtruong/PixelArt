@@ -1,9 +1,9 @@
-using RuAgent.Client;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class RunUsageAccumulatorTests
 {

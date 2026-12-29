@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public static class ModelContextSpecs
     {
@@ -65,7 +65,7 @@ namespace RuApp.Models
         /// Flat token charge per attached image. An estimate, not a measurement: the
         /// meter exists to warn before a request is rejected, not to bill exactly.
         /// </summary>
-        private const int TokensPerImage = RuAgent.Protocol.Harness.ContextTokenBreakdown.ImageTokenAllowance;
+        private const int TokensPerImage = PixelForge.Protocol.Harness.ContextTokenBreakdown.ImageTokenAllowance;
 
         public static int EstimateTokens(string? text)
         {
@@ -82,7 +82,7 @@ namespace RuApp.Models
 
         public static string FormatTokens(int tokens)
         {
-            return RuAgent.Client.TokenCountFormatter.Format(tokens);
+            return PixelForge.Client.TokenCountFormatter.Format(tokens);
         }
 
         /// <summary>

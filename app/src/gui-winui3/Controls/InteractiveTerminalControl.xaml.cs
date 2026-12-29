@@ -7,9 +7,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.Web.WebView2.Core;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     /// <summary>
     /// The Terminal tab's real terminal: xterm.js in a WebView2 rendering a
@@ -310,11 +310,11 @@ namespace RuApp.Controls
             PostMessage(new
             {
                 type = "theme",
-                background = Color("RuCanvasBrush"),
-                foreground = Color("RuInkBrush"),
-                cursor = Color("RuInkBrush"),
-                selectionBackground = Color("RuLineBrush"),
-                scrollbar = Color("RuLineBrush"),
+                background = Color("PfCanvasBrush"),
+                foreground = Color("PfInkBrush"),
+                cursor = Color("PfInkBrush"),
+                selectionBackground = Color("PfLineBrush"),
+                scrollbar = Color("PfLineBrush"),
                 light = ActualTheme == ElementTheme.Light,
             });
         }

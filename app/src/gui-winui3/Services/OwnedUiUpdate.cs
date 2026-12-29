@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Checks ownership when a queued UI update executes, rather than when it is queued.</summary>
 internal static class OwnedUiUpdate

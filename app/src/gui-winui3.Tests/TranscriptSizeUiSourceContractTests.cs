@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Conversation text size, end to end through the markup.
@@ -51,10 +51,10 @@ public sealed class TranscriptSizeUiSourceContractTests
         foreach (var element in document.Descendants())
         {
             string? fontSize = GuiSource.AttributeValue(element, "FontSize");
-            // The RuFontSize* tokens are compiled into App.xaml, so a template can resolve them;
+            // The PfFontSize* tokens are compiled into App.xaml, so a template can resolve them;
             // the crash this guards against was a resource registered later, in code.
             if (fontSize is null || !fontSize.Contains("FontSize", StringComparison.Ordinal)
-                || fontSize.StartsWith("{StaticResource RuFontSize", StringComparison.Ordinal))
+                || fontSize.StartsWith("{StaticResource PfFontSize", StringComparison.Ordinal))
             {
                 continue;
             }

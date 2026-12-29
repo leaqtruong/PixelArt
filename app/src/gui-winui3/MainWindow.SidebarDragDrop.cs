@@ -6,12 +6,12 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {
@@ -83,7 +83,7 @@ public sealed partial class MainWindow
         if (target is null) { _hoverGroupKey = null; return; }
         if (_hoverGroupKey != target.Key) { _hoverGroupKey = target.Key; _hoverGroupSince = DateTimeOffset.UtcNow; }
         _dropHighlight = target.Container;
-        _dropHighlight.BorderBrush = (Brush)Application.Current.Resources["RuAccentBrush"];
+        _dropHighlight.BorderBrush = (Brush)Application.Current.Resources["PfAccentBrush"];
         _dropHighlight.BorderThickness = new Thickness(1);
         if (SidebarSessionList.ItemFromContainer(target.Container) is SessionInfo)
         {

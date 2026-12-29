@@ -4,7 +4,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or -not $env:RUNNER_TEMP) {
     throw 'Compiler setup requires a GitHub Actions runner.'
 }
 $setup = Join-Path $env:RUNNER_TEMP 'innosetup-6.5.3.exe'
-$destination = Join-Path $env:RUNNER_TEMP 'ru-inno-6.5.3'
+$destination = Join-Path $env:RUNNER_TEMP 'pf-inno-6.5.3'
 Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-6_5_3/innosetup-6.5.3.exe' -OutFile $setup -TimeoutSec 60
 if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne '9345ee029faa0b7aed0818c3d5b227699ef9a496cce79e20c19eb9d6ef2e2c2d') {
     throw 'Inno Setup checksum mismatch.'

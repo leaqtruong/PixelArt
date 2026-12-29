@@ -15,8 +15,8 @@ amended_by: ADR-0021 full access is literally full
 > superseded. The denial belongs to `plan` and `standard`; hard-invalid
 > requests stay denied everywhere, and explicit workspace trust is unchanged.
 
-Ru treats the model as the primary autonomous planner while keeping execution
-authority in RuAgentBroker. The model may inspect context, narrate intent, and
+PixelForge treats the model as the primary autonomous planner while keeping execution
+authority in PixelForgeBroker. The model may inspect context, narrate intent, and
 propose one or more tool calls in a native batch, but it cannot grant itself a
 tool, folder, network permission, approval, or preset. The Host builds canonical
 prompt context and the Broker evaluates the exact proposal against the active
@@ -24,7 +24,7 @@ lease and policy snapshot before execution.
 
 ## Canonical profile location
 
-`RuAgent.Protocol/Harness/AgentPolicyProfileContracts.cs` owns the immutable
+`PixelForge.Protocol/Harness/AgentPolicyProfileContracts.cs` owns the immutable
 version-1 `AgentPolicyProfileCatalog`. The same catalog feeds the effective
 policy projected into the system prompt and the Broker fallback evaluator;
 client switches, prompt text, transcript content, and repository cleanliness
@@ -36,7 +36,7 @@ The accepted matrix is:
 | --- | --- |
 | `plan` | Workspace read and Web are automatic; terminal and mutation are denied outright (read-only, no per-change asks); external structured access asks like Standard. |
 | `standard` | Workspace mutation and executable/shell launches from a workspace cwd are automatic; external structured paths and external launch directories ask (terminal semantics updated by ADR-0017). |
-| `full_access` | The skip-all mode: external structured files, arbitrary terminal, and structured protected paths (harness key/database files and runtime descriptors, plus user-added `RU_PROTECTED_PATHS` entries) are automatic; hard-invalid requests remain denied. |
+| `full_access` | The skip-all mode: external structured files, arbitrary terminal, and structured protected paths (harness key/database files and runtime descriptors, plus user-added `PIXELFORGE_PROTECTED_PATHS` entries) are automatic; hard-invalid requests remain denied. |
 
 `standard` is the session-scoped default. `full_access` requires an explicit
 GUI confirmation or CLI `--confirm-full-access`; `--json` does not bypass that
@@ -123,8 +123,8 @@ selection without making it a Broker execution authority.
 
 The following remain true for every preset and client:
 
-- RuAgentBroker is the sole execution authority.
-- Hard-invalid requests are denied in every preset. Structured protected paths (harness key/database files and runtime descriptors, plus user-added `RU_PROTECTED_PATHS` entries) are denied in `plan` and `standard` and allowed in `full_access` (ADR-0021).
+- PixelForgeBroker is the sole execution authority.
+- Hard-invalid requests are denied in every preset. Structured protected paths (harness key/database files and runtime descriptors, plus user-added `PIXELFORGE_PROTECTED_PATHS` entries) are denied in `plan` and `standard` and allowed in `full_access` (ADR-0021).
 - Canonical/symlink/junction/hard-link checks remain active for structured file tools.
 - Terminal hard timeout, output cap, cancellation, and process-tree cleanup remain enforced.
 - Workspace trust is explicit and bound to the canonical identity independently of the active lease.

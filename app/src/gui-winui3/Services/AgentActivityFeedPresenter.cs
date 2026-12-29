@@ -1,8 +1,8 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal readonly record struct AgentActivityFeedUpdate(
     AgentActivityItem Item,

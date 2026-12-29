@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Bounds for the inline question panel. The question and its options arrive from

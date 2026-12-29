@@ -72,7 +72,7 @@ def test_explicit_profile_is_process_scoped_and_mismatch_is_not_silent(tmp_path)
 
     result = ru_trial.run_ru(executable, make_task(), workspace, tmp_path / "trial",
                              trust_workspace=True, tool_profile="coding_v2", bridge_factory=factory)
-    assert captured == {"RU_AGENT_TOOL_PROFILE": "coding_v2"}
+    assert captured == {"PIXELFORGE_TOOL_PROFILE": "coding_v2"}
     assert result["status"] == "failed"
     assert result["run_status"] == "tool_profile_mismatch"
     assert result["requested_tool_profile"] == "coding_v2"
@@ -364,7 +364,7 @@ def test_keyboard_interrupt_cancels_run_before_bridge_close(tmp_path):
 
 
 def test_executable_validation_supports_dll_via_dotnet_and_rejects_missing_paths(tmp_path, monkeypatch):
-    assembly = tmp_path / "RuAgent.Cli.dll"
+    assembly = tmp_path / "PixelForge.Cli.dll"
     assembly.write_bytes(b"assembly placeholder")
     monkeypatch.setattr(ru_trial.shutil, "which", lambda name: "C:/dotnet/dotnet.exe" if name == "dotnet" else None)
 

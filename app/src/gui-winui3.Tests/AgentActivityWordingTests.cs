@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Rows name what each tool did, and the process header follows the run as each step
@@ -112,7 +112,7 @@ public sealed class AgentActivityWordingTests
         Assert.Equal("Found files", found.RowVerb);
         Assert.Equal("**/*.cs", found.RowSubject);
         Assert.Equal("12 files", found.RowMeta);
-        Assert.Equal("Searched for files", RuApp.Services.AgentActivitySummaryProjection.ForSteps([found], live: false).Recap);
+        Assert.Equal("Searched for files", PixelForgeApp.Services.AgentActivitySummaryProjection.ForSteps([found], live: false).Recap);
     }
 
     [Fact]

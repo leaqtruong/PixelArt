@@ -1,8 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The composer's outline: none at rest, a thin line while the text box has focus, so
@@ -14,7 +14,7 @@ public sealed partial class ChatView
     {
         Microsoft.UI.Xaml.Media.Brush outline = ChatInputTextBox.FocusState == FocusState.Unfocused
             ? new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent)
-            : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["RuLineBrush"];
+            : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["PfLineBrush"];
         UiMotion.FadeBrush(InputBorder, Border.BorderBrushProperty, outline);
     }
 }

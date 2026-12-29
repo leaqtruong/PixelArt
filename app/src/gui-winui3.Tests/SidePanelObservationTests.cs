@@ -1,9 +1,9 @@
-using RuApp.Models;
-using RuApp.Services;
-using RuAgent.Protocol.Subagents;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForge.Protocol.Subagents;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SidePanelObservationTests
 {

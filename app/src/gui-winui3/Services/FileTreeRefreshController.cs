@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Serializes folder reads while retaining the newest refresh request.</summary>
 internal sealed class FileTreeRefreshController(

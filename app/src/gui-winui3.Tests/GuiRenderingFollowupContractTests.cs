@@ -1,10 +1,10 @@
-using RuApp.Views;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Views;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Follow-up regression contracts for the WinUI rendering and lifetime fixes:

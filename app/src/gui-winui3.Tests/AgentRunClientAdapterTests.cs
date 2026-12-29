@@ -3,12 +3,12 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class AgentRunClientAdapterTests
 {

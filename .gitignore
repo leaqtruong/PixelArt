@@ -19,7 +19,7 @@ training/output/
 .DS_Store
 
 # Compiled desktop distributable and build outputs
-tools/
+/tools/
 app/dist/
 app/src/**/bin/
 app/src/**/obj/
@@ -28,8 +28,8 @@ app/src/**/.vs/
 app/src/**/TestResults/
 app/.build/
 *.zip
-pgsql/
-pixelforge-pgdata/
+/pgsql/
+/pixelforge-pgdata/
 
 # Editor / assistant local state
 .commandcode/

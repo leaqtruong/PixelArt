@@ -14,7 +14,7 @@ a machine-wide lock and exits 75 when another run holds it: that means wait
 and retry, not a failure.
 
 1. Fast compile check first:
-   `dotnet build backend-dotnet/RuBackend/RuBackend.csproj -c Debug`
+   `dotnet build backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj -c Debug`
 2. Full .NET matrix when required (12 projects, real loopback processes):
    `.\scripts\test_dotnet.ps1 -Configuration Debug`
    Targeted single project while iterating:

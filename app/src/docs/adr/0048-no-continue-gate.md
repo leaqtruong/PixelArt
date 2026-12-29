@@ -21,7 +21,7 @@ There is no Continue gate. Every former park ends the run with the code it used 
 on (`repeated_tool_call`, `context_limit_reached`, `checkpoint_*`,
 `subagent_family_budget_exhausted`, `tool_call_budget_exhausted`, the provider's own code).
 `HarnessRunTransition.ExhaustBudget` and `Continue`, `POST /agent/v1/runs/{runId}/continue`,
-RPC `run.continue`, the SDK's `continue()` and `ru agent continue` are removed; the CLI
+RPC `run.continue`, the SDK's `continue()` and `pixelforge continue` are removed; the CLI
 command answers `continue_removed`. A new message in the session starts a fresh run that
 carries the bounded Session Run Handoff of the stopped one (ADR 0023), which is how work
 goes on.

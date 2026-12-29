@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Bounded LRU of decoded thumbnails, plus the in-flight bookkeeping that keeps one payload

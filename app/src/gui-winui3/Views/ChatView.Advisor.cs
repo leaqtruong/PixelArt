@@ -1,6 +1,6 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The composer's <c>/advisor</c> command (ADR 0047). The bare command opens the model picker

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Checks both sides of each startup await, including operations that ignore cancellation.</summary>
 public sealed class StartupCancellationScope : IDisposable

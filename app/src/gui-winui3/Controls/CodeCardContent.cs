@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>One materialized inline of a code card: either a line break or a highlighted span.</summary>
 internal readonly record struct CodeCardToken(bool IsBreak, CodeHighlighter.Span? Span);

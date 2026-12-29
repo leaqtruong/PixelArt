@@ -1,11 +1,11 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-using RuAgent.Protocol.Harness;
-namespace RuApp.Tests;
+using PixelForge.Protocol.Harness;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Composer and transcript layout, plus the session-scoped agent state the composer
@@ -18,15 +18,15 @@ namespace RuApp.Tests;
 public sealed class AgentSessionUiSourceContractTests
 {
     [Fact]
-    public void RuApp_does_not_reference_server_harness_core()
+    public void PixelForgeApp_does_not_reference_server_harness_core()
     {
-        var project = GuiSource.Xml("RuApp.csproj");
+        var project = GuiSource.Xml("PixelForgeApp.csproj");
         var references = project.Descendants("ProjectReference")
             .Select(reference => (string?)reference.Attribute("Include"))
             .Where(include => include is not null);
 
         Assert.DoesNotContain(references, include =>
-            include!.Contains("RuAgent.Harness.Core", StringComparison.OrdinalIgnoreCase));
+            include!.Contains("PixelForge.Harness.Core", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -110,8 +110,8 @@ public sealed class AgentSessionUiSourceContractTests
         // Model + reasoning share one toolbar style (the pill-well experiment
         // looked muddy on dark surfaces and was reverted).
         var reasoning = GuiSource.Require(document, "ChatReasoningButton");
-        Assert.Equal("{StaticResource RuToolbarButtonStyle}", GuiSource.AttributeValue(model, "Style"));
-        Assert.Equal("{StaticResource RuToolbarButtonStyle}", GuiSource.AttributeValue(reasoning, "Style"));
+        Assert.Equal("{StaticResource PfToolbarButtonStyle}", GuiSource.AttributeValue(model, "Style"));
+        Assert.Equal("{StaticResource PfToolbarButtonStyle}", GuiSource.AttributeValue(reasoning, "Style"));
 
         // The markup binds the send face to the shared vocabulary, and the runtime
         // assignment in UpdateSendButtonMode reads the same vocabulary: the two faces
@@ -173,7 +173,7 @@ public sealed class AgentSessionUiSourceContractTests
             "LayoutRealizedMessageColumns",
             GuiSource.MethodBody(code, "ApplyInputWidth"),
             StringComparison.Ordinal);
-        Assert.NotNull(typeof(RuApp.Views.ChatView).GetMethod(
+        Assert.NotNull(typeof(PixelForgeApp.Views.ChatView).GetMethod(
             "OnMessageColumnLoaded",
             BindingFlags.Instance | BindingFlags.NonPublic));
 
@@ -207,7 +207,7 @@ public sealed class AgentSessionUiSourceContractTests
     {
         // The reading column is a layout constant; the runtime resize path owns the
         // content grid and the list, which is what makes a narrow window usable.
-        var view = typeof(RuApp.Views.ChatView);
+        var view = typeof(PixelForgeApp.Views.ChatView);
         var applyInputWidth = view.GetMethod(
             "ApplyInputWidth",
             BindingFlags.Instance | BindingFlags.NonPublic);
@@ -398,7 +398,7 @@ public sealed class AgentSessionUiSourceContractTests
     [Fact]
     public void ChatView_runs_in_the_requested_workspace_with_app_root_default()
     {
-        Assert.NotNull(typeof(RuApp.Views.ChatView).GetMethod(
+        Assert.NotNull(typeof(PixelForgeApp.Views.ChatView).GetMethod(
             "SetRequestedWorkspace",
             BindingFlags.Instance | BindingFlags.Public));
 
@@ -413,9 +413,9 @@ public sealed class AgentSessionUiSourceContractTests
         // The send/stop glyph must stay legible on the solid accent fill in both
         // themes, so the face update paints OnAccent — never Ink or Danger.
         var sendFace = GuiSource.MethodBody(code, "ApplySendFace");
-        Assert.Contains("RuOnAccentBrush", sendFace, StringComparison.Ordinal);
-        Assert.DoesNotContain("RuInkBrush", sendFace, StringComparison.Ordinal);
-        Assert.DoesNotContain("RuDangerBrush", sendFace, StringComparison.Ordinal);
+        Assert.Contains("PfOnAccentBrush", sendFace, StringComparison.Ordinal);
+        Assert.DoesNotContain("PfInkBrush", sendFace, StringComparison.Ordinal);
+        Assert.DoesNotContain("PfDangerBrush", sendFace, StringComparison.Ordinal);
 
         // The primary-button template owns Send hover via VSM; the legacy
         // code-behind hover must not fight it with local Background values.
@@ -514,7 +514,7 @@ public sealed class AgentSessionUiSourceContractTests
             Assert.False(invocation.IsAssigned, "An awaited TrustAsync invocation must not be assigned/discarded.");
         });
 
-        // Scratch workspaces are approved silently before the dialog: Ru created the folder, so
+        // Scratch workspaces are approved silently before the dialog: PixelForge created the folder, so
         // asking the user to trust it is noise. The fast path is gated by the workspace kind and
         // returns, leaving the dialog decisions as the only post-dialog invocations.
         var silent = Assert.Single(invocations, invocation => invocation.Index < show);

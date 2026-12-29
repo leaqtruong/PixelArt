@@ -37,7 +37,7 @@ export function Approval() {
             <code>{COMMAND}</code>
           </div>
         )}
-        {answer === "always" && <p className="appr-note">Saved as a project rule: Ru will not ask for this command again.</p>}
+        {answer === "always" && <p className="appr-note">Saved as a project rule: PixelForge will not ask for this command again.</p>}
         {answer === "session" && <p className="appr-note">Allowed for this chat session.</p>}
       </div>
       <p className="island-hint">

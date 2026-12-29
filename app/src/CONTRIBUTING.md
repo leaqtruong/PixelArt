@@ -1,17 +1,17 @@
-# Contributing to Ru Agent
+# Contributing to PixelForge
 
 This guide covers setup, verification and contribution practices. Agent
 workflow lives in [AGENTS.md](AGENTS.md); domain language and current wiring live
 in [CONTEXT.md](CONTEXT.md) and [docs/architecture.md](docs/architecture.md).
 
-Start a [bug report](https://github.com/OniAntou/Ru-Agent/issues/new?template=bug_report.yml)
-with a reproduction, or a [feature request](https://github.com/OniAntou/Ru-Agent/issues/new?template=feature_request.yml)
+Start a [bug report](https://github.com/leaqtruong/PixelArt/issues/new?template=bug_report.yml)
+with a reproduction, or a [feature request](https://github.com/leaqtruong/PixelArt/issues/new?template=feature_request.yml)
 with the workflow you want to improve. General questions belong in
-[Discussions](https://github.com/OniAntou/Ru-Agent/discussions); security reports
+[Discussions](https://github.com/leaqtruong/PixelArt/discussions); security reports
 follow [SECURITY.md](SECURITY.md). For the repository wordmark, see
 [docs/assets/README.md](docs/assets/README.md).
 
-Ru is a native Windows coding agent with a WinUI 3 app, terminal TUI, and
+PixelForge is a native Windows coding agent with a WinUI 3 app, terminal TUI, and
 ASP.NET Core Public Host that runs the Broker execution authority in process.
 The default product is .NET 10 and its published runtime is self-contained.
 Python is repository tooling only (verification scripts, maintenance helpers
@@ -42,7 +42,7 @@ cleaning; even `dotnet clean` needs those assets on a fresh checkout.
 `build.bat` currently runs 11 stages and publishes the desktop executable to:
 
 ```powershell
-gui-winui3\bin\Release\net10.0-windows10.0.26100.0\win-x64\publish\RuApp.exe
+gui-winui3\bin\Release\net10.0-windows10.0.26100.0\win-x64\publish\PixelForgeApp.exe
 ```
 
 ## Workspace maintenance
@@ -98,7 +98,7 @@ applicable matrix before integration, not after every intermediate edit.
 Useful focused commands:
 
 ```powershell
-dotnet build backend-dotnet/RuBackend/RuBackend.csproj -c Debug
+dotnet build backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj -c Debug
 .\scripts\test_dotnet.ps1 -Configuration Debug -ProjectFilter "Broker"
 .\scripts\test_terminal_input.ps1  # Windows ConPTY: eight input cases, including image paste and drag-to-copy
 .venv\Scripts\python.exe -m pytest tests/test_current_documentation.py -q
@@ -172,7 +172,7 @@ real credentials or tokens in fixtures or read the user's credentials for tests.
 
 The current Public Contract is the loopback HTTP routes authenticated by
 bearer token, using HTTP/SSE and no WebSocket routes. The tool definitions
-live in `RuAgent.Protocol`; a mismatched Broker manifest digest refuses to
+live in `PixelForge.Protocol`; a mismatched Broker manifest digest refuses to
 start. Counts and process/transport layout describe this version, not a limit
 on future features.
 

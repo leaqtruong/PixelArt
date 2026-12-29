@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Owns pending navigation swaps; called only on the window's UI thread.</summary>
 internal sealed class NavigationContentSwap

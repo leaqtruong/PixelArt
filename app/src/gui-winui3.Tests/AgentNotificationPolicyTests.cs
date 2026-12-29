@@ -1,8 +1,8 @@
 using System.IO;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>Notifications fire on live transitions only: replays, adoptions and the user's own Stop stay silent.</summary>
 public sealed class AgentNotificationPolicyTests
@@ -100,7 +100,7 @@ public sealed class AgentNotificationPolicyTests
 
         Assert.Equal(AgentNotificationKind.NeedsApproval, ObserveTrustWait(policy)!.Kind);
         Assert.Null(policy.ObserveBackgroundSession("s5", "Budget", isRunning: true));
-        Assert.Equal("Ru is waiting for you",
+        Assert.Equal("PixelForge is waiting for you",
             policy.ObserveBackgroundSession("s5", "Budget", isRunning: false, wait: "user")!.Title);
     }
 

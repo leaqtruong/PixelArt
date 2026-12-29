@@ -21,7 +21,7 @@ amended_by: ADR-0021 full access is literally full
 
 [ADR-0009](0009-broker-execution-authority.md) chose one tool execution
 authority behind the `IToolGateway` seam and enforced it with a separate
-`RuAgentBroker` child process reached over an authenticated loopback WebSocket
+`PixelForgeBroker` child process reached over an authenticated loopback WebSocket
 lease. [ADR-0012](0012-in-process-model-runner.md) had already merged model
 generation into the Host for the same reason: the boundary's only remaining
 benefit was fault isolation, while its cost was a second process, a private wire
@@ -38,7 +38,7 @@ tokens, run cancellation registry) and exposes typed methods; the single
 it replaced) is created behind `IToolGatewayFactory`. One runtime exists per
 Host process (DI singleton, composed lazily), one gateway per run lease. The
 authenticated WebSocket transport, the broker descriptor, the child-process
-plumbing and `RuAgentBroker.exe` are deleted; `RuAgent.Broker` remains as a
+plumbing and `PixelForgeBroker.exe` are deleted; `PixelForge.Broker` remains as a
 class library. The Host keeps orchestration and the `ask_user` interception and
 still contains no execution policy or side-effecting tool adapters. The shared
 `ToolGatewayConformance` suite and the ported runtime tests are the behavioral
@@ -86,8 +86,8 @@ read-only with no terminal; both are unchanged.
 ## Compatibility
 
 The Public Contract is unchanged: 42 HTTP routes, no WebSocket route. The
-published folder ships three executables (`RuApp.exe`, `RuBackend.exe`,
-`RuAgent.Cli.exe`). `full_access` terminal remains as the current Windows user
+published folder ships three executables (`PixelForgeApp.exe`, `PixelForgeBackend.exe`,
+`PixelForge.Cli.exe`). `full_access` terminal remains as the current Windows user
 with network access; `plan` is unchanged. Structured file tools remain
 in-process against authorized handles with canonical path containment and
 protected-path denial, so the OS sandbox applies to spawned children only.
@@ -95,12 +95,12 @@ protected-path denial, so the OS sandbox applies to spawned children only.
 ## Consequences
 
 - [ADR-0001](0001-aspnet-core-public-host.md)'s "owns the private
-  RuAgentBroker child and its lifecycle" clause is amended: the Host owns the
+  PixelForgeBroker child and its lifecycle" clause is amended: the Host owns the
   in-process execution authority instead.
 - [ADR-0009](0009-broker-execution-authority.md) is superseded in part: its
   process-isolation rationale is retired while its single-execution-authority
   invariant remains in force.
-- The broker descriptor (`broker.json`) and `RU_AGENT_BROKER_DESCRIPTOR` are
+- The broker descriptor (`broker.json`) and `PIXELFORGE_BROKER_DESCRIPTOR` are
   gone; the Host's own `runtime_descriptor.json` for clients is unchanged.
 
 ## Considered options

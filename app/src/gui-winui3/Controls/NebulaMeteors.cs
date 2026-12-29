@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.InteropServices;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>One thing the sprite shader draws; the layout matches its <c>Sprite</c> struct.</summary>
 [StructLayout(LayoutKind.Sequential)]

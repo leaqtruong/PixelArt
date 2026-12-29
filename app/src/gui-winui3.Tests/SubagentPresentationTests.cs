@@ -1,8 +1,8 @@
 using System.Text.Json;
-using RuAgent.Protocol.Subagents;
-using RuApp.Services;
+using PixelForge.Protocol.Subagents;
+using PixelForgeApp.Services;
 using Xunit;
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 public sealed class SubagentPresentationTests
 {
     private static SubagentSummary Agent(string status, string? code = null, bool publish = true, bool detached = false) =>

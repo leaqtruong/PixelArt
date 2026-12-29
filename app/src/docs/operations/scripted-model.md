@@ -1,6 +1,6 @@
-# Driving Ru without a provider
+# Driving PixelForge without a provider
 
-Ru can run its whole pipeline with a **scripted model** instead of a provider. A run then
+PixelForge can run its whole pipeline with a **scripted model** instead of a provider. A run then
 executes real tools through the real Broker, in the real app, with no API key and no cost.
 
 This exists because a suite can assert almost everything except what the user actually
@@ -10,10 +10,10 @@ green in every test. The scripted model closes that gap by making the real app d
 
 ## Turning it on
 
-Set `RU_SCRIPTED_MODEL` to a JSON file and start the app normally:
+Set `PIXELFORGE_SCRIPTED_MODEL` to a JSON file and start the app normally:
 
 ```powershell
-$env:RU_SCRIPTED_MODEL = "$env:TEMP\ru-scripted-model.json"
+$env:PIXELFORGE_SCRIPTED_MODEL = "$env:TEMP\ru-scripted-model.json"
 ```
 
 Nothing else is required, and **unsetting the variable restores the normal provider path**.

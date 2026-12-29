@@ -1,14 +1,14 @@
 /*
- * RU AGENT DOCUMENTATION: "THE SERVICE MANUAL"
+ * PIXELFORGE DOCUMENTATION: "THE SERVICE MANUAL"
  *
- * THESIS: Ru is a machine you operate under permission modes, so its docs are a service manual:
+ * THESIS: PixelForge is a machine you operate under permission modes, so its docs are a service manual:
  *   numbered chapters, procedures with visible steps, a hazard hierarchy. Refuses the neon-on-black
  *   hacker page and the rounded-card SaaS docs page.
- * OWN-WORLD: graphite-green ground, bone ink, Ru green (#00E676) as the only brand ink meaning
+ * OWN-WORLD: graphite-green ground, bone ink, PixelForge green (#00E676) as the only brand ink meaning
  *   "engaged / OK"; amber and red only as hazard grades. Condensed grotesque for plates and labels,
  *   hyper-legible humanist body, monospace only for code. Hairlines and flat plates; no shadows,
  *   gradients or glass.
- * STORY: the visitor sees what Ru is, reads the limit up front (no sandbox, unsigned Preview),
+ * STORY: the visitor sees what PixelForge is, reads the limit up front (no sandbox, unsigned Preview),
  *   installs in three steps, then navigates by chapter-section number (2-4).
  * FIRST VIEWPORT: left, the cover (wordmark, "Operator's manual", edition / platform / revision /
  *   licence); right, the Quick Start procedure plate with the install command; the hazard plates
@@ -1144,8 +1144,8 @@ body,
 }
 
 /* Links that leave the site for source code on GitHub say so. */
-.md-content a[href^="https://github.com/OniAntou/Ru-Agent/blob/"]::after,
-.md-content a[href^="https://github.com/OniAntou/Ru-Agent/tree/"]::after {
+.md-content a[href^="https://github.com/leaqtruong/PixelArt/blob/"]::after,
+.md-content a[href^="https://github.com/leaqtruong/PixelArt/tree/"]::after {
   content: " \2197 GitHub";
   font-size: 0.75em;
   opacity: 0.7;

@@ -6,10 +6,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The "Model fallback" card (ADR 0066): up to two models PixelForge moves to, in order, when a run
@@ -148,7 +148,7 @@ public sealed partial class SettingsView
             var entry = index < _modelFallbackChain.Count ? _modelFallbackChain[index] : null;
             // The model leads; its provider follows in muted text, since a chain may keep the model and change only the provider.
             row.Label.Text = entry is null ? "Choose a model" : entry.Model;
-            row.Label.Foreground = (Brush)Application.Current.Resources[entry is null ? "RuMutedBrush" : "RuInkBrush"];
+            row.Label.Foreground = (Brush)Application.Current.Resources[entry is null ? "PfMutedBrush" : "PfInkBrush"];
             row.Provider.Text = entry is null ? string.Empty : ProviderName(entry.Backend);
             row.Provider.Visibility = entry is null ? Visibility.Collapsed : Visibility.Visible;
             row.AddIcon.Visibility = entry is null ? Visibility.Visible : Visibility.Collapsed;

@@ -1,4 +1,4 @@
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     /// <summary>
     /// One row of the agent's task list, as the transcript shows it.

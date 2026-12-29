@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Owns question request identity, answer submission, and successful-card cleanup.</summary>
 internal sealed class AgentRunInputCoordinator

@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class SidebarOrganizationTests : IDisposable
 {
@@ -35,13 +35,13 @@ public sealed class SidebarOrganizationTests : IDisposable
         var first = new SessionInfo
         {
             Id = "a",
-            WorkspacePath = @"C:\Users\USER\AppData\Local\Ru\workspaces\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            WorkspacePath = @"C:\Users\USER\AppData\Local\PixelForge\workspaces\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             WorkspaceKind = "scratch",
         };
         var second = new SessionInfo
         {
             Id = "b",
-            WorkspacePath = @"C:\Users\USER\AppData\Local\Ru\workspaces\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            WorkspacePath = @"C:\Users\USER\AppData\Local\PixelForge\workspaces\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             WorkspaceKind = "scratch",
         };
 
@@ -63,14 +63,14 @@ public sealed class SidebarOrganizationTests : IDisposable
     {
         var preferences = new SidebarOrganizationPreferences();
         var session = new SessionInfo { Id = "chat", WorkspaceKind = "scratch",
-            WorkspacePath = @"C:\RuData\workspaces\chat" };
+            WorkspacePath = @"C:\PfData\workspaces\chat" };
         preferences.Groups[session.Id] = @"C:\selected-project";
 
         var group = SidebarSessionOrganization.GroupFor(session, appRoot: null, preferences);
 
         Assert.Equal(SidebarSessionOrganization.PathKey(@"C:\selected-project"), group.Key);
         Assert.Equal(@"C:\selected-project", group.Path);
-        Assert.Equal(@"C:\RuData\workspaces\chat", session.WorkspacePath);
+        Assert.Equal(@"C:\PfData\workspaces\chat", session.WorkspacePath);
         preferences.Groups.Remove(session.Id);
         Assert.Equal(SidebarSessionOrganization.RecentsKey,
             SidebarSessionOrganization.GroupFor(session, appRoot: null, preferences).Key);

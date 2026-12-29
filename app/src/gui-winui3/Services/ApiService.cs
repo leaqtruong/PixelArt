@@ -5,11 +5,11 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-using RuApp.Services;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     public sealed record ApiErrorSnapshot(
         string Method,
@@ -57,12 +57,12 @@ namespace RuApp.Services
 
         public SkillsApiClient CreateSkillsApiClient()
         {
-            return new SkillsApiClient(RuAppComposition.ToPublicHostSession(_session), _httpClient);
+            return new SkillsApiClient(PixelForgeAppComposition.ToPublicHostSession(_session), _httpClient);
         }
 
         public PluginsApiClient CreatePluginsApiClient()
         {
-            return new PluginsApiClient(RuAppComposition.ToPublicHostSession(_session), _httpClient);
+            return new PluginsApiClient(PixelForgeAppComposition.ToPublicHostSession(_session), _httpClient);
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace RuApp.Services
         /// </summary>
         public async Task<BrowserSignInResult> SignInWithChatGptAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken)
         {
-            var client = new SettingsApiClient(RuAppComposition.ToPublicHostSession(_session), _httpClient);
+            var client = new SettingsApiClient(PixelForgeAppComposition.ToPublicHostSession(_session), _httpClient);
             var result = await client.SignInWithChatGptAsync(openBrowser, cancellationToken).ConfigureAwait(true);
             if (result.SignedIn) SettingsSaved?.Invoke(this, EventArgs.Empty);
             return result;
@@ -80,7 +80,7 @@ namespace RuApp.Services
         /// <summary>Signs in to OpenRouter through the system browser (ADR 0062).</summary>
         public async Task<BrowserSignInResult> SignInWithOpenRouterAsync(Func<Uri, Task> openBrowser, CancellationToken cancellationToken)
         {
-            var client = new SettingsApiClient(RuAppComposition.ToPublicHostSession(_session), _httpClient);
+            var client = new SettingsApiClient(PixelForgeAppComposition.ToPublicHostSession(_session), _httpClient);
             var result = await client.SignInWithOpenRouterAsync(openBrowser, cancellationToken).ConfigureAwait(true);
             if (result.SignedIn) SettingsSaved?.Invoke(this, EventArgs.Empty);
             return result;

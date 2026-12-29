@@ -1,10 +1,10 @@
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
+using PixelForge.Protocol.Harness;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class ChatModelPickerViewModelTests
 {

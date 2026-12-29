@@ -4,9 +4,9 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class AgentSidePanelControl
 {
@@ -72,12 +72,12 @@ public sealed partial class AgentSidePanelControl
         chip.Visibility = isOpen ? Visibility.Visible : Visibility.Collapsed;
         bool raised = isActive || isHovered;
         chip.Background = raised
-            ? (Brush)Application.Current.Resources["RuBackdropSurfaceBrush"]
+            ? (Brush)Application.Current.Resources["PfBackdropSurfaceBrush"]
             : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
         chip.BorderBrush = isActive
-            ? (Brush)Application.Current.Resources["RuHairlineBrush"]
+            ? (Brush)Application.Current.Resources["PfHairlineBrush"]
             : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-        labelText.Foreground = (Brush)Application.Current.Resources[raised ? "RuInkBrush" : "RuMutedBrush"];
+        labelText.Foreground = (Brush)Application.Current.Resources[raised ? "PfInkBrush" : "PfMutedBrush"];
         labelText.FontWeight = isActive ? FontWeights.SemiBold : FontWeights.Normal;
         // Inactive tabs keep their recognizable icon. The active label remains
         // readable even with all six views open at the minimum panel width.

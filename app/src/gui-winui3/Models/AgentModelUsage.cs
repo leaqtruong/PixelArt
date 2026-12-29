@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Json;
 
-using RuApp.Services;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Services;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// Provider-reported counts for one assistant model request.

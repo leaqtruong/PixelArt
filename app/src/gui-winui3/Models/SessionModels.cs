@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     public class SessionInfo : INotifyPropertyChanged
     {

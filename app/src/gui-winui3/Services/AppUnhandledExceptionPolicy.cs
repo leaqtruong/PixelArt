@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Net.WebSockets;
 using Microsoft.UI.Xaml.Markup;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public static class AppUnhandledExceptionPolicy
 {

@@ -13,7 +13,7 @@ does not spawn it) and fails closed with `python_unavailable` when it is absent.
 That is a user-installed prerequisite, not a product runtime; bundling an
 interpreter requires an ADR.
 
-The deterministic inventory is generated from `%RU_ROOT%` with:
+The deterministic inventory is generated from `%PIXELFORGE_ROOT%` with:
 
 ```powershell
 .venv\Scripts\python.exe scripts\check_python_runtime_boundary.py `
@@ -33,8 +33,8 @@ or generates a cross-language baseline.
 Current boundary classes are:
 
 - `managed-startup`: the two configured C# entrypoint files,
-  `backend-dotnet/RuBackend/Program.cs` and
-  `backend-dotnet/RuBackend/Hosting/InProcessExecutionAuthority.cs`;
+  `backend-dotnet/PixelForgeBackend/Program.cs` and
+  `backend-dotnet/PixelForgeBackend/Hosting/InProcessExecutionAuthority.cs`;
 - `tooling`: every file under `scripts/`, `tools/`, and `tests/`;
 - `product`: every other scanned file — the rest of `backend-dotnet/**` plus
   `gui-winui3/**`, `gui-winui3.Tests/**`, and `gui-winui3.Harness/**` — that is
@@ -59,7 +59,7 @@ The managed model runtime is the Host's in-process typed model step
 loopback port, wire protocol, or provider bootstrap file. Tool execution is
 in process as well (`BrokerExecutionRuntime` behind `IToolGatewayFactory`,
 ADR-0014), so the Host starts no managed child at all: the Broker child, its
-loopback lease and `RuAgentBroker.exe` are gone. There is no device v1 graph,
+loopback lease and `PixelForgeBroker.exe` are gone. There is no device v1 graph,
 no OmniVoice process, no shared lease coordinator, and no provider credential
 written to disk. Media adapters
 (voice, STT, VTS, observation) and their Python counterparts are gone; this

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed record AgentReplySnapshot(
     string SessionId, string RunId, long Generation, string Text, int? ResetOffset = null);

@@ -1,7 +1,7 @@
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class MarkdownListMarkerTests
 {

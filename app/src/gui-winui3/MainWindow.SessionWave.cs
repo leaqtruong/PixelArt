@@ -4,12 +4,12 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.Foundation;
 using Windows.UI.ViewManagement;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public sealed partial class MainWindow
 {
@@ -95,7 +95,7 @@ public sealed partial class MainWindow
         foreach (var (title, binding) in _sessionTitleWaves)
         {
             title.Foreground = binding.Session.IsAgentRunning
-                ? _sessionWaveAnimationsEnabled ? binding.Wave : (Brush)Application.Current.Resources["RuInfoBrush"]
+                ? _sessionWaveAnimationsEnabled ? binding.Wave : (Brush)Application.Current.Resources["PfInfoBrush"]
                 : binding.Normal;
             animate |= binding.Session.IsAgentRunning;
         }
@@ -125,7 +125,7 @@ public sealed partial class MainWindow
     {
         double phase = (_sessionWaveClock.Elapsed.TotalSeconds / SessionWavePeriodSeconds) % 1.0;
         double center = -0.35 + 1.70 * phase;
-        var color = ((SolidColorBrush)Application.Current.Resources["RuInkBrush"]).Color;
+        var color = ((SolidColorBrush)Application.Current.Resources["PfInkBrush"]).Color;
         foreach (var (title, binding) in _sessionTitleWaves)
         {
             if (!binding.Session.IsAgentRunning || title.XamlRoot is null || title.ActualWidth <= 0) continue;

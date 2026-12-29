@@ -1,7 +1,7 @@
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ActivityChevronHoverSourceContractTests
 {

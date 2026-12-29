@@ -1,4 +1,4 @@
-"""Verify that Ru's Windows shortcuts launch the GUI without a shell."""
+"""Verify that PixelForge's Windows shortcuts launch the GUI without a shell."""
 
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ INSTALLER = ROOT / "scripts" / "install_gui_shortcuts.ps1"
 
 
 def _published_gui_relative_path() -> Path:
-    csproj = (ROOT / "gui-winui3" / "RuApp.csproj").read_text(encoding="utf-8")
+    csproj = (ROOT / "gui-winui3" / "PixelForgeApp.csproj").read_text(encoding="utf-8")
     match = re.search(r"<TargetFramework>([^<]+)</TargetFramework>", csproj)
-    assert match is not None, "gui-winui3/RuApp.csproj must declare a TargetFramework"
+    assert match is not None, "gui-winui3/PixelForgeApp.csproj must declare a TargetFramework"
     return Path(
-        f"gui-winui3/bin/Release/{match.group(1).strip()}/win-x64/publish/RuApp.exe"
+        f"gui-winui3/bin/Release/{match.group(1).strip()}/win-x64/publish/PixelForgeApp.exe"
     )
 
 
@@ -87,13 +87,13 @@ def test_installer_targets_published_gui_without_shell_launcher(tmp_path: Path) 
     executable = project / PUBLISH_RELATIVE_PATH
     executable.parent.mkdir(parents=True)
     executable.write_bytes(b"placeholder")
-    repository_shortcut = project / "Ru Assistant.lnk"
+    repository_shortcut = project / "PixelForge Assistant.lnk"
 
     result = _run_installer(project, desktop, repository_shortcut)
 
     assert result.returncode == 0, result.stdout + result.stderr
     for shortcut in [
-        desktop / "Ru Desktop App.lnk",
+        desktop / "PixelForge Desktop App.lnk",
         repository_shortcut,
     ]:
         actual = _read_shortcut(shortcut)
@@ -108,7 +108,7 @@ def test_missing_publish_leaves_existing_shortcuts_unchanged(tmp_path: Path) -> 
     project = tmp_path / "checkout"
     desktop = tmp_path / "desktop"
     desktop.mkdir(parents=True)
-    repository_shortcut = project / "Ru Assistant.lnk"
+    repository_shortcut = project / "PixelForge Assistant.lnk"
     sentinel = project / "sentinel.exe"
     sentinel.parent.mkdir(parents=True)
     sentinel.write_bytes(b"placeholder")
@@ -117,6 +117,6 @@ def test_missing_publish_leaves_existing_shortcuts_unchanged(tmp_path: Path) -> 
     result = _run_installer(project, desktop, repository_shortcut)
 
     assert result.returncode != 0
-    assert "Published RuApp.exe was not found" in result.stderr
+    assert "Published PixelForgeApp.exe was not found" in result.stderr
     assert Path(str(_read_shortcut(repository_shortcut)["TargetPath"])) == sentinel
-    assert not (desktop / "Ru Desktop App.lnk").exists()
+    assert not (desktop / "PixelForge Desktop App.lnk").exists()

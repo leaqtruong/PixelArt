@@ -1,17 +1,21 @@
 using System;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class SettingsView
     {
         private bool _pixelForgeSyncBusy;
 
-        private void OnPixelForgeSyncLoaded(object sender, RoutedEventArgs e)
+        private async void OnPixelForgeSyncLoaded(object sender, RoutedEventArgs e)
         {
             ApplyPixelForgeSyncResult(PixelForgeSyncService.Instance.Describe());
+            if (PixelForgeSyncService.Instance.IsConnected && !_pixelForgeSyncBusy)
+            {
+                await RunPixelForgeSyncAsync(() => PixelForgeSyncService.Instance.SyncAsync(), clearPassword: false);
+            }
         }
 
         private async void OnPixelForgeSignInClick(object sender, RoutedEventArgs e)

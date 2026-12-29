@@ -1,8 +1,8 @@
-using RuAgent.Updates;
-using RuApp.Services;
+using PixelForge.Updates;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class UpdateCheckPolicyTests
 {

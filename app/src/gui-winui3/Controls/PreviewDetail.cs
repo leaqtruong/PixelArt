@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The preview header's secondary line: what the file is, how big it is and when it

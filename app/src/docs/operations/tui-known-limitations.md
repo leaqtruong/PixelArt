@@ -48,7 +48,7 @@ Two traps that cost real time here:
 
 ## Colour output
 
-`TuiPalette` resolves a colour depth once, in this order: `RU_TUI_COLOR`, then
+`TuiPalette` resolves a colour depth once, in this order: `PIXELFORGE_TUI_COLOR`, then
 `NO_COLOR`, then a redirected stdout, then `TERM=dumb`, then truecolour
 detection (`COLORTERM`, `WT_SESSION`, `TERM=…direct`, `TERM_PROGRAM`), and
 otherwise 256-colour. **A monochrome TUI therefore means `NO_COLOR` is set or
@@ -61,7 +61,7 @@ To see colour while a shell has `NO_COLOR=1`:
 ```powershell
 $env:NO_COLOR=$null
 # or pin a depth explicitly
-$env:RU_TUI_COLOR=truecolor   # truecolor | 256 | 16 | none
+$env:PIXELFORGE_TUI_COLOR=truecolor   # truecolor | 256 | 16 | none
 ```
 
 ## Open limitations
@@ -74,7 +74,7 @@ Prompt rendering, Vietnamese IME input, physical resize and Windows clipboard
 copy/paste still require manual acceptance. Ctrl+J and backslash/Enter are the
 portable newline paths; Shift+Enter depends on terminal key reporting. Explicit
 copy returns retained text, including any code gutters, rather than original
-tool payloads. See the [CLI controls](../../backend-dotnet/RuAgent.Cli/README.md).
+tool payloads. See the [CLI controls](../../backend-dotnet/PixelForge.Cli/README.md).
 
 A 2026-10-31 typing investigation identified redundant whole-window redraws
 during slash-menu edits and the native loop's default iteration cap. The current
@@ -150,14 +150,14 @@ line-input cancellation path. Idle Escape preserves the draft and never quits
 the chat; `/exit` is the sole quit command. Interrupts no longer only detach the local stream:
 both `POST` `/agent/v1/runs/{runId}/cancel` so the run releases its workspace
 lock. The POST is best-effort — on failure the TUI prints `run_cancel_failed`
-plus the manual `ru agent cancel <run-id>` fallback, and until that is run the
+plus the manual `pixelforge cancel <run-id>` fallback, and until that is run the
 server may still own the run. A run waiting on the user (an approval or an
 `ask_user` question) is never cancelled by an interrupt.
 
 ### Runs do not park for Continue, and only the newest run is adopted
 
 There is no Continue gate (ADR 0048): a run that stops ends with its named code,
-and a new message starts a fresh run with the session's handoff. `ru agent continue`
+and a new message starts a fresh run with the session's handoff. `pixelforge continue`
 answers `continue_removed`. Replaying a run an older build parked still shows
 `▲ run paused · <code>` with one notice to send a new message; startup recovery
 has failed such a run with that code. Opening `chat --session <id>` adopts the
@@ -165,7 +165,7 @@ session's newest non-terminal run, so a run left behind by a host restart is
 visible again; typed `Continue` reopens it in that chat when it is running or
 waiting on an approval or a question, and accepts only runs belonging to the
 current session. An adopted `running` run can also be attached with
-`ru agent attach <run-id>`; it is never followed automatically.
+`pixelforge attach <run-id>`; it is never followed automatically.
 
 ### Retained approval recovery differs between GUI and TUI
 
@@ -177,7 +177,7 @@ and keeps Stop enabled, without faking a pending-approval re-arm. An approval
 requested before the restart is not re-delivered on the resumed cursor, so it
 cannot be answered from the adopted session and the run fails as
 `approval_expired` once the 24-hour approval lifetime passes. The
-TUI adopts `waiting_approval` and offers `ru agent attach <run-id>`. That command reads
+TUI adopts `waiting_approval` and offers `pixelforge attach <run-id>`. That command reads
 at most 2,048 durable events through the captured cursor with a four-second
 deadline, recovers the latest approval and checks a fresh run version before
 posting the user's decision. Missing/incomplete replay fails closed. Another
@@ -200,7 +200,7 @@ history rewind still replays text only.
 
 ### RPC subscriptions can end without a terminal event
 
-`ru agent rpc` publishes `run.detached` when a subscription pump ends before the
+`pixelforge rpc` publishes `run.detached` when a subscription pump ends before the
 run is terminal. The reason is bounded to `stream_interrupted`, `subscription_ended`
 or `event_filtered`, and the SDK throws a bounded `BridgeTransportError` for it
 instead of waiting forever; `subscription_ended` does not distinguish "not
@@ -210,16 +210,16 @@ all — that path already fails closed with `bridge.shutdown`.
 
 ## Debugging a live TUI
 
-`RU_TUI_DEBUG=<path>` writes a layout trace for diagnosing resize and redraw
+`PIXELFORGE_TUI_DEBUG=<path>` writes a layout trace for diagnosing resize and redraw
 problems on a real terminal. The transcript is otherwise silent about layout
 decisions.
 
 To run the TUI reliably while iterating:
 
-- `bin/ru.cmd` (and `ruagent.cmd`) resolve to the shared publish output under
+- `bin/ru.cmd` (and `pixelforge.cmd`) resolve to the shared publish output under
   `gui-winui3/bin/Release/net10.0-windows10.0.26100.0/win-x64/publish/`, so a
-  rebuilt `RuAgent.Cli.exe` has to be published **and** copied there.
-- Close running Ru applications before rebuilding the shared publish package.
+  rebuilt `PixelForge.Cli.exe` has to be published **and** copied there.
+- Close running PixelForge applications before rebuilding the shared publish package.
   Windows locks running images; the build reports a failure when stale publish
   output cannot be removed. Avoid stopping a shared Host while another client
   has an active run.

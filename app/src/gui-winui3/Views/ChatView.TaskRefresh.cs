@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
 using Microsoft.UI.Dispatching;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 public sealed partial class ChatView
 {

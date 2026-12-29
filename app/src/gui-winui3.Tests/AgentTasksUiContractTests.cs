@@ -1,11 +1,11 @@
 using System;
 using System.Text.Json;
 using Microsoft.UI.Xaml;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The side surface's background-task section: rows come from the Host's /tasks

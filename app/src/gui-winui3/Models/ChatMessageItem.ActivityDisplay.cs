@@ -1,16 +1,16 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 public partial class ChatMessageItem
 {
     private bool _compactAgentActivity;
     private bool _autoCollapseCompleted;
     private bool _isActivityDetailsExpanded;
-    private double _contentWidth = RuApp.Services.ConversationWidthState.DefaultWidth;
+    private double _contentWidth = PixelForgeApp.Services.ConversationWidthState.DefaultWidth;
     private ObservableCollection<AssistantSegment> _compactTextSegments = new();
 
     /// <summary>Reading-column width applied to this row; cheap to update on every drag.</summary>
@@ -84,8 +84,8 @@ public partial class ChatMessageItem
     public bool ProcessIsWaiting => ProcessSteps.Any(item => item.IsWaiting);
 
     /// <summary>The process header's projection over the rows it folds; live while the turn streams.</summary>
-    private RuApp.Services.AgentActivitySummary ProcessSummary =>
-        RuApp.Services.AgentActivitySummaryProjection.ForSteps(ProcessSteps, IsStreaming);
+    private PixelForgeApp.Services.AgentActivitySummary ProcessSummary =>
+        PixelForgeApp.Services.AgentActivitySummaryProjection.ForSteps(ProcessSteps, IsStreaming);
 
     /// <summary>
     /// The live reasoning line while the turn works; once it ends, the recap of its work
@@ -116,7 +116,7 @@ public partial class ChatMessageItem
         AgentActivityKind.Edit => "\uE70F",
         // The literal prompt, in the app's mono font: the boxed CommandPrompt glyph
         // is the heaviest mark the compact summary could carry.
-        AgentActivityKind.Terminal => RuApp.Controls.ActivityRowGlyphs.TerminalPrompt,
+        AgentActivityKind.Terminal => PixelForgeApp.Controls.ActivityRowGlyphs.TerminalPrompt,
         AgentActivityKind.Todo => "\uE9D5",
         AgentActivityKind.Compaction => "\uE73F",
         AgentActivityKind.Retry => "\uE72C",

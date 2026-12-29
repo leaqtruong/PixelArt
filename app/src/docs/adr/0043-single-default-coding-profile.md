@@ -13,7 +13,7 @@ inventory and added `patch_v2` (unified diffs instead of `write_file`/`edit_file
 as an opt-in experiment. [ADR 0028](0028-bounded-programmatic-coding-tools.md)
 added `coding_code_v1` (`run_code` and `apply_patch` beside the coding tools),
 also opt-in. Both experiments required a dedicated Host started with
-`RU_AGENT_TOOL_PROFILE`, so ordinary runs never saw `apply_patch` or `run_code`.
+`PIXELFORGE_TOOL_PROFILE`, so ordinary runs never saw `apply_patch` or `run_code`.
 Tasks and models that expected a patch tool met a profile without one, and three
 names for overlapping inventories confused operators.
 
@@ -27,7 +27,7 @@ read-and-compute programs over the same tools.
 Supported pins are `coding_v2` (existing runs keep their inventory) and
 `coding_v3`. `patch_v2` and `coding_code_v1` are retired: a run pinned to either
 fails as `tool_profile_invalid` without provider access or substitution, and run
-queries report a null label. `RU_AGENT_TOOL_PROFILE` still selects a supported
+queries report a null label. `PIXELFORGE_TOOL_PROFILE` still selects a supported
 profile for matched evaluation.
 
 Pins stay immutable for a run. Child runs keep their role filter: coding children

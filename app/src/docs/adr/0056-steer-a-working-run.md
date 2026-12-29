@@ -59,13 +59,13 @@ Three constraints shaped the design:
 8. **Presentation.** Following DeepSeek Harness, a sent steer appears at once as the user's
    message at the tail of the chat, drawn exactly like the message it becomes, while the run's
    work keeps arriving above it. When the run reads it, Desktop replaces the waiting copy at
-   that point: Ru's reply so far ends, the message follows, and the run continues in a new
+   that point: PixelForge's reply so far ends, the message follows, and the run continues in a new
    reply bubble below it; replay splits at the same points, so live and reloaded transcripts
-   match. The append-only TUI shows a waiting hint ("message waiting for Ru's next step") and
+   match. The append-only TUI shows a waiting hint ("message waiting for PixelForge's next step") and
    writes the `❯` user rows where the run reads it. No status line is shown, and the delivered
    `steer` activity never draws a row of the model's work. Desktop: Enter while a run works
    steers by default;
-   Settings → "Sending while Ru is working" can make Enter queue instead (`composer.json`).
+   Settings → "Sending while PixelForge is working" can make Enter queue instead (`composer.json`).
    Commands always queue; files and images ride along (see the amendments).
    TUI: Enter steers, Tab queues. The classic line
    mode keeps reading input only between turns, so it does not steer. RPC: `run.steer`.
@@ -169,8 +169,8 @@ first step boundary, before any steer sent to that run, and records itself in
 `agent_run_steer_carries` (schema v42); the steer's images move with it and its waiting
 copies are deleted, so a reopened chat still attributes them to the steer. Delivery and the
 delivered mark commit together, as before, so a steer is read at most once. Clients no longer
-send returned text as the next turn: Desktop keeps the waiting copy at the tail and says Ru did
-not read it, the TUI keeps its waiting hint, and the message reaches Ru with the user's next
+send returned text as the next turn: Desktop keeps the waiting copy at the tail and says PixelForge did
+not read it, the TUI keeps its waiting hint, and the message reaches PixelForge with the user's next
 message. `returned` therefore names a steer waiting for the session's next run, not work the
 client owes.
 
@@ -189,8 +189,8 @@ context assembled inside the delivery transaction, which the assembler does not 
 that held each, and its image count, within the per-run pending bounds — so a client reopening
 the chat can draw them again. Delivered steers are not listed, and the list empties as the
 session's next run reads them. Desktop asks once when a chat opens and shows the copy again with
-the "Ru did not read your message" notice; the TUI does not ask yet. Nothing is sent again: the
-message still reaches Ru with the user's next message.
+the "PixelForge did not read your message" notice; the TUI does not ask yet. Nothing is sent again: the
+message still reaches PixelForge with the user's next message.
 
 
 

@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <!-- One Markdig in the graph: the GUI engine and Terminal.Gui (via RuAgent.Cli)
+    <!-- One Markdig in the graph: the GUI engine and Terminal.Gui (via PixelForge.Cli)
          both use the unsigned Markdig package at the central version. -->
     <PackageReference Include="Markdig" />
     <PackageReference Include="xunit" />
@@ -20,9 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\gui-winui3\RuApp.csproj" />
+    <ProjectReference Include="..\gui-winui3\PixelForgeApp.csproj" />
     <!-- The free-tier predicate is duplicated in the CLI TUI and the GUI picker;
          the cross-pin test calls both real implementations. -->
-    <ProjectReference Include="..\backend-dotnet\RuAgent.Cli\RuAgent.Cli.csproj" />
+    <ProjectReference Include="..\backend-dotnet\PixelForge.Cli\PixelForge.Cli.csproj" />
   </ItemGroup>
 </Project>

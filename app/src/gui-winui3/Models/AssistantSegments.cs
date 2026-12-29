@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace RuApp.Models
+namespace PixelForgeApp.Models
 {
     /// <summary>
     /// One chronological unit inside an assistant bubble: either a slice of
@@ -128,7 +128,7 @@ namespace RuApp.Models
         public AgentActivityItem Item { get; }
 
         /// <summary>A steer the user sent into the run; the transcript splits the reply around it.</summary>
-        public bool IsSteer => Item.Kind == RuAgent.Protocol.Harness.AgentActivityKind.Steer;
+        public bool IsSteer => Item.Kind == PixelForge.Protocol.Harness.AgentActivityKind.Steer;
     }
 
     /// <summary>

@@ -1,7 +1,7 @@
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Code tinting must never lose or reorder source text: every test asserts the

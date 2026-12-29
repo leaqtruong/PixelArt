@@ -83,8 +83,8 @@ We went hunting for exactly this in our own agent and wrote up what we found:
 
 ## Try it on Windows
 
-Ru Agent is the coding agent we build for Windows. It keeps the provider's prompt cache warm on later
-turns. Bring your own API key and try it: [Download Ru](https://github.com/OniAntou/Ru-Agent/releases).
+PixelForge is the coding agent we build for Windows. It keeps the provider's prompt cache warm on later
+turns. Bring your own API key and try it: [Download PixelForge](https://github.com/leaqtruong/PixelArt/releases).
 
 ## Sources
 

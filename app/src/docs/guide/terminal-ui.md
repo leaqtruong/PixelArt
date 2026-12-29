@@ -6,13 +6,13 @@ columns by 24 rows.
 ## Start
 
 ```text
-ru                                  chat in the current folder
-ru agent chat --workspace C:\code\app
-ru agent chat --preset plan         read-only mode
-ru agent run --workspace C:\code\app "explain the build"    ask once, then exit
+pixelforge                          chat in the current folder
+pixelforge chat --workspace C:\code\app
+pixelforge chat --preset plan         read-only mode
+pixelforge run --workspace C:\code\app "explain the build"    ask once, then exit
 ```
 
-Add `--json` to `ru agent run` for scripts, or `--classic` for plain text.
+Add `--json` to `pixelforge run` for scripts, or `--classic` for plain text.
 
 ## Keys
 
@@ -20,7 +20,7 @@ Add `--json` to `ru agent run` for scripts, or `--classic` for plain text.
 | --- | --- |
 | `Enter` | Send |
 | `Shift+Enter` or `Ctrl+J` | New line |
-| `Esc` or `Ctrl+C` | Stop Ru (with text selected, `Ctrl+C` copies) |
+| `Esc` or `Ctrl+C` | Stop PixelForge (with text selected, `Ctrl+C` copies) |
 | `Ctrl+P` | Open the command list |
 | Click `Thought` | Show or hide the model's reasoning |
 | `Ctrl+T` | Show or hide the to-do list |
@@ -31,11 +31,11 @@ Add `--json` to `ru agent run` for scripts, or `--classic` for plain text.
 
 To copy, drag over the text, then press `Ctrl+C`.
 
-## Talk to Ru while it works
+## Talk to PixelForge while it works
 
-- `Enter` sends your message now. Ru reads it at its next step, without stopping.
+- `Enter` sends your message now. PixelForge reads it at its next step, without stopping.
 - `Tab` saves it for after the current task (up to eight).
-- `Esc` stops Ru and sends your waiting messages right away.
+- `Esc` stops PixelForge and sends your waiting messages right away.
 
 ## Commands
 
@@ -46,17 +46,17 @@ Type `/` to see them.
 | `/model [name]` | Switch model |
 | `/provider [name]` | Choose a provider, enter its key, pick a model |
 | `/reasoning [effort]` | Set how hard the model thinks |
-| `/advisor [off\|<model>\|<provider> <model>]` | Pick a second model Ru can ask for advice in this chat |
+| `/advisor [off\|<model>\|<provider> <model>]` | Pick a second model PixelForge can ask for advice in this chat |
 | `/preset [plan\|standard\|full_access\|rules]` | Change permissions or manage saved rules |
 | `/customize [skills\|plugins\|instructions]` | Manage skills, plugins and instructions |
 | `/new` | Start a new chat |
 | `/sessions [query\|id:<session-id>]` | Find and reopen old chats |
 | `/subagents [run-id]` | See helper tasks and their results |
-| `/goal` | See the goal Ru keeps for this chat; ask Ru to set, complete or clear it |
+| `/goal` | See the goal PixelForge keeps for this chat; ask PixelForge to set, complete or clear it |
 | `/update [--yes] [--channel stable\|preview]` | Check for or install an update |
 | `/help`, `/exit` | Help, quit |
 
-You can also [add your own commands](teach-ru.md#custom-commands).
+You can also [add your own commands](teach-pixelforge.md#custom-commands).
 
 In `/customize`, move with the arrow keys and press `Esc` to close. In the **Instructions** tab, press
 `F2` or `Ctrl+S` to save.
@@ -64,7 +64,7 @@ In `/customize`, move with the arrow keys and press `Esc` to close. In the **Ins
 ## Attach files
 
 Drag a file into the terminal, paste an image with `Ctrl+V`, or start with `--image PATH`. Files from
-outside your project are copied into `.ru\attachments` first. To remove the last attachment, press
+outside your project are copied into `.pixelforge\attachments` first. To remove the last attachment, press
 `Backspace` on an empty line.
 
 ## Come back to a chat
@@ -72,13 +72,13 @@ outside your project are copied into `.ru\attachments` first. To remove the last
 Use `/sessions` to find an old chat and reopen it. If a task stopped because of an error, such as a
 billing problem, fix it and send a new message.
 
-If a task is still running, you can join it from another terminal with `ru agent attach <run-id>`, or
-stop it with `ru agent cancel <run-id>`.
+If a task is still running, you can join it from another terminal with `pixelforge attach <run-id>`, or
+stop it with `pixelforge cancel <run-id>`.
 
 ## More
 
-The [terminal UI reference](../../backend-dotnet/RuAgent.Cli/README.md) covers every command and
+The [terminal UI reference](../../backend-dotnet/PixelForge.Cli/README.md) covers every command and
 limit.
 
-New to Ru? [Your first 10 minutes with a coding agent on Windows](../blog/your-first-10-minutes-with-ru.md)
+New to PixelForge? [Your first 10 minutes with a coding agent on Windows](../blog/your-first-10-minutes-with-pixelforge.md)
 walks through a first session, in the terminal or the desktop app.

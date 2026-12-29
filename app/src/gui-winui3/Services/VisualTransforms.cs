@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
 using Windows.Foundation;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// <c>TransformToVisual</c> for code that runs inside layout events (SizeChanged,

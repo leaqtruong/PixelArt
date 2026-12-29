@@ -2,11 +2,11 @@ using System.Collections.ObjectModel;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using RuAgent.Client;
-using RuAgent.Protocol.Subagents;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Subagents;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>One root-bound observer supplies the summary card, grouped list and detail reader.</summary>
 public sealed partial class SubagentTreeView : UserControl, IDisposable

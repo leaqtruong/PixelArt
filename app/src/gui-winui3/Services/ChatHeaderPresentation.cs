@@ -1,7 +1,7 @@
 using System.IO;
-using RuAgent.Protocol.Harness;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     /// <summary>What the header shows for a permission preset: label, dot colour and tooltip.</summary>
     public readonly record struct ChatHeaderPermission(string Label, string DotBrushKey, string ToolTip);
@@ -36,13 +36,13 @@ namespace RuApp.Services
         public static ChatHeaderPermission Permission(AgentPermissionPreset preset) => preset switch
         {
             AgentPermissionPreset.Plan => new(
-                "Plan", "RuInfoBrush",
+                "Plan", "PfInfoBrush",
                 "Permission: Plan. Reads and web run automatically; edits and terminal are refused." + ChangeHint),
             AgentPermissionPreset.FullAccess => new(
-                "Full Access", "RuWarningBrush",
+                "Full Access", "PfWarningBrush",
                 "Permission: Full Access. Commands skip approval prompts." + ChangeHint),
             _ => new(
-                "Standard", "RuSuccessBrush",
+                "Standard", "PfSuccessBrush",
                 "Permission: Standard. Workspace edits and terminal commands run automatically; external directories and explicit rules ask." + ChangeHint),
         };
     }

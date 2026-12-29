@@ -8,7 +8,7 @@ Run from the repository root. Choose checks by impact under [CONTRIBUTING.md](..
 .\scripts\test_dotnet.ps1 -Configuration Debug
 .venv\Scripts\python.exe -m pytest tests -q
 .venv\Scripts\python.exe scripts/check_aspnetcore_route_matrix.py
-dotnet build gui-winui3/RuApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true
+dotnet build gui-winui3/PixelForgeApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true
 ```
 
 Use `-ProjectFilter` for focused .NET checks during iteration. Cross-component durability, authority, protocol changes and releases require the full applicable gate. Python owns tooling/docs contracts; managed tests own production runtime behavior. GUI source guards cover explicit ownership only; presenter behavior tests do not prove native pixels or keyboard interaction.

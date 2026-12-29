@@ -4,16 +4,16 @@ date: 2026-10-14
 ---
 # Separate product packages and explicit updates
 
-Ru Desktop and Ru CLI are separate per-user Windows x64 distributions. Each
+PixelForge Desktop and PixelForge CLI are separate per-user Windows x64 distributions. Each
 contains its frontend, the matching self-contained Public Host and the update
-library. They share the canonical Ru profile, not installation files. A packaged
+library. They share the canonical PixelForge profile, not installation files. A packaged
 client attaches only to a Host reporting the same software version; a mismatch
 requires closing the other application. The runtime descriptor schema and the
 43-route contract are unchanged.
 
 Inno Setup owns installation, shortcuts, uninstall registration and the CLI's
 own user-PATH entry. Application files belong under dedicated product roots;
-uninstall does not delete the Ru profile. The installed marker identifies
+uninstall does not delete the PixelForge profile. The installed marker identifies
 product, semantic version, architecture and update protocol. Release packaging
 stamps all .NET projects together and checks the actual published version.
 

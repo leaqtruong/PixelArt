@@ -1,8 +1,8 @@
-using RuAgent.Hosting;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Hosting;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>What the shell needs from the Host process and the services built on it.</summary>
 internal interface IShellBackend
@@ -38,8 +38,8 @@ internal interface IShellBackend
 /// both catalog controllers, so nothing here may hold on to the ones it saw first.
 /// </summary>
 internal sealed class HostShellBackend(
-    IRuBackendSessionProvider provider,
-    RuAppComposition composition,
+    IPixelForgeBackendSessionProvider provider,
+    PixelForgeAppComposition composition,
     Func<ApiService?> api,
     Func<HealthStatusService?> health,
     Func<ProviderCatalogController?> catalog,
@@ -82,7 +82,7 @@ internal sealed class HostShellBackend(
 
     internal static string? LocateProjectRoot()
     {
-        string? envRoot = Environment.GetEnvironmentVariable("RU_PROJECT_ROOT");
+        string? envRoot = Environment.GetEnvironmentVariable("PIXELFORGE_PROJECT_ROOT");
         if (!string.IsNullOrWhiteSpace(envRoot) && Directory.Exists(envRoot) && File.Exists(Path.Combine(envRoot, "pyproject.toml")))
         {
             return Path.GetFullPath(envRoot);
@@ -115,6 +115,6 @@ internal sealed class HostShellBackend(
         // installed copy. Returning null here stopped startup entirely; the
         // directory holding the application is the only root that exists, and the
         // caller picks the actual workspace.
-        return RuAppLayout.ResolveWorkingRoot(projectRoot: null, baseDir);
+        return PixelForgeAppLayout.ResolveWorkingRoot(projectRoot: null, baseDir);
     }
 }

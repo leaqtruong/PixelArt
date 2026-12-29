@@ -4,13 +4,13 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Why transient assistant deltas never reached the view. Every gate that refuses a

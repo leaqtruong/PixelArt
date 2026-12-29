@@ -22,11 +22,11 @@ $work = Join-Path $env:TEMP ("ru-rpc-smoke-" + [guid]::NewGuid().ToString("N"))
 $dataRoot = Join-Path $work "data"
 $hostStdoutPath = Join-Path $work "host.stdout.log"
 $hostStderrPath = Join-Path $work "host.stderr.log"
-$backendExe = Join-Path $repoRoot "backend-dotnet/RuBackend/bin/Debug/net10.0/RuBackend.exe"
-$cliExe = Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/bin/Debug/net10.0-windows/RuAgent.Cli.exe"
+$backendExe = Join-Path $repoRoot "backend-dotnet/PixelForgeBackend/bin/Debug/net10.0/PixelForgeBackend.exe"
+$cliExe = Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/bin/Debug/net10.0-windows/PixelForge.Cli.exe"
 $fixtureSource = Join-Path $repoRoot "docs/operations/fixtures/rpc-smoke-scripted.json"
 $token = "smoke-bearer"
-$environmentNames = @("RU_DATA_ROOT", "RU_SCRIPTED_MODEL", "RU_DESKTOP_TOKEN", "RU_PROJECT_ROOT")
+$environmentNames = @("PIXELFORGE_DATA_ROOT", "PIXELFORGE_SCRIPTED_MODEL", "PIXELFORGE_DESKTOP_TOKEN", "PIXELFORGE_PROJECT_ROOT")
 
 # Captured before anything can fail so the finally block always restores exactly
 # the caller's environment, never a partially-set one.
@@ -289,19 +289,19 @@ try {
         throw "the scripted-model fixture must be a non-empty JSON array of steps."
     }
 
-    Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/RuAgent.Cli/RuAgent.Cli.csproj")
-    Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/RuBackend/RuBackend.csproj")
+    Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/PixelForge.Cli/PixelForge.Cli.csproj")
+    Invoke-DotnetBuild (Join-Path $repoRoot "backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj")
 
     $publicPort = Resolve-SmokePort -RequestedPort $Port
     $baseUrl = "http://127.0.0.1:$publicPort"
     Write-Smoke $(if ($publicPort -eq 0) { "using an ephemeral loopback port" } else { "using loopback port $publicPort" })
 
-    $env:RU_DATA_ROOT = $dataRoot
-    $env:RU_SCRIPTED_MODEL = $scriptPath
-    $env:RU_DESKTOP_TOKEN = $token
-    $env:RU_PROJECT_ROOT = $repoRoot
+    $env:PIXELFORGE_DATA_ROOT = $dataRoot
+    $env:PIXELFORGE_SCRIPTED_MODEL = $scriptPath
+    $env:PIXELFORGE_DESKTOP_TOKEN = $token
+    $env:PIXELFORGE_PROJECT_ROOT = $repoRoot
 
-    Write-Smoke "starting RuBackend on $baseUrl (data root: $dataRoot)..."
+    Write-Smoke "starting PixelForgeBackend on $baseUrl (data root: $dataRoot)..."
     # --urls must come before --managed-runtime because the command-line
     # provider treats the value-less switch as consuming the next token.
     $hostProcess = Start-Process -FilePath $backendExe `
@@ -337,7 +337,7 @@ try {
     # the exact address clients will discover.
     Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue
     Wait-HostReady -HostProcess $hostProcess -Url $baseUrl -Bearer $token -TimeoutSeconds 30
-    Write-Smoke "host ready; starting RuAgent.Cli agent rpc..."
+    Write-Smoke "host ready; starting PixelForge.Cli agent rpc..."
 
     $bridgeStartInfo = New-Object System.Diagnostics.ProcessStartInfo
     $bridgeStartInfo.FileName = $cliExe

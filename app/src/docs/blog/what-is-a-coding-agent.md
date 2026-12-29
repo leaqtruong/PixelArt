@@ -55,7 +55,7 @@ easier to judge.
   OpenAI or Anthropic, through a gateway, or locally on your GPU. The model is good at language and
   code; it does not automatically know your files until a tool shows them.
 - **The harness or agent loop.** This is the program that builds requests, offers tools, executes
-  calls and tracks a run. Ru's shared Host and Harness own orchestration; the desktop app and terminal
+  calls and tracks a run. PixelForge's shared Host and Harness own orchestration; the desktop app and terminal
   are two front ends to it.
 - **The tools.** Reading and searching files, editing or patching them, running terminal commands,
   browsing the web, calling MCP servers. Each tool has a schema the model can call and a policy that
@@ -67,7 +67,7 @@ easier to judge.
 - **The permission layer.** Tools act on your computer, so something has to decide what runs
   automatically and what waits for you. That is policy and approval, not model intelligence.
 
-In Ru, the execution authority is the Broker, a single in-process component every tool call passes
+In PixelForge, the execution authority is the Broker, a single in-process component every tool call passes
 through. A model can request an action; it cannot grant itself permission. The
 [architecture overview](../architecture.md) shows how the parts fit.
 
@@ -92,16 +92,16 @@ instruction in a README, issue or web page may steer those commands.
 
 There are two separate controls, and it helps not to confuse them:
 
-1. **Approvals decide when you are asked.** Ru's `plan` mode reads and cannot edit or run commands.
+1. **Approvals decide when you are asked.** PixelForge's `plan` mode reads and cannot edit or run commands.
    `standard` works inside your project and asks before going beyond it. `full_access` stops asking
    and requires explicit confirmation to start. A folder must be trusted before anything runs.
 2. **Isolation decides what a command could do if it runs.** A sandbox contains an executed command.
-   Approval prompts do not. Ru has no operating-system sandbox: a command it runs has your Windows
+   Approval prompts do not. PixelForge has no operating-system sandbox: a command it runs has your Windows
    user's access. If you need that boundary, put the work in a virtual machine, or stay in `plan`
    mode when no commands should run. Read [why we removed our sandbox](why-we-removed-our-sandbox.md)
    before relying on approvals for security.
 
-The [permissions guide](../guide/permissions.md) lists every mode and when Ru asks.
+The [permissions guide](../guide/permissions.md) lists every mode and when PixelForge asks.
 
 ## What coding agents are good at, and what they are not
 
@@ -127,13 +127,13 @@ mind resetting, and start in a read-only mode. Ask something whose answer you ca
 > Find where this project handles configuration. Explain it before changing anything.
 
 Then inspect the steps. Did it read the right files? Did it cite the actual setting or guess? Only
-after that move to a small edit with a check the agent can run. Ru's
+after that move to a small edit with a check the agent can run. PixelForge's
 [first task guide](../guide/first-task.md) walks through this in the desktop app or terminal.
 
-## Where Ru fits
+## Where PixelForge fits
 
-Ru Agent is a coding agent for Windows: a native WinUI 3 desktop app plus a full-screen terminal UI.
-It brings your own provider and API key (or a local Ollama or LM Studio model), has no Ru account,
+PixelForge is a coding agent for Windows: a native WinUI 3 desktop app plus a full-screen terminal UI.
+It brings your own provider and API key (or a local Ollama or LM Studio model), has no PixelForge account,
 and is open source under the MIT licence. It is still a Preview with unsigned installers and no OS
 sandbox. Our [buyer's guide](coding-agent-for-windows.md) covers those trade-offs in more detail.
 
@@ -143,6 +143,6 @@ sandbox. Our [buyer's guide](coding-agent-for-windows.md) covers those trade-off
 - [Plan, standard or full access? Choosing how much an AI coding agent may do](ai-coding-agent-permissions.md)
 - [What is MCP, and do you actually need it?](what-is-mcp.md)
 - [Prompt injection, for people who let an AI run commands](prompt-injection-coding-agents.md)
-- [Teach Ru your project](../guide/teach-ru.md)
-- [Install Ru on Windows](../guide/install.md)
-- [Download Ru Agent for Windows](https://github.com/OniAntou/Ru-Agent/releases)
+- [Teach PixelForge your project](../guide/teach-pixelforge.md)
+- [Install PixelForge on Windows](../guide/install.md)
+- [Download PixelForge for Windows](https://github.com/leaqtruong/PixelArt/releases)

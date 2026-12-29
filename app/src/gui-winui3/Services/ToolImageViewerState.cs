@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Which of a message's tool images the viewer shows, and how far it is zoomed. Free of WinUI

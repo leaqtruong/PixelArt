@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Fingerprint of the sidebar session list so periodic polls only
 /// re-render when something actually changed (no-change rebuilds visibly flicker).</summary>

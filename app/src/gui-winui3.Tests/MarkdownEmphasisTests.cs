@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Emphasis rendering must never stringify a Markdig node: the engine does not

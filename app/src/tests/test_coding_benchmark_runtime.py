@@ -28,8 +28,8 @@ def _age(path: Path, seconds_ago: float) -> None:
 
 
 def test_flat_publish_records_cli_and_sibling_host(tmp_path):
-    cli = _write(tmp_path / "publish" / "RuAgent.Cli.exe", b"cli")
-    host = _write(tmp_path / "publish" / "RuBackend.exe", b"host")
+    cli = _write(tmp_path / "publish" / "PixelForge.Cli.exe", b"cli")
+    host = _write(tmp_path / "publish" / "PixelForgeBackend.exe", b"host")
     _age(cli, 20)
     _age(host, 10)
 
@@ -43,7 +43,7 @@ def test_flat_publish_records_cli_and_sibling_host(tmp_path):
 
 def test_repository_cli_resolves_the_published_host(tmp_path):
     cli = _write(
-        tmp_path / "backend-dotnet" / "RuAgent.Cli" / "bin" / "Debug" / "net10.0-windows" / "RuAgent.Cli.dll",
+        tmp_path / "backend-dotnet" / "PixelForge.Cli" / "bin" / "Debug" / "net10.0-windows" / "PixelForge.Cli.dll",
         b"cli",
     )
     host = _write(tmp_path / REPOSITORY_HOST_RELATIVE, b"host")
@@ -57,8 +57,8 @@ def test_repository_cli_resolves_the_published_host(tmp_path):
 
 
 def test_host_older_than_cli_is_reported_as_stale(tmp_path):
-    cli = _write(tmp_path / "publish" / "RuAgent.Cli.exe", b"cli")
-    host = _write(tmp_path / "publish" / "RuBackend.exe", b"host")
+    cli = _write(tmp_path / "publish" / "PixelForge.Cli.exe", b"cli")
+    host = _write(tmp_path / "publish" / "PixelForgeBackend.exe", b"host")
     _age(cli, 5)
     _age(host, 180)
 
@@ -69,7 +69,7 @@ def test_host_older_than_cli_is_reported_as_stale(tmp_path):
 
 
 def test_missing_host_is_a_named_failure(tmp_path):
-    cli = _write(tmp_path / "publish" / "RuAgent.Cli.exe", b"cli")
+    cli = _write(tmp_path / "publish" / "PixelForge.Cli.exe", b"cli")
 
     with pytest.raises(RuntimeIdentityError, match="host_executable_missing"):
         describe_runtime(cli)
@@ -77,4 +77,4 @@ def test_missing_host_is_a_named_failure(tmp_path):
 
 def test_missing_cli_is_a_named_failure(tmp_path):
     with pytest.raises(RuntimeIdentityError, match="ru_executable_missing"):
-        describe_runtime(tmp_path / "RuAgent.Cli.exe")
+        describe_runtime(tmp_path / "PixelForge.Cli.exe")

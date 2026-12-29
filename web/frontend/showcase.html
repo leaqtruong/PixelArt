@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showcase - PixelForge</title>
+  <meta name="description" content="PixelForge showcase: pixel art characters, worlds, styles and items rendered with the PixelForge model and pipeline.">
+  <meta name="theme-color" content="#0f1420">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pixel.css">
+  <link rel="stylesheet" href="/css/account.css">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/marketing.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/pages/showcase.js"></script>
+</head>
+<body data-page="showcase">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="index.html" aria-label="PixelForge home">
+          <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="10" width="12" height="3" fill="currentColor"/>
+            <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="6" y="3" width="3" height="7" fill="currentColor"/>
+            <rect x="11" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="3" y="6" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="7" y="4" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="12" y="6" width="1" height="1" style="fill: var(--gold)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">PixelForge</span>
+            <span class="brand-sub">Pixel art studio</span>
+          </span>
+        </a>
+
+      <nav class="topnav" aria-label="Main">
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="tools.html">Tools</a>
+          <a class="nav-link" href="showcase.html" aria-current="page">Showcase</a>
+          <a class="nav-link" href="pricing.html">Pricing</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+          <a class="nav-link" href="studio.html">Studio</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="provider-status" id="provider-status" aria-label="Provider status"></div>
+        <a class="btn ghost small topbar-signin" href="account.html">Sign in</a>
+        <a class="btn primary small" href="account.html?mode=register">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home lp-main mp-main" id="main">
+    <p class="lp-content-error hidden" id="content-error" role="alert">Could not load studio content from the server. Start PixelForge with Build.exe and refresh this page.</p>
+    <section class="mp-hero">
+        <span class="lp-eyebrow"><span class="lp-eyebrow-dot"></span> Showcase</span>
+        <h1>A glimpse of what you can make.</h1>
+        <p>Characters, worlds, styles, items and icons, generated with the PixelForge model and pipeline.</p>
+      </section>
+
+    <div class="lp-showcase">
+      <section class="lp-section lp-split" aria-labelledby="chars-heading">
+        <div class="lp-split-copy">
+          <span class="lp-kicker">Characters</span>
+          <h2 id="chars-heading">Heroes, monsters and NPCs that hold up close.</h2>
+          <p>Describe a character and get a clean sprite with a transparent background. Lock a seed or style to build a matching cast for your whole game.</p>
+          <ul class="lp-bullets">
+            <li>Transparent PNG cutouts at 16 to 128 px</li>
+            <li>Built-in styles, palettes and Civitai LoRAs</li>
+            <li>Seed locking for consistent variants and recolors</li>
+          </ul>
+          <a class="btn ghost" href="character.html">Create a character</a>
+        </div>
+        <div class="lp-split-media">
+          <span class="lp-media-tag">128 px sprites · transparent PNG</span>
+          <div class="lp-char-grid" id="character-grid"></div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-split is-reversed" aria-labelledby="worlds-heading">
+        <div class="lp-split-copy">
+          <span class="lp-kicker">Worlds and backgrounds</span>
+          <h2 id="worlds-heading">Scenes that set the whole mood.</h2>
+          <p>Generate full-frame pixel environments for your game, from quiet forest paths to crystal caves and dusk-lit valleys. Square, 16:9 and 3:2 canvases are all supported.</p>
+          <ul class="lp-bullets">
+            <li>Full-frame backgrounds with rich color and depth</li>
+            <li>16:9, 3:2 and square canvas options</li>
+            <li>Matching palette and style across every scene</li>
+          </ul>
+          <a class="btn ghost" href="background.html">Generate a background</a>
+        </div>
+        <div class="lp-split-media">
+          <span class="lp-media-tag">Full-frame pixel environments</span>
+          <div class="lp-worlds-grid" id="world-grid"></div>
+        </div>
+      </section>
+
+      <section class="lp-section" aria-labelledby="styles-heading">
+        <div class="lp-section-head">
+          <span class="lp-kicker">Styles</span>
+          <h2 id="styles-heading">Four built-in styles. Or bring your own.</h2>
+          <p>Start from a hand-tuned preset, or load a Civitai checkpoint or LoRA when you want a specific look.</p>
+        </div>
+        <div class="lp-styles-grid" id="style-grid"></div>
+      </section>
+
+      <section class="lp-section" aria-labelledby="items-heading">
+        <div class="lp-section-head">
+          <span class="lp-kicker">Items and effects</span>
+          <h2 id="items-heading">Loot, props and spell effects at the same crisp quality.</h2>
+          <p>Use the item and icon modes to generate small assets with clean silhouettes that stay readable at 32 px and 64 px in game.</p>
+        </div>
+        <div class="lp-items-grid" id="item-grid"></div>
+      </section>
+    </div>
+
+    <section class="mp-page-cta">
+        <h2>Make something worth showing off.</h2>
+        <p>Start with 50 free credits and build a cast that fits your game.</p>
+        <div class="mp-actions">
+          <a class="btn primary lp-btn-lg" href="account.html?mode=register">Start free</a>
+          <a class="btn ghost lp-btn-lg" href="tools.html">Browse tools</a>
+        </div>
+      </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-grid">
+      <div class="lp-footer-brand">
+        <a class="brand" href="index.html" aria-label="PixelForge home">
+          <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="10" width="12" height="3" fill="currentColor"/>
+            <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="6" y="3" width="3" height="7" fill="currentColor"/>
+            <rect x="11" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="3" y="6" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="7" y="4" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="12" y="6" width="1" height="1" style="fill: var(--gold)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">PixelForge</span>
+            <span class="brand-sub">Pixel art studio</span>
+          </span>
+        </a>
+        <p>Crisp, game-ready pixel art for indie developers. Generate characters, worlds, items and icons from a single prompt.</p>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="showcase.html">Showcase</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="desktop.html">Desktop app</a></li>
+        </ul>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="studio.html">Asset shelf</a></li>
+          <li><a href="character.html">Character</a></li>
+          <li><a href="background.html">Background</a></li>
+          <li><a href="rotations.html">Rotations</a></li>
+          <li><a href="civitai.html">Civitai models</a></li>
+        </ul>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="animate.html">Animate</a></li>
+          <li><a href="tileset.html">Tileset</a></li>
+          <li><a href="edit.html">Edit</a></li>
+          <li><a href="convert.html">Convert</a></li>
+          <li><a href="utility.html">Utility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lp-footer-bottom">
+      <span>© 2026 PixelForge · Pixel art studio for game makers</span>
+      <span><a href="account.html?mode=register">Create account</a> · <a href="account.html">Sign in</a> · <a href="sync.html">Device Sync</a> · <a href="admin.html">Admin</a></span>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

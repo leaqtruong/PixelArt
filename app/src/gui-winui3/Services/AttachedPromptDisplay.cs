@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
-using RuAgent.Protocol;
-using RuApp.Models;
+using PixelForge.Protocol;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Restores a reopened user turn to how it looked when sent. The composer inlines text

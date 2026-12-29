@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The "Sending while PixelForge is working" card: whether Enter steers the working run (the

@@ -1,7 +1,7 @@
-using RuAgent.Protocol.Harness;
-using RuAgent.Client;
+using PixelForge.Protocol.Harness;
+using PixelForge.Client;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>Bounded display data for one terminal activity; never an execution request.</summary>
 public sealed partial class AgentActivityItem

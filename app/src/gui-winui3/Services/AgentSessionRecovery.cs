@@ -1,6 +1,6 @@
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 internal sealed class AgentSessionRecovery
 {

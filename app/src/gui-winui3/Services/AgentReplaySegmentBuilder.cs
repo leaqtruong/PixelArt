@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Text;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Builds a reopened bubble's chronological segments from a run replay: narration

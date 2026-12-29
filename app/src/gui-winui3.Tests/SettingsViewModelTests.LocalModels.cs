@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.ViewModels;
+using PixelForgeApp.Models;
+using PixelForgeApp.ViewModels;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed partial class SettingsViewModelTests
 {
@@ -82,7 +82,7 @@ public sealed partial class SettingsViewModelTests
     }
 
     [Theory]
-    [InlineData(0, "no model for Ru yet")]
+    [InlineData(0, "no model for PixelForge yet")]
     [InlineData(2, "can call tools")]
     public async Task A_server_with_nothing_to_add_says_why(int skipped, string expected)
     {

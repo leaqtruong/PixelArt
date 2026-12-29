@@ -1,9 +1,9 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>Durable feed replay keeps run slots stable while limiting parallel reads.</summary>
 public sealed class SessionOpenReplayTests

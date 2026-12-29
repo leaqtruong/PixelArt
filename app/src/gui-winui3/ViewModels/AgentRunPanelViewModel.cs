@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>An approval the run is waiting on, as the approval card shows it.</summary>
 public sealed record AgentApprovalPrompt(

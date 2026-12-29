@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Automation;
 
-namespace RuApp.Harness;
+namespace PixelForgeApp.Harness;
 
 public sealed class UiAutomationScenario : IAsyncDisposable
 {

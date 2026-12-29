@@ -1,9 +1,9 @@
 using System.Text;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.UI;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class AppearancePreferencesTests : IDisposable
 {
@@ -138,15 +138,15 @@ public sealed class AppearancePreferencesTests : IDisposable
     public void No_overrides_keep_the_theme_pack_exactly()
     {
         Assert.Same(
-            RuThemePalettes.StudioDark,
-            AppearancePalette.Build(RuThemePalettes.StudioDark, AppearanceColorSet.Empty, isDark: true));
+            PfThemePalettes.StudioDark,
+            AppearancePalette.Build(PfThemePalettes.StudioDark, AppearanceColorSet.Empty, isDark: true));
     }
 
     [Fact]
     public void Text_matching_the_canvas_is_raised_until_it_reads_on_every_surface()
     {
         var palette = AppearancePalette.Build(
-            RuThemePalettes.StudioDark,
+            PfThemePalettes.StudioDark,
             new AppearanceColorSet(Canvas: "#101826", Text: "#16202E", MutedText: "#101826", Accent: "#111111"),
             isDark: true);
 
@@ -165,13 +165,13 @@ public sealed class AppearancePreferencesTests : IDisposable
     {
         var picked = Color.FromArgb(255, 0x7F, 0x22, 0xCE);
         var palette = AppearancePalette.Build(
-            RuThemePalettes.StudioLight,
+            PfThemePalettes.StudioLight,
             new AppearanceColorSet(Accent: AppearanceColor.ToHex(picked)),
             isDark: false);
 
         Assert.Equal(picked, palette.Accent);
-        Assert.Equal(RuThemePalettes.StudioLight.Canvas, palette.Canvas);
-        Assert.Equal(RuThemePalettes.StudioLight.Ink, palette.Ink);
+        Assert.Equal(PfThemePalettes.StudioLight.Canvas, palette.Canvas);
+        Assert.Equal(PfThemePalettes.StudioLight.Ink, palette.Ink);
     }
 
     [Fact]
@@ -289,7 +289,7 @@ public sealed class AppearancePreferencesTests : IDisposable
         Assert.Contains("double surfaceOpacity = showing ? preferences.PanelOpacity : 1;", shell, StringComparison.Ordinal);
         Assert.Contains("foreach (var key in BackdropSurfaceBrushKeys) SetBrushOpacity(key, surfaceOpacity);", shell, StringComparison.Ordinal);
         var app = GuiSource.Text("App.xaml");
-        foreach (var key in new[] { "RuBackdropSurfaceBrush", "RuBackdropInsetBrush", "RuBackdropCodeBrush", "RuBackdropBubbleBrush" })
+        foreach (var key in new[] { "PfBackdropSurfaceBrush", "PfBackdropInsetBrush", "PfBackdropCodeBrush", "PfBackdropBubbleBrush" })
         {
             Assert.Contains($"\"{key}\"", shell, StringComparison.Ordinal);
             Assert.Contains($"x:Key=\"{key}\"", app, StringComparison.Ordinal);
@@ -305,35 +305,35 @@ public sealed class AppearancePreferencesTests : IDisposable
                      GuiSource.Require(card, "QuotaCardHost"),
                  })
         {
-            Assert.Equal("{StaticResource RuBackdropSurfaceBrush}", GuiSource.AttributeValue(surface, "Background"));
+            Assert.Equal("{StaticResource PfBackdropSurfaceBrush}", GuiSource.AttributeValue(surface, "Background"));
         }
 
-        Assert.Equal("{StaticResource RuBackdropBubbleBrush}",
+        Assert.Equal("{StaticResource PfBackdropBubbleBrush}",
             GuiSource.AttributeValue(GuiSource.Require(chat, "UserTextBubble"), "Background"));
 
         // Transcript cards, prompts, code blocks and the side panel's tabs follow too.
         foreach (var (file, key) in new[]
                  {
-                     (new[] { "Controls", "TerminalActivityCard.xaml" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "TurnChangesSummaryControl.xaml" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "AgentApprovalPanelControl.xaml" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "AgentQuestionPanelControl.xaml" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "WorkspaceTrustPanelControl.xaml" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "MarkdownBlock.RichBlocks.cs" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "MarkdownBlock.CodeCard.cs" }, "RuBackdropSurfaceBrush"),
-                     (new[] { "Controls", "AgentSidePanelControl.Tabs.cs" }, "RuBackdropSurfaceBrush"),
+                     (new[] { "Controls", "TerminalActivityCard.xaml" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "TurnChangesSummaryControl.xaml" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "AgentApprovalPanelControl.xaml" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "AgentQuestionPanelControl.xaml" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "WorkspaceTrustPanelControl.xaml" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "MarkdownBlock.RichBlocks.cs" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "MarkdownBlock.CodeCard.cs" }, "PfBackdropSurfaceBrush"),
+                     (new[] { "Controls", "AgentSidePanelControl.Tabs.cs" }, "PfBackdropSurfaceBrush"),
                  })
         {
             var source = GuiSource.Text(file);
             Assert.Contains(key, source, StringComparison.Ordinal);
-            // Fills only: RuSurfaceBrush still paints text on accent buttons, which stays opaque.
-            Assert.DoesNotContain("Background=\"{StaticResource RuSurfaceBrush}\"", source, StringComparison.Ordinal);
-            Assert.DoesNotContain("Resources[\"RuSurfaceBrush\"]", source, StringComparison.Ordinal);
+            // Fills only: PfSurfaceBrush still paints text on accent buttons, which stays opaque.
+            Assert.DoesNotContain("Background=\"{StaticResource PfSurfaceBrush}\"", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("Resources[\"PfSurfaceBrush\"]", source, StringComparison.Ordinal);
         }
 
         // The docked panel shows the background; fullscreen or overlaid on the chat it stays opaque.
         Assert.Contains(
-            "push ? \"RuBackdropCanvasBrush\" : \"RuCanvasBrush\"",
+            "push ? \"PfBackdropCanvasBrush\" : \"PfCanvasBrush\"",
             GuiSource.Text("Controls", "AgentSidePanelControl.xaml.cs"),
             StringComparison.Ordinal);
     }

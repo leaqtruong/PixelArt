@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
-using RuApp.Services;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The Plugins tab's built-in section: the browser sign-ins switch (ADR 0055), where the Host

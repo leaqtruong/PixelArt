@@ -1,4 +1,4 @@
-# Ru documentation
+# PixelForge documentation
 
 Current operating documentation and accepted architecture decisions live here.
 Dated reviews, verification snapshots and completed implementation plans belong
@@ -7,18 +7,18 @@ accumulating stale drafts.
 
 ## Guides
 
-Task-oriented pages for people using Ru; start here before the reference material below.
+Task-oriented pages for people using PixelForge; start here before the reference material below.
 
-- [Install Ru](guide/install.md)
+- [Install PixelForge](guide/install.md)
 - [Connect a provider and run your first task](guide/first-task.md)
 - [Permissions and approvals](guide/permissions.md)
 - [Using the terminal UI](guide/terminal-ui.md)
-- [Teach Ru your project](guide/teach-ru.md)
+- [Teach PixelForge your project](guide/teach-pixelforge.md)
 - [Subagents](guide/subagents.md)
 - [Troubleshooting](guide/troubleshooting.md)
 
 New to coding agents? [What is a coding agent?](blog/what-is-a-coding-agent.md) explains the loop.
-Evaluating Ru or another one? [How to choose a coding agent for Windows](blog/coding-agent-for-windows.md)
+Evaluating PixelForge or another one? [How to choose a coding agent for Windows](blog/coding-agent-for-windows.md)
 covers the questions worth asking about native support, provider keys, data and permissions.
 
 ## Current system
@@ -36,7 +36,7 @@ covers the questions worth asking about native support, provider keys, data and 
 - [Agent performance diagnostics and offline benchmark](operations/agent-performance.md)
 - [The stdio RPC bridge](operations/rpc.md)
 - [The ACP server](operations/acp.md)
-- [TypeScript SDK for the bridge](../sdk/ru-agent/README.md)
+- [TypeScript SDK for the bridge](../sdk/pixelforge/README.md)
 - [TUI known limitations and debugging](operations/tui-known-limitations.md)
 - [Provider catalogs and model-specific reasoning](operations/provider-catalog.md)
 - [Operations and verification](operations/verification.md)
@@ -48,7 +48,7 @@ covers the questions worth asking about native support, provider keys, data and 
 - [Logging and diagnostics](operations/logging.md)
 - [Python runtime boundary](operations/python-runtime-boundary.md)
 - [Shared workspace coordination](operations/shared-workspace-coordination.md)
-- [Driving Ru without a provider](operations/scripted-model.md)
+- [Driving PixelForge without a provider](operations/scripted-model.md)
 - [ASP.NET Core public route contract](aspnetcore-route-matrix.md)
 - [Canonical route data](../backend-dotnet/public-route-contract.json)
 - [Contributing](../CONTRIBUTING.md)

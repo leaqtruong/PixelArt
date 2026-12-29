@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PixelForge.Runtime.Adapters</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+    <ProjectReference Include="..\PixelForge.Protocol\PixelForge.Protocol.csproj" />
+    <ProjectReference Include="..\PixelForge.Harness.Core\PixelForge.Harness.Core.csproj" />
+  </ItemGroup>
+</Project>

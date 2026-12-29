@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Cuts display text at a UTF-16 budget without splitting a surrogate pair.

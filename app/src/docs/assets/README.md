@@ -1,4 +1,4 @@
-# Ru wordmark
+# PixelForge wordmark
 
 The README uses [wordmark-clean.svg](wordmark-clean.svg), without a banner,
 tagline or background. It keeps the green/grey geometry from the wordmark in

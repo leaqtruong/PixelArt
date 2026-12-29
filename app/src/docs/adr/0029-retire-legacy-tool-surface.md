@@ -35,7 +35,7 @@ their corresponding operations. Retaining those matchers never registers a
 retired tool or widens a preset, grant, approval token or path rule.
 
 Historical cleanup is an explicit operator action, not a startup migration.
-Identify Ru-owned root runs by their persisted pins/execution evidence; delete
+Identify PixelForge-owned root runs by their persisted pins/execution evidence; delete
 qualifying conversation histories through the existing session-deletion API.
 That authority handles cancellation, grants, child artifacts and tombstones.
 Do not delete unknown empty sessions, external CLI histories or credentials by

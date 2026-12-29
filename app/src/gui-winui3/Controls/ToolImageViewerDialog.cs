@@ -5,13 +5,13 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Streams;
 using Windows.System;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>One image the viewer can show: its label and where its stored bytes are read from.</summary>
 internal sealed record ToolImageViewerEntry(string Label, string RunId, string PayloadId);
@@ -96,13 +96,13 @@ internal sealed class ToolImageViewerDialog
             VerticalScrollMode = ScrollMode.Auto,
             Width = _viewWidth,
             Height = _viewHeight,
-            Background = (Brush)Application.Current.Resources["RuCanvasBrush"],
+            Background = (Brush)Application.Current.Resources["PfCanvasBrush"],
         };
         _status = new TextBlock
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            Foreground = (Brush)Application.Current.Resources["RuMutedBrush"],
+            Foreground = (Brush)Application.Current.Resources["PfMutedBrush"],
             IsHitTestVisible = false,
         };
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
@@ -112,7 +112,7 @@ internal sealed class ToolImageViewerDialog
         _counter = new TextBlock
         {
             VerticalAlignment = VerticalAlignment.Center,
-            Foreground = (Brush)Application.Current.Resources["RuMutedBrush"],
+            Foreground = (Brush)Application.Current.Resources["PfMutedBrush"],
         };
         _fit = TextButton("Fit", "Fit the image to the window", () => SetFit(true));
         _actual = TextButton("100%", "Show the image at its own size", () => SetFit(false));
@@ -123,7 +123,7 @@ internal sealed class ToolImageViewerDialog
         _feedback = new TextBlock
         {
             VerticalAlignment = VerticalAlignment.Center,
-            Foreground = (Brush)Application.Current.Resources["RuMutedBrush"],
+            Foreground = (Brush)Application.Current.Resources["PfMutedBrush"],
         };
         AutomationProperties.SetLiveSetting(_feedback, AutomationLiveSetting.Polite);
 

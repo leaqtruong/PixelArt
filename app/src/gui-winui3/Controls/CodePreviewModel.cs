@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// What the file preview's code frame shows: the line-number gutter, the lines as

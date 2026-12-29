@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class RetiredSessionExchangeUiTests
 {
@@ -23,6 +23,6 @@ public sealed class RetiredSessionExchangeUiTests
         Assert.Null(typeof(ApiService).GetMethod("ImportSessionAsync"));
         Assert.Null(typeof(ApiService).GetMethod("ExportSessionAsync"));
         Assert.DoesNotContain(typeof(ApiService).Assembly.GetReferencedAssemblies(),
-            assembly => assembly.Name == "RuAgent.SessionInterchange");
+            assembly => assembly.Name == "PixelForge.SessionInterchange");
     }
 }

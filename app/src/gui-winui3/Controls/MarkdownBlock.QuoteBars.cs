@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class MarkdownBlock
 {
@@ -36,14 +36,14 @@ public sealed partial class MarkdownBlock
         _richTextBlock.LayoutUpdated -= DrawQuoteBars;
         _quoteBarsQueued = false;
         _quoteBars.Children.Clear();
-        if (Application.Current?.Resources.TryGetValue("RuInlineCodeBrush", out object? chipValue) == true
+        if (Application.Current?.Resources.TryGetValue("PfInlineCodeBrush", out object? chipValue) == true
             && chipValue is Brush chipBrush)
         {
-            Application.Current.Resources.TryGetValue("RuInlineCodeEdgeBrush", out object? edgeValue);
+            Application.Current.Resources.TryGetValue("PfInlineCodeEdgeBrush", out object? edgeValue);
             DrawCodeChips(chipBrush, edgeValue as Brush);
         }
 
-        if (Application.Current?.Resources.TryGetValue("RuLineBrush", out object? value) != true
+        if (Application.Current?.Resources.TryGetValue("PfLineBrush", out object? value) != true
             || value is not Brush brush)
         {
             return;

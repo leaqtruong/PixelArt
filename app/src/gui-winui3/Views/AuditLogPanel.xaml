@@ -1,8 +1,8 @@
 <UserControl
-    x:Class="RuApp.Views.AuditLogPanel"
+    x:Class="PixelForgeApp.Views.AuditLogPanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:services="using:RuApp.Services"
+    xmlns:services="using:PixelForgeApp.Services"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
@@ -16,12 +16,12 @@
 
         <TextBlock Grid.Row="0"
                    Text="Agent Audit Log"
-                   FontSize="{StaticResource RuFontSize18}"
+                   FontSize="{StaticResource PfFontSize18}"
                    FontWeight="SemiBold"
-                   Foreground="{StaticResource RuInkBrush}" />
+                   Foreground="{StaticResource PfInkBrush}" />
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-            <TextBlock x:Name="AuditStatus" VerticalAlignment="Center" Foreground="{StaticResource RuMutedBrush}" />
+            <TextBlock x:Name="AuditStatus" VerticalAlignment="Center" Foreground="{StaticResource PfMutedBrush}" />
             <Button x:Name="ClearButton" Content="Clear Log" Click="OnClearClick" />
         </StackPanel>
 
@@ -29,10 +29,10 @@
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="services:AgentEventModel">
                     <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
-                        <TextBlock Grid.Column="0" Text="{x:Bind Sequence}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock Grid.Column="0" Text="{x:Bind Sequence}" Foreground="{StaticResource PfMutedBrush}" />
                         <TextBlock Grid.Column="1" Text="{x:Bind EventType}" FontWeight="SemiBold" />
-                        <TextBlock Grid.Column="2" Text="{x:Bind SafeSummary}" Foreground="{StaticResource RuAccentBrush}" />
-                        <TextBlock Grid.Column="3" Text="{x:Bind OccurredAt}" Foreground="{StaticResource RuMutedBrush}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind SafeSummary}" Foreground="{StaticResource PfAccentBrush}" />
+                        <TextBlock Grid.Column="3" Text="{x:Bind OccurredAt}" Foreground="{StaticResource PfMutedBrush}" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>

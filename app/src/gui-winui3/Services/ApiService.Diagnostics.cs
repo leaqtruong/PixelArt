@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services
+namespace PixelForgeApp.Services
 {
     public partial class ApiService
     {

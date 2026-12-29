@@ -16,7 +16,7 @@ spec.loader.exec_module(cohort)
 
 def pins():
     return {
-        "agent": "Ru",
+        "agent": "PixelForge",
         "agent_version": "dev",
         "source_commit": "a" * 40,
         "source_tree_sha256": "c" * 64,

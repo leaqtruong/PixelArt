@@ -1,5 +1,5 @@
 ---
-name: Ru Agent documentation
+name: PixelForge documentation
 description: An operator's service manual for a machine you operate under permission modes.
 colors:
   ru-green: "#00e676"
@@ -56,13 +56,13 @@ components:
     padding: "0.28rem 1rem"
 ---
 
-# Design System: Ru Agent documentation
+# Design System: PixelForge documentation
 
 ## Overview
 
 **Creative North Star: "The Service Manual"**
 
-Ru is a machine you operate under permission modes, and a service manual is the format made for that:
+PixelForge is a machine you operate under permission modes, and a service manual is the format made for that:
 numbered chapters, procedures with visible steps, specifications in tables, and a hazard hierarchy that
 says what can hurt you before you do it. The site refuses two defaults: the near-black hacker page with
 one neon accent, and the friendly SaaS documentation page of rounded cards.
@@ -70,8 +70,8 @@ one neon accent, and the friendly SaaS documentation page of rounded cards.
 **Key Characteristics:**
 - Chapter-section numbering carries wayfinding (2-4 is chapter 2, section 4) in the rail, in each page's
   plate line and in the generated contents list.
-- Hazard plates (NOTE, CAUTION, WARNING, DANGER) are the only coloured devices besides Ru green.
-- Ru green means "engaged / OK / primary action": the install button, the open page's number chip and a
+- Hazard plates (NOTE, CAUTION, WARNING, DANGER) are the only coloured devices besides PixelForge green.
+- PixelForge green means "engaged / OK / primary action": the install button, the open page's number chip and a
   ticked procedure step. It is the only brand ink.
 - Dark by default for the night desk with a terminal beside the browser; a cool daylight manual otherwise.
 - Hairline rules and flat plates; no shadows, gradients or glass.
@@ -82,7 +82,7 @@ Strategy: restrained. Graphite-green neutrals carry the page; one brand green; a
 only as hazard grades. Every text pair was computed against WCAG AA (lowest body pair 5.1:1).
 
 ### Primary
-- **Ru Green** (#00e676): the logo's own ink. Fills the primary button, the open page's number chip and
+- **PixelForge Green** (#00e676): the logo's own ink. Fills the primary button, the open page's number chip and
   ticked steps; dark ink (#04140b) sits on it.
 
 ### Neutral
@@ -139,7 +139,7 @@ plates are rectangles with a filled strip.
 
 ### Buttons
 - **Shape:** square, 1px frame.
-- **Primary:** Ru green fill, dark ink; hover inverts to bone.
+- **Primary:** PixelForge green fill, dark ink; hover inverts to bone.
 - **Secondary:** transparent, bone frame; hover fills.
 
 ### Procedure steps
@@ -160,7 +160,7 @@ A heavy top rule, hairline rows, condensed uppercase heads, first column bold.
 ## The cover: plain
 
 The cover is the one Persuade surface and runs on its own stylesheet (`theme/assets/landing.css`). It says
-what Ru is, shows the app, states the cost and the limits, and gives the download. Owner direction
+what PixelForge is, shows the app, states the cost and the limits, and gives the download. Owner direction
 (2026-12-07): the near-black neon cover read as "vibe coded", and the serif-on-paper redesign that followed
 read as trying to look luxurious. Neither is wanted; the product's own picture carries the page.
 
@@ -170,13 +170,13 @@ read as trying to look luxurious. Neither is wanted; the product's own picture c
 - **Ground.** White (#fff) with a neutral tint (#f2f3f3), rules #e2e4e4, ink #111414, link #006b36. No warm
   or green cast, no dark decorative blocks, no tint bands, no glow, dot grid or gradient.
 - **Shapes.** 6px corners on buttons and chips, 8px on panels and windows, 1px rules. No pills.
-- **Ru green** is the one brand ink: the download button, the replay's clock and Ru's bar in the charts.
+- **PixelForge green** is the one brand ink: the download button, the replay's clock and PixelForge's bar in the charts.
   On white, green text uses the deeper #006b36. The wordmark is a CSS mask (`.brand`) over `wordmark.svg`,
   so it takes the ink of its ground.
 - **The window** is the only element with a deep shadow. Hero: kicker line, headline, lede, one primary
   action, then the replay window with the Ask, Watch and Done beats in a row under it. The app window
   appears once on the cover (owner direction, 2026-12-12).
-- **The replay.** The hero window is an HTML rebuild of the app (`theme/assets/ru-app.js`, `ru-app.css`, dark
+- **The replay.** The hero window is an HTML rebuild of the app (`theme/assets/pixelforge-app.js`, `pixelforge-app.css`, dark
   tokens from `gui-winui3/App.xaml`, lengths measured against real 1584x992 captures, structure re-synced to
   the XAML and a live capture on 2026-12-07: flat New Chat, sentence-case sidebar sections, borderless
   composer with the workspace chip, right-aligned user bubble, "Worked for" disclosure with the app's recap
@@ -198,12 +198,12 @@ read as trying to look luxurious. Neither is wanted; the product's own picture c
   Windows" with the providers as its second half; permission modes and limits; the terminal UI; install, with
   the three first-task steps under the two install cards; questions; the closing band. Nothing is said
   twice: the "at a glance" row was dropped because these sections already carry each of its facts.
-- **Measured, then close.** After the features, "Light on your machine" charts Ru's terminal app against
+- **Measured, then close.** After the features, "Light on your machine" charts PixelForge's terminal app against
   other terminal agents (install size, memory while idle, time to a ready prompt) as three small multiples,
-  one scale each, rows in a fixed order with Ru first. Ru's bar is the only green mark; the others are
+  one scale each, rows in a fixed order with PixelForge first. PixelForge's bar is the only green mark; the others are
   neutral and named on every row, with values labelled and a full table under "See every number". Every
   figure comes from one measured session on one machine (2026-11-18); the note under the charts states the
-  machine, versions, date and method, and a metric where Ru does not lead stays on the page. Re-measure
+  machine, versions, date and method, and a metric where PixelForge does not lead stays on the page. Re-measure
   every agent in one session before changing any figure, and refresh the charts, table and note together.
   Repository counts (tests, ADRs) are not shown: the owner judged them meaningless to a visitor.
 - **Limits** sit in a pale amber note under the permission modes, where the visitor acts. The page ends on

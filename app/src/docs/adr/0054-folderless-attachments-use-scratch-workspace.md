@@ -37,7 +37,7 @@ guesses that path.
 The client then uses the returned path exactly as a chosen project folder:
 
 - small UTF-8 text is still inlined, an image still goes to a model that reads images;
-- every other file is copied into `<scratch>\.ru\attachments` and attached by its
+- every other file is copied into `<scratch>\.pixelforge\attachments` and attached by its
   workspace-relative path;
 - the first run sends the same path, and the Host classifies it as scratch from the
   ownership marker, so trust, display and deletion keep their existing rules.

@@ -1,7 +1,7 @@
 using System;
 using Windows.System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Arrow-key navigation over the option rows of a flyout.

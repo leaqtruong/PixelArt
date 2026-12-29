@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>State owned by one controller's transient and terminal feed handling.</summary>
 internal sealed class AgentRunFeedState

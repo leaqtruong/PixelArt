@@ -1,8 +1,8 @@
 using System.IO;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// File helpers for the Changes tab: which rows are agent scratch files, where a row's

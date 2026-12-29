@@ -3,10 +3,10 @@ using System.Threading;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 
-namespace RuApp;
+namespace PixelForgeApp;
 
 public partial class App : Application
 {
@@ -43,9 +43,9 @@ public partial class App : Application
 
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
-        RuAppComposition composition = RuAppComposition.FromArguments(
+        PixelForgeAppComposition composition = PixelForgeAppComposition.FromArguments(
             ResolveLaunchArguments(args.Arguments));
-        const string mutexName = "RuApp_WinUI3_SingleInstance";
+        const string mutexName = "PixelForgeApp_WinUI3_SingleInstance";
         // Zero-wait acquisition: the old initiallyOwned constructor *blocks*
         // until it owns a mutex another process holds, so a second launch hung
         // silently instead of bringing the running window forward. An
@@ -146,7 +146,7 @@ public partial class App : Application
         try
         {
             var currentProcess = System.Diagnostics.Process.GetCurrentProcess();
-            var processes = System.Diagnostics.Process.GetProcessesByName("RuApp");
+            var processes = System.Diagnostics.Process.GetProcessesByName("PixelForgeApp");
             IntPtr targetHwnd = IntPtr.Zero;
 
             foreach (var proc in processes)

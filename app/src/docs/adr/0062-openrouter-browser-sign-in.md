@@ -25,7 +25,7 @@ more after buying credits), and failed requests count.
   OpenRouter key is saved; afterwards OpenRouter is an ordinary provider row, signed
   out from its editor. In the terminal, Enter on an empty OpenRouter key prompt signs
   in.
-- **Choosing stays with the user.** Free models are listed first. Ru never picks
+- **Choosing stays with the user.** Free models are listed first. PixelForge never picks
   or switches a model, and a rate limit ends the turn under the existing codes.
 - **Tools are required.** A model that OpenRouter lists without `tools` support is
   offered as unsupported.
@@ -40,8 +40,8 @@ more after buying credits), and failed requests count.
 
 ## Alternatives considered
 
-- **A key shipped with Ru.** It could be extracted and would share one quota.
+- **A key shipped with PixelForge.** It could be extracted and would share one quota.
 - **A relay run by the project.** It adds cost and abuse handling, and sends users'
   code through another server.
 - **Rotating several free providers.** It would substitute provider or model
-  identity, which Ru does not do.
+  identity, which PixelForge does not do.

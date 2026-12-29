@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using System.ComponentModel;
 
-namespace RuApp.Models;
+namespace PixelForgeApp.Models;
 
 /// <summary>
 /// One row of the side panel's Files tab: a flat tree row (children are

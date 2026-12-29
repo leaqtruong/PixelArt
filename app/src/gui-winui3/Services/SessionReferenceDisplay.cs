@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>One readable reference title inside a displayed user message.</summary>
 public sealed record SessionReferencePresentationSpan(string SessionId, string Title, int Start, int Length)

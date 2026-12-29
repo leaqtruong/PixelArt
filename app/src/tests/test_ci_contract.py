@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ADVISORY_AUDIT_SHORT_CIRCUITS = (
-    "dotnet list RuAgent.slnx package --vulnerable --include-transitive || exit 0",
-    "dotnet list gui-winui3/RuApp.csproj package --vulnerable --include-transitive || exit 0",
-    "npm audit --prefix sdk/ru-agent --omit=dev || exit 0",
+    "dotnet list PixelForge.slnx package --vulnerable --include-transitive || exit 0",
+    "dotnet list gui-winui3/PixelForgeApp.csproj package --vulnerable --include-transitive || exit 0",
+    "npm audit --prefix sdk/pixelforge --omit=dev || exit 0",
 )
 
 
@@ -72,8 +72,8 @@ def test_ci_uses_reusable_dotnet_runner_and_keeps_build_steps() -> None:
     assert r"run: .\scripts\test_dotnet.ps1 -Configuration Debug" in dotnet_job
     assert "dotnet test backend-dotnet/" not in dotnet_job
     assert "dotnet test gui-winui3.Tests/" not in dotnet_job
-    assert "dotnet build gui-winui3.Harness/RuApp.Harness.csproj -c Release" in workflow
-    assert "dotnet build gui-winui3/RuApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true" in workflow
+    assert "dotnet build gui-winui3.Harness/PixelForgeApp.Harness.csproj -c Release" in workflow
+    assert "dotnet build gui-winui3/PixelForgeApp.csproj -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true" in workflow
     assert "cancel-in-progress: true" in workflow
     # git diff --check on a fresh checkout has nothing to compare and can never
     # fail; git log --check actually inspects the pushed patches for whitespace
@@ -99,9 +99,9 @@ def test_ci_publish_smoke_and_dependency_audits_are_wired_but_advisory() -> None
     assert r"run: .\scripts\publish_smoke.ps1" in dotnet_job
     assert (ROOT / "scripts" / "publish_smoke.ps1").is_file()
 
-    assert "dotnet list RuAgent.slnx package --vulnerable --include-transitive || exit 0" in dotnet_job
-    assert "dotnet list gui-winui3/RuApp.csproj package --vulnerable --include-transitive || exit 0" in dotnet_job
-    assert "npm audit --prefix sdk/ru-agent --omit=dev || exit 0" in node_job
+    assert "dotnet list PixelForge.slnx package --vulnerable --include-transitive || exit 0" in dotnet_job
+    assert "dotnet list gui-winui3/PixelForgeApp.csproj package --vulnerable --include-transitive || exit 0" in dotnet_job
+    assert "npm audit --prefix sdk/pixelforge --omit=dev || exit 0" in node_job
     # pip-audit is deliberately not wired: pyproject pins no such tool, and the
     # repo does not grow a dependency just to run an advisory scan.
     assert "pip-audit" not in workflow

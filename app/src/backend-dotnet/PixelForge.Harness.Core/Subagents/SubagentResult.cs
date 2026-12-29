@@ -1,0 +1,7 @@
+namespace PixelForge.Harness.Core.Subagents;
+
+public sealed record SubagentResult(string AgentId, long Version, RunId RunId, HarnessRunState State,
+    string? Code, PayloadId PayloadId, bool Delivered);
+
+public sealed record SubagentPublicationCandidate(string AgentId, RunId RootRunId, RunId RunId,
+    PixelForge.Protocol.Subagents.SubagentRole Role, HarnessRunState State);

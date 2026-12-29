@@ -16,16 +16,16 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Dispatching;
 using Windows.Foundation;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 using Windows.Storage.Streams;
 using System.IO;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class ChatView
     {
@@ -134,7 +134,7 @@ namespace RuApp.Views
 
             SendButtonIcon.Glyph = RunPanel.SendGlyph;
             SendButtonIcon.Margin = RunPanel.IsRunning ? new Thickness(0) : new Thickness(-1, 1, 0, 0);
-            if (Application.Current.Resources.TryGetValue("RuOnAccentBrush", out var onAccent) && onAccent is Brush onAccentBrush)
+            if (Application.Current.Resources.TryGetValue("PfOnAccentBrush", out var onAccent) && onAccent is Brush onAccentBrush)
             {
                 SendButtonIcon.Foreground = onAccentBrush;
             }
@@ -411,7 +411,7 @@ namespace RuApp.Views
                 if (removed is { IsStagedCopy: true, ReferencePath: { } staged }
                     && !Composer.Attachments.Any(item => string.Equals(item.ReferencePath, staged, StringComparison.OrdinalIgnoreCase)))
                 {
-                    RuAgent.Client.Attachments.AttachmentStaging.TryRemove(staged, _agentWorkspace);
+                    PixelForge.Client.Attachments.AttachmentStaging.TryRemove(staged, _agentWorkspace);
                 }
             }
         }

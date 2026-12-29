@@ -1,10 +1,10 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// A subagent's detail view reads like the main chat: the delegated brief is the user's
@@ -18,7 +18,7 @@ public sealed class SubagentTranscriptTests
     public void The_brief_is_the_users_message_and_the_replay_is_the_reply_with_every_row()
     {
         var transcript = new SubagentTranscript();
-        transcript.Apply(Attempt("running", "Read Ru's offline docs on subagent limits."), new AgentRunActivityReplay(
+        transcript.Apply(Attempt("running", "Read PixelForge's offline docs on subagent limits."), new AgentRunActivityReplay(
             [Row("act_think", AgentActivityKind.Thinking, AgentActivityState.Completed),
              Row("act_docs", AgentActivityKind.Analyze, AgentActivityState.Completed, tool: "Docs")],
             [Text(1, "Searching the docs first."), Activity(2, "act_think"), Activity(3, "act_docs")]), compact: false);
@@ -26,7 +26,7 @@ public sealed class SubagentTranscriptTests
         Assert.Equal(2, transcript.Messages.Count);
         var prompt = transcript.Messages[0];
         Assert.Equal("user", prompt.Role);
-        Assert.Equal("Read Ru's offline docs on subagent limits.", prompt.Content);
+        Assert.Equal("Read PixelForge's offline docs on subagent limits.", prompt.Content);
         Assert.True(prompt.IsObserved);
         Assert.False(prompt.CanRewind);
 

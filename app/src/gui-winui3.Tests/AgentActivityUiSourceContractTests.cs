@@ -1,13 +1,13 @@
 using System.Reflection;
 using System.Xml.Linq;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.Views;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.Views;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// Agent activity feed and terminal panel.
@@ -349,7 +349,7 @@ public sealed class AgentActivityUiSourceContractTests
         // second header inside the panel repeated them and pushed the diff down. With
         // no header there is nothing left for the panel to be told, so the properties
         // that fed it are gone rather than left dangling.
-        var properties = typeof(RuApp.Controls.FileEditPreviewControl)
+        var properties = typeof(PixelForgeApp.Controls.FileEditPreviewControl)
             .GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Select(property => property.Name)
             .ToList();

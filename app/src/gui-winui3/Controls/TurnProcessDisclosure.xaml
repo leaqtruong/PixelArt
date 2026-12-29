@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="RuApp.Controls.TurnProcessDisclosure"
+    x:Class="PixelForgeApp.Controls.TurnProcessDisclosure"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     IsTabStop="False">
@@ -34,22 +34,22 @@
             <!-- The recap tail can outgrow a narrow column (the side panel); it trims, the title stays. -->
             <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
                 <Grid Width="16" Height="16" VerticalAlignment="Center">
-                    <FontIcon x:Name="LeadingIcon" FontSize="{StaticResource RuFontSize13}"
-                              Foreground="{StaticResource RuMutedBrush}"
+                    <FontIcon x:Name="LeadingIcon" FontSize="{StaticResource PfFontSize13}"
+                              Foreground="{StaticResource PfMutedBrush}"
                               AutomationProperties.AccessibilityView="Raw" />
-                    <FontIcon x:Name="ChevronIcon" Glyph="&#xE70D;" FontSize="{StaticResource RuFontSize12}" Opacity="0"
+                    <FontIcon x:Name="ChevronIcon" Glyph="&#xE70D;" FontSize="{StaticResource PfFontSize12}" Opacity="0"
                               FontFamily="Segoe MDL2 Assets"
-                              Foreground="{StaticResource RuMutedBrush}"
+                              Foreground="{StaticResource PfMutedBrush}"
                               AutomationProperties.AccessibilityView="Raw" />
                 </Grid>
                 <TextBlock x:Name="HeaderTextBlock" Grid.Column="1"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           Foreground="{StaticResource RuMutedBrush}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           Foreground="{StaticResource PfMutedBrush}"
                            TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxLines="1"
                            VerticalAlignment="Center" />
                 <TextBlock x:Name="MetaText" Grid.Column="2"
-                           FontFamily="{StaticResource RuUiFontFamily}"
-                           Foreground="{StaticResource RuMutedBrush}"
+                           FontFamily="{StaticResource PfUiFontFamily}"
+                           Foreground="{StaticResource PfMutedBrush}"
                            TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxLines="1"
                            VerticalAlignment="Center" Visibility="Collapsed" />
             </Grid>

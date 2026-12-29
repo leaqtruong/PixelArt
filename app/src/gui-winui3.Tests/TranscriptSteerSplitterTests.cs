@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>A steer reads as an ordinary message between two replies (ADR 0056).</summary>
 public sealed class TranscriptSteerSplitterTests

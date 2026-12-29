@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using Microsoft.Win32;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Hosts an installed Windows preview handler through its out-of-process surrogate.</summary>
 internal sealed class ShellDocumentPreview(PreviewStaWorker worker, nint parent, Action leavePreview) : IDisposable

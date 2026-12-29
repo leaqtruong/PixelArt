@@ -1,12 +1,12 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using RuAgent.Client;
-using RuApp.Controls;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Controls;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The child's composer, drawn as the chat's: a read-only message box and the pickers
@@ -59,7 +59,7 @@ public sealed partial class SubagentTreeView
     /// The chat's Send button, which stops a working child like the chat's Stop. A child that
     /// is not working has nothing to stop, and users never message it, so Send stays unavailable.
     /// </summary>
-    private void RenderSendButton(RuAgent.Protocol.Subagents.SubagentSummary agent)
+    private void RenderSendButton(PixelForge.Protocol.Subagents.SubagentSummary agent)
     {
         var stoppable = SubagentPresentation.CanStop(agent);
         SubagentSendButton.IsEnabled = stoppable && _client is not null && !_stopping;

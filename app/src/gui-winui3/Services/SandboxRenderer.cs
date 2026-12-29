@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.Web.WebView2.Core;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Draws Mermaid diagrams, TeX and SVG as pictures (ADR 0057). One hidden WebView2

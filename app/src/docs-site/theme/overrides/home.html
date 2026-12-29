@@ -38,15 +38,15 @@
     </style>
     <link rel="preload" href="{{ '_manual/fonts/inter-latin-v21-wght.woff2' | url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '_manual/fonts.css' | url }}">
-    <link rel="stylesheet" href="{{ '_manual/ru-app.css' | url }}">
+    <link rel="stylesheet" href="{{ '_manual/pixelforge-app.css' | url }}">
     <link rel="stylesheet" href="{{ '_manual/landing.css' | url }}">
     {% if config.extra.cover_bundle %}<link rel="stylesheet" href="{{ '_manual/cover/cover.css' | url }}">{% endif %}
     {% include "seo.html" %}
   </head>
   <body>
     <header class="desk-bar" data-ru-header>
-      <a class="desk-bar__mark" href="{{ nav.homepage.url | url }}" aria-label="Ru Agent home">
-        <span class="brand" role="img" aria-label="ru agent"></span>
+      <a class="desk-bar__mark" href="{{ nav.homepage.url | url }}" aria-label="PixelForge home">
+        <span class="brand" role="img" aria-label="pixelforge"></span>
       </a>
       <nav class="desk-bar__nav" aria-label="Site">
         <a href="{{ 'overview/' | url }}">Overview</a>
@@ -65,7 +65,7 @@
     </main>
     <footer class="desk-foot">
       <div class="desk-foot__brand">
-        <span class="brand" role="img" aria-label="ru agent"></span>
+        <span class="brand" role="img" aria-label="pixelforge"></span>
         <p>The coding agent that lives on your Windows desktop.</p>
         <p class="desk-foot__fine">Preview &middot; Windows x64 &middot; MIT licence</p>
       </div>
@@ -87,14 +87,14 @@
         <div>
           <h3>Project</h3>
           <a href="{{ config.repo_url }}">GitHub</a>
-          <a href="https://github.com/OniAntou/Ru-Agent/discussions">Discussions</a>
+          <a href="https://github.com/leaqtruong/PixelArt/discussions">Discussions</a>
           <a href="{{ config.repo_url }}/blob/dev/SECURITY.md">Security</a>
           <a href="{{ config.repo_url }}/blob/dev/LICENSE">Licence</a>
           <a href="{{ 'docs/privacy/' | url }}">Privacy</a>
         </div>
       </nav>
     </footer>
-    <script defer src="{{ '_manual/ru-app.js' | url }}"></script>
+    <script defer src="{{ '_manual/pixelforge-app.js' | url }}"></script>
     <script defer src="{{ '_manual/landing.js' | url }}"></script>
     {% if config.extra.cover_bundle %}
     <script>

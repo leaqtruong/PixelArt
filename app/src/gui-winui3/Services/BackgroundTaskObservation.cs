@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>A failed read is not an authoritative empty list. Retain identities for Stop and retry.</summary>
 public sealed class BackgroundTaskObservation

@@ -1,4 +1,4 @@
-# Publish smoke: publish RuBackend as a self-contained win-x64 Release app and
+# Publish smoke: publish PixelForgeBackend as a self-contained win-x64 Release app and
 # prove the published output boots in managed mode, authenticates /status with
 # the descriptor bearer and shuts down cleanly.
 #
@@ -33,9 +33,9 @@ $dataRoot = Join-Path $work "data"
 $logRoot = Join-Path $work "logs"
 $hostStdoutPath = Join-Path $work "host.stdout.log"
 $hostStderrPath = Join-Path $work "host.stderr.log"
-$projectPath = Join-Path $repoRoot "backend-dotnet/RuBackend/RuBackend.csproj"
+$projectPath = Join-Path $repoRoot "backend-dotnet/PixelForgeBackend/PixelForgeBackend.csproj"
 $token = "publish-smoke-bearer"
-$environmentNames = @("RU_DATA_ROOT", "RU_LOG_ROOT", "RU_DESKTOP_TOKEN")
+$environmentNames = @("PIXELFORGE_DATA_ROOT", "PIXELFORGE_LOG_ROOT", "PIXELFORGE_DESKTOP_TOKEN")
 
 # Captured before anything can fail so the finally block always restores exactly
 # the caller's environment, never a partially-set one.
@@ -175,7 +175,7 @@ function Invoke-SmokeRequest([System.Net.Http.HttpMethod]$Method, [string]$Url, 
                 return [pscustomobject]@{
                     StatusCode = [int]$response.StatusCode
                     Body = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-                    UpdateReady = if ($response.Headers.Contains('X-Ru-Update-Ready')) { @($response.Headers.GetValues('X-Ru-Update-Ready'))[0] } else { $null }
+                    UpdateReady = if ($response.Headers.Contains('X-PixelForge-Update-Ready')) { @($response.Headers.GetValues('X-PixelForge-Update-Ready'))[0] } else { $null }
                 }
             } finally {
                 $response.Dispose()
@@ -194,18 +194,18 @@ try {
     }
 
     if (-not (Test-Path -LiteralPath $projectPath)) {
-        throw "RuBackend project not found: $projectPath"
+        throw "PixelForgeBackend project not found: $projectPath"
     }
 
     New-Item -ItemType Directory -Path $dataRoot, $logRoot -Force | Out-Null
 
     if (-not $PublishedDirectory) {
-        Write-Smoke "publishing RuBackend ($Configuration, win-x64, self-contained) to $publishDir..."
+        Write-Smoke "publishing PixelForgeBackend ($Configuration, win-x64, self-contained) to $publishDir..."
         & dotnet publish $projectPath -c $Configuration -r win-x64 --self-contained true -o $publishDir --nologo
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE." }
     }
 
-    $backendExe = Join-Path $publishDir "RuBackend.exe"
+    $backendExe = Join-Path $publishDir "PixelForgeBackend.exe"
     if (-not (Test-Path -LiteralPath $backendExe)) {
         throw "dotnet publish did not produce $backendExe."
     }
@@ -213,7 +213,7 @@ try {
     # A self-contained package carries its own runtime, which only a rebuild patches.
     # Every bundled framework must be at or above the floor Directory.Build.targets
     # raises, or an older SDK on the build machine shipped an unpatched runtime.
-    $runtimeFloorText = ([xml](Get-Content -LiteralPath (Join-Path $repoRoot "Directory.Build.targets") -Raw)).Project.PropertyGroup.RuSelfContainedRuntimeVersion
+    $runtimeFloorText = ([xml](Get-Content -LiteralPath (Join-Path $repoRoot "Directory.Build.targets") -Raw)).Project.PropertyGroup.PfSelfContainedRuntimeVersion
     $runtimeFloor = [version]"$runtimeFloorText".Trim()
     $runtimeConfigs = @(Get-ChildItem -LiteralPath $publishDir -Filter "*.runtimeconfig.json" -File)
     if ($runtimeConfigs.Count -eq 0) { throw "no runtimeconfig.json in $publishDir." }
@@ -228,10 +228,10 @@ try {
     }
 
     # Execution is in-process: the Broker ships as a library, so a published
-    # RuAgent.Broker.exe would mean a stale executable stage survived.
-    $brokerExe = Join-Path $publishDir "RuAgent.Broker.exe"
+    # PixelForge.Broker.exe would mean a stale executable stage survived.
+    $brokerExe = Join-Path $publishDir "PixelForge.Broker.exe"
     if (Test-Path -LiteralPath $brokerExe) {
-        throw "RuAgent.Broker.exe must not be published: execution is in-process."
+        throw "PixelForge.Broker.exe must not be published: execution is in-process."
     }
 
     # Probe the port as late as possible: the publish can take minutes, and a
@@ -239,11 +239,11 @@ try {
     $publicPort = Resolve-SmokePort -RequestedPort $Port
     $baseUrl = "http://127.0.0.1:$publicPort"
 
-    $env:RU_DATA_ROOT = $dataRoot
-    $env:RU_LOG_ROOT = $logRoot
-    $env:RU_DESKTOP_TOKEN = $token
+    $env:PIXELFORGE_DATA_ROOT = $dataRoot
+    $env:PIXELFORGE_LOG_ROOT = $logRoot
+    $env:PIXELFORGE_DESKTOP_TOKEN = $token
 
-    Write-Smoke "starting published RuBackend on $baseUrl (data root: $dataRoot)..."
+    Write-Smoke "starting published PixelForgeBackend on $baseUrl (data root: $dataRoot)..."
     # --urls must come before --managed-runtime because the command-line
     # provider treats the value-less switch as consuming the next token.
     $hostProcess = Start-Process -FilePath $backendExe `

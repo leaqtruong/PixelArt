@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Persists sidebar workspace expand state as a JSON flag map.</summary>
 public sealed class WorkspaceGroupPreferenceStore

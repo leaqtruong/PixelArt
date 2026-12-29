@@ -13,15 +13,15 @@
 
 [Setup]
 #ifdef LocalSmoke
-AppId=OniAntou.PixelForge.LocalSmoke.{#Product}
+AppId=leaqtruong.PixelForge.LocalSmoke.{#Product}
 CreateUninstallRegKey=no
 #else
-AppId=OniAntou.PixelForge.{#Product}
+AppId=leaqtruong.PixelForge.{#Product}
 #endif
 AppName=PixelForge {#Product}
 AppVersion={#ReleaseVersion}
-AppPublisher=OniAntou
-AppPublisherURL=https://github.com/OniAntou/PixelForge-Agent
+AppPublisher=PixelForge
+AppPublisherURL=https://github.com/leaqtruong/PixelArt-Agent
 ; One named folder per product, the way Windows lists installed programs. A product
 ; installed under an earlier default keeps its folder: Inno reuses the AppId's previous
 ; directory, and the updater passes /DIR with the current installation.
@@ -35,7 +35,7 @@ DisableProgramGroupPage=yes
 CloseApplications=no
 RestartApplications=no
 ChangesEnvironment=yes
-SetupMutex=OniAntou.PixelForge.Setup.{#Product}
+SetupMutex=leaqtruong.PixelForge.Setup.{#Product}
 OutputDir={#OutputRoot}
 OutputBaseFilename=PixelForge-{#Product}-{#ReleaseVersion}-win-x64-Setup
 #ifdef LocalSmoke

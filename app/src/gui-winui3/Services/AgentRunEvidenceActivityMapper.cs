@@ -1,7 +1,7 @@
-using RuAgent.Client;
-using RuAgent.Protocol.Harness;
+using PixelForge.Client;
+using PixelForge.Protocol.Harness;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public static class AgentRunEvidenceActivityMapper
 {

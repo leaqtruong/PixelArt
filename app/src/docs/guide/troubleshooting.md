@@ -7,9 +7,9 @@ Find the message you see, then try the fix.
 | You see | What to do |
 | --- | --- |
 | The folder asks to be trusted again | It was moved or recreated. Trust it again. |
-| `workspace_trust_required` (in scripts) | Add `--trust-workspace`, or run `ru agent trust <run-id> --approve`. |
+| `workspace_trust_required` (in scripts) | Add `--trust-workspace`, or run `pixelforge trust <run-id> --approve`. |
 | `full_access_confirmation_required` | Add `--confirm-full-access`, if you accept that commands run with your full access. |
-| A message naming `ru agent cancel <run-id>` | Another run still owns this session. Finish or cancel it. |
+| A message naming `pixelforge cancel <run-id>` | Another run still owns this session. Finish or cancel it. |
 
 ## The model does not answer
 
@@ -17,16 +17,16 @@ Find the message you see, then try the fix.
 | --- | --- |
 | `provider_quota_exhausted` | Your quota or credit is used up. Top up with your provider. |
 | `provider_payment_required` | Fix billing with your provider. |
-| `model_not_in_catalog` | Ru still tries. If it fails, pick another model with `/model`. |
+| `model_not_in_catalog` | PixelForge still tries. If it fails, pick another model with `/model`. |
 | `no text arrived from the model` | Try again, or switch with `/model`. |
 | No providers or models listed | Check your connection and API key, then reopen the list. |
 
-After fixing a quota or billing problem, send a new message. Ru keeps your chat and model.
+After fixing a quota or billing problem, send a new message. PixelForge keeps your chat and model.
 
 ## A task ended with an internal error
 
 Send your request again. If it keeps happening,
-[report a bug](https://github.com/OniAntou/Ru-Agent/issues/new?template=bug_report.yml) and include
+[report a bug](https://github.com/leaqtruong/PixelArt/issues/new?template=bug_report.yml) and include
 the error code and the `(at …)` text shown on screen.
 
 ## The terminal looks wrong
@@ -38,12 +38,12 @@ the error code and the `(at …)` text shown on screen.
 ## Updates
 
 - **Update will not install:** finish or cancel any running task.
-- **`host_version_mismatch`:** two versions of Ru are open. Close one.
+- **`host_version_mismatch`:** two versions of PixelForge are open. Close one.
 
 ## Logs
 
-Logs are in `%LOCALAPPDATA%\Ru\logs`. They do not contain your prompts or file contents, so you can
-attach the relevant lines to a bug report. For terminal display problems, set `RU_TUI_DEBUG=1` to
+Logs are in `%LOCALAPPDATA%\PixelForge\logs`. They do not contain your prompts or file contents, so you can
+attach the relevant lines to a bug report. For terminal display problems, set `PIXELFORGE_TUI_DEBUG=1` to
 write an extra log to `%TEMP%\ru-tui-debug.log`.
 
 ## More

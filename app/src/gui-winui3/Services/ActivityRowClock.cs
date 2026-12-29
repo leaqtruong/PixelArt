@@ -1,6 +1,6 @@
 using Microsoft.UI.Dispatching;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// One once-a-second tick shared by every running activity row's clock, so a feed of

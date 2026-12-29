@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using RuAgent.Client;
+using PixelForge.Client;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>
 /// Whether a just-rendered Agent reply may stay on screen after the session history

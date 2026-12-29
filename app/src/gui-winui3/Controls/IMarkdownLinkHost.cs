@@ -1,4 +1,4 @@
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The owning surface that can resolve a workspace-local Markdown link. The

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop App - PixelForge</title>
+  <meta name="description" content="PixelForge Desktop for Windows: build, launch and pair the WinUI client with your PixelForge account for Device Sync.">
+  <meta name="theme-color" content="#0f1420">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pixel.css">
+  <link rel="stylesheet" href="/css/account.css">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/marketing.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/pages/desktop.js"></script>
+</head>
+<body data-page="desktop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="index.html" aria-label="PixelForge home">
+          <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="10" width="12" height="3" fill="currentColor"/>
+            <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="6" y="3" width="3" height="7" fill="currentColor"/>
+            <rect x="11" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="3" y="6" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="7" y="4" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="12" y="6" width="1" height="1" style="fill: var(--gold)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">PixelForge</span>
+            <span class="brand-sub">Pixel art studio</span>
+          </span>
+        </a>
+
+      <nav class="topnav" aria-label="Main">
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="tools.html">Tools</a>
+          <a class="nav-link" href="showcase.html">Showcase</a>
+          <a class="nav-link" href="pricing.html">Pricing</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+          <a class="nav-link" href="studio.html">Studio</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="provider-status" id="provider-status" aria-label="Provider status"></div>
+        <a class="btn ghost small topbar-signin" href="account.html">Sign in</a>
+        <a class="btn primary small" href="account.html?mode=register">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home lp-main mp-main" id="main">
+    <section class="mp-hero">
+        <span class="lp-eyebrow"><span class="lp-eyebrow-dot"></span> Desktop app</span>
+        <h1>PixelForge on your Windows PC.</h1>
+        <p>Pair the desktop client with your studio account to carry provider keys, conversations and workspaces across the web studio and your PC.</p>
+      </section>
+    <div class="mp-actions" style="margin-top:-22px">
+      <a class="btn primary lp-btn-lg" href="sync.html">Set up Device Sync</a>
+      <a class="btn ghost lp-btn-lg" href="account.html?mode=register">Create free account</a>
+    </div>
+
+    <section class="lp-section" aria-labelledby="desktop-heading">
+      <div class="lp-section-head">
+        <span class="lp-kicker">What you get</span>
+        <h2 id="desktop-heading">One studio account, web and desktop together.</h2>
+        <p>The desktop client shares the same PixelForge account data as the web studio. Nothing about your plan, credits, keys or history is copied into the app installer.</p>
+      </div>
+      <div class="mp-desktop-grid">
+        <article class="mp-info-card">
+          <h3>Build and launch</h3>
+          <p>Run <code>app\Build.exe</code> to build the WinUI 3 client into <code>app\dist\PixelForge.exe</code>. Run <code>Build.exe</code> at the project root to start PostgreSQL, the web studio and the desktop app together.</p>
+        </article>
+        <article class="mp-info-card">
+          <h3>Device Sync</h3>
+          <p>Open Settings &gt; PixelForge Sync in the app. Sign in with your PixelForge email, or generate a one-time code on the Device Sync page and enter it in the app. Each linked PC gets its own revocable token.</p>
+        </article>
+        <article class="mp-info-card">
+          <h3>Stored in PostgreSQL</h3>
+          <p>Credits, plan, provider keys, conversations and workspaces live in the database and load through the web API. Only the device token and your window preferences stay on the PC.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-section" aria-labelledby="pair-heading">
+      <div class="lp-section-head">
+        <span class="lp-kicker">Pairing</span>
+        <h2 id="pair-heading">Pair a PC in three steps.</h2>
+      </div>
+      <div class="mp-steps is-three">
+        <article class="mp-step">
+          <span class="mp-step-num">Step 1</span>
+          <h3>Open Device Sync</h3>
+          <p>Sign in to the web studio and open <a href="sync.html">Device Sync</a> from your account. This page lists every linked device.</p>
+        </article>
+        <article class="mp-step">
+          <span class="mp-step-num">Step 2</span>
+          <h3>Generate a code</h3>
+          <p>Select <strong>Generate pairing code</strong>. The code is single use and expires after 10 minutes.</p>
+        </article>
+        <article class="mp-step">
+          <span class="mp-step-num">Step 3</span>
+          <h3>Enter it in the app</h3>
+          <p>Open Settings &gt; PixelForge Sync in PixelForge Desktop, paste the code and choose <strong>Pair with code</strong>. Credits and synced data appear right away.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="mp-note">
+        <strong>System requirements</strong>
+        <span>Windows 10 version 1809 or newer, x64. Building from source needs the .NET 10 SDK. The compiled client ships as a self-contained package with <code>PixelForge.exe</code>, <code>PixelForgeBackend.exe</code> and <code>PixelForge.Cli.exe</code> side by side.</span>
+      </div>
+    </section>
+
+    <section class="mp-page-cta">
+        <h2>Bring your studio to your PC.</h2>
+        <p>Create an account, open Device Sync and pair PixelForge Desktop in under a minute.</p>
+        <div class="mp-actions">
+          <a class="btn primary lp-btn-lg" href="sync.html">Set up Device Sync</a>
+          <a class="btn ghost lp-btn-lg" href="account.html?mode=register">Start free</a>
+        </div>
+      </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-grid">
+      <div class="lp-footer-brand">
+        <a class="brand" href="index.html" aria-label="PixelForge home">
+          <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="10" width="12" height="3" fill="currentColor"/>
+            <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="6" y="3" width="3" height="7" fill="currentColor"/>
+            <rect x="11" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="3" y="6" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="7" y="4" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="12" y="6" width="1" height="1" style="fill: var(--gold)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">PixelForge</span>
+            <span class="brand-sub">Pixel art studio</span>
+          </span>
+        </a>
+        <p>Crisp, game-ready pixel art for indie developers. Generate characters, worlds, items and icons from a single prompt.</p>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="showcase.html">Showcase</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="desktop.html">Desktop app</a></li>
+        </ul>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="studio.html">Asset shelf</a></li>
+          <li><a href="character.html">Character</a></li>
+          <li><a href="background.html">Background</a></li>
+          <li><a href="rotations.html">Rotations</a></li>
+          <li><a href="civitai.html">Civitai models</a></li>
+        </ul>
+      </div>
+      <div class="lp-footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="animate.html">Animate</a></li>
+          <li><a href="tileset.html">Tileset</a></li>
+          <li><a href="edit.html">Edit</a></li>
+          <li><a href="convert.html">Convert</a></li>
+          <li><a href="utility.html">Utility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lp-footer-bottom">
+      <span>© 2026 PixelForge · Pixel art studio for game makers</span>
+      <span><a href="account.html?mode=register">Create account</a> · <a href="account.html">Sign in</a> · <a href="sync.html">Device Sync</a> · <a href="admin.html">Admin</a></span>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

@@ -8,7 +8,7 @@ This plugin lets PixelForge use **GitHub MCP Server**, GitHub's official MCP ser
   (`icons/github.svg`, https://github.com/simple-icons/simple-icons, CC0-1.0). The CC0 licence covers that drawing only; the mark
   itself remains GitHub's, and its use is governed by GitHub's logo usage guidelines.
 
-What is in this folder was written for PixelForge, not by GitHub: `ru-plugin.json`, `mcp.json`, `AGENTS.md` and the
+What is in this folder was written for PixelForge, not by GitHub: `pixelforge-plugin.json`, `mcp.json`, `AGENTS.md` and the
 `github-research` skill. This is not an official GitHub release. This plugin does not contain GitHub MCP Server.
 When you turn it on, PixelForge downloads one pinned release (v2.3.0) from github.com, checks its size and SHA-256, and keeps
 it in its own folder (`%LOCALAPPDATA%\PixelForge\runtimes\github-mcp-server`). The program is not code-signed by GitHub, so

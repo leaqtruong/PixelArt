@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
 
-namespace RuApp.Converters
+namespace PixelForgeApp.Converters
 {
     public class BoolToVisibilityConverter : IValueConverter
     {

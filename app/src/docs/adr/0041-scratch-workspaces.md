@@ -7,8 +7,8 @@ date: 2026-11-01
 
 ## Decision
 
-A chat that has not chosen a project folder gets a Ru-owned **scratch workspace**
-under the Ru data root: `<data root>/workspaces/<session id>`. The Host creates
+A chat that has not chosen a project folder gets a PixelForge-owned **scratch workspace**
+under the PixelForge data root: `<data root>/workspaces/<session id>`. The Host creates
 it when `POST /agent/v1/runs` arrives with an empty `workspace_path`, writes a
 `.ru-scratch.json` marker naming the session, and returns the canonical path and
 `workspace_kind: "scratch"` in the run response.
@@ -16,8 +16,8 @@ it when `POST /agent/v1/runs` arrives with an empty `workspace_path`, writes a
 A scratch workspace is an ordinary workspace for trust, policy, tools and
 skills. Its only differences are origin, display and lifecycle:
 
-- The desktop client approves its trust request silently. Ru created the
-  folder; asking the user to trust Ru's own scratch space is noise. The
+- The desktop client approves its trust request silently. PixelForge created the
+  folder; asking the user to trust PixelForge's own scratch space is noise. The
   decision still goes through the normal explicit trust endpoint.
 - The sidebar shows a chat without a chosen project in **Recents**. Scratch
   directories are internal execution storage and do not create workspace groups.
@@ -31,7 +31,7 @@ skills. Its only differences are origin, display and lifecycle:
   deletes or pin writes retain the workspace for retry. User-selected project
   folders on disk are never deleted; scratch folders follow their sessions' cleanup rules.
 
-Deletion is marker-gated. A folder without a marker is not Ru's: it is left in
+Deletion is marker-gated. A folder without a marker is not PixelForge's: it is left in
 place, and a marker naming another session is refused, so a user folder whose
 name happens to match a session id is safe.
 
@@ -81,7 +81,7 @@ record, and a workspace allocated before records existed gains its record on the
 next allocation. A folder neither witness claims is still never adopted. A
 readable marker naming another session is a conflict that the record settles for
 allocation only (amended 2026-11-25): the folder is named after its own session and
-the record proves Ru allocated it there, so allocation rewrites the marker and keeps
+the record proves PixelForge allocated it there, so allocation rewrites the marker and keeps
 the data. Without a record such a folder is still refused, and deletion still
 refuses it either way, because a delete cannot be undone.
 
@@ -91,7 +91,7 @@ are both gone. A client that echoes the Host-owned scratch path back is resolved
 through the session's own allocation (its record, or for a folder allocated before
 records existed its plain-folder marker), so a repair or the missing record happens
 before the path is classified. The failure copy names the cause (a link, a marker changed
-outside Ru, or a permission/free-space problem) and says to rename or delete the
+outside PixelForge, or a permission/free-space problem) and says to rename or delete the
 folder, instead of repeating a raw response body.
 
 ## Context
@@ -114,7 +114,7 @@ explicit no-project state instead of a guessed one.
   construct the path themselves.
 - `workspace_path` and `workspace_kind` are additive response fields, and
   `workspace_kind` is additive on the session listing.
-- Scratch folders live in the Ru data root, so a read-only install works and
+- Scratch folders live in the PixelForge data root, so a read-only install works and
   the product's own repository is never polluted.
 - Scratch deletion is best-effort: a locked file reports `ArtifactsPending`,
   which the client surfaces as a retry, and the sweeper finishes later. The

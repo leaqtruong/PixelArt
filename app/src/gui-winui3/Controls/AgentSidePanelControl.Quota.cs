@@ -3,9 +3,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 public sealed partial class AgentSidePanelControl
 {
@@ -31,16 +31,16 @@ public sealed partial class AgentSidePanelControl
 
     public static Brush QuotaBarBrush(QuotaLevel level) => Resource(level switch
     {
-        QuotaLevel.Reached => "RuDangerBrush",
-        QuotaLevel.Warning => "RuWarningBrush",
-        _ => "RuAccentBrush",
+        QuotaLevel.Reached => "PfDangerBrush",
+        QuotaLevel.Warning => "PfWarningBrush",
+        _ => "PfAccentBrush",
     });
 
     public static Brush QuotaTextBrush(QuotaLevel level) => Resource(level switch
     {
-        QuotaLevel.Reached => "RuDangerBrush",
-        QuotaLevel.Warning => "RuWarningBrush",
-        _ => "RuInkBrush",
+        QuotaLevel.Reached => "PfDangerBrush",
+        QuotaLevel.Warning => "PfWarningBrush",
+        _ => "PfInkBrush",
     });
 
     private static Brush Resource(string key) => (Brush)Application.Current.Resources[key];

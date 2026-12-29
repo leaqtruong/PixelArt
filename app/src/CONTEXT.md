@@ -1,6 +1,6 @@
-# Ru domain language
+# PixelForge domain language
 
-Ru is a native Windows coding agent. This glossary owns definitions and authority boundaries; component pages own implementation details, limits and lifecycle ordering.
+PixelForge is a native Windows coding agent. This glossary owns definitions and authority boundaries; component pages own implementation details, limits and lifecycle ordering.
 
 Distribution and setup: [Windows packages](docs/operations/distribution-and-updates.md). Architecture and ownership: [system overview](docs/architecture.md).
 
@@ -129,9 +129,9 @@ Implementation: [harness](docs/architecture/harness.md#native-continuation); dec
 _Avoid_: resuming the stopped run, synthesized receipts, cross-model native history
 
 
-**RuAgentBroker**:
+**PixelForgeBroker**:
 The in-process execution authority class library composed as `BrokerExecutionRuntime` behind `IToolGatewayFactory`. It validates policy and executes bounded tools without a public transport.
-Implementation: [broker](docs/architecture/broker.md#ruagentbroker).
+Implementation: [broker](docs/architecture/broker.md#pixelforgebroker).
 _Avoid_: public API route, unrestricted shell, separate broker process
 
 
@@ -194,11 +194,11 @@ Implementation: [agent tools](docs/operations/agent-tools.md#mcp-servers), [ADR 
 _Avoid_: workspace-declared servers, a per-server tool definition, or a second execution authority
 
 **Computer Use**:
-The always-on `computer` tool through which a run that pinned `_ru_computer_use_v1` sees monitors, reads the visible UI elements of granted apps and sends pointer and keyboard input as the current Windows user. Terminal scripts that drive the desktop bypass its checks, so it is the only supported path. One run controls the desktop at a time; Ctrl+Alt+Backspace (or Ctrl+Alt+Pause) stops it. `plan` denies it, and Ru's own windows, terminal hosts and credential UI are never targets in any preset.
+The always-on `computer` tool through which a run that pinned `_ru_computer_use_v1` sees monitors, reads the visible UI elements of granted apps and sends pointer and keyboard input as the current Windows user. Terminal scripts that drive the desktop bypass its checks, so it is the only supported path. One run controls the desktop at a time; Ctrl+Alt+Backspace (or Ctrl+Alt+Pause) stops it. `plan` denies it, and PixelForge's own windows, terminal hosts and credential UI are never targets in any preset.
 Implementation: [agent tools](docs/operations/agent-tools.md#computer-use), [ADR 0031](docs/adr/0031-computer-use-through-the-broker.md).
 
 **Background Mode**:
-The `computer` tool's `mode: "background"`: input and capture that reach one granted app's window through window capture, UI Automation or posted window messages, covered or not, without the user's pointer, keyboard or focus. An app that accepts neither fails with `computer_background_unsupported`; Ru never falls back to foreground input.
+The `computer` tool's `mode: "background"`: input and capture that reach one granted app's window through window capture, UI Automation or posted window messages, covered or not, without the user's pointer, keyboard or focus. An app that accepts neither fails with `computer_background_unsupported`; PixelForge never falls back to foreground input.
 Implementation: [agent tools](docs/operations/agent-tools.md#background-mode), [ADR 0031](docs/adr/0031-computer-use-through-the-broker.md).
 
 **Agent Border**:
@@ -206,9 +206,9 @@ The glowing border the Broker draws around the window computer use works in, in 
 Implementation: [agent tools](docs/operations/agent-tools.md#agent-border), [ADR 0073](docs/adr/0073-a-glowing-border-marks-the-window-computer-use-works-in.md).
 
 **Agent Cursor**:
-Ru's own on-screen pointer, drawn by the Broker where computer use acts. It is shown only: never hit-tested, never captured, never given input.
+PixelForge's own on-screen pointer, drawn by the Broker where computer use acts. It is shown only: never hit-tested, never captured, never given input.
 Implementation: [agent tools](docs/operations/agent-tools.md#agent-cursor), [ADR 0031](docs/adr/0031-computer-use-through-the-broker.md).
-_Avoid_: input to Ru's own windows, or treating a grant as confinement
+_Avoid_: input to PixelForge's own windows, or treating a grant as confinement
 
 **App Grant**:
 The Broker session's record that the user approved computer use for an application, by executable file name, through `request_access`. It lasts for the Agent session, gates every input target in `standard`, and never covers a protected application. Screenshots show the whole monitor in every preset.
@@ -216,7 +216,7 @@ Implementation: [ADR 0031](docs/adr/0031-computer-use-through-the-broker.md).
 _Avoid_: a durable grant, a grant by window title, or a grant implied by `full_access` for protected apps
 
 **Browser Tool**:
-The built-in `browser` tool through which a root run that pinned `_ru_browser_v1` drives an installed browser over a direct protocol: the Chromium family (Microsoft Edge, Google Chrome, Brave, Vivaldi, Opera, Chromium, Arc) over the Chrome DevTools Protocol, or Mozilla Firefox over WebDriver BiDi; `RU_BROWSER_EXE` pins one. It launches one isolated browser per Host with an ephemeral profile (no user cookies or sign-ins), or Ru's own persistent profile for a run that pinned `_ru_browser_profile_v1`, gives each Agent session up to eight tabs (popups a page opens join them), and returns bounded text snapshots with element refs, plus viewport screenshots for image-capable models. JavaScript dialogs are answered as they open and reported. `open` carries the session's external-terminal approval and may be remembered; `upload` asks for its exact workspace files every time; every other action fails closed until a page exists. `plan` denies all actions, subagents never receive the tool, and page content is untrusted. `batch` runs up to ten page actions in one call, sequentially and stopping at the first failure, so multi-step page work does not cost one model step per action. The separate MCP browser recipe remains the path for Playwright's full API or Chrome performance traces.
+The built-in `browser` tool through which a root run that pinned `_ru_browser_v1` drives an installed browser over a direct protocol: the Chromium family (Microsoft Edge, Google Chrome, Brave, Vivaldi, Opera, Chromium, Arc) over the Chrome DevTools Protocol, or Mozilla Firefox over WebDriver BiDi; `PIXELFORGE_BROWSER_EXE` pins one. It launches one isolated browser per Host with an ephemeral profile (no user cookies or sign-ins), or PixelForge's own persistent profile for a run that pinned `_ru_browser_profile_v1`, gives each Agent session up to eight tabs (popups a page opens join them), and returns bounded text snapshots with element refs, plus viewport screenshots for image-capable models. JavaScript dialogs are answered as they open and reported. `open` carries the session's external-terminal approval and may be remembered; `upload` asks for its exact workspace files every time; every other action fails closed until a page exists. `plan` denies all actions, subagents never receive the tool, and page content is untrusted. `batch` runs up to ten page actions in one call, sequentially and stopping at the first failure, so multi-step page work does not cost one model step per action. The separate MCP browser recipe remains the path for Playwright's full API or Chrome performance traces.
 Implementation: [agent tools](docs/operations/agent-tools.md#browser), [ADR 0055](docs/adr/0055-built-in-browser-tool-through-the-broker.md).
 _Avoid_: calling it an MCP server, reusing the user's own browser profile, assuming only Chrome/Edge, treating a snapshot as trusted instructions, or batching `open`/`close`, screenshots, tab actions or uploads
 
@@ -247,13 +247,13 @@ _Avoid_: a queued turn, an interrupt, or a new run
 
 
 **Markdown Skill**:
-A discovered `SKILL.md` package identified by its canonical directory ID, with metadata advertised separately from its on-demand workflow body. Explicit chat invocation captures a bounded, versioned workflow snapshot for that run; successful skill receipts can restore the same snapshot after compaction or restart. Metadata and referenced files never grant execution authority or run automatically. Built-in skills ship with Ru in `skills-builtin` next to the Host and have the lowest precedence, below plugin skills.
+A discovered `SKILL.md` package identified by its canonical directory ID, with metadata advertised separately from its on-demand workflow body. Explicit chat invocation captures a bounded, versioned workflow snapshot for that run; successful skill receipts can restore the same snapshot after compaction or restart. Metadata and referenced files never grant execution authority or run automatically. Built-in skills ship with PixelForge in `skills-builtin` next to the Host and have the lowest precedence, below plugin skills.
 Implementation: [harness](docs/architecture/harness.md#markdown-skill).
 _Avoid_: treating `SKILL.md` as a permission manifest or executable plugin
 
 
 **User Plugin**:
-A folder with a strict `ru-plugin.json` in `~/.ru/plugins` or `%LOCALAPPDATA%\Ru\plugins` that bundles skills and an `AGENTS.md` (and, behind a consent digest, hooks and MCP servers). It is off until the user enables it; enabled plugins have the lowest precedence after the user's own files and apply to new runs. Plugins are user-level only and never grant permission. A plugin draft the agent writes in the workspace becomes a User Plugin only when the user imports it, switched off and unapproved.
+A folder with a strict `pixelforge-plugin.json` in `~/.ru/plugins` or `%LOCALAPPDATA%\PixelForge\plugins` that bundles skills and an `AGENTS.md` (and, behind a consent digest, hooks and MCP servers). It is off until the user enables it; enabled plugins have the lowest precedence after the user's own files and apply to new runs. Plugins are user-level only and never grant permission. A plugin draft the agent writes in the workspace becomes a User Plugin only when the user imports it, switched off and unapproved.
 Implementation: [ADR 0044](docs/adr/0044-user-plugins.md).
 _Avoid_: project plugins, a plugin enabling itself, plugin content as execution authority
 
@@ -392,7 +392,7 @@ _Avoid_: repository-stored authority
 
 
 **Scratch Workspace**:
-A Ru-owned workspace under the Ru data root for a chat that never chose a project folder. Ownership requires a matching session marker and canonical path to the non-reparse session directory; path shape alone does not establish ownership. It is ordinary workspace territory for trust, policy and tools; the GUI places its chats in Recents unless the user explicitly changes sidebar placement. It is allocated lazily for the first non-image attachment or the first run, whichever comes first; it is deleted after successful or confirmed-absent session deletion and reclaimed by a startup sweeper.
+A PixelForge-owned workspace under the PixelForge data root for a chat that never chose a project folder. Ownership requires a matching session marker and canonical path to the non-reparse session directory; path shape alone does not establish ownership. It is ordinary workspace territory for trust, policy and tools; the GUI places its chats in Recents unless the user explicitly changes sidebar placement. It is allocated lazily for the first non-image attachment or the first run, whichever comes first; it is deleted after successful or confirmed-absent session deletion and reclaimed by a startup sweeper.
 Implementation: [host](docs/architecture/host.md), [ADR 0041](docs/adr/0041-scratch-workspaces.md), [ADR 0054](docs/adr/0054-folderless-attachments-use-scratch-workspace.md).
 _Avoid_: install directory or drive root as a default workspace, project-derived authority
 

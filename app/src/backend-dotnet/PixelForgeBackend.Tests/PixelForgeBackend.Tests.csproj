@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PixelForge.Broker\PixelForge.Broker.csproj" Aliases="Broker" />
+    <ProjectReference Include="..\PixelForge.Harness.Core\PixelForge.Harness.Core.csproj" />
+    <ProjectReference Include="..\PixelForge.Harness.Persistence\PixelForge.Harness.Persistence.csproj" />
+    <ProjectReference Include="..\PixelForge.Client\PixelForge.Client.csproj" />
+    <ProjectReference Include="..\PixelForge.Protocol\PixelForge.Protocol.csproj" />
+    <ProjectReference Include="..\PixelForgeBackend\PixelForgeBackend.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\PixelForge.Harness.Core.Tests\Conformance\ToolGatewayConformance.cs" Link="Conformance\ToolGatewayConformance.cs" />
+    <!-- Shared test double: the production Harness.Core keeps only IModelContextLimitProvider. -->
+    <Compile Include="..\PixelForge.Harness.Core.Tests\Fakes\StaticModelContextLimitProvider.cs" Link="Fakes\StaticModelContextLimitProvider.cs" />
+  </ItemGroup>
+</Project>

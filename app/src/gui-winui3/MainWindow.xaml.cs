@@ -9,18 +9,18 @@ using Microsoft.UI.Xaml.Media;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml.Automation;
-using RuAgent.Hosting;
-using RuApp.Models;
-using RuApp.Services;
-using RuApp.ViewModels;
-using RuApp.Views;
+using PixelForge.Hosting;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
+using PixelForgeApp.Views;
 
-namespace RuApp
+namespace PixelForgeApp
 {
     public sealed partial class MainWindow : Window
     {
-        private readonly RuAppComposition _composition;
-        private readonly IRuBackendSessionProvider _backendProvider;
+        private readonly PixelForgeAppComposition _composition;
+        private readonly IPixelForgeBackendSessionProvider _backendProvider;
         private Task<BackendSession?>? _prestartedBackend;
         private ApiService? _apiService;
         private HealthStatusService? _healthStatusService;
@@ -56,11 +56,11 @@ namespace RuApp
         public ObservableCollection<SessionInfo> Sessions => Sidebar.Sessions;
 
         public MainWindow()
-            : this(RuAppComposition.Production())
+            : this(PixelForgeAppComposition.Production())
         {
         }
 
-        public MainWindow(RuAppComposition composition, Task<BackendSession?>? prestartedBackend = null)
+        public MainWindow(PixelForgeAppComposition composition, Task<BackendSession?>? prestartedBackend = null)
         {
             _composition = composition ?? throw new ArgumentNullException(nameof(composition));
             _backendProvider = composition.BackendProvider;
@@ -186,9 +186,9 @@ namespace RuApp
 
         private Brush StatusBrush(ShellStatusTone tone) => (Brush)Application.Current.Resources[tone switch
         {
-            ShellStatusTone.Ready => "RuSuccessBrush",
-            ShellStatusTone.Danger => "RuDangerBrush",
-            _ => "RuWarningBrush",
+            ShellStatusTone.Ready => "PfSuccessBrush",
+            ShellStatusTone.Danger => "PfDangerBrush",
+            _ => "PfWarningBrush",
         }];
 
         private void OnProjectRootResolved(string projectRoot) =>
@@ -215,7 +215,7 @@ namespace RuApp
         private void ApplyThemeCore(UiTheme theme)
         {
             CurrentTheme = theme;
-            bool isDark = RuApp.Services.RuThemePalettes.IsDark(theme);
+            bool isDark = PixelForgeApp.Services.PfThemePalettes.IsDark(theme);
             var target = isDark ? ElementTheme.Dark : ElementTheme.Light;
 
             // The pack is written into the active base dictionary, so flip the
@@ -225,7 +225,7 @@ namespace RuApp
             {
                 ShellRoot.RequestedTheme = isDark ? ElementTheme.Light : ElementTheme.Dark;
             }
-            RuApp.Services.RuThemePalettes.Apply(theme, AppearancePaletteFor(theme));
+            PixelForgeApp.Services.PfThemePalettes.Apply(theme, AppearancePaletteFor(theme));
             ShellRoot.RequestedTheme = target;
 
             ApplyTitleBarTheme();
@@ -242,10 +242,10 @@ namespace RuApp
 
             // The native title bar takes Colors, but they come from the theme
             // palette so the chrome cannot drift from the app theme.
-            var foreground = ((SolidColorBrush)Application.Current.Resources["RuInkBrush"]).Color;
-            var muted = ((SolidColorBrush)Application.Current.Resources["RuMutedBrush"]).Color;
-            var hover = ((SolidColorBrush)Application.Current.Resources["RuAccentSoftBrush"]).Color;
-            var pressed = ((SolidColorBrush)Application.Current.Resources["RuLineBrush"]).Color;
+            var foreground = ((SolidColorBrush)Application.Current.Resources["PfInkBrush"]).Color;
+            var muted = ((SolidColorBrush)Application.Current.Resources["PfMutedBrush"]).Color;
+            var hover = ((SolidColorBrush)Application.Current.Resources["PfAccentSoftBrush"]).Color;
+            var pressed = ((SolidColorBrush)Application.Current.Resources["PfLineBrush"]).Color;
 
             titleBar.ButtonForegroundColor = foreground;
             titleBar.ButtonHoverForegroundColor = foreground;
@@ -431,8 +431,8 @@ namespace RuApp
             {
                 if (btn != _activeNavButton && (btn != NavSettings || !Shell.IsSettingsOpen))
                 {
-                    Services.UiMotion.FadeBrush(btn, Control.BackgroundProperty, (Brush)Application.Current.Resources["RuCanvasBrush"]);
-                    Services.UiMotion.FadeBrush(btn, Control.ForegroundProperty, (Brush)Application.Current.Resources["RuInkBrush"]);
+                    Services.UiMotion.FadeBrush(btn, Control.BackgroundProperty, (Brush)Application.Current.Resources["PfCanvasBrush"]);
+                    Services.UiMotion.FadeBrush(btn, Control.ForegroundProperty, (Brush)Application.Current.Resources["PfInkBrush"]);
                 }
             };
             btn.PointerExited += (s, e) =>
@@ -440,7 +440,7 @@ namespace RuApp
                 if (btn != _activeNavButton && (btn != NavSettings || !Shell.IsSettingsOpen))
                 {
                     Services.UiMotion.FadeBrush(btn, Control.BackgroundProperty, null);
-                    Services.UiMotion.FadeBrush(btn, Control.ForegroundProperty, (Brush)Application.Current.Resources["RuMutedBrush"]);
+                    Services.UiMotion.FadeBrush(btn, Control.ForegroundProperty, (Brush)Application.Current.Resources["PfMutedBrush"]);
                 }
             };
         }
@@ -457,20 +457,20 @@ namespace RuApp
             {
                 bool active = button == _activeNavButton;
                 bool settings = button == NavSettings && Shell.IsSettingsOpen;
-                button.Background = active ? (Brush)resources["RuSurfaceBrush"]
-                    : settings ? (Brush)resources["RuCanvasBrush"] : null;
-                button.Foreground = (Brush)resources[active || settings ? "RuInkBrush" : "RuMutedBrush"];
-                button.BorderBrush = active ? (Brush)resources["RuHairlineBrush"] : null;
+                button.Background = active ? (Brush)resources["PfSurfaceBrush"]
+                    : settings ? (Brush)resources["PfCanvasBrush"] : null;
+                button.Foreground = (Brush)resources[active || settings ? "PfInkBrush" : "PfMutedBrush"];
+                button.BorderBrush = active ? (Brush)resources["PfHairlineBrush"] : null;
             }
         }
 
         private void SetActiveNav(Button activeBtn)
         {
             _activeNavButton = activeBtn;
-            var muted = (SolidColorBrush)Application.Current.Resources["RuMutedBrush"];
-            var ink = (SolidColorBrush)Application.Current.Resources["RuInkBrush"];
-            var surface = (SolidColorBrush)Application.Current.Resources["RuSurfaceBrush"];
-            var line = (SolidColorBrush)Application.Current.Resources["RuHairlineBrush"];
+            var muted = (SolidColorBrush)Application.Current.Resources["PfMutedBrush"];
+            var ink = (SolidColorBrush)Application.Current.Resources["PfInkBrush"];
+            var surface = (SolidColorBrush)Application.Current.Resources["PfSurfaceBrush"];
+            var line = (SolidColorBrush)Application.Current.Resources["PfHairlineBrush"];
             var navCorner = UiCornerRadius.Control;
 
             foreach (var button in new[] { NavChat, NavCustomize, NavSettings })
@@ -554,8 +554,8 @@ namespace RuApp
             // provider catalog; only later opens need this extra refresh.
             if (settingsInitialized) _ = _settingsView?.RefreshProviderCatalogAsync();
 
-            Services.UiMotion.FadeBrush(NavSettings, Control.BackgroundProperty, (Brush)Application.Current.Resources["RuCanvasBrush"]);
-            Services.UiMotion.FadeBrush(NavSettings, Control.ForegroundProperty, (Brush)Application.Current.Resources["RuInkBrush"]);
+            Services.UiMotion.FadeBrush(NavSettings, Control.BackgroundProperty, (Brush)Application.Current.Resources["PfCanvasBrush"]);
+            Services.UiMotion.FadeBrush(NavSettings, Control.ForegroundProperty, (Brush)Application.Current.Resources["PfInkBrush"]);
             CloseSettingsButton?.Focus(FocusState.Programmatic);
         }
 
@@ -588,7 +588,7 @@ namespace RuApp
             if (_activeNavButton != NavSettings)
             {
                 Services.UiMotion.FadeBrush(NavSettings, Control.BackgroundProperty, null);
-                Services.UiMotion.FadeBrush(NavSettings, Control.ForegroundProperty, (Brush)Application.Current.Resources["RuMutedBrush"]);
+                Services.UiMotion.FadeBrush(NavSettings, Control.ForegroundProperty, (Brush)Application.Current.Resources["PfMutedBrush"]);
             }
 
             // The overlay leaves with a fade; the collapse and the focus hand-back

@@ -1,8 +1,8 @@
-using RuApp.Services;
-using RuAgent.Protocol.Harness;
+using PixelForgeApp.Services;
+using PixelForge.Protocol.Harness;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ChatSubmissionPresenterTests
 {

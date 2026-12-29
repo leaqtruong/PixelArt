@@ -1,8 +1,8 @@
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The composer's folder chip: its label, when it can change, and the folders it offers.</summary>
 public sealed class WorkspaceChoicePresenterTests
@@ -12,7 +12,7 @@ public sealed class WorkspaceChoicePresenterTests
 
     [Theory]
     [InlineData(@"D:\LLM", false, "LLM")]
-    [InlineData(@"D:\Work\ru-agent\", false, "ru-agent")]
+    [InlineData(@"D:\Work\pixelforge\", false, "pixelforge")]
     [InlineData(@"D:\LLM", true, "No workspace")]
     [InlineData("", false, "No workspace")]
     [InlineData(null, false, "No workspace")]
@@ -64,12 +64,12 @@ public sealed class WorkspaceChoicePresenterTests
     {
         var groups = new[]
         {
-            Group("recents", "Recents", @"C:\Users\me\AppData\Local\Ru\root"),
+            Group("recents", "Recents", @"C:\Users\me\AppData\Local\PixelForge\root"),
             Group("w1", "LLM", @"D:\LLM"),
         };
 
         var choices = WorkspaceChoicePresenter.Build(
-            groups, appRoot: @"C:\Users\me\AppData\Local\Ru\root", currentPath: @"D:\LLM", currentIsScratch: true);
+            groups, appRoot: @"C:\Users\me\AppData\Local\PixelForge\root", currentPath: @"D:\LLM", currentIsScratch: true);
 
         var only = Assert.Single(choices);
         Assert.Equal("LLM", only.Label);

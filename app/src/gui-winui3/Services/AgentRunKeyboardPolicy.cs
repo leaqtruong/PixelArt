@@ -1,6 +1,6 @@
 using System;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>What the Escape key means at a given moment in a run.</summary>
 public enum EscapeOutcome

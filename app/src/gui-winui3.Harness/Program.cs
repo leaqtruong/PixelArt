@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace RuApp.Harness;
+namespace PixelForgeApp.Harness;
 
 internal static class Program
 {
@@ -40,7 +40,7 @@ internal static class Program
                 return WriteResult(new HarnessGuiResult(
                     2,
                     options.Scenario,
-                    [new HarnessGuiCheck("gui.existing_instance", "failed", 0, "existing RuApp instance detected")],
+                    [new HarnessGuiCheck("gui.existing_instance", "failed", 0, "existing PixelForgeApp instance detected")],
                     new Dictionary<string, int>(),
                     true,
                     false));
@@ -55,7 +55,7 @@ internal static class Program
             startInfo.ArgumentList.Add("--ru-harness-session");
             startInfo.ArgumentList.Add(options.SessionPath);
             using Process process = Process.Start(startInfo)
-                ?? throw new InvalidOperationException("RuApp could not be started.");
+                ?? throw new InvalidOperationException("PixelForgeApp could not be started.");
             await using var scenario = new UiAutomationScenario(process, eventsPath);
             HarnessGuiCheck readiness = await scenario.WaitForChatReadyAsync(options.Timeout);
             var checks = new List<HarnessGuiCheck> { readiness };

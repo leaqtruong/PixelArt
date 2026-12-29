@@ -1,8 +1,8 @@
 using Markdig.Syntax;
-using RuApp.Controls;
+using PixelForgeApp.Controls;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The chat code card folds long finished blocks, numbers lines only while they

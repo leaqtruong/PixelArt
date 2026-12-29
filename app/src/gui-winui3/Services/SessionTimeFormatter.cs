@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Absolute local timestamps for sidebar rows: "18:03" today, "17/09 18:03" this year, "17/09/2025 18:03" older.</summary>
 public static class SessionTimeFormatter

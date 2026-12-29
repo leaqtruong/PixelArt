@@ -1,13 +1,13 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class WorkspacePinStoreTests : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(),
-        "RuAppTests",
+        "PixelForgeAppTests",
         $"ws-pins-{Guid.NewGuid():N}");
 
     public void Dispose()

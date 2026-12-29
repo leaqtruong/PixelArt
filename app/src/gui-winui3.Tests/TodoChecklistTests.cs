@@ -1,7 +1,7 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The task list's display: a read-only standing panel above the composer.
@@ -146,7 +146,7 @@ public sealed class TodoChecklistTests
         Assert.Equal("1,1,1,0", GuiSource.AttributeValue(panel, "BorderThickness"));
         Assert.Equal("16,16,0,0", GuiSource.AttributeValue(panel, "CornerRadius"));
         Assert.Equal(GuiSource.AttributeValue(composer, "Background"), GuiSource.AttributeValue(panel, "Background"));
-        Assert.Contains("RuBackdropSurfaceBrush", GuiSource.AttributeValue(panel, "Background"), StringComparison.Ordinal);
+        Assert.Contains("PfBackdropSurfaceBrush", GuiSource.AttributeValue(panel, "Background"), StringComparison.Ordinal);
         Assert.Equal("14,0,14,0", GuiSource.AttributeValue(panel, "Margin"));
 
         var toggle = GuiSource.Require(document, "TodoPanelToggle");
@@ -169,9 +169,9 @@ public sealed class TodoChecklistTests
         string setMark = GuiSource.MethodBody(code, "SetMarkOpacity");
         Assert.Contains("UiMotion.FadeOpacity", setMark, StringComparison.Ordinal);
 
-        var active = RuApp.Services.AgentTodoPanelPresentation.Create(
+        var active = PixelForgeApp.Services.AgentTodoPanelPresentation.Create(
             [new("Working", TodoItemModel.InProgress), new("Later", TodoItemModel.Pending)], 800);
-        var waiting = RuApp.Services.AgentTodoPanelPresentation.Create(
+        var waiting = PixelForgeApp.Services.AgentTodoPanelPresentation.Create(
             [new("Done", TodoItemModel.Completed), new("Later", TodoItemModel.Pending)], 800);
         Assert.True(active.HasActive);
         Assert.False(waiting.HasActive);
@@ -261,7 +261,7 @@ public sealed class TodoChecklistTests
     {
         // The shelf is for a live plan: when the last task completes it clears in the
         // same update rather than keeping a completion summary.
-        var state = RuApp.Services.AgentTodoPanelPresentation.Create(
+        var state = PixelForgeApp.Services.AgentTodoPanelPresentation.Create(
             [new("Done", TodoItemModel.Completed)], 800);
         Assert.False(state.IsVisible);
 
@@ -305,7 +305,7 @@ public sealed class TodoChecklistTests
         Assert.NotNull(style);
         string styleXml = style!.ToString();
         Assert.DoesNotContain("Background", styleXml, StringComparison.Ordinal);
-        Assert.Contains("RuAccentBrush", styleXml, StringComparison.Ordinal);
+        Assert.Contains("PfAccentBrush", styleXml, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Rewinds only a persisted message and publishes into the session that requested it.</summary>
 internal static class SessionRewindWorkflow

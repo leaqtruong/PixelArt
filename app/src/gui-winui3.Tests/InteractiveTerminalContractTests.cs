@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// The interactive terminal's vendored browser assets: xterm.js is shipped
@@ -67,5 +67,5 @@ public sealed class InteractiveTerminalContractTests
     [InlineData("relative/path", false)]
     [InlineData("", false)]
     public void Only_http_links_leave_the_terminal(string value, bool expected) =>
-        Assert.Equal(expected, RuApp.Controls.InteractiveTerminalControl.TryGetExternalLink(value, out _));
+        Assert.Equal(expected, PixelForgeApp.Controls.InteractiveTerminalControl.TryGetExternalLink(value, out _));
 }

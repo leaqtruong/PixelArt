@@ -1,21 +1,21 @@
-using RuAgent.Protocol.Subagents;
+using PixelForge.Protocol.Subagents;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 public sealed partial class AgentRunClientAdapter : ISubagentClient
 {
     public Task<SubagentListResponse> ListSubagentsAsync(string root, CancellationToken ct) => _apiClient.ListSubagentsAsync(root, ct);
     public Task<SubagentDetailResponse> GetSubagentAsync(string root, string agent, long? version, int offset, CancellationToken ct) =>
         _apiClient.GetSubagentAsync(root, agent, version, offset, ct: ct);
-    public Task<RuAgent.Client.AgentRunActivityReplay> ListChildActivityAsync(string runId, CancellationToken ct) =>
+    public Task<PixelForge.Client.AgentRunActivityReplay> ListChildActivityAsync(string runId, CancellationToken ct) =>
         _apiClient.ListRunActivityReplayAsync(runId, ct);
     public async Task<SubagentContextSource> GetChildContextAsync(string runId, CancellationToken ct)
     {
         var run = await GetRunAsync(runId, ct).ConfigureAwait(false);
         var lines = await _apiClient.ListRunEventLinesAsync(runId, ct).ConfigureAwait(false);
-        var payloadRef = RuAgent.Client.SessionUsageReplayPolicy.FindLatestUsagePayloadRef(lines);
+        var payloadRef = PixelForge.Client.SessionUsageReplayPolicy.FindLatestUsagePayloadRef(lines);
         var usage = payloadRef is null ? null
-            : RuApp.Models.AgentModelUsage.Parse(await _apiClient.GetPayloadAsync(runId, payloadRef, ct).ConfigureAwait(false));
+            : PixelForgeApp.Models.AgentModelUsage.Parse(await _apiClient.GetPayloadAsync(runId, payloadRef, ct).ConfigureAwait(false));
         return new SubagentContextSource(run, usage);
     }
     public Task<SubagentDetailResponse> SetSubagentModelAsync(string root, string agent, string backend, string model,

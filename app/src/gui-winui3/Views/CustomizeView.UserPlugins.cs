@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using RuAgent.Client;
-using RuApp.Services;
+using PixelForge.Client;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views;
+namespace PixelForgeApp.Views;
 
 /// <summary>
 /// The user plugins on the Plugins tab (ADR 0044): one card per plugin with its parts and
@@ -201,38 +201,38 @@ public sealed partial class CustomizeView
     private FrameworkElement PluginCard(PluginItem plugin)
     {
         var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        title.Children.Add(Text(plugin.Name, 13.5, "RuInkBrush", bold: true));
-        if (!string.IsNullOrWhiteSpace(plugin.Version)) title.Children.Add(Text("v" + plugin.Version, 11.5, "RuMutedBrush"));
+        title.Children.Add(Text(plugin.Name, 13.5, "PfInkBrush", bold: true));
+        if (!string.IsNullOrWhiteSpace(plugin.Version)) title.Children.Add(Text("v" + plugin.Version, 11.5, "PfMutedBrush"));
 
         var details = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
         details.Children.Add(title);
         if (!string.IsNullOrWhiteSpace(plugin.Description))
-            details.Children.Add(Text(plugin.Description, 12.5, "RuMutedBrush", wrap: true));
+            details.Children.Add(Text(plugin.Description, 12.5, "PfMutedBrush", wrap: true));
 
         var parts = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 4, 0, 0) };
-        if (plugin.HasSkills) parts.Children.Add(Chip("Skills", "RuInkBrush"));
-        if (plugin.HasInstructions) parts.Children.Add(Chip("Instructions", "RuInkBrush"));
+        if (plugin.HasSkills) parts.Children.Add(Chip("Skills", "PfInkBrush"));
+        if (plugin.HasInstructions) parts.Children.Add(Chip("Instructions", "PfInkBrush"));
         if (plugin.HasHooks || plugin.HasMcpServers)
         {
             var runs = plugin.HasHooks && plugin.HasMcpServers ? "Hooks and MCP" : plugin.HasHooks ? "Hooks" : "MCP";
             parts.Children.Add(plugin.Consent switch
             {
-                "approved" => Chip($"{runs} · approved", "RuInkBrush"),
-                "changed" => Chip($"{runs} · changed, review again", "RuWarningBrush"),
-                _ => Chip($"{runs} · needs approval", "RuWarningBrush"),
+                "approved" => Chip($"{runs} · approved", "PfInkBrush"),
+                "changed" => Chip($"{runs} · changed, review again", "PfWarningBrush"),
+                _ => Chip($"{runs} · needs approval", "PfWarningBrush"),
             });
         }
 
-        parts.Children.Add(Chip(plugin.Source == "managed" ? "Installed" : "Local", "RuMutedBrush"));
+        parts.Children.Add(Chip(plugin.Source == "managed" ? "Installed" : "Local", "PfMutedBrush"));
         details.Children.Add(parts);
         foreach (var note in plugin.Diagnostics)
-            details.Children.Add(Text(note, 12, "RuWarningBrush", wrap: true));
+            details.Children.Add(Text(note, 12, "PfWarningBrush", wrap: true));
         if (plugin.Consent != "not_needed")
         {
             var review = new HyperlinkButton
             {
                 Content = plugin.NeedsConsent ? "Review commands" : "View commands",
-                Style = (Style)Application.Current.Resources["RuLinkStyle"],
+                Style = (Style)Application.Current.Resources["PfLinkStyle"],
                 Padding = new Thickness(0),
                 Tag = plugin,
             };
@@ -255,7 +255,7 @@ public sealed partial class CustomizeView
 
         var open = new Button
         {
-            Style = (Style)Application.Current.Resources["RuToolbarButtonStyle"],
+            Style = (Style)Application.Current.Resources["PfToolbarButtonStyle"],
             Padding = new Thickness(8, 6, 8, 6),
             VerticalAlignment = VerticalAlignment.Center,
             Tag = plugin.Directory,
@@ -267,7 +267,7 @@ public sealed partial class CustomizeView
 
         var remove = new Button
         {
-            Style = (Style)Application.Current.Resources["RuToolbarButtonStyle"],
+            Style = (Style)Application.Current.Resources["PfToolbarButtonStyle"],
             Padding = new Thickness(8, 6, 8, 6),
             VerticalAlignment = VerticalAlignment.Center,
             Tag = plugin,
@@ -301,13 +301,13 @@ public sealed partial class CustomizeView
             CornerRadius = (CornerRadius)Application.Current.Resources["AppCardCornerRadius"],
             BorderThickness = new Thickness(1),
             BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
-            Background = Brush("RuSurfaceBrush"),
+            Background = Brush("PfSurfaceBrush"),
             Margin = new Thickness(0, 0, 0, 8),
             Tag = plugin,
             Child = row,
         };
         // The whole row opens the plugin page; its own buttons and switch keep their clicks.
-        card.PointerEntered += (_, _) => card.BorderBrush = Brush("RuAccentBrush");
+        card.PointerEntered += (_, _) => card.BorderBrush = Brush("PfAccentBrush");
         card.PointerExited += (_, _) => card.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
         card.Tapped += OnInstalledRowTapped;
         return card;
@@ -323,7 +323,7 @@ public sealed partial class CustomizeView
     {
         Text = text,
         FontSize = size,
-        FontFamily = (FontFamily)Application.Current.Resources["RuUiFontFamily"],
+        FontFamily = (FontFamily)Application.Current.Resources["PfUiFontFamily"],
         FontWeight = bold ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
         Foreground = Brush(brush),
         TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
@@ -334,7 +334,7 @@ public sealed partial class CustomizeView
     {
         Padding = new Thickness(8, 2, 8, 2),
         CornerRadius = (CornerRadius)Application.Current.Resources["AppControlCornerRadius"],
-        Background = Brush("RuSurfaceBrush"),
+        Background = Brush("PfSurfaceBrush"),
         Child = Text(text, 11.5, brush),
     };
 
@@ -429,10 +429,10 @@ public sealed partial class CustomizeView
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var intro = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        intro.Children.Add(Text($"{plugin.Name} wants to run programs on your PC", 14, "RuInkBrush", bold: true, wrap: true));
+        intro.Children.Add(Text($"{plugin.Name} wants to run programs on your PC", 14, "PfInkBrush", bold: true, wrap: true));
         intro.Children.Add(Text(plugin.Consent == "changed"
             ? "Its commands changed since you approved them, so they are paused."
-            : "PixelForge will do the following as you, without asking again for each command.", 12.5, plugin.Consent == "changed" ? "RuWarningBrush" : "RuMutedBrush", wrap: true));
+            : "PixelForge will do the following as you, without asking again for each command.", 12.5, plugin.Consent == "changed" ? "PfWarningBrush" : "PfMutedBrush", wrap: true));
         Grid.SetColumn(intro, 1);
         header.Children.Add(InstalledTile(plugin));
         header.Children.Add(intro);
@@ -447,7 +447,7 @@ public sealed partial class CustomizeView
                 ? $"SHA-256 {runtime.Sha256![..16]}… (its publisher does not code-sign, so this is the only check)"
                 : $"SHA-256 {runtime.Sha256![..16]}…, and every program signed by {runtime.Signer}"));
             facts.Children.Add(Fact("Saved to", runtime.Directory ?? "-"));
-            body.Children.Add(DetailSection("\uE896", $"Download {runtime.Title} {runtime.Version} · {Math.Max(1, runtime.Bytes / (1024 * 1024))} MB", "RuAccentBrush", facts));
+            body.Children.Add(DetailSection("\uE896", $"Download {runtime.Title} {runtime.Version} · {Math.Max(1, runtime.Bytes / (1024 * 1024))} MB", "PfAccentBrush", facts));
         }
 
         // Servers get a card of their own; hooks and anything the Host described only as text stay as lines.
@@ -461,15 +461,15 @@ public sealed partial class CustomizeView
             var list = new StackPanel { Spacing = 14 };
             foreach (var server in servers) list.Children.Add(ServerSummary(server));
             foreach (var line in lines) list.Children.Add(CodeBlock(line));
-            body.Children.Add(DetailSection("\uE7BA", servers.Count + lines.Count == 1 ? "Runs on your PC" : "Run on your PC", "RuWarningBrush", list));
+            body.Children.Add(DetailSection("\uE7BA", servers.Count + lines.Count == 1 ? "Runs on your PC" : "Run on your PC", "PfWarningBrush", list));
         }
 
         var note = new Grid { ColumnSpacing = 8 };
         note.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         note.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        var lockIcon = new FontIcon { Glyph = "\uE72E", FontSize = AppearanceResources.ScaleFont(12), Foreground = Brush("RuMutedBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 0, 0) };
+        var lockIcon = new FontIcon { Glyph = "\uE72E", FontSize = AppearanceResources.ScaleFont(12), Foreground = Brush("PfMutedBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 0, 0) };
         var noteText = Text("Only allow plugins you trust. If the plugin changes these later, they stop until you approve again. Tool calls still follow your permission preset.",
-            12, "RuMutedBrush", wrap: true);
+            12, "PfMutedBrush", wrap: true);
         Grid.SetColumn(noteText, 1);
         note.Children.Add(lockIcon);
         note.Children.Add(noteText);
@@ -550,7 +550,7 @@ public sealed partial class CustomizeView
             var description = new TextBox { Header = "Description (optional)", MaxLength = 512, TextWrapping = TextWrapping.Wrap, IsSpellCheckEnabled = false };
             var instructions = new CheckBox { Content = "Instructions (AGENTS.md)", IsChecked = true };
             var skill = new CheckBox { Content = "An example skill", IsChecked = true };
-            var error = Text(string.Empty, 12, "RuDangerBrush", wrap: true);
+            var error = Text(string.Empty, 12, "PfDangerBrush", wrap: true);
             bool idEdited = false;
             name.TextChanged += (_, _) => { if (!idEdited) id.Text = SuggestPluginId(name.Text); };
             id.TextChanged += (_, _) => idEdited = id.FocusState != FocusState.Unfocused;
@@ -559,7 +559,7 @@ public sealed partial class CustomizeView
             form.Children.Add(name);
             form.Children.Add(id);
             form.Children.Add(description);
-            form.Children.Add(Text("Start with", 12.5, "RuMutedBrush"));
+            form.Children.Add(Text("Start with", 12.5, "PfMutedBrush"));
             form.Children.Add(instructions);
             form.Children.Add(skill);
             form.Children.Add(error);
@@ -576,7 +576,7 @@ public sealed partial class CustomizeView
             dialog.PrimaryButtonClick += (_, args) =>
             {
                 if (string.IsNullOrWhiteSpace(name.Text)) { error.Text = "Give the plugin a name."; args.Cancel = true; }
-                else if (!RuAgent.Protocol.UserPlugins.IsValidId(id.Text))
+                else if (!PixelForge.Protocol.UserPlugins.IsValidId(id.Text))
                 { error.Text = "The id is 1 to 24 lowercase letters, digits or dashes, starting with a letter."; args.Cancel = true; }
             };
             if (await ContentDialogGate.ShowAsync(dialog) != ContentDialogResult.Primary) return;
@@ -608,7 +608,7 @@ public sealed partial class CustomizeView
             form.Children.Add(Text(update
                 ? "Replaces a plugin PixelForge installed from the same repository and folder, if you have not changed its files. If its commands changed, they stay paused until you allow them again."
                 : "PixelForge downloads only that folder at that exact commit and runs nothing while installing. The plugin stays off until you turn it on, and any commands it has wait for your approval.",
-                12, "RuMutedBrush", wrap: true));
+                12, "PfMutedBrush", wrap: true));
             var dialog = new ContentDialog
             {
                 XamlRoot = XamlRoot,
@@ -635,7 +635,7 @@ public sealed partial class CustomizeView
     {
         try
         {
-            var folder = await AskAsync("Add a plugin from a folder", "Full path of a folder with ru-plugin.json", "Add");
+            var folder = await AskAsync("Add a plugin from a folder", "Full path of a folder with pixelforge-plugin.json", "Add");
             if (folder is not null) await ImportPluginAsync(folder);
         }
         catch (Exception error)

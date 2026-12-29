@@ -27,10 +27,10 @@ fit without an error.
 - **Tool calling.** Embedding models, models reporting no tool support, and
   Ollama's cloud-hosted entries are left out. Unreported support is not a refusal.
 - **Warnings, not changes.** Below 64,000 tokens (Ollama's recommendation for
-  agents) or unverified, Settings says so and how to raise it. Ru changes no setting
+  agents) or unverified, Settings says so and how to raise it. PixelForge changes no setting
   of either server, and a stored provider changes only when the user chooses Update.
 
 ## Consequences
 
-Ru does not download, start or manage models. A server on another port or machine
+PixelForge does not download, start or manage models. A server on another port or machine
 is still added by hand. The terminal client does not offer detection.

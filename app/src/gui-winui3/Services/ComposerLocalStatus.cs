@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Retains a local composer message across run-state projections.</summary>
 internal sealed class ComposerLocalStatus

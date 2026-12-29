@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     public sealed partial class LogView : UserControl, IDisposable
     {
@@ -249,7 +249,7 @@ namespace RuApp.Views
                 Title = "Clear Logs",
                 Content = "Clear all current activity logs?",
                 PrimaryButtonText = "Clear",
-                PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["RuDangerButtonStyle"],
+                PrimaryButtonStyle = (Microsoft.UI.Xaml.Style)Microsoft.UI.Xaml.Application.Current.Resources["PfDangerButtonStyle"],
                 CloseButtonText = "Cancel",
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = this.XamlRoot,
@@ -310,8 +310,8 @@ namespace RuApp.Views
             Detail = detail;
             DotBrush = kind switch
             {
-                LogRowKind.Chat => Brush("RuInfoBrush"),
-                _ => Brush("RuMutedBrush"),
+                LogRowKind.Chat => Brush("PfInfoBrush"),
+                _ => Brush("PfMutedBrush"),
             };
             LabelBrush = DotBrush;
         }

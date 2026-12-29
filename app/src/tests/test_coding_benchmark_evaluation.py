@@ -15,7 +15,7 @@ spec.loader.exec_module(evaluation)
 def manifest():
     return {
         "schema_version": 1,
-        "cohort": {"agent": "Ru", "agent_version": "1.2.3", "model": "model-x",
+        "cohort": {"agent": "PixelForge", "agent_version": "1.2.3", "model": "model-x",
                    "effort": "high", "protocol": "responses", "toolchain": "dotnet-10",
                    "deadline_seconds": 1200},
         "attempts_per_task": 2,
@@ -111,7 +111,7 @@ def test_compare_cohorts_enforces_harness_and_labels_product_track():
     other = json.loads(json.dumps(base))
     other["cohort"]["agent"] = "OtherAgent"
     other["cohort"]["model"] = "model-y"
-    entries = [{"label": "Ru", "manifest": base, "records": [record(1), record(2)]},
+    entries = [{"label": "PixelForge", "manifest": base, "records": [record(1), record(2)]},
                {"label": "Other", "manifest": other,
                 "records": [record(1, agent="OtherAgent", model="model-y"),
                             record(2, agent="OtherAgent", model="model-y")]}]

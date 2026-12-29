@@ -1,7 +1,7 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class BackendSessionTests
 {
@@ -39,7 +39,7 @@ public sealed class BackendSessionTests
         }
         """;
 
-        var session = System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.SessionInfo>(json);
+        var session = System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.SessionInfo>(json);
         Assert.NotNull(session);
         Assert.Equal("sess-child", session.Id);
         Assert.Equal("sess-root", session.ParentSessionId);
@@ -54,7 +54,7 @@ public sealed class BackendSessionTests
              "message_count":2,"workspace_id":"ws_1","workspace_label":"LLM","workspace_path":"D:\\LLM"}
             """;
 
-        var info = System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.SessionInfo>(json)!;
+        var info = System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.SessionInfo>(json)!;
 
         Assert.Equal("ws_1", info.WorkspaceId);
         Assert.Equal("LLM", info.WorkspaceLabel);
@@ -68,7 +68,7 @@ public sealed class BackendSessionTests
             {"id":"s1","title":"T","created_at":"2026-09-17T00:00:00Z","updated_at":"2026-09-17T01:00:00Z","message_count":2}
             """;
 
-        var info = System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.SessionInfo>(json)!;
+        var info = System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.SessionInfo>(json)!;
 
         Assert.Null(info.WorkspaceId);
         Assert.Null(info.WorkspaceLabel);
@@ -81,8 +81,8 @@ public sealed class BackendSessionTests
         const string json = """
             {"sessions_truncated":true,"sessions":[]}
             """;
-        var response = System.Text.Json.JsonSerializer.Deserialize<RuApp.Models.SessionListResponse>(json)!;
-        var property = typeof(RuApp.Models.SessionListResponse).GetProperty("SessionsTruncated");
+        var response = System.Text.Json.JsonSerializer.Deserialize<PixelForgeApp.Models.SessionListResponse>(json)!;
+        var property = typeof(PixelForgeApp.Models.SessionListResponse).GetProperty("SessionsTruncated");
 
         Assert.NotNull(property);
         Assert.True((bool)property!.GetValue(response)!);

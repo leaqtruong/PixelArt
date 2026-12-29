@@ -1,8 +1,8 @@
 using System.Net;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class ScratchWorkspaceApiTests
 {
@@ -11,13 +11,13 @@ public sealed class ScratchWorkspaceApiTests
     {
         using var handler = new Handler(
             HttpStatusCode.OK,
-            """{"status":"ok","workspace_path":"C:\\data\\Ru\\workspaces\\synthetic","workspace_kind":"scratch"}""");
+            """{"status":"ok","workspace_path":"C:\\data\\PixelForge\\workspaces\\synthetic","workspace_kind":"scratch"}""");
         using var api = new ApiService(new BackendSession(new Uri("http://127.0.0.1:59999/"), "synthetic"), handler);
 
         var result = await api.EnsureScratchWorkspaceAsync("synthetic-session");
 
         Assert.NotNull(result);
-        Assert.Equal(@"C:\data\Ru\workspaces\synthetic", result!.Path);
+        Assert.Equal(@"C:\data\PixelForge\workspaces\synthetic", result!.Path);
         Assert.Equal("scratch", result.Kind);
         Assert.Equal("/sessions/synthetic-session/workspace/scratch", handler.Path);
         Assert.Equal(HttpMethod.Post, handler.Method);
@@ -51,7 +51,7 @@ public sealed class ScratchWorkspaceApiTests
         {
             Path = request.RequestUri!.AbsolutePath;
             Method = request.Method;
-            ClientSource = request.Headers.TryGetValues("X-Ru-Client-Source", out var values)
+            ClientSource = request.Headers.TryGetValues("X-PixelForge-Client-Source", out var values)
                 ? values.Single()
                 : null;
             return Task.FromResult(new HttpResponseMessage(status)

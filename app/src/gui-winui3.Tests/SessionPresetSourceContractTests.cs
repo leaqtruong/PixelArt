@@ -1,7 +1,7 @@
 using Xunit;
 
-using RuAgent.Protocol.Harness;
-namespace RuApp.Tests;
+using PixelForge.Protocol.Harness;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
 /// A session's permission preset is session-scoped and user-owned, so neither

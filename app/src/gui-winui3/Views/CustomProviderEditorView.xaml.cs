@@ -2,10 +2,10 @@ using System.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using RuApp.Services;
-using RuApp.ViewModels;
+using PixelForgeApp.Services;
+using PixelForgeApp.ViewModels;
 
-namespace RuApp.Views
+namespace PixelForgeApp.Views
 {
     /// <summary>The "Custom model API" editor for one named custom provider (ADR 0034).</summary>
     public sealed partial class CustomProviderEditorView : UserControl
@@ -42,9 +42,9 @@ namespace RuApp.Views
         {
             var key = ViewModel?.StatusTone switch
             {
-                ProviderConnectionTest.ErrorTone => "RuDangerBrush",
-                ProviderConnectionTest.SuccessTone => "RuSuccessBrush",
-                _ => "RuMutedBrush",
+                ProviderConnectionTest.ErrorTone => "PfDangerBrush",
+                ProviderConnectionTest.SuccessTone => "PfSuccessBrush",
+                _ => "PfMutedBrush",
             };
             if (Application.Current.Resources.TryGetValue(key, out var brush) && brush is Brush value)
                 StatusText.Foreground = value;

@@ -1,15 +1,15 @@
 using System.Xml.Linq;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>
-/// Icon and nav buttons without a surface use Ru's quiet template, not WinUI's: the stock
+/// Icon and nav buttons without a surface use PixelForge's quiet template, not WinUI's: the stock
 /// template washed them on hover, added a hairline, and dimmed them on press.
 /// </summary>
 public sealed class QuietButtonStyleTests
 {
-    private const string Quiet = "{StaticResource RuQuietButtonStyle}";
+    private const string Quiet = "{StaticResource PfQuietButtonStyle}";
 
     [Theory]
     [InlineData("SessionMoreButton", "MainWindow.xaml")]
@@ -48,13 +48,13 @@ public sealed class QuietButtonStyleTests
     public void The_quiet_style_hovers_with_one_layer_and_keeps_ink_on_press()
     {
         string app = GuiSource.Text("App.xaml");
-        int start = app.IndexOf("x:Key=\"RuQuietButtonStyle\"", StringComparison.Ordinal);
+        int start = app.IndexOf("x:Key=\"PfQuietButtonStyle\"", StringComparison.Ordinal);
         Assert.True(start >= 0);
         string style = app[start..app.IndexOf("</Style>", start, StringComparison.Ordinal)];
 
         Assert.Contains("x:Name=\"HoverLayer\"", style, StringComparison.Ordinal);
-        Assert.Contains("RuAccentSoftBrush", style, StringComparison.Ordinal);
-        Assert.Contains("<Setter Target=\"Content.Foreground\" Value=\"{StaticResource RuInkBrush}\" />", style, StringComparison.Ordinal);
+        Assert.Contains("PfAccentSoftBrush", style, StringComparison.Ordinal);
+        Assert.Contains("<Setter Target=\"Content.Foreground\" Value=\"{StaticResource PfInkBrush}\" />", style, StringComparison.Ordinal);
         Assert.DoesNotContain("ButtonBackgroundPointerOver", style, StringComparison.Ordinal);
     }
 }

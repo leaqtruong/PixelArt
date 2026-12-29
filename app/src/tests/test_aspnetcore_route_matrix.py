@@ -182,7 +182,7 @@ def test_every_public_route_is_served_directly_by_aspnet() -> None:
 
     for entry in contract:
         assert entry["classification"] == "aspnet-direct"
-        assert entry["source"].startswith("backend-dotnet/RuBackend/")
+        assert entry["source"].startswith("backend-dotnet/PixelForgeBackend/")
         assert "Compatibility" not in entry["source"]
 
 
@@ -208,7 +208,7 @@ def test_an_undeclared_mapped_route_is_reported(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[1]
     contract = load_route_contract(repo_root)
 
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend" / "Runtime"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend" / "Runtime"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "StatusEndpoints.cs").write_text(
         'app.MapGet("/status", StatusAsync);\n'
@@ -220,7 +220,7 @@ def test_an_undeclared_mapped_route_is_reported(tmp_path: Path) -> None:
             [
                 {
                     **entry,
-                    "source": "backend-dotnet/RuBackend/Runtime/StatusEndpoints.cs",
+                    "source": "backend-dotnet/PixelForgeBackend/Runtime/StatusEndpoints.cs",
                 }
                 for entry in contract
             ]
@@ -235,7 +235,7 @@ def test_an_undeclared_mapped_route_is_reported(tmp_path: Path) -> None:
 def test_the_wildcard_catch_all_is_kept_out_of_the_declared_comparison(
     tmp_path: Path,
 ) -> None:
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "Program.cs").write_text(
         'app.MapMethods("/{**path}", new[] { HttpMethods.Options }, () => Results.NoContent());\n',
@@ -253,7 +253,7 @@ def test_source_that_maps_nothing_yields_nothing(tmp_path: Path) -> None:
 
 
 def test_commented_out_map_calls_are_not_treated_as_registrations(tmp_path: Path) -> None:
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "Comments.cs").write_text(
         '// app.MapGet("/agent/v1/ghost", Handler);\n'
@@ -269,7 +269,7 @@ def test_commented_out_map_calls_are_not_treated_as_registrations(tmp_path: Path
 
 
 def test_every_method_of_a_multi_method_registration_is_recorded(tmp_path: Path) -> None:
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "Multi.cs").write_text(
         'app.MapMethods("/agent/v1/multi", new[] { HttpMethods.Get, HttpMethods.Post }, Handler);\n',
@@ -285,7 +285,7 @@ def test_every_method_of_a_multi_method_registration_is_recorded(tmp_path: Path)
 
 
 def test_named_path_argument_is_a_registration(tmp_path: Path) -> None:
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "Named.cs").write_text(
         'app.MapGet(path: "/agent/v1/named", Handler);\n'
@@ -305,7 +305,7 @@ def test_named_path_argument_is_a_registration(tmp_path: Path) -> None:
 def test_an_unrecognized_registration_fails_instead_of_being_skipped(
     tmp_path: Path,
 ) -> None:
-    source_dir = tmp_path / "backend-dotnet" / "RuBackend"
+    source_dir = tmp_path / "backend-dotnet" / "PixelForgeBackend"
     source_dir.mkdir(parents=True, exist_ok=True)
     (source_dir / "Computed.cs").write_text(
         'var path = "/agent/v1/computed";\n'

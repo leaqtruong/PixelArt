@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>What Enter does while a run is working (ADR 0056).</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<ComposerWhileRunning>))]

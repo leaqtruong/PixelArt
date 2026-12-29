@@ -1,4 +1,4 @@
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Presentation only: hides installer-owned payload, never user files by extension.</summary>
 internal sealed class InstalledFileTreeFilter

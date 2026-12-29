@@ -1,8 +1,8 @@
 using System.Linq;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 /// <summary>The rail's WinUI-independent window, scroll, hover and preview placement.</summary>
 public sealed class MessageRailPresenterTests

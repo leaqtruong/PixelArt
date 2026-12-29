@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using RuAgent.Protocol.Harness;
-using RuApp.Models;
-using RuApp.Services;
+using PixelForge.Protocol.Harness;
+using PixelForgeApp.Models;
+using PixelForgeApp.Services;
 
-namespace RuApp.ViewModels;
+namespace PixelForgeApp.ViewModels;
 
 /// <summary>The Host calls the composer's model and reasoning controls make.</summary>
 internal interface IChatModelBackend

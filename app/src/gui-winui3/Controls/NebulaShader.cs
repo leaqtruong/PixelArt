@@ -1,4 +1,4 @@
-namespace RuApp.Controls;
+namespace PixelForgeApp.Controls;
 
 /// <summary>
 /// The Nebula theme's night sky. <c>PSClouds</c> draws the drifting galaxy and dark clouds

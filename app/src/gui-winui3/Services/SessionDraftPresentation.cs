@@ -1,6 +1,6 @@
-using RuApp.Models;
+using PixelForgeApp.Models;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 /// <summary>Shows an empty session only while it is open; keeps accepted turns until the server poll catches up.</summary>
 internal sealed class SessionDraftPresentation

@@ -1,8 +1,8 @@
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Windows.System;
 using Xunit;
 
-namespace RuApp.Tests;
+namespace PixelForgeApp.Tests;
 
 public sealed class TranscriptScrollControllerTests
 {

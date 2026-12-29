@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace RuApp.Services;
+namespace PixelForgeApp.Services;
 
 [ComVisible(true), Guid("fec87aaf-35f9-447a-adb7-20234491401a"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 public interface IPreviewHandlerFrame

@@ -1,5 +1,5 @@
 using Markdig.Extensions.TaskLists;
-using RuApp.Services;
+using PixelForgeApp.Services;
 using Markdig.Extensions.Tables;
 using Markdig.Extensions.Mathematics;
 using Markdig.Extensions.Footnotes;
@@ -14,7 +14,7 @@ using Microsoft.UI.Xaml.Media;
 using Windows.UI.Text;
 
 
-namespace RuApp.Controls
+namespace PixelForgeApp.Controls
 {
     public sealed partial class MarkdownBlock
     {
@@ -72,7 +72,7 @@ namespace RuApp.Controls
                 var line = new Border
                 {
                     Height = 1,
-                    Background = Application.Current?.Resources.TryGetValue("RuLineBrush", out object? brush) == true
+                    Background = Application.Current?.Resources.TryGetValue("PfLineBrush", out object? brush) == true
                         ? brush as Brush
                         : MutedOrDefault(),
                 };
@@ -151,7 +151,7 @@ namespace RuApp.Controls
                     .Select(row => row.OfType<TableCell>().ToArray())
                     .ToArray();
                 int columns = presentation.Columns;
-                var line = ThemeBrush("RuHairlineBrush", 203, 213, 225);
+                var line = ThemeBrush("PfHairlineBrush", 203, 213, 225);
                 var grid = new Grid { MinWidth = columns * 120 };
                 for (int index = 0; index < columns; index++)
                 {
@@ -211,7 +211,7 @@ namespace RuApp.Controls
                         {
                             BorderBrush = line,
                             BorderThickness = new Thickness(0, 0, 0, rowIndex < rows.Count - 1 ? 1 : 0),
-                            Background = header ? (Brush?)Application.Current?.Resources["RuBackdropSurfaceBrush"] : null,
+                            Background = header ? (Brush?)Application.Current?.Resources["PfBackdropSurfaceBrush"] : null,
                             Padding = new Thickness(12, 9, 12, 9),
                             Child = text,
                         };
@@ -224,7 +224,7 @@ namespace RuApp.Controls
                 var copy = new Button
                 {
                     Content = new FontIcon { Glyph = "\uE8C8", FontSize = AppearanceResources.ScaleFont(12) },
-                    Style = (Style?)Application.Current?.Resources["RuToolbarButtonStyle"],
+                    Style = (Style?)Application.Current?.Resources["PfToolbarButtonStyle"],
                     Padding = new Thickness(6, 4, 6, 4),
                     Tag = presentation.FullText,
                 };
@@ -237,7 +237,7 @@ namespace RuApp.Controls
                 copy.HorizontalAlignment = HorizontalAlignment.Right;
                 copy.VerticalAlignment = VerticalAlignment.Top;
                 copy.Margin = new Thickness(0, 5, 6, 0);
-                copy.Background = (Brush?)Application.Current?.Resources["RuBackdropSurfaceBrush"];
+                copy.Background = (Brush?)Application.Current?.Resources["PfBackdropSurfaceBrush"];
 
                 var tableFrame = new Grid();
                 tableFrame.Children.Add(new ScrollViewer

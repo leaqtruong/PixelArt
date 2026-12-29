@@ -24,7 +24,7 @@ def test_fixture_never_assigns_external_identity() -> None:
     named_rivals = [item for item in scenarios if "codex" in item["name"] or "opencode" in item["name"]]
     assert named_rivals
     # A scenario that names another agent must still classify its writer as an
-    # unknown external process: Ru never attributes the identity it cannot prove.
+    # unknown external process: PixelForge never attributes the identity it cannot prove.
     assert all(item["writer"] == "unknown_external" for item in named_rivals)
 
 
