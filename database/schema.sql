@@ -1033,10 +1033,17 @@ INSERT INTO identity.roles (name, description) VALUES
 ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO billing.plans (code, name, description, price_cents, generation_quota, max_loras, max_resolution, features) VALUES
-  ('free', 'Starter', 'Studio access with core tools', 0, 50, 1, 512, '["All 9 studio tools","Built-in styles and palettes","PNG and JPG export"]'::jsonb),
-  ('pro', 'Pro', 'Higher quotas, larger canvases and priority engine', 1900, 1000, 10, 512, '["1,000 credits every month","Priority generation queue","Civitai checkpoints and LoRA presets","Web and desktop Device Sync"]'::jsonb),
-  ('studio', 'Studio', 'For teams shipping commercial games', 4900, 5000, 50, 512, '["5,000 credits every month","Three team seats included","Shared team workspaces","API keys for scripts and pipelines"]'::jsonb)
-ON CONFLICT (code) DO NOTHING;
+  ('free', 'Starter', 'Studio access with core tools', 0, 50, 1, 512, '["50 credits every month","All 9 studio tools","Built-in styles and palettes","PNG and JPG export"]'::jsonb),
+  ('pro', 'Pro', 'More credits for solo developers shipping a commercial game', 1900, 1000, 10, 512, '["1,000 credits every month","All 9 studio tools","Civitai checkpoints and LoRA presets","Web and desktop Device Sync"]'::jsonb),
+  ('studio', 'Studio', 'Highest monthly credit allowance for larger teams and studios', 4900, 5000, 50, 512, '["5,000 credits every month","Everything in Pro","Civitai checkpoints and LoRA presets","Web and desktop Device Sync"]'::jsonb)
+ON CONFLICT (code) DO UPDATE SET
+  name = EXCLUDED.name,
+  description = EXCLUDED.description,
+  price_cents = EXCLUDED.price_cents,
+  generation_quota = EXCLUDED.generation_quota,
+  max_loras = EXCLUDED.max_loras,
+  max_resolution = EXCLUDED.max_resolution,
+  features = EXCLUDED.features;
 
 INSERT INTO studio.palettes (slug, name, colors, is_builtin) VALUES
   ('gameboy', 'Game Boy', '["#0f380f","#306230","#8bac0f","#9bbc0f"]'::jsonb, true),

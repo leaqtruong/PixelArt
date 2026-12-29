@@ -21,7 +21,7 @@ async function request(url, options = {}) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = data?.error?.message || `Request failed (${response.status})`;
+    const message = data?.error?.message || (typeof data?.error === 'string' ? data.error : '') || `Request failed (${response.status})`;
     throw new Error(message);
   }
   return data;

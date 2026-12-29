@@ -47,8 +47,10 @@ Without `DATABASE_URL`, the server opens a file-backed PGlite database at
 `data/pixelforge-db/`, applies the schema on first boot, and seeds:
 
 - roles, plans, palettes, style presets, AI providers, feature flags, settings, FAQ, badges
-- an administrator account (`ADMIN_EMAIL` / `ADMIN_PASSWORD`, defaults in `.env.example`)
+- an administrator account (`ADMIN_EMAIL` / `ADMIN_PASSWORD`; `ADMIN_PASSWORD` is required and
+  must be set to a real password of at least 12 characters in `.env`, there is no fallback)
 - a sample customer account with a project, asset, generation history and credits
+  (`DEMO_EMAIL` / `DEMO_PASSWORD`, at least 8 characters, also required in `.env`)
 
 ## Runtime behavior
 
@@ -60,6 +62,11 @@ Without `DATABASE_URL`, the server opens a file-backed PGlite database at
   audit log and database overview.
 - Generations: queued/completed/failed jobs are recorded in `studio.generations`, with
   completed assets in `studio.assets`, credit transactions, usage events and analytics.
+  Generation requires a signed-in account, reserves one credit atomically before queueing
+  (402 when the balance is zero), enforces the plan's `max_resolution`, and refunds the credit
+  exactly once if the job fails.
+- Plans and billing: `billing.plans` holds the enforced credit quotas and canvas limits.
+  Paid tiers are comparison data in this build; no payment checkout is connected.
 - Roles: `customer`, `creator`, `support`, `admin`.
 - Sync: desktop pairing codes, device tokens, synced conversations/messages, workspaces and
   AES-256-GCM encrypted provider credentials all hang off `identity.users` through foreign-key

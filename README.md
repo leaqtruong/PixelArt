@@ -161,6 +161,11 @@ DEFAULT_PROVIDER=            # empty = auto (pixellab → local → demo)
 DATABASE_URL=postgres://postgres@127.0.0.1:5433/pixelforge
 APP_SECRET=                  # long random value for encrypting provider keys
 
+ADMIN_EMAIL=admin@pixelforge.studio
+ADMIN_PASSWORD=              # required, at least 12 characters, no hardcoded fallback
+DEMO_EMAIL=demo@pixelforge.studio
+DEMO_PASSWORD=               # required, at least 8 characters, no hardcoded fallback
+
 PIXELLAB_TOKEN=
 PIXELLAB_BASE_URL=https://api.pixellab.ai/v2
 
@@ -171,6 +176,13 @@ CIVITAI_MAX_DOWNLOAD_MB=12288
 ```
 
 Engine-side `PX_*` settings are documented in [`engine/README.md`](engine/README.md).
+
+Generation requires a signed-in account. Starting a job atomically reserves one credit from
+`billing.credit_balances`; failed jobs refund that credit automatically, and requests are
+rejected with 402 when the balance is zero. Plan limits come from `billing.plans` (canvas size
+is capped by `max_resolution`). Paid tiers are shown for comparison only and no payment
+checkout is enabled in this build. PixelLab Cloud tools require `PIXELLAB_TOKEN` and a signed-in
+account; without a token their endpoints return a clear 503 before any job starts.
 
 ---
 

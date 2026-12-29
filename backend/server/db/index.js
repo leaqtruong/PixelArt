@@ -13,7 +13,7 @@ const LOCAL_DB_DIR = path.join(ROOT_DIR, 'data', 'pixelforge-db');
 const DEFAULT_ADMIN = {
   email: process.env.ADMIN_EMAIL || 'admin@pixelforge.studio',
   username: 'admin',
-  password: process.env.ADMIN_PASSWORD || 'PixelForge!Admin1',
+  password: String(process.env.ADMIN_PASSWORD || '').trim(),
   displayName: 'PixelForge Admin',
   role: 'admin',
 };
@@ -21,10 +21,22 @@ const DEFAULT_ADMIN = {
 const DEFAULT_DEMO = {
   email: process.env.DEMO_EMAIL || 'demo@pixelforge.studio',
   username: 'demo',
-  password: process.env.DEMO_PASSWORD || 'PixelForge!Demo1',
+  password: String(process.env.DEMO_PASSWORD || '').trim(),
   displayName: 'Demo Artist',
   role: 'customer',
 };
+
+function assertSeedCredentials() {
+  const required = [
+    ['ADMIN_PASSWORD', DEFAULT_ADMIN.password, 12],
+    ['DEMO_PASSWORD', DEFAULT_DEMO.password, 8],
+  ];
+  for (const [name, value, minimum] of required) {
+    if (!value || /^change-me/i.test(value) || value.length < minimum) {
+      throw new Error(`${name} must be set in .env to a real password of at least ${minimum} characters (not the placeholder).`);
+    }
+  }
+}
 
 export const DEMO_CREDENTIALS = {
   admin: { email: DEFAULT_ADMIN.email, password: DEFAULT_ADMIN.password },
@@ -229,6 +241,7 @@ async function seedDemoActivity(client, demoUserId, adminUserId) {
 export async function getDb() {
   if (!dbPromise) {
     dbPromise = (async () => {
+      assertSeedCredentials();
       const client = await createClientWithFallback();
       try {
         const created = await applySchema(client);

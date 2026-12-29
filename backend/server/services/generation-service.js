@@ -9,10 +9,12 @@ import { applyGenerationMode } from './generation-modes.js';
 import { getInstalledModel } from './civitai/registry.js';
 import { getDb } from '../db/index.js';
 import { createLogger } from '../logger.js';
+import { assertCanGenerate, refundCredit, reserveCredit } from './billing-service.js';
 
 const log = createLogger('generation');
 
-export function startGeneration(request) {
+export async function startGeneration(request) {
+  const plan = await assertCanGenerate(request.user, request);
   const job = jobStore.createJob({
     mode: request.kind,
     kind: request.kind,
@@ -22,6 +24,19 @@ export function startGeneration(request) {
     height: request.height,
     palette: request.palette,
   });
+
+  try {
+    const reserved = await reserveCredit(request.userId, job.id, `${request.kind} generation (${plan.name})`);
+    request.creditReserved = true;
+    request.creditBalance = reserved.balance;
+    job.creditBalance = reserved.balance;
+  } catch (error) {
+    jobStore.updateJob(job.id, {
+      status: 'failed',
+      error: { code: error.code || 'insufficient_credits', message: error.message },
+    });
+    throw error;
+  }
 
   recordGenerationQueued(job, request).catch(() => undefined);
 
@@ -128,7 +143,7 @@ async function runGeneration(jobId, request) {
       status: 'failed',
       error: { code: error.code || 'generation_failed', message: error.message },
     });
-    recordGenerationFailed(jobId, error, Date.now() - startedAt).catch(() => undefined);
+    recordGenerationFailed(jobId, request, error, Date.now() - startedAt).catch(() => undefined);
   }
 }
 
@@ -166,15 +181,6 @@ async function recordGenerationCompleted(jobId, request, images, meta, durationM
   );
   if (request.userId) {
     await db.query(
-      'UPDATE billing.credit_balances SET balance = GREATEST(balance - 1, 0), lifetime_spent = lifetime_spent + 1, updated_at = now() WHERE user_id = $1',
-      [request.userId],
-    );
-    await db.query(
-      `INSERT INTO billing.credit_transactions (user_id, amount, kind, reason, reference_type, reference_id)
-       VALUES ($1, -1, 'generation', 'Asset generation', 'generation', $2)`,
-      [request.userId, jobId],
-    );
-    await db.query(
       `INSERT INTO billing.usage_events (user_id, event_type, quantity, reference_type, reference_id)
        VALUES ($1, 'generation', 1, 'generation', $2)`,
       [request.userId, jobId],
@@ -186,8 +192,15 @@ async function recordGenerationCompleted(jobId, request, images, meta, durationM
   }
 }
 
-async function recordGenerationFailed(jobId, error, durationMs) {
+async function recordGenerationFailed(jobId, request, error, durationMs) {
   const db = await getDb();
+  if (request.userId && request.creditReserved) {
+    try {
+      await refundCredit(request.userId, jobId, 'Generation failed, credit refunded');
+    } catch (refundError) {
+      log.error(`Credit refund failed for job ${jobId}`, refundError);
+    }
+  }
   await db.query(
     `UPDATE studio.generations SET status = 'failed', error_message = $2, duration_ms = $3, completed_at = now() WHERE id = $1`,
     [jobId, String(error?.message || 'Generation failed').slice(0, 500), durationMs],

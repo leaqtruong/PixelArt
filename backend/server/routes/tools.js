@@ -3,8 +3,19 @@ import { startToolJob, runUtility } from '../services/tools-service.js';
 import { decodeDataUrl } from '../services/imaging/base64.js';
 import { AppError } from '../utils/errors.js';
 import { clampInt, clampNumber, normalizeText } from '../utils/validate.js';
+import { config } from '../config.js';
 
 export const toolsRouter = Router();
+
+function requireUser(req) {
+  if (!req.user) throw new AppError(401, 'Sign in or create a free account to use PixelLab Cloud tools.', 'auth_required');
+}
+
+function requirePixelLab() {
+  if (!config.pixellab.token) {
+    throw new AppError(503, 'PixelLab Cloud needs a token. Add PIXELLAB_TOKEN to .env and restart the studio.', 'pixellab_not_configured');
+  }
+}
 
 function requireText(value, label, max = 2000) {
   const text = normalizeText(value, max);
@@ -27,6 +38,8 @@ function pick(value, allowed, fallback) {
 }
 
 toolsRouter.post('/tools/character', (req, res) => {
+  requireUser(req);
+  requirePixelLab();
   const body = req.body || {};
   const payload = {
     description: requireText(body.description, 'Character description'),
@@ -45,6 +58,8 @@ toolsRouter.post('/tools/character', (req, res) => {
 });
 
 toolsRouter.post('/tools/animate', (req, res) => {
+  requireUser(req);
+  requirePixelLab();
   const body = req.body || {};
   if (!body.image) throw new AppError(400, 'A first frame image is required.', 'image_required');
   const { buffer } = decodeDataUrl(body.image);
@@ -63,6 +78,8 @@ toolsRouter.post('/tools/animate', (req, res) => {
 });
 
 toolsRouter.post('/tools/tileset', (req, res) => {
+  requireUser(req);
+  requirePixelLab();
   const body = req.body || {};
   const payload = {
     lowerDescription: requireText(body.lowerDescription, 'Lower terrain description', 1000),
@@ -81,6 +98,8 @@ toolsRouter.post('/tools/tileset', (req, res) => {
 });
 
 toolsRouter.post('/tools/edit', (req, res) => {
+  requireUser(req);
+  requirePixelLab();
   const body = req.body || {};
   if (!body.image) throw new AppError(400, 'An image to edit is required.', 'image_required');
   const { buffer } = decodeDataUrl(body.image);
@@ -109,6 +128,10 @@ toolsRouter.post('/tools/utility', async (req, res, next) => {
       backgroundRemovalTask: pick(body.backgroundRemovalTask, ['remove_simple_background', 'remove_complex_background'], 'remove_simple_background'),
       text: normalizeText(body.text, 500),
     };
+    if (payload.provider === 'pixellab') {
+      requireUser(req);
+      requirePixelLab();
+    }
     const result = await runUtility(payload);
     res.json(result);
   } catch (error) {
