@@ -31,5 +31,7 @@ app/.build/
 /pgsql/
 /pixelforge-pgdata/
 
-# Editor / assistant local state
-.commandcode/
+# Editor / assistant local state (taste is shared)
+.commandcode/*
+!.commandcode/taste/
+!.commandcode/taste/**
