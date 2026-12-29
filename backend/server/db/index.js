@@ -132,7 +132,7 @@ async function seedModels(client) {
     ['PixelForge Pixel LoRA', 'v5', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v5', true, 'Trained on 6,079 CC0 assets (sprites, backgrounds, UI, icons).'],
     ['PixelForge Pixel LoRA', 'v2', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v2', false, 'Former champion; 5,034 sprites.'],
     ['PixelForge Pixel LoRA', 'v4', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v4', false, 'Crisp-caption experiment; not promoted.'],
-    ['PixelForge Pixel LoRA', 'v6', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v6', false, 'Min-SNR + noise-offset run on 6,774 assets, 1,500 steps.'],
+    ['PixelForge Pixel LoRA', 'v6', 'lora', 'stabilityai/stable-diffusion-xl-base-1.0', 'training/output/lora_real_v6', false, 'Min-SNR + noise-offset run on 6,774 assets, 1,500 steps; evaluated, not promoted (v5 remains active).'],
   ];
   for (const [name, version, kind, base, filePath, active, notes] of models) {
     const exists = await client.query(

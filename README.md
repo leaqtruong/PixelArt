@@ -219,7 +219,8 @@ On a 12 GB RTX 3060: rank-32 attention LoRA, 512 px, batch 1, BF16, ~1.8 s per s
 > The training set is **real, non-AI CC0 art** only - DCSS, Kenney, Lostgarden, Pixel-boy,
 > Pixel Frog and small effect packs (6,774 images: sprites, backgrounds, UI, icons). The
 > synthetic HF sets and self-generated sprites are excluded (see `training/dataset/SOURCES.md`).
-> Active LoRA v5 was trained on 6,079 images; v6 extends the same recipe to 6,774 images.
+> Active LoRA v5 was trained on 6,079 images. v6 extends the recipe to 6,774 images for 1,500
+> steps and is evaluated as a non-promoted candidate: mean sharpness 8.79 vs v5 8.90, so v5 stays active.
 
 ## Project structure
 

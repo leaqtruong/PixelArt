@@ -177,6 +177,21 @@ hold up; otherwise keep the champion.
 | `lora_real_v3` | +2,500 steps from v2, LR 3e-5, no caption change | Rejected - drifted (duplicate wizard, muddier grass) |
 | `lora_real_v4` | +900 steps from v2, LR 1e-5, crisp-edge captions, latent reuse | Not promoted - v4-300 tied v2 (mean sharpness 7.74 vs 7.73); v4-600/900 slightly softer. Kept as evaluation data |
 | `lora_real_v5` | +1,000 steps from v2 (LR 1e-5, crisp captions) on expanded 6,079-image set: sprites + backgrounds + UI + icons | **Promoted** - characters/items hold v2 quality, skeleton and backgrounds slightly sharper (forest 7.01 vs 6.92, valley 6.39 vs 6.26), plus new background/UI/icon coverage. See `training/output/eval_real_v5/` |
+| `lora_real_v6` | +1,500 steps from v5 on 6,774 images (1,000 steps, interrupted, then resumed from `step-01000` for 500 steps at LR 3e-6), Min-SNR gamma 5, noise offset 0.05, crisp captions | Not promoted - mean sharpness 8.79 vs v5 8.90, edge density 0.0930 vs 0.0953. Wizard and skeleton look cleaner, but metrics did not beat the champion. Kept as evaluation data in `training/output/lora_real_v6/` and `training/output/eval_real_v6/` |
+
+v6 continuation command used after the interruption:
+
+```powershell
+.\.venv\Scripts\python.exe training\scripts\train_lora_sdxl.py `
+  --dataset training\dataset\train_expanded\10_style `
+  --extra-dataset training\dataset\train_extra\10_style `
+  --resume training\output\lora_real_v6\step-01000 `
+  --output training\output\lora_real_v6 `
+  --cache training\output\cache_6774_512_26fc9e9f9c.pt `
+  --steps 500 --resolution 512 --rank 32 --alpha 32 --lr 3e-6 --warmup 0.02 `
+  --caption-suffix "crisp pixel art, sharp pixel edges, hard edges, no anti-aliasing" `
+  --min-snr-gamma 5 --noise-offset 0.05 --save-every 0 --seed 47
+```
 
 The bigger crispness win came from inference framing: appending
 `crisp pixel art, sharp pixel edges, hard edges, no anti-aliasing` to the prompt and
