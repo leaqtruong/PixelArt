@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RuApp.Views.ProviderModelPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    KeyDown="OnPickerKeyDown"
+    Width="344">
+
+    <StackPanel Spacing="0">
+        <!-- The field is a well sunk into the flyout surface, not a rule under a bare
+             box. An underline read as a divider between two lists rather than as the
+             one control the reader is meant to touch, and it was the first thing the
+             panel showed.
+
+             The margins are not a number that looks right, they are two alignments:
+             the well's outer margin is the list's own padding, and its inner padding
+             is the width the row reserves for the selection bar on the left and the
+             row's right padding on the right. A panel whose whole argument is a
+             column of numbers cannot open with its own field hanging out of line
+             with the column it filters. -->
+        <Border x:Name="PickerSearchWell"
+                Margin="6,8,6,0"
+                Height="34"
+                CornerRadius="{StaticResource AppInsetCornerRadius}"
+                Background="{StaticResource RuCanvasBrush}">
+            <Grid ColumnDefinitions="Auto,*"
+                  Padding="11,0,8,0">
+                <FontIcon Glyph="&#xE721;"
+                          FontSize="{StaticResource RuFontSize12}"
+                          Foreground="{StaticResource RuMutedBrush}"
+                          VerticalAlignment="Center"
+                          Margin="0,0,8,0" />
+                <TextBox x:Name="PickerSearchBox"
+                         Grid.Column="1"
+                         AutomationProperties.AutomationId="ModelSearchBox"
+                         AutomationProperties.Name="Search models"
+                         PlaceholderText="Search models or providers"
+                         TextChanged="OnPickerSearchTextChanged"
+                         FontFamily="{StaticResource RuUiFontFamily}"
+                         FontSize="{StaticResource RuFontSize13}"
+                         MinHeight="0"
+                         Padding="0"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         IsSpellCheckEnabled="False"
+                         Foreground="{StaticResource RuInkBrush}">
+                    <TextBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource RuMutedColor}" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
+                        <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
+                        <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                        <Thickness x:Key="TextControlThemePadding">0</Thickness>
+                    </TextBox.Resources>
+                </TextBox>
+            </Grid>
+        </Border>
+
+        <!-- A catalog of several hundred models is a list, not a document, so the list
+             is the panel's floor: anything taller than this and the flyout stops being a
+             flyout. The scrollbar resources below stay as they are, tuned thin, because
+             a stock WinUI scrollbar is wider than the row text beside it. -->
+        <ScrollViewer x:Name="PickerScroll" MaxHeight="300"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      HorizontalScrollMode="Disabled"
+                      Padding="6,6,6,10">
+            <ScrollViewer.Resources>
+                <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="ScrollBarForeground" Color="Transparent" />
+                <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource RuLineColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource RuMutedColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource RuAccentColor}" />
+                <SolidColorBrush x:Key="ScrollBarThumbFillDisabled" Color="Transparent" />
+                <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+                <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+                <SolidColorBrush x:Key="ScrollBarTrackFillDisabled" Color="Transparent" />
+                <x:Double x:Key="ScrollBarSize">5</x:Double>
+            </ScrollViewer.Resources>
+            <StackPanel x:Name="PickerListContainer" Spacing="2" />
+        </ScrollViewer>
+
+    </StackPanel>
+</UserControl>

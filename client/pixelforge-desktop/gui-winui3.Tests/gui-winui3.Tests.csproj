@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <!-- One Markdig in the graph: the GUI engine and Terminal.Gui (via RuAgent.Cli)
+         both use the unsigned Markdig package at the central version. -->
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\gui-winui3\RuApp.csproj" />
+    <!-- The free-tier predicate is duplicated in the CLI TUI and the GUI picker;
+         the cross-pin test calls both real implementations. -->
+    <ProjectReference Include="..\backend-dotnet\RuAgent.Cli\RuAgent.Cli.csproj" />
+  </ItemGroup>
+</Project>

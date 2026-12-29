@@ -1,0 +1,121 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+
+namespace RuAgent.Hosting;
+
+public sealed class PublicHostRuntimeOptions
+{
+    public const int DefaultPublicPort = 0;
+    public const string DefaultBindUrl = "http://127.0.0.1:0";
+
+    public int PublicPort { get; init; } = DefaultPublicPort;
+    public string ProjectRoot { get; init; } = Directory.GetCurrentDirectory();
+    public string DataRoot { get; init; } = string.Empty;
+    public string LogRoot { get; init; } = string.Empty;
+    public string DescriptorPath { get; init; } = string.Empty;
+    public string InstanceNonce { get; init; } = GenerateNonce();
+
+    public static PublicHostRuntimeOptions Create(
+        string projectRoot,
+        string? dataRoot = null,
+        string? logRoot = null,
+        int publicPort = DefaultPublicPort,
+        string? instanceNonce = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(projectRoot);
+        if (publicPort != 0 && (publicPort < 1024 || publicPort > 65535))
+            throw new ArgumentOutOfRangeException(nameof(publicPort));
+        var resolvedProjectRoot = Path.GetFullPath(projectRoot);
+        var resolvedDataRoot = string.IsNullOrWhiteSpace(dataRoot) ? string.Empty : Path.GetFullPath(dataRoot.Trim());
+        var resolvedLogRoot = string.IsNullOrWhiteSpace(logRoot) ? ResolveLogRoot(resolvedProjectRoot, null) : Path.GetFullPath(logRoot.Trim());
+        var descriptorPath = ResolveDescriptorPath(resolvedDataRoot, resolvedLogRoot, resolvedProjectRoot);
+
+        return new PublicHostRuntimeOptions
+        {
+            PublicPort = publicPort,
+            ProjectRoot = resolvedProjectRoot,
+            DataRoot = resolvedDataRoot,
+            LogRoot = resolvedLogRoot,
+            DescriptorPath = descriptorPath,
+            InstanceNonce = string.IsNullOrWhiteSpace(instanceNonce) ? GenerateNonce() : instanceNonce!,
+        };
+    }
+
+    public static string ResolveDescriptorPath(string? dataRoot, string? logRoot, string? projectRoot = null)
+    {
+        var root = string.IsNullOrWhiteSpace(dataRoot)
+            ? (string.IsNullOrWhiteSpace(logRoot) ? GetDefaultLocalAppDataRoot(projectRoot) : Path.GetFullPath(logRoot))
+            : Path.GetFullPath(dataRoot.Trim());
+        // Descriptor lives under business data root; if dataRoot isolated, use it directly.
+        // Otherwise use LocalAppData\PixelForge\runtime_descriptor.json
+        if (!string.IsNullOrWhiteSpace(dataRoot))
+        {
+            return Path.Combine(root, "runtime_descriptor.json");
+        }
+        var businessRoot = GetDefaultBusinessRoot(projectRoot);
+        return Path.Combine(businessRoot, "runtime_descriptor.json");
+    }
+
+    public static string ResolveLogRoot(string projectRoot, string? configuredLogRoot)
+    {
+        var explicitLogRoot = !string.IsNullOrWhiteSpace(configuredLogRoot)
+            ? configuredLogRoot.Trim()
+            : Environment.GetEnvironmentVariable("RU_LOG_ROOT");
+        if (!string.IsNullOrWhiteSpace(explicitLogRoot))
+        {
+            var resolved = Path.GetFullPath(explicitLogRoot);
+            Directory.CreateDirectory(resolved);
+            return resolved;
+        }
+        var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrWhiteSpace(localAppData))
+            localAppData = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (string.IsNullOrWhiteSpace(localAppData))
+            localAppData = projectRoot;
+        var logRoot = Path.Combine(localAppData, "PixelForge", "logs");
+        Directory.CreateDirectory(logRoot);
+        return logRoot;
+    }
+
+    public static string GetDefaultBusinessRoot(string? projectRoot)
+    {
+        var dataRootEnv = Environment.GetEnvironmentVariable("RU_DATA_ROOT");
+        if (!string.IsNullOrWhiteSpace(dataRootEnv))
+            return Path.GetFullPath(dataRootEnv.Trim());
+        var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrWhiteSpace(localAppData))
+            localAppData = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (string.IsNullOrWhiteSpace(localAppData))
+            localAppData = projectRoot ?? Directory.GetCurrentDirectory();
+        return Path.Combine(localAppData, "PixelForge");
+    }
+
+    public static string GetDefaultLocalAppDataRoot(string? projectRoot)
+    {
+        return GetDefaultBusinessRoot(projectRoot);
+    }
+
+    public static int FindFreeLoopbackPort()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+        return port;
+    }
+
+    public static string GenerateNonce()
+    {
+        var bytes = new byte[16];
+        RandomNumberGenerator.Fill(bytes);
+        return Convert.ToHexString(bytes).ToLowerInvariant();
+    }
+
+    public static string GenerateBearerToken()
+    {
+        var bytes = new byte[32];
+        RandomNumberGenerator.Fill(bytes);
+        return Convert.ToHexString(bytes).ToLowerInvariant();
+    }
+}

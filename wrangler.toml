@@ -1,0 +1,8 @@
+name = "pixelforge-studio"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "frontend"
+
+# Set the backend URL for the Pages worker proxy:
+#   Dashboard: Workers & Pages -> your project -> Settings -> Variables and Secrets -> API_ORIGIN
+#   CLI:       npx wrangler pages secret put API_ORIGIN --project-name pixelforge-studio
+# Example: API_ORIGIN = "https://pixelforge-api.example.com"

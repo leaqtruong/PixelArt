@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The agent border calls DirectComposition through its COM vtables (ADR 0073). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>PixelForge.Broker</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="Jint" />
+    <PackageReference Include="Acornima" />
+    <PackageReference Include="PdfPig" />
+    <!-- The agent border draws with Direct3D 11 (ADR 0073). -->
+    <PackageReference Include="Vortice.Direct3D11" />
+    <PackageReference Include="Vortice.D3DCompiler" />
+    <ProjectReference Include="..\RuAgent.Protocol\RuAgent.Protocol.csproj" />
+    <!-- Built-in skills (create-plugin) ship next to the Host; see BuiltInSkills.Root. -->
+    <None Update="skills-builtin\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Tools\Computer\Border\Border.hlsl" LogicalName="RuAgent.Broker.Border.Border.hlsl" />
+    <EmbeddedResource Include="Tools\Computer\Border\BorderColor.hlsli" LogicalName="RuAgent.Broker.Border.BorderColor.hlsli" />
+    <EmbeddedResource Include="..\..\README.md" LogicalName="RuAgent.Broker.HelpDocs.ru-overview.md" />
+    <EmbeddedResource Include="..\..\docs\architecture.md" LogicalName="RuAgent.Broker.HelpDocs.architecture.md" />
+    <EmbeddedResource Include="..\..\docs\operations\runtime-behavior.md" LogicalName="RuAgent.Broker.HelpDocs.runtime.md" />
+    <EmbeddedResource Include="..\..\docs\operations\agent-tools.md" LogicalName="RuAgent.Broker.HelpDocs.agent-tools.md" />
+    <EmbeddedResource Include="..\..\docs\operations\provider-catalog.md" LogicalName="RuAgent.Broker.HelpDocs.provider-catalog.md" />
+  </ItemGroup>
+  <!-- Publish Properties -->
+  <PropertyGroup>
+    <!-- Release precompiles the assemblies to native code with crossgen2, so the
+         startup path does not pay JIT cost on first use. Debug stays uncompiled to
+         keep incremental builds fast. -->
+    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
+    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+  </PropertyGroup>
+</Project>

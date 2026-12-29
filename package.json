@@ -1,0 +1,29 @@
+{
+  "name": "ai-pixel-art-creator",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pixel art studio with a multi-page frontend, Express API, and Diffusers engine.",
+  "main": "backend/server/index.js",
+  "scripts": {
+    "start": "node backend/server/index.js",
+    "dev": "node --watch backend/server/index.js",
+    "db:apply": "node database/apply.mjs",
+    "engine": "py backend/engine/server.py",
+    "engine:install": "powershell -ExecutionPolicy Bypass -File scripts/setup-engine.ps1",
+    "pages:dev": "npx wrangler pages dev frontend",
+    "deploy:pages": "npx wrangler pages deploy frontend"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.4",
+    "express": "^4.21.2",
+    "pg": "^8.23.1",
+    "sharp": "^0.34.2",
+    "vue": "^3.5.48"
+  }
+}

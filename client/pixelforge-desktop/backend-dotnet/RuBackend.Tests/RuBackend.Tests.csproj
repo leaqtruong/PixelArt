@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RuAgent.Broker\RuAgent.Broker.csproj" Aliases="Broker" />
+    <ProjectReference Include="..\RuAgent.Harness.Core\RuAgent.Harness.Core.csproj" />
+    <ProjectReference Include="..\RuAgent.Harness.Persistence\RuAgent.Harness.Persistence.csproj" />
+    <ProjectReference Include="..\RuAgent.Client\RuAgent.Client.csproj" />
+    <ProjectReference Include="..\RuAgent.Protocol\RuAgent.Protocol.csproj" />
+    <ProjectReference Include="..\RuBackend\RuBackend.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\RuAgent.Harness.Core.Tests\Conformance\ToolGatewayConformance.cs" Link="Conformance\ToolGatewayConformance.cs" />
+    <!-- Shared test double: the production Harness.Core keeps only IModelContextLimitProvider. -->
+    <Compile Include="..\RuAgent.Harness.Core.Tests\Fakes\StaticModelContextLimitProvider.cs" Link="Fakes\StaticModelContextLimitProvider.cs" />
+  </ItemGroup>
+</Project>

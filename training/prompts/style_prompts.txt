@@ -1,0 +1,41 @@
+# One prompt per line. The generator cycles through these across seeds.
+a brave knight in silver armor holding a sword
+a fire wizard with a staff and red robes
+a blue slime monster with big eyes
+a cyberpunk samurai with a neon katana
+a cute green dragon with small wings
+a rogue elf with a bow
+a robot with a single glowing eye
+a pirate captain with a hat and cutlass
+a skeleton warrior with a rusty shield
+a mushroom mage with a spotted cap
+a ninja in dark clothes
+a dwarf blacksmith with a hammer
+a ghost with a floating sheet body
+a vampire count with a cape
+a mech pilot in an exosuit
+a forest druid with antlers
+a desert nomad with a scarf
+a crystal golem
+a plague doctor with a beak mask
+a space marine with a blaster
+a fire fox with a flaming tail
+a tiny bat with purple wings
+a rock turtle with a mossy shell
+an ice wolf with blue fur
+a swamp frog with a crown
+a health potion in a glass bottle
+a golden treasure chest
+a wooden shield with an iron boss
+a magic scroll with glowing runes
+a ruby amulet on a chain
+a stone lantern with a warm light
+a wooden barrel with iron bands
+a medieval wooden signpost
+a treasure map on parchment
+a campfire with logs and flames
+a small pine tree on a grass tile
+a mossy rock on a grass tile
+a wooden bridge section
+a stone castle wall segment
+a crystal cave entrance

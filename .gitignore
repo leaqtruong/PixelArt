@@ -1,0 +1,35 @@
+node_modules/
+.env
+__pycache__/
+*.pyc
+.venv/
+data/outputs/*
+!data/outputs/.gitkeep
+data/models/*
+!data/models/.gitkeep
+data/gallery.json
+data/pixelforge-db/
+data/.app-secret
+*.log
+logs/
+.wrangler/
+.dev.vars
+training/dataset/
+training/output/
+.DS_Store
+
+# Compiled desktop distributable and build outputs
+tools/
+client/PixelForgeDesktop/
+client/pixelforge-desktop/**/bin/
+client/pixelforge-desktop/**/obj/
+client/pixelforge-desktop/**/publish/
+client/pixelforge-desktop/**/.vs/
+client/pixelforge-desktop/**/TestResults/
+Build.exe
+*.zip
+pgsql/
+pixelforge-pgdata/
+
+# Editor / assistant local state
+.commandcode/

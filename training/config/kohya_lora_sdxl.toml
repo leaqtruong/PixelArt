@@ -1,0 +1,46 @@
+# Optional: train with kohya_ss sd-scripts instead of the bundled trainer.
+# Install: git clone https://github.com/kohya-ss/sd-scripts
+# Then adjust paths and run:
+#   accelerate launch --num_cpu_threads_per_process 4 sdxl_train_network.py --config_file training/config/kohya_lora_sdxl.toml
+
+[general]
+pretrained_model_name_or_path = "stabilityai/stable-diffusion-xl-base-1.0"
+output_dir = "training/output/kohya"
+output_name = "pixelforge_style"
+logging_dir = "training/output/kohya/logs"
+save_model_as = "safetensors"
+max_train_steps = 1200
+save_every_n_steps = 300
+seed = 42
+
+[network]
+network_module = "networks.lora"
+network_dim = 16
+network_alpha = 16
+
+[optimizer]
+optimizer_type = "AdamW8bit"
+learning_rate = 1e-4
+lr_scheduler = "cosine"
+lr_warmup_steps = 60
+max_grad_norm = 1.0
+
+[dataset]
+resolution = "512,512"
+batch_size = 1
+enable_bucket = true
+cache_latents = true
+cache_text_encoder_outputs = true
+
+[[datasets]]
+[[datasets.subsets]]
+image_dir = "training/dataset/train/10_style"
+num_repeats = 4
+caption_extension = ".txt"
+
+[performance]
+mixed_precision = "bf16"
+gradient_checkpointing = true
+xformers = true
+no_half_vae = true
+sdpa = true

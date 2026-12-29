@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palette & cleanup utilities - PixelForge</title>
+  <meta name="description" content="Reduce colors onto a fixed palette or remove backgrounds from pixel art.">
+  <meta name="theme-color" content="#0f1420">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pixel.css">
+  <link rel="stylesheet" href="/css/account.css">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/pages/tool-page.js"></script>
+</head>
+<body data-page="tool" data-tool="utility">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="PixelForge home">
+          <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="10" width="12" height="3" fill="currentColor"/>
+            <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="6" y="3" width="3" height="7" fill="currentColor"/>
+            <rect x="11" y="6" width="3" height="4" fill="currentColor"/>
+            <rect x="3" y="6" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="7" y="4" width="1" height="1" style="fill: var(--gold)"/>
+            <rect x="12" y="6" width="1" height="1" style="fill: var(--gold)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">PixelForge</span>
+            <span class="brand-sub">Pixel art studio</span>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="Main">
+          <a class="nav-link" href="studio.html">Studio</a>
+          <a class="nav-link" href="character.html">Character</a>
+          <a class="nav-link" href="background.html">Background</a>
+          <a class="nav-link" href="civitai.html">Civitai</a>
+          <a class="nav-link" href="account.html">Account</a>
+        </nav>
+
+                <div class="topbar-right">
+          <div class="provider-status" id="provider-status" aria-label="Provider status"></div>
+          <a class="btn ghost small topbar-signin" href="account.html">Sign in</a>
+          <a class="btn primary small" href="account.html?mode=register">Start free</a>
+        </div>
+      </div>
+  </header>
+
+  <main class="app" id="main">
+    <nav class="tool-rail panel" aria-label="Creative tools">
+        <span class="tool-group-label">Create</span>
+        <a class="tool-btn" href="character.html" data-tool="create">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/character.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Character</span>
+        </a>
+        <a class="tool-btn" href="background.html" data-tool="background">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/background.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Background</span>
+        </a>
+        <a class="tool-btn" href="rotations.html" data-tool="character" data-requires="pixellab">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/compass.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Rotations</span>
+        </a>
+        <a class="tool-btn" href="civitai.html" data-tool="civitai">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/civitai.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Civitai</span>
+        </a>
+        <span class="tool-group-label">Animate & edit</span>
+        <a class="tool-btn" href="animate.html" data-tool="animate" data-requires="pixellab">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/animate.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Animate</span>
+        </a>
+        <a class="tool-btn" href="tileset.html" data-tool="tileset" data-requires="pixellab">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/tileset.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Tileset</span>
+        </a>
+        <a class="tool-btn" href="edit.html" data-tool="edit" data-requires="pixellab">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/edit.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Edit</span>
+        </a>
+        <span class="tool-group-label">Utilities</span>
+        <a class="tool-btn" href="convert.html" data-tool="convert">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/convert.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Convert</span>
+        </a>
+        <a class="tool-btn active" href="utility.html" data-tool="utility" aria-current="page">
+          <span class="tool-glyph" aria-hidden="true"><img src="/assets/icons/utility.png" alt="" width="36" height="36"></span>
+          <span class="tool-label">Utility</span>
+        </a>
+    </nav>
+
+    <section class="workspace">
+        <div class="panel preview">
+          <div class="preview-stage" id="preview-stage">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-glyph" aria-hidden="true">▦</span>
+              <h2>Your canvas is empty</h2>
+              <p>Describe what you want and generate your first asset.</p>
+            </div>
+            <img id="preview-image" class="pixelated hidden" alt="Selected pixel art">
+          </div>
+          <div class="frame-strip hidden" id="frame-strip"></div>
+          <div class="preview-bar">
+            <div class="preview-meta" id="preview-meta">No image selected</div>
+            <div class="preview-actions">
+              <div class="zoom-group" id="zoom-group" role="group" aria-label="Zoom">
+                <button type="button" data-zoom="1" aria-pressed="false">1×</button>
+                <button type="button" data-zoom="2" aria-pressed="false">2×</button>
+                <button type="button" data-zoom="4" aria-pressed="false">4×</button>
+                <button type="button" data-zoom="8" aria-pressed="false">8×</button>
+              </div>
+              <div class="download-group hidden" id="download-group">
+                <a id="download-jpg" class="btn primary small" download>Download JPG</a>
+                <a id="download-png" class="btn ghost small" download>PNG</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-status hidden" id="job-status" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="job-status-text">Working…</span>
+          </div>
+        </div>
+
+        <div class="panel gallery-panel">
+          <div class="gallery-head">
+            <div class="section-head">
+              <h2>Your assets</h2>
+              <span id="gallery-count">0 assets</span>
+            </div>
+            <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter assets">
+              <button type="button" data-kind="all" aria-pressed="true">All</button>
+              <button type="button" data-kind="character" aria-pressed="false">Characters</button>
+              <button type="button" data-kind="background" aria-pressed="false">Backgrounds</button>
+              <button type="button" data-kind="other" aria-pressed="false">Tools</button>
+            </div>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </div>
+    </section>
+
+    <aside class="panel inspector">
+      <div class="inspector-head">
+        <h2 id="tool-title">Palette & cleanup utilities</h2>
+        <p id="tool-blurb">Reduce colors onto a fixed palette, or remove a background with PixelLab. Useful for making assets game-ready.</p>
+      </div>
+      <div id="tool-body" class="inspector-body"></div>
+    </aside>
+  </main>
+
+    <footer class="footer">
+    <span>PixelForge · Pixel art studio</span>
+    <span>Web and desktop stay in sync</span>
+    <span><a href="account.html">Account</a> · <a href="sync.html">Device Sync</a></span>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

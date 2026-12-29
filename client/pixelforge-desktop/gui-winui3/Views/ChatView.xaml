@@ -1,0 +1,2187 @@
+<UserControl
+    x:Class="RuApp.Views.ChatView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:RuApp.Models"
+    xmlns:controls="using:RuApp.Controls"
+    xmlns:services="using:RuApp.Services"
+    xmlns:views="using:RuApp.Views"
+    mc:Ignorable="d"
+    KeyDown="OnChatSurfaceKeyDown"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Stretch">
+
+    <UserControl.Resources>
+        <!-- Invisible pointer target laid over an inline referenced-chat title. The TextBox paints
+             the words; this only gives the already-underlined title a click, tooltip and hand cursor. -->
+        <Style x:Key="ComposerInlineReferenceHitStyle" TargetType="HyperlinkButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="UseSystemFocusVisuals" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="HyperlinkButton">
+                        <Border Background="Transparent" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--
+          Row-detail toggle: an activity row's header with none of the button
+          chrome in any state. Hover and press change nothing; the chevron flip is
+          the only affordance. Keyboard focus still draws the system rectangle.
+          It serves every row that has something to fold away - today the thinking
+          quote block and the edit diff.
+        -->
+        <Style x:Key="RowDetailToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <ContentPresenter x:Name="Content"
+                                          Background="{TemplateBinding Background}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="Left"
+                                          VerticalContentAlignment="Center">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver" />
+                                    <VisualState x:Name="Pressed" />
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Checked" />
+                                    <VisualState x:Name="Unchecked" />
+                                    <VisualState x:Name="Indeterminate" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </ContentPresenter>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="UserMessageTemplate" x:DataType="models:ChatMessageItem">
+            <!-- More air above than below: the gap marks where a new turn begins. -->
+            <Grid Margin="0,28,0,0" HorizontalAlignment="Stretch">
+                <Grid x:Name="MessageColumn"
+                      HorizontalAlignment="Center"
+                      Loaded="OnMessageColumnLoaded">
+                    <!-- Attachments have their own row; only the typed text gets a bubble. -->
+                    <!-- The transparent background keeps the pointer "over the message" in
+                         the gaps, so the actions under the bubble stay reachable. -->
+                    <StackPanel MaxWidth="{x:Bind ContentWidth, Mode=OneWay}" HorizontalAlignment="Right" Spacing="8"
+                                Background="Transparent"
+                                PointerEntered="OnUserMessagePointerEntered"
+                                PointerExited="OnUserMessagePointerExited">
+                        <StackPanel.ContextFlyout>
+                            <MenuFlyout AreOpenCloseAnimationsEnabled="False">
+                                <MenuFlyoutItem Text="Copy" Click="OnCopyMessageContentClick" Tag="{x:Bind}" />
+                                <MenuFlyoutItem Text="Rewind to here" Click="OnRewindToMessageClick" Tag="{x:Bind}"
+                                                Visibility="{x:Bind CanRewind, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            </MenuFlyout>
+                        </StackPanel.ContextFlyout>
+                        <!-- A reopened turn keeps the recorded image count but not the
+                             image references yet, so it says so instead of looking empty. -->
+                        <Border Visibility="{x:Bind HasMissingImages, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                HorizontalAlignment="Right"
+                                Background="{StaticResource RuBackdropInsetBrush}"
+                                BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                CornerRadius="{StaticResource AppPillCornerRadius}" Padding="10,5"
+                                ToolTipService.ToolTip="The images were stored with this turn but are not displayed after reopening the conversation.">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xEB9F;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuMutedBrush}" />
+                                <TextBlock Text="{x:Bind MissingImagesLabel, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}"
+                                           Foreground="{StaticResource RuMutedBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <ScrollViewer HorizontalAlignment="Right" MaxWidth="{x:Bind ContentWidth, Mode=OneWay}"
+                                      HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                                      HorizontalContentAlignment="Right"
+                                      Visibility="{x:Bind HasAttachments, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl x:Name="UserMessageAttachments" ItemsSource="{x:Bind Attachments, Mode=OneWay}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ImageAttachmentItem">
+                                        <Grid Margin="0,0,0,4">
+                                            <!-- Image Rendering -->
+                                            <Border Visibility="{x:Bind IsImage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                     MaxWidth="240" MaxHeight="180" Width="140" Height="105" CornerRadius="{StaticResource AppCardCornerRadius}"
+                                                    Background="{StaticResource RuCanvasBrush}"
+                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1">
+                                                <HyperlinkButton Click="OnImageAttachmentClick" Tag="{x:Bind}"
+                                                                 AutomationProperties.Name="{x:Bind FileName, Mode=OneWay}"
+                                                                 Padding="0" Background="Transparent" BorderThickness="0"
+                                                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                                                 HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                                                    <Image Source="{x:Bind PreviewImage, Mode=OneWay}" Stretch="UniformToFill" />
+                                                </HyperlinkButton>
+                                            </Border>
+
+                                            <!-- Document / Code File Pill Badge -->
+                                            <Border Visibility="{x:Bind IsDocument, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                                    Background="{StaticResource RuBackdropInsetBrush}"
+                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                                    Padding="10,6">
+                                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource RuFontSize16}" Foreground="{StaticResource RuAccentBrush}" />
+                                                    <StackPanel Spacing="1">
+                                                        <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource RuFontSize13}" FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <Border x:Name="UserTextBubble" MaxWidth="{x:Bind UserBubbleMaxWidth, Mode=OneWay}"
+                                HorizontalAlignment="Right"
+                                Background="{StaticResource RuBackdropBubbleBrush}"
+                                CornerRadius="18,18,6,18" Padding="16,12"
+                                Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <controls:MarkdownBlock x:Name="UserTextBlock"
+                                                    MarkdownText="{x:Bind StyledContent, Mode=OneWay}"
+                                                    AllowSessionReferenceLinks="True"
+                                                    Foreground="{StaticResource RuInkBrush}"
+                                                    FontFamily="{StaticResource RuUiFontFamily}" />
+                        </Border>
+                        <!-- Always laid out and only faded, so hovering never moves the chat. -->
+                        <StackPanel x:Name="UserMessageActions" Opacity="0" Height="24" Margin="0,-8,0,0"
+                                    Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right">
+                            <TextBlock Text="{x:Bind SentTimeLabel, Mode=OneWay}"
+                                       FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
+                                       Foreground="{StaticResource RuMutedBrush}"
+                                       VerticalAlignment="Center" />
+                            <!-- The same rewind as the context menu's "Rewind to here", one click away. -->
+                            <Button x:Name="UserMessageRewind" Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
+                                    Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                    Click="OnRewindToMessageClick" Tag="{x:Bind}"
+                                    GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
+                                    Visibility="{x:Bind CanRewind, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    AutomationProperties.Name="Rewind to this message"
+                                    ToolTipService.ToolTip="Rewind to here">
+                                <FontIcon Glyph="&#xE7A7;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                            </Button>
+                            <Button Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
+                                    Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                    Click="OnCopyUserMessageClick" Tag="{x:Bind}"
+                                    GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
+                                    Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    AutomationProperties.Name="Copy message">
+                                <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AgentActivityTemplate" x:DataType="models:AgentActivityItem">
+            <Grid Margin="0,3"
+                  HorizontalAlignment="Stretch"
+                  Visibility="{x:Bind IsVisibleInFeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                  Loaded="OnActivityItemLoaded"
+                  Unloaded="OnActivityItemUnloaded"
+                   DataContextChanged="OnActivityItemDataContextChanged"
+                   AutomationProperties.LiveSetting="Polite">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0"
+                      x:Name="ActivityHeader"
+                      ColumnDefinitions="Auto,Auto,*,Auto"
+                      ColumnSpacing="8"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center"
+                      Background="Transparent"
+                      Tapped="OnActivityHeaderTapped"
+                      PointerEntered="OnActivityHeaderPointerEntered"
+                      PointerExited="OnActivityHeaderPointerExited">
+                      <!-- The whole line folds, not only the verb: the subject and the
+                           numbers after it are where the eye lands, so a click there opens
+                           the same detail the toggle does (OnActivityHeaderTapped). The
+                           transparent fill makes the empty end of the line hit-testable. -->
+                      <!-- Glyph for the kind of work, then the verb. The verb stays a
+                           named TextBlock: the running sweep and settled tone find it by
+                           name (ChatView.ActivityLabelElementName). -->
+                      <StackPanel Grid.Column="0"
+                                  Orientation="Horizontal"
+                                  Spacing="8"
+                                  Margin="20,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Visibility="{x:Bind ShowPlainHeader, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                          <controls:ActivityRowGlyph Item="{x:Bind}" />
+                          <TextBlock x:Name="AgentActivityText"
+                                     Text="{x:Bind RowVerb, Mode=OneWay}"
+                                     FontFamily="{StaticResource RuUiFontFamily}"
+                                     Foreground="{StaticResource RuInkBrush}"
+                                     TextWrapping="NoWrap"
+                                     TextTrimming="CharacterEllipsis"
+                                     MaxLines="1"
+                                     MaxWidth="320"
+                                     ToolTipService.ToolTip="{x:Bind DisplayTooltip, Mode=OneWay}"
+                                     VerticalAlignment="Center" />
+                          <!--
+                            The running thinking row's live line, right of a separator as
+                            DSH shows it: one clipped line, faded at its right edge while it
+                            streams. A settled row has no line, so both elements collapse
+                            together. Raw accessibility view keeps the polite live region from
+                            announcing every paragraph; the fold still carries the excerpt.
+                          -->
+                          <TextBlock x:Name="ThinkingPreviewSeparator"
+                                     Text="·"
+                                     FontFamily="{StaticResource RuUiFontFamily}"
+                                     Foreground="{StaticResource RuMutedBrush}"
+                                     VerticalAlignment="Center"
+                                     AutomationProperties.AccessibilityView="Raw"
+                                     Visibility="{x:Bind HasThinkingPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                          <TextBlock x:Name="ThinkingPreviewLine"
+                                     Text="{x:Bind ThinkingPreview, Mode=OneWay}"
+                                     FontFamily="{StaticResource RuUiFontFamily}"
+                                     Foreground="{StaticResource RuMutedBrush}"
+                                     TextWrapping="NoWrap"
+                                     TextTrimming="CharacterEllipsis"
+                                     MaxLines="1"
+                                     MaxWidth="360"
+                                     VerticalAlignment="Center"
+                                     AutomationProperties.AccessibilityView="Raw"
+                                     Visibility="{x:Bind HasThinkingPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                      </StackPanel>
+                      <!--
+                        The 20px is the fold chevron's place, kept even when the row has
+                        no toggle: a hidden box that still takes width (14px) plus its
+                        spacing (6px). Without it a run of terminal and thinking rows
+                        starts every other line at a different x, which reads as two
+                        columns that belong to different things.
+                      -->
+                      <!--
+                        Thinking header is its own toggle: the chevron opens the
+                        quote block below. A plain header here would duplicate the
+                        label and leave nothing clickable.
+                      -->
+                      <ToggleButton Grid.Column="0"
+                                    x:Name="ThinkingToggle"
+                                    Visibility="{x:Bind HasThinkingDetail, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    IsChecked="{x:Bind IsThinkingExpanded, Mode=TwoWay}"
+                                    Style="{StaticResource RowDetailToggleStyle}"
+                                    VerticalAlignment="Center"
+                                    PointerEntered="OnActivityTogglePointerEntered"
+                                    PointerExited="OnActivityTogglePointerExited"
+                                    GotFocus="OnActivityToggleGotFocus"
+                                    LostFocus="OnActivityToggleLostFocus"
+                                    AutomationProperties.Name="Toggle thinking details">
+                          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                              <Grid Width="14" VerticalAlignment="Center">
+                                  <FontIcon Glyph="{x:Bind ThinkingChevronGlyph, Mode=OneWay}"
+                                            FontFamily="Segoe MDL2 Assets"
+                                            FontSize="{StaticResource RuFontSize12}"
+                                            Visibility="Collapsed"
+                                            Foreground="{StaticResource RuMutedBrush}"
+                                            VerticalAlignment="Center" />
+                              </Grid>
+                              <controls:ActivityRowGlyph Item="{x:Bind}" />
+                              <TextBlock x:Name="ThinkingLabel"
+                                         Text="{x:Bind RowVerb, Mode=OneWay}"
+                                         FontFamily="{StaticResource RuUiFontFamily}"
+                                         Foreground="{StaticResource RuInkBrush}"
+                                         TextWrapping="NoWrap"
+                                         TextTrimming="CharacterEllipsis"
+                                         MaxLines="1"
+                                         MaxWidth="240"
+                                         ToolTipService.ToolTip="{x:Bind DisplayTooltip, Mode=OneWay}"
+                                         VerticalAlignment="Center" />
+                          </StackPanel>
+                       </ToggleButton>
+                       <!--
+                         The edit row's header is a toggle for the same reason: a long
+                         diff below it is worth folding, and the panel no longer
+                         carries a header of its own to click, so the line the reader
+                         is already looking at is the one that opens it.
+                       -->
+                       <ToggleButton Grid.Column="0"
+                                     x:Name="EditPreviewToggle"
+                                     Visibility="{x:Bind ShowRowDetailToggle, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                     IsChecked="{x:Bind IsEditPreviewExpanded, Mode=TwoWay}"
+                                     Style="{StaticResource RowDetailToggleStyle}"
+                                     VerticalAlignment="Center"
+                                     PointerEntered="OnActivityTogglePointerEntered"
+                                     PointerExited="OnActivityTogglePointerExited"
+                                     GotFocus="OnActivityToggleGotFocus"
+                                     LostFocus="OnActivityToggleLostFocus"
+                                     AutomationProperties.Name="{x:Bind DetailToggleLabel, Mode=OneWay}">
+                           <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                               <Grid Width="14" VerticalAlignment="Center">
+                                   <FontIcon Glyph="{x:Bind EditPreviewChevronGlyph, Mode=OneWay}"
+                                             FontFamily="Segoe MDL2 Assets"
+                                             FontSize="{StaticResource RuFontSize12}"
+                                             Visibility="Collapsed"
+                                             Foreground="{StaticResource RuMutedBrush}"
+                                             VerticalAlignment="Center" />
+                               </Grid>
+                               <controls:ActivityRowGlyph Item="{x:Bind}" />
+                               <TextBlock x:Name="EditPreviewLabel"
+                                          Text="{x:Bind RowVerb, Mode=OneWay}"
+                                          FontFamily="{StaticResource RuUiFontFamily}"
+                                          Foreground="{StaticResource RuInkBrush}"
+                                          TextWrapping="NoWrap"
+                                          TextTrimming="CharacterEllipsis"
+                                          MaxLines="1"
+                                          MaxWidth="240"
+                                          ToolTipService.ToolTip="{x:Bind DisplayTooltip, Mode=OneWay}"
+                                          VerticalAlignment="Center" />
+                           </StackPanel>
+                       </ToggleButton>
+                      <!--
+                        A grouped run of reads or lists is one summary line. Its
+                        header is the fold toggle; the inset list below names every
+                        original row, folded until the reader opens it.
+                      -->
+                      <ToggleButton Grid.Column="0"
+                                    x:Name="FeedGroupToggle"
+                                    Visibility="{x:Bind ShowFeedGroupToggle, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    IsChecked="{x:Bind IsFeedGroupExpanded, Mode=TwoWay}"
+                                    Style="{StaticResource RowDetailToggleStyle}"
+                                    VerticalAlignment="Center"
+                                    PointerEntered="OnActivityTogglePointerEntered"
+                                    PointerExited="OnActivityTogglePointerExited"
+                                    GotFocus="OnActivityToggleGotFocus"
+                                    LostFocus="OnActivityToggleLostFocus"
+                                    AutomationProperties.Name="{x:Bind FeedGroupToggleLabel, Mode=OneWay}">
+                          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                              <Grid Width="14" VerticalAlignment="Center">
+                                  <FontIcon Glyph="{x:Bind FeedGroupChevronGlyph, Mode=OneWay}"
+                                            FontFamily="Segoe MDL2 Assets"
+                                            FontSize="{StaticResource RuFontSize12}"
+                                            Visibility="Collapsed"
+                                            Foreground="{StaticResource RuMutedBrush}"
+                                            VerticalAlignment="Center" />
+                              </Grid>
+                              <controls:ActivityRowGlyph Item="{x:Bind}" />
+                              <TextBlock x:Name="FeedGroupLabel"
+                                         Text="{x:Bind RowVerb, Mode=OneWay}"
+                                         FontFamily="{StaticResource RuUiFontFamily}"
+                                         Foreground="{StaticResource RuInkBrush}"
+                                         TextWrapping="NoWrap"
+                                         TextTrimming="CharacterEllipsis"
+                                         MaxLines="1"
+                                         MaxWidth="240"
+                                         ToolTipService.ToolTip="{x:Bind DisplayTooltip, Mode=OneWay}"
+                                         VerticalAlignment="Center" />
+                          </StackPanel>
+                      </ToggleButton>
+                      <!--
+                        Everything after the verb: the subject it acted on, then the
+                        numbers (range, results, time), the line delta and a failing
+                        exit code. One line; only the subject trims.
+                      -->
+                      <controls:ActivityRowTail Grid.Column="1"
+                                                Grid.ColumnSpan="2"
+                                                x:Name="ActivityTail"
+                                                Item="{x:Bind}" />
+                      <!--
+                        A presented file opens in the read-only preview by tapping the line,
+                        which is pointer-only. This button gives the same action a keyboard
+                        and assistive-technology entry point and names the file it opens;
+                        the header tap ignores clicks inside it so the preview opens once.
+                      -->
+                      <HyperlinkButton Grid.Column="3"
+                                       x:Name="DeliverableOpen"
+                                       Content="Open"
+                                       Style="{StaticResource RuLinkStyle}"
+                                       Padding="0"
+                                       FontSize="{StaticResource RuFontSize11_5}"
+                                       VerticalAlignment="Center"
+                                       Click="OnDeliverableOpenClick"
+                                       Tag="{x:Bind}"
+                                       AutomationProperties.Name="{x:Bind DeliverableOpenAutomationName, Mode=OneWay}"
+                                       ToolTipService.ToolTip="{x:Bind DeliverableOpenAutomationName, Mode=OneWay}"
+                                       Visibility="{x:Bind ShowDeliverableOpen, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </Grid>
+                <!--
+                  A running command's newest output line, under its verb while the card is
+                  closed. It shares row 1 with the thinking block: a row is never both.
+                -->
+                <controls:ActivityRowTicker Grid.Row="1"
+                                            x:Name="ActivityTicker"
+                                            Margin="42,2,0,0"
+                                            HorizontalAlignment="Stretch"
+                                            Item="{x:Bind}" />
+                <!--
+                  Thinking deliberation as a quote block: canvas fill to set it off the
+                  chat, muted text so the reply below stays the visual focus. Closed by
+                  default. It uses the full reading column so long reasoning does
+                  not get squeezed into a narrow strip on the left.
+                -->
+                <Border Grid.Row="1"
+                        Visibility="{x:Bind ShowThinkingDetail, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                        Background="{StaticResource RuBackdropInsetBrush}"
+                        CornerRadius="{StaticResource AppCardCornerRadius}"
+                        Padding="12,10"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Stretch">
+                    <!--
+                      The excerpt the row carries, or a slice of the whole reasoning once the
+                      opened block has read it: a long deliberation is shown a slice at a time
+                      so one row cannot stall the transcript's layout.
+                    -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Bind ThinkingText, Mode=OneWay}"
+                                   FontFamily="{StaticResource RuUiFontFamily}"
+                                   FontSize="{StaticResource RuFontSize12_5}"
+                                   LineHeight="20"
+                                   Foreground="{StaticResource RuMutedBrush}"
+                                   IsTextSelectionEnabled="True"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ThinkingLoadStatus, Mode=OneWay}"
+                                   FontFamily="{StaticResource RuUiFontFamily}"
+                                   FontSize="{StaticResource RuFontSize11_5}"
+                                   Foreground="{StaticResource RuMutedBrush}"
+                                   AutomationProperties.LiveSetting="Polite"
+                                   Visibility="{x:Bind HasThinkingLoadStatus, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <HyperlinkButton Content="Show more" Style="{StaticResource RuLinkStyle}"
+                                         Padding="0"
+                                         FontSize="{StaticResource RuFontSize11_5}"
+                                         Click="OnShowMoreThinkingClick"
+                                         Tag="{x:Bind}"
+                                         AutomationProperties.Name="Show more of this thinking"
+                                         Visibility="{x:Bind HasMoreThinking, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </Border>
+                <!--
+                  An opened read/list group lists every original row with its own
+                  kind glyph under the summary, in the same inset the thinking
+                  block uses. Folded by default; clicking the summary line or its
+                  chevron closes it again.
+                -->
+                <Border Grid.Row="1"
+                        x:Name="FeedGroupDetailsHost"
+                        Visibility="{x:Bind ShowFeedGroupDetails, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                        Background="{StaticResource RuBackdropInsetBrush}"
+                        CornerRadius="{StaticResource AppCardCornerRadius}"
+                        Padding="12,8"
+                        Margin="0,6,0,0"
+                        HorizontalAlignment="Stretch">
+                    <ItemsControl ItemsSource="{x:Bind FeedGroupDetails, Mode=OneWay}"
+                                  AutomationProperties.Name="Grouped activity details">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:AgentActivityFeedGroupDetail">
+                                <Grid Margin="0,2" ColumnDefinitions="Auto,*" ColumnSpacing="6"
+                                      HorizontalAlignment="Stretch">
+                                    <controls:ActivityRowGlyph Item="{x:Bind Source}" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind DisplayText}"
+                                               ToolTipService.ToolTip="{x:Bind DisplayText}"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize12_5}"
+                                               Foreground="{StaticResource RuMutedBrush}"
+                                               TextWrapping="NoWrap"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxLines="1"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                  <controls:FileEditPreviewControl x:Name="RowEditPreview" x:Load="{x:Bind LoadEditPreview, Mode=OneWay}"
+                                                    Grid.Row="2"
+                                                    Visibility="{x:Bind ShowEditPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    BeforeText="{x:Bind EditBeforeText, Mode=OneWay}"
+                                                    AfterText="{x:Bind EditAfterText, Mode=OneWay}"
+                                                    StartLine="{x:Bind LineStart, Mode=OneWay}"
+                                                    SyntaxFile="{x:Bind FileName, Mode=OneWay}"
+                                                    Margin="0,8,0,2"
+                                                   AutomationProperties.Name="File edit preview" />
+                  <controls:TerminalActivityCard x:Name="RowTerminalCard" x:Load="{x:Bind LoadTerminalCard, Mode=OneWay}"
+                      Grid.Row="2"
+                      Item="{x:Bind}" Margin="0,8,0,2"
+                      Visibility="{x:Bind ShowTerminalOutput, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                      Tag="{x:Bind TerminalPanelText, Mode=OneWay}"
+                      CopyRequested="OnCopyTerminalOutputClick" />
+                  <!--
+                    The image a tool returned (a read image, a browser or computer
+                    screenshot). It shares the panel slot with the edit preview and the
+                    terminal card; a row only ever carries one of them.
+                  -->
+                  <controls:ToolImageCardControl x:Name="RowToolImage" x:Load="{x:Bind ShowToolImageCard, Mode=OneWay}"
+                      Grid.Row="2"
+                      Item="{x:Bind}" Margin="0,8,0,2"
+                      Visibility="{x:Bind ShowToolImageCard, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                      OpenRequested="OnToolImageOpenClick"
+                      RetryRequested="OnToolImageRetryClick" />
+                <!--
+                  State bindings for automation and contract tests. They sit in their own row
+                  and take no space. Anything without a Grid.Row lands in row 0 on top of the
+                  header, which is exactly how the checklist used to overlap its own label.
+                -->
+                <StackPanel Grid.Row="3" Orientation="Horizontal">
+                    <Border Visibility="{x:Bind IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Opacity="0" Width="0" Height="0" />
+                    <Border Visibility="{x:Bind IsCompleted, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Opacity="0" Width="0" Height="0" />
+                    <Border Visibility="{x:Bind IsFailed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Opacity="0" Width="0" Height="0" />
+                    <Border Visibility="{x:Bind IsWaiting, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Opacity="0" Width="0" Height="0" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AssistantMessageTemplate" x:DataType="models:ChatMessageItem">
+            <Grid Margin="0,28" HorizontalAlignment="Stretch">
+                <Grid.ContextFlyout>
+                    <MenuFlyout AreOpenCloseAnimationsEnabled="False">
+                        <MenuFlyoutItem Text="Copy" Click="OnCopyMessageContentClick" Tag="{x:Bind}" />
+                        <MenuFlyoutItem Text="Rewind to here" Click="OnRewindToMessageClick" Tag="{x:Bind}"
+                                        Visibility="{x:Bind CanRewind, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+                <Grid x:Name="MessageColumn"
+                      HorizontalAlignment="Center"
+                      Loaded="OnMessageColumnLoaded">
+                <StackPanel MaxWidth="{x:Bind ContentWidth, Mode=OneWay}"
+                            HorizontalAlignment="Stretch"
+                            Background="Transparent"
+                            PointerEntered="OnAssistantMessagePointerEntered"
+                            PointerExited="OnAssistantMessagePointerExited"
+                            Spacing="16">
+                    <controls:TurnProcessDisclosure
+                        Tag="{x:Bind}"
+                        Opening="OnTurnProcessOpening"
+                        HeaderText="{x:Bind ProcessHeader, Mode=OneWay}"
+                        HeaderMeta="{x:Bind ProcessMeta, Mode=OneWay}"
+                        HeaderMetaIsTransient="{x:Bind IsLiveThinkingDetail, Mode=OneWay}"
+                        HeaderGlyph="{x:Bind ProcessGlyph, Mode=OneWay}"
+                        HeaderIsFailed="{x:Bind IsError, Mode=OneWay}"
+                        HeaderIsWaiting="{x:Bind ProcessIsWaiting, Mode=OneWay}"
+                        HeaderVisible="{x:Bind ShowProcessHeader, Mode=OneWay}"
+                        IsExpanded="{x:Bind IsActivityDetailsExpanded, Mode=TwoWay}">
+                        <controls:TurnProcessDisclosure.BodyContent>
+                            <StackPanel>
+                            <!--
+                              A long run replays its newest activity first. Scrolling this line
+                              into view reads the run's next older page (ChatView.OlderActivity).
+                            -->
+                            <TextBlock Tag="{x:Bind}"
+                                       Text="{x:Bind OlderActivityLabel, Mode=OneWay}"
+                                       Visibility="{x:Bind ShowOlderActivityInSegments, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                       EffectiveViewportChanged="OnOlderActivitySentinelViewportChanged"
+                                       AutomationProperties.AutomationId="OlderActivitySentinel"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       FontSize="{StaticResource RuFontSize12}"
+                                       Margin="0,0,0,8" />
+                            <ItemsControl AutomationProperties.AutomationId="AgentActivitySegments"
+                                          AutomationProperties.Name="Agent Activity Timeline"
+                                          ItemsSource="{x:Bind DisplayedSegments, Mode=OneWay}"
+                                          ItemTemplateSelector="{StaticResource AssistantSegmentSelector}"
+                                          Visibility="{x:Bind HasSegments, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <!--
+                                  A plain StackPanel: the transcript ListView already virtualizes rows,
+                                  and a virtualizing panel nested inside one waits for the outer
+                                  viewport before it realizes its slices, so the row measures late.
+                                -->
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                            </StackPanel>
+                        </controls:TurnProcessDisclosure.BodyContent>
+                    </controls:TurnProcessDisclosure>
+                    <!--
+                      Tool traffic is a timeline, not prose: a hairline down its left edge
+                      and a small indent group it, so a reply's own words are not read as
+                      one more tool row.
+                    -->
+                    <Border BorderBrush="{StaticResource RuHairlineBrush}"
+                            BorderThickness="1,0,0,0"
+                            Padding="12,2,0,2"
+                            Visibility="{x:Bind ShowLegacyActivityFeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                    <TextBlock Tag="{x:Bind}"
+                               Text="{x:Bind OlderActivityLabel, Mode=OneWay}"
+                               Visibility="{x:Bind ShowOlderActivityInLegacyFeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                               EffectiveViewportChanged="OnOlderActivitySentinelViewportChanged"
+                               AutomationProperties.AutomationId="OlderActivityFeedSentinel"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               FontSize="{StaticResource RuFontSize12}"
+                               Margin="0,0,0,8" />
+                    <ItemsControl AutomationProperties.AutomationId="AgentActivityFeed"
+                                  AutomationProperties.Name="Agent Activity Feed"
+                                  AutomationProperties.LiveSetting="Polite"
+                                  ItemsSource="{x:Bind AgentActivities, Mode=OneWay}"
+                                  ItemTemplate="{StaticResource AgentActivityTemplate}"
+                                  Visibility="{x:Bind ShowLegacyActivityFeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    </StackPanel>
+                    </Border>
+                    <controls:MarkdownBlock x:Name="AgentReplyTextBlock"
+                                            MarkdownText="{x:Bind Content, Mode=OneWay}"
+                                            IsStreaming="{x:Bind IsStreaming, Mode=OneWay}"
+                                            AllowReplyWidgets="True"
+                                            ChoicesOpen="{x:Bind ChoicesOpen, Mode=OneWay}"
+                                            ChoiceSelected="OnReplyChoiceSelected"
+                                            Tag="{x:Bind}"
+                                            Visibility="{x:Bind ShowLegacyText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            Foreground="{x:Bind IsError, Converter={StaticResource ErrorColorConverter}}"
+                                            FontFamily="{StaticResource RuUiFontFamily}" />
+                    <controls:TurnChangesSummaryControl Message="{x:Bind}" DetailsRequested="OnTurnChangesRequested" />
+                    <!--
+                      An error that has somewhere to go next offers that place. A
+                      missing provider key is the case this exists for: the message
+                      names the fix and the button opens the screen that performs it.
+                    -->
+                    <Button AutomationProperties.AutomationId="ChatMessageActionButton"
+                            Content="{x:Bind ActionLabel, Mode=OneWay}"
+                            Tag="{x:Bind ActionKind, Mode=OneWay}"
+                            Click="OnMessageActionClick"
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource RuBackdropSurfaceBrush}"
+                            BorderBrush="{StaticResource RuHairlineBrush}"
+                            BorderThickness="1"
+                            Foreground="{StaticResource RuInkBrush}"
+                            CornerRadius="{StaticResource AppControlCornerRadius}"
+                            Visibility="{x:Bind HasAction, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <!-- How long the turn took, the reply's generation speed once the backend has
+                         timed it, and Copy. Always laid out and only faded, so hovering never
+                         moves the chat. -->
+                    <StackPanel x:Name="AssistantMessageSpeed" Opacity="0" Height="24" Margin="0,-8,0,0"
+                                Orientation="Horizontal" Spacing="5"
+                                Visibility="{x:Bind ShowReplyMeta, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="{x:Bind DurationLabel, Mode=OneWay}"
+                                   FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
+                                   Foreground="{StaticResource RuMutedBrush}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Bind SpeedLabel, Mode=OneWay}"
+                                   FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}"
+                                   Foreground="{StaticResource RuMutedBrush}"
+                                   VerticalAlignment="Center"
+                                   Visibility="{x:Bind HasSpeed, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <Button Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0"
+                                Style="{StaticResource RuQuietButtonStyle}" BorderThickness="0"
+                                CornerRadius="{StaticResource AppControlCornerRadius}"
+                                Click="OnCopyUserMessageClick" Tag="{x:Bind}"
+                                GotFocus="OnUserMessageActionGotFocus" LostFocus="OnUserMessageActionLostFocus"
+                                AutomationProperties.Name="Copy message">
+                            <FontIcon Glyph="&#xE8C8;" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuMutedBrush}" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AssistantTextSegmentTemplate" x:DataType="models:TextSegment">
+            <controls:MarkdownBlock MarkdownText="{x:Bind Text, Mode=OneWay}"
+                                    IsStreaming="{x:Bind IsLive, Mode=OneWay}"
+                                    AllowReplyWidgets="True"
+                                    ChoicesOpen="{x:Bind ChoicesOpen, Mode=OneWay}"
+                                    ChoiceSelected="OnReplyChoiceSelected"
+                                    Tag="{x:Bind}"
+                                    Visibility="{x:Bind HasText, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    Margin="{x:Bind ActivityGap, Mode=OneWay}"
+                                    FontSize="{StaticResource RuFontSize14}"
+                                    Foreground="{x:Bind IsError, Converter={StaticResource ErrorColorConverter}}"
+                                    FontFamily="{StaticResource RuUiFontFamily}" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="AssistantActivitySegmentTemplate" x:DataType="models:ActivitySegment">
+            <ContentPresenter Content="{x:Bind Item, Mode=OneWay}"
+                              HorizontalContentAlignment="Stretch"
+                              ContentTemplate="{StaticResource AgentActivityTemplate}" />
+        </DataTemplate>
+
+        <!-- A model fallback (ADR 0066): one quiet line where the repeated request would sit. -->
+        <DataTemplate x:Key="ModelFallbackNoticeTemplate" x:DataType="models:ChatMessageItem">
+            <Grid Margin="0,20,0,0" HorizontalAlignment="Stretch">
+                <StackPanel MaxWidth="{x:Bind ContentWidth, Mode=OneWay}"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                    <FontIcon Glyph="&#xE8AB;"
+                              FontSize="{StaticResource RuFontSize12}"
+                              VerticalAlignment="Center"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{x:Bind Content, Mode=OneWay}"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!-- An app or composer message (a rejected file, a full queue, a failed run), in the
+             conversation where it happened rather than in a line above the composer. -->
+        <DataTemplate x:Key="ChatStatusNoticeTemplate" x:DataType="models:ChatMessageItem">
+            <Grid Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                <Grid MaxWidth="{x:Bind ContentWidth, Mode=OneWay}"
+                      HorizontalAlignment="Stretch"
+                      ColumnDefinitions="Auto,*"
+                      ColumnSpacing="8">
+                    <FontIcon Glyph="{x:Bind IsError, Converter={StaticResource NoticeGlyphConverter}}"
+                              FontSize="{StaticResource RuFontSize12}"
+                              Margin="0,2,0,0"
+                              VerticalAlignment="Top"
+                              Foreground="{x:Bind IsError, Converter={StaticResource NoticeColorConverter}}"
+                              AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Grid.Column="1"
+                               Text="{x:Bind Content, Mode=OneWay}"
+                               TextWrapping="Wrap"
+                               IsTextSelectionEnabled="True"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{x:Bind IsError, Converter={StaticResource NoticeColorConverter}}"
+                               AutomationProperties.AutomationId="ChatNotice"
+                               AutomationProperties.LiveSetting="Polite" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <views:AssistantSegmentTemplateSelector x:Key="AssistantSegmentSelector"
+                                                       TextTemplate="{StaticResource AssistantTextSegmentTemplate}"
+                                                       ActivityTemplate="{StaticResource AssistantActivitySegmentTemplate}" />
+
+        <views:ChatMessageTemplateSelector x:Key="ChatTemplateSelector"
+                                           UserTemplate="{StaticResource UserMessageTemplate}"
+                                           NoticeTemplate="{StaticResource ModelFallbackNoticeTemplate}"
+                                           StatusNoticeTemplate="{StaticResource ChatStatusNoticeTemplate}"
+                                           AssistantTemplate="{StaticResource AssistantMessageTemplate}" />
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*,Auto" Background="{StaticResource RuBackdropCanvasBrush}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="ResponsiveStates">
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1280" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+
+                <VisualState x:Name="Compact">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="900" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="InputContainer.Padding" Value="0,6,0,18" />
+                        <Setter Target="InputContainer.Margin" Value="16,0" />
+                        <Setter Target="WelcomeHeroPanel.Margin" Value="16,12" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="InputContainer.Padding" Value="0,4,0,12" />
+                        <Setter Target="InputContainer.Margin" Value="12,0" />
+                        <Setter Target="InputBorder.Padding" Value="4,2" />
+                        <Setter Target="WelcomeHeroPanel.Margin" Value="12,8" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <!-- Conversation header: the session title and a read-only permission
+             label. A notice, not a control: the preset still changes only in
+             Settings or the command palette (owner decision, 2026-10-22). -->
+        <Grid x:Name="ChatHeader"
+              Grid.Row="0"
+              Height="52"
+              Padding="20,0,12,0"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="12"
+              Visibility="Collapsed"
+              BorderBrush="{StaticResource RuHairlineBrush}"
+              BorderThickness="0,0,0,1"
+              AutomationProperties.AutomationId="ChatHeader"
+              AutomationProperties.Name="Conversation header">
+            <StackPanel x:Name="ChatHeaderLeading"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        VerticalAlignment="Center">
+                <StackPanel x:Name="ChatHeaderWorkspace"
+                            Orientation="Horizontal"
+                            Spacing="6"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            AutomationProperties.AutomationId="ChatHeaderWorkspace">
+                    <FontIcon Glyph="&#xE8B7;"
+                              FontSize="{StaticResource RuFontSize13}"
+                              Foreground="{StaticResource RuMutedBrush}"
+                              VerticalAlignment="Center"
+                              AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock x:Name="ChatHeaderWorkspaceText"
+                               FontFamily="{StaticResource RuUiFontFamily}"
+                               FontSize="{StaticResource RuFontSize13}"
+                               Foreground="{StaticResource RuMutedBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="200"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <FontIcon x:Name="ChatHeaderBreadcrumbSeparator"
+                          Glyph="&#xE76C;"
+                          FontSize="{StaticResource RuFontSize9}"
+                          Foreground="{StaticResource RuMutedBrush}"
+                          VerticalAlignment="Center"
+                          AutomationProperties.AccessibilityView="Raw" />
+                <TextBlock x:Name="ChatHeaderTitle"
+                           FontFamily="{StaticResource RuUiFontFamily}"
+                           FontSize="{StaticResource RuFontSize14}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource RuInkBrush}"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="NoWrap"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="ChatHeaderTitle" />
+                <!-- While a subagent fills the main view: the session title becomes the way
+                     back, and the child's title switches between the session's subagents. -->
+                <Button x:Name="ChatHeaderParentButton"
+                        Visibility="Collapsed"
+                        Padding="6,4"
+                        Margin="-6,0"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RuToolbarButtonStyle}"
+                        Click="OnChatHeaderParentClick"
+                        AutomationProperties.AutomationId="ChatHeaderParent">
+                    <TextBlock x:Name="ChatHeaderParentText"
+                               FontFamily="{StaticResource RuUiFontFamily}"
+                               FontSize="{StaticResource RuFontSize14}"
+                               Foreground="{StaticResource RuMutedBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               TextWrapping="NoWrap"
+                               MaxWidth="200" />
+                </Button>
+                <FontIcon x:Name="ChatHeaderSubagentSeparator"
+                          Visibility="Collapsed"
+                          Glyph="&#xE76C;"
+                          FontSize="{StaticResource RuFontSize9}"
+                          Foreground="{StaticResource RuMutedBrush}"
+                          VerticalAlignment="Center"
+                          AutomationProperties.AccessibilityView="Raw" />
+                <Button x:Name="ChatHeaderSubagentButton"
+                        Visibility="Collapsed"
+                        Padding="6,4"
+                        Margin="-6,0"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RuToolbarButtonStyle}"
+                        AutomationProperties.AutomationId="ChatHeaderSubagent">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock x:Name="ChatHeaderSubagentText"
+                                   FontFamily="{StaticResource RuUiFontFamily}"
+                                   FontSize="{StaticResource RuFontSize14}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource RuInkBrush}"
+                                   TextTrimming="CharacterEllipsis"
+                                   TextWrapping="NoWrap"
+                                   VerticalAlignment="Center" />
+                        <FontIcon Glyph="&#xE70D;"
+                                  FontSize="{StaticResource RuFontSize9}"
+                                  Foreground="{StaticResource RuMutedBrush}"
+                                  VerticalAlignment="Center"
+                                  AutomationProperties.AccessibilityView="Raw" />
+                    </StackPanel>
+                    <Button.Flyout>
+                        <MenuFlyout x:Name="ChatHeaderSubagentMenu"
+                                    Placement="BottomEdgeAlignedLeft"
+                                    AreOpenCloseAnimationsEnabled="False"
+                                    Opening="OnChatHeaderSubagentMenuOpening" />
+                    </Button.Flyout>
+                </Button>
+                <Border x:Name="ChatHeaderPermission"
+                        Margin="4,0,0,0"
+                        VerticalAlignment="Center"
+                        Background="Transparent"
+                        AutomationProperties.AutomationId="ChatHeaderPermission">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse x:Name="ChatHeaderPermissionDot"
+                                 Width="6"
+                                 Height="6"
+                                 VerticalAlignment="Center" />
+                        <TextBlock x:Name="ChatHeaderPermissionText"
+                                   FontFamily="{StaticResource RuUiFontFamily}"
+                                   FontSize="{StaticResource RuFontSize12_5}"
+                                   Foreground="{StaticResource RuMutedBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Shown only while a run is live; the dot breathes (see ChatView.Header). -->
+            <Border x:Name="ChatHeaderRunStatus"
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed"
+                    AutomationProperties.AutomationId="ChatHeaderRunStatus"
+                    AutomationProperties.Name="Run in progress">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Ellipse x:Name="ChatHeaderRunDot"
+                             Width="6"
+                             Height="6"
+                             Fill="{StaticResource RuAccentBrush}"
+                             VerticalAlignment="Center" />
+                    <TextBlock Text="Working"
+                               FontFamily="{StaticResource RuUiFontFamily}"
+                               FontSize="{StaticResource RuFontSize12_5}"
+                               Foreground="{StaticResource RuMutedBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+            <Button x:Name="SidePanelToggleButton"
+                    Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Width="32" Height="32" Padding="0" IsEnabled="False"
+                    Style="{StaticResource RuToolbarButtonStyle}"
+                    Click="OnSidePanelToggleClick"
+                    ToolTipService.ToolTip="Show side panel"
+                    AutomationProperties.Name="Show side panel">
+                <Viewbox Width="16" Height="16">
+                    <Path Data="M2.5,3.5 H13.5 V12.5 H2.5 Z M10.5,3.5 V12.5"
+                          Stroke="{StaticResource RuMutedBrush}" StrokeThickness="1.2"
+                          StrokeLineJoin="Miter" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" />
+                </Viewbox>
+            </Button>
+        </Grid>
+
+        <Grid x:Name="ReadingColumn"
+              Grid.Row="1"
+              HorizontalAlignment="Stretch"
+              Background="Transparent">
+            <StackPanel x:Name="WelcomeHeroPanel"
+
+                        HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center"
+                         Spacing="16"
+                         Margin="24,16"
+                        Visibility="Visible">
+                <StackPanel.RenderTransform>
+                    <TranslateTransform x:Name="WelcomeHeroSlide" />
+                </StackPanel.RenderTransform>
+
+                <TextBlock x:Name="WelcomeTitleText"
+                           Text="Hello. Where should we start today?"
+                           FontFamily="{StaticResource RuDisplayFontFamily}"
+                           FontSize="{StaticResource RuFontSize30}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource RuInkBrush}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+
+                <!--
+                  The one addition to the minimal empty state (owner decision, 2026-10-22):
+                  before any model is chosen, usually a first run without a key, the way
+                  to Models & Providers. It never shows on a configured app.
+                -->
+                <Grid x:Name="WelcomeSetupRow"
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="8"
+                            HorizontalAlignment="Center"
+                            Visibility="{x:Bind ModelSelection.NeedsProviderSetup, Mode=OneWay}">
+                    <TextBlock Text="Choose a provider and add its API key to start."
+                               TextWrapping="Wrap"
+                               FontFamily="{StaticResource RuUiFontFamily}"
+                               FontSize="{StaticResource RuFontSize13}"
+                               Foreground="{StaticResource RuMutedBrush}"
+                               VerticalAlignment="Center" />
+                    <Button x:Name="WelcomeSetupButton"
+                            Grid.Column="1"
+                            Click="OnWelcomeSetupClick"
+                            Style="{StaticResource RuToolbarButtonStyle}"
+                            Padding="8,4"
+                            AutomationProperties.Name="Open Models and Providers">
+                        <TextBlock Text="Open Models &amp; Providers"
+                                   FontFamily="{StaticResource RuUiFontFamily}"
+                                   FontSize="{StaticResource RuFontSize13}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource RuAccentBrush}" />
+                    </Button>
+                </Grid>
+
+                <!-- An app or composer message while the chat is still empty (ChatView.Notices):
+                     the welcome stays, and the transcript takes messages once it has rows. -->
+                <TextBlock x:Name="WelcomeNoticeText"
+                           Visibility="Collapsed"
+                           MaxWidth="560"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           IsTextSelectionEnabled="True"
+                           FontFamily="{StaticResource RuUiFontFamily}"
+                           FontSize="{StaticResource RuFontSize13}"
+                           Foreground="{StaticResource RuMutedBrush}"
+                           AutomationProperties.AutomationId="ChatNotice"
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+
+            <!-- Virtualized history: the ListView owns its scroll host so long
+                 conversations realize only visible rows instead of the whole feed.
+                 No scrolling placeholders: with them a reset prepared empty rows at their
+                 minimum height and expanded the templates on later frames, so an opened
+                 session painted short rows that then grew under the reader. -->
+            <Grid x:Name="ChatContentGrid"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  SizeChanged="OnChatContentSizeChanged"
+                  Visibility="Collapsed">
+                <ListView x:Name="ChatListView"
+                           AutomationProperties.AutomationId="ChatMessages"
+                           Padding="20,20,20,12"
+                          SelectionMode="None"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          ItemTemplateSelector="{StaticResource ChatTemplateSelector}"
+                          ShowsScrollingPlaceholders="False"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.HorizontalScrollMode="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollMode="Auto"
+                          ScrollViewer.IsVerticalRailEnabled="True">
+                    <ListView.Header>
+                        <Button x:Name="LoadEarlierHistoryButton"
+                                Click="OnLoadEarlierHistoryClick"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,12"
+                                Padding="12,6"
+                                Visibility="Collapsed"
+                                AutomationProperties.Name="Load earlier messages">
+                            <TextBlock Text="Load earlier messages" />
+                        </Button>
+                    </ListView.Header>
+                    <ListView.ItemContainerTransitions>
+                        <!-- History resets are a single replacement, not animated row removals. -->
+                        <TransitionCollection />
+                    </ListView.ItemContainerTransitions>
+                    <ListView.Resources>
+                        <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+                        <SolidColorBrush x:Key="ScrollBarForeground" Color="Transparent" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFill" Color="{ThemeResource RuLineColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{ThemeResource RuAccentColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{ThemeResource RuAccentColor}" />
+                        <SolidColorBrush x:Key="ScrollBarThumbFillDisabled" Color="Transparent" />
+                        <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+                        <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="ScrollBarTrackFillDisabled" Color="Transparent" />
+                        <x:Double x:Key="ScrollBarSize">8</x:Double>
+                    </ListView.Resources>
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsStackPanel Orientation="Vertical"
+                                             ItemsUpdatingScrollMode="KeepScrollOffset"
+                                             HorizontalAlignment="Stretch" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="Padding" Value="0" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+
+                <!-- Outside the list so it stays put while the transcript scrolls;
+                     its hover card never takes hit tests (see MessageRailControl). -->
+                <controls:MessageRailControl x:Name="MessageRail"
+                                             Margin="4,0,0,0"
+                                             Visibility="Collapsed" />
+
+                <!-- DSH-style conversation width handles: transparent strips 32 px
+                     outside the centered content, with a short grip only while hovered
+                     or dragged. At rest there is no line crossing the transcript. -->
+                <Grid x:Name="ConversationWidthLayer"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Stretch"
+                      Margin="0,20,0,20"
+                     >
+                    <Grid x:Name="ConversationWidthLeftHandle"
+                          Width="32"
+                          HorizontalAlignment="Left"
+                          Background="Transparent"
+                          AutomationProperties.Name="Resize chat from the left"
+                          PointerEntered="OnConversationWidthHandlePointerEntered"
+                          PointerExited="OnConversationWidthHandlePointerExited"
+                          PointerPressed="OnConversationWidthHandlePointerPressed"
+                          PointerMoved="OnConversationWidthHandlePointerMoved"
+                          PointerReleased="OnConversationWidthHandlePointerReleased"
+                          PointerCanceled="OnConversationWidthHandlePointerCanceled"
+                          PointerCaptureLost="OnConversationWidthHandlePointerCaptureLost">
+                        <Border x:Name="ConversationWidthLeftGrip"
+                                Width="2"
+                                Height="64"
+                                Margin="0,0,2,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                CornerRadius="{StaticResource AppControlCornerRadius}"
+                                Background="{StaticResource RuLineBrush}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                    <Grid x:Name="ConversationWidthRightHandle"
+                          Width="32"
+                          HorizontalAlignment="Right"
+                          Background="Transparent"
+                          AutomationProperties.Name="Resize chat from the right"
+                          PointerEntered="OnConversationWidthHandlePointerEntered"
+                          PointerExited="OnConversationWidthHandlePointerExited"
+                          PointerPressed="OnConversationWidthHandlePointerPressed"
+                          PointerMoved="OnConversationWidthHandlePointerMoved"
+                          PointerReleased="OnConversationWidthHandlePointerReleased"
+                          PointerCanceled="OnConversationWidthHandlePointerCanceled"
+                          PointerCaptureLost="OnConversationWidthHandlePointerCaptureLost">
+                        <Border x:Name="ConversationWidthRightGrip"
+                                Width="2"
+                                Height="64"
+                                Margin="2,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                CornerRadius="{StaticResource AppControlCornerRadius}"
+                                Background="{StaticResource RuLineBrush}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Button x:Name="NewMessagesPill"
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,16"
+                Visibility="Collapsed"
+                Click="OnNewMessagesPillClick"
+                AutomationProperties.AutomationId="NewMessagesPill"
+                AutomationProperties.Name="Jump to latest messages"
+                Background="Transparent"
+                Foreground="{StaticResource RuInkBrush}"
+                BorderThickness="0"
+                Padding="12,6">
+            <Button.Resources>
+                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
+                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
+                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+            </Button.Resources>
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="NewMessagesPillSlide" />
+            </Button.RenderTransform>
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <FontIcon Glyph="&#xE74B;" FontSize="{StaticResource RuFontSize12}" Foreground="{StaticResource RuAccentBrush}" />
+                <TextBlock Text="New messages"
+                           FontFamily="{StaticResource RuUiFontFamily}"
+                           FontSize="{StaticResource RuFontSize12}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource RuInkBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+
+        <!-- One subagent's conversation in place of the chat (opened from the side
+             panel's Subagents tab). Read-only, like the panel's own reader. -->
+        <views:SubagentTreeView x:Name="MainSubagentView"
+                                Grid.Row="1"
+                                Grid.RowSpan="2"
+                                Visibility="Collapsed"
+                                AutomationProperties.Name="Subagent conversation, main view" />
+
+        <!-- The right side surface: the floating summary card and the full-height
+             details panel live in one control; the view answers which host is
+             showing through AgentSidePanelPolicy. -->
+        <controls:AgentSidePanelControl x:Name="SidePanel"
+                                        Grid.Row="1"
+                                        Grid.RowSpan="2" />
+
+            <Grid x:Name="InputContainer"
+              Grid.Row="2"
+              RowDefinitions="Auto,Auto,Auto,Auto"
+
+              Margin="16,0"
+              Background="Transparent"
+              Padding="0,8,0,24"
+              VerticalAlignment="Bottom"
+              HorizontalAlignment="Stretch">
+            <Grid.RenderTransform>
+                <TranslateTransform x:Name="InputContainerSlide" />
+            </Grid.RenderTransform>
+            <!--
+              Prompt slot: the approval, question and trust cards sit above the
+              composer instead of floating over it. The card is inside the input
+              column, so it follows the composer's conversation width and the
+              side panel's reserve; a translucent card over the composer used to
+              show the input row and the Send/Stop button through it. A run waits
+              on one prompt at a time, so the three cards share this row.
+            -->
+            <Grid x:Name="ApprovalHostGrid"
+                  Grid.Row="0"
+                  HorizontalAlignment="Stretch"
+                  Margin="0,0,0,2">
+                <controls:AgentApprovalPanelControl x:Name="ApprovalPanel" />
+                <controls:AgentQuestionPanelControl x:Name="QuestionPanel" />
+                <controls:WorkspaceTrustPanelControl x:Name="TrustPanel" />
+            </Grid>
+            <!--
+              The task shelf is a tab standing on the composer: same surface, a hairline
+              on its open sides, rounded on top, its open bottom edge resting on the
+              composer's top border, so it reads as part of the input rather than a stray
+              line above it. It ends at that border instead of tucking under it: over a
+              background both surfaces are translucent and an overlap shows as a dark band.
+              Collapsed, it is one quiet line: a small mark, the current task, one segment
+              per task and the count. Expanded, the header adds the remaining count and the
+              next task above the scrolling list. One segment per task shows the plan's
+              progress; plans longer than the segment limit use a continuous bar instead so
+              the strip stays bounded.
+            -->
+            <Border x:Name="TodoPanel"
+                    Grid.Row="2"
+                    Visibility="Collapsed"
+                    Margin="14,0,14,0"
+                    Background="{StaticResource RuBackdropSurfaceBrush}"
+                    BorderBrush="{StaticResource RuHairlineBrush}"
+                    BorderThickness="1,1,1,0"
+                    CornerRadius="16,16,0,0"
+                    AutomationProperties.Name="Agent task list">
+                <Border.Resources>
+                    <Style x:Key="TodoToggleButtonStyle" TargetType="Button">
+                        <Setter Property="Foreground" Value="{StaticResource RuMutedBrush}" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Padding" Value="12,6,12,6" />
+                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter x:Name="Content"
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      Padding="{TemplateBinding Padding}"
+                                                      CornerRadius="{StaticResource AppControlCornerRadius}"
+                                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="Center">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="PointerOver">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="Content.Foreground" Value="{StaticResource RuAccentBrush}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="Content.Foreground" Value="{StaticResource RuAccentBrush}" />
+                                                        <Setter Target="Content.Opacity" Value="0.7" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled">
+                                                    <VisualState.Setters>
+                                                        <Setter Target="Content.Opacity" Value="0.4" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                    </ContentPresenter>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Border.Resources>
+                <StackPanel>
+                    <ScrollViewer x:Name="TodoPanelScroll" Height="0" MaxHeight="224" Visibility="Collapsed"
+                                  Padding="12,10,12,6"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Disabled" VerticalScrollMode="Enabled">
+                        <controls:TodoChecklistControl x:Name="TodoPanelList" HorizontalAlignment="Stretch" />
+                    </ScrollViewer>
+                    <Button x:Name="TodoPanelToggle"
+                            Click="OnTodoPanelToggleClick"
+                            Style="{StaticResource TodoToggleButtonStyle}"
+                            AutomationProperties.Name="Expand or collapse task list">
+                        <!-- Transparent fill so the whole row, not only its glyphs, takes the click. -->
+                        <Grid ColumnSpacing="10" Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <!-- A small drawn mark, not an icon glyph: ring while pending,
+                                 a dot while working. The line, not the mark, is the subject. -->
+                            <Grid x:Name="TodoPanelMark"
+                                  Grid.Column="0"
+                                  Width="16"
+                                  Height="16"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  AutomationProperties.AccessibilityView="Raw">
+                                <Ellipse x:Name="TodoPanelMarkDot"
+                                         Width="7"
+                                         Height="7"
+                                         Fill="{StaticResource RuAccentBrush}"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center" />
+                                <Ellipse x:Name="TodoPanelMarkRing"
+                                         Width="7"
+                                         Height="7"
+                                         Stroke="{StaticResource RuMutedBrush}"
+                                         StrokeThickness="1"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         Opacity="0" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="TodoPanelHeader"
+                                           FontFamily="{StaticResource RuUiFontFamily}"
+                                           FontSize="{StaticResource RuFontSize12_5}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource RuInkBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           MaxLines="1" />
+                                <!-- Shown only while the list is open: the collapsed shelf
+                                     is one line, not two. -->
+                                <TextBlock x:Name="TodoPanelNext"
+                                           FontFamily="{StaticResource RuUiFontFamily}"
+                                           FontSize="{StaticResource RuFontSize11}"
+                                           Foreground="{StaticResource RuMutedBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           MaxLines="1"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                            <!-- One segment per task while the plan is short enough to read;
+                                 longer plans switch to a continuous bar so this strip stays
+                                 a fixed width beside the count. -->
+                            <StackPanel x:Name="TodoPanelSegments"
+                                        Grid.Column="2"
+                                        Orientation="Horizontal"
+                                        Spacing="4"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="Task progress" />
+                            <Grid x:Name="TodoPanelBar"
+                                  Grid.Column="2"
+                                  Width="74"
+                                  Height="3"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  AutomationProperties.Name="Task progress">
+                                <Border Background="{StaticResource RuLineBrush}" CornerRadius="{StaticResource AppMicroPillCornerRadius}" />
+                                <Border x:Name="TodoPanelBarFill"
+                                        Width="0"
+                                        HorizontalAlignment="Left"
+                                        Background="{StaticResource RuAccentBrush}"
+                                        CornerRadius="{StaticResource AppMicroPillCornerRadius}" />
+                            </Grid>
+                            <TextBlock x:Name="TodoPanelCount"
+                                       Grid.Column="3"
+                                       FontFamily="{StaticResource RuMonoFontFamily}"
+                                       FontSize="{StaticResource RuFontSize10_5}"
+                                       Foreground="{StaticResource RuMutedBrush}"
+                                       VerticalAlignment="Center" />
+                            <FontIcon x:Name="TodoPanelToggleIcon"
+                                      Grid.Column="4"
+                                      Glyph="&#xE70E;"
+                                      FontSize="{StaticResource RuFontSize10}"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.AccessibilityView="Raw" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="1">
+            <!-- The folder this chat works in. Shown only while the chat is empty;
+                 hidden once it has messages or a live run (see ChatView.WorkspaceChip). -->
+            <Button x:Name="WorkspaceChipButton"
+                    Margin="8,0,8,6"
+                    Padding="8,4"
+                    HorizontalAlignment="Left"
+                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                    Style="{StaticResource RuToolbarButtonStyle}"
+                    AutomationProperties.AutomationId="WorkspaceChipButton">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xE8B7;"
+                              FontSize="{StaticResource RuFontSize13}"
+                              Foreground="{StaticResource RuMutedBrush}"
+                              VerticalAlignment="Center"
+                              AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock x:Name="WorkspaceChipText"
+                               FontFamily="{StaticResource RuUiFontFamily}"
+                               FontSize="{StaticResource RuFontSize12_5}"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource RuInkBrush}"
+                               MaxWidth="180"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
+                    <FontIcon Glyph="&#xE70D;"
+                              FontSize="{StaticResource RuFontSize9}"
+                              Foreground="{StaticResource RuMutedBrush}"
+                              VerticalAlignment="Center"
+                              AutomationProperties.AccessibilityView="Raw" />
+                </StackPanel>
+                <Button.Flyout>
+                    <Flyout x:Name="WorkspaceChipFlyout"
+                            Placement="TopEdgeAlignedLeft"
+                            Opening="OnWorkspaceChipFlyoutOpening">
+                        <Flyout.FlyoutPresenterStyle>
+                            <Style TargetType="FlyoutPresenter">
+                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
+                                <Setter Property="Padding" Value="4" />
+                                <Setter Property="MinWidth" Value="220" />
+                                <Setter Property="MaxWidth" Value="320" />
+                                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+                            </Style>
+                        </Flyout.FlyoutPresenterStyle>
+                        <StackPanel x:Name="WorkspaceChipOptions" Spacing="0" />
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+            <StackPanel x:Name="AgentInlinePanel"
+                        Visibility="Collapsed"
+                        Spacing="6"
+                        Margin="8,0,8,6">
+                <!-- Errors and composer feedback are transcript notices (ChatView.Notices). -->
+                 <Button x:Name="AgentStopButton"
+                         Visibility="Collapsed"
+                         Click="OnAgentStopClick"
+                         AutomationProperties.AutomationId="AgentStopButton"
+                         AutomationProperties.Name="Stop Coding Agent" />
+
+            </StackPanel>
+            <Button x:Name="SubagentPeekButton" Margin="8,0,8,6" HorizontalAlignment="Right"
+                    Visibility="Collapsed" Click="OnSubagentPeekClick" AutomationProperties.Name="View subagents">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE8D4;" FontSize="{StaticResource RuFontSize12}" />
+                    <TextBlock x:Name="SubagentPeekText" Text="Subagents" FontSize="{StaticResource RuFontSize12}" />
+                </StackPanel>
+            </Button>
+            </StackPanel>
+
+            <Border x:Name="InputBorder"
+                    Grid.Row="3"
+                    Background="{StaticResource RuBackdropSurfaceBrush}"
+                    BorderBrush="Transparent"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource AppModalCornerRadius}"
+                    Translation="0,0,6"
+                    Shadow="{StaticResource RuRestShadow}"
+                    Padding="12,10,12,8"
+                    AllowDrop="True"
+                    DragOver="OnInputDragOver"
+                    Drop="OnInputDrop">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+                    <!--
+                      Queued turns: what the user typed while a run was in hand.
+                      The composer used to swallow that second thought - Enter did
+                      nothing until the turn ended. It waits here instead, in the
+                      order it was typed, and goes out when the run ends.
+                    -->
+                    <Border x:Name="QueuedTurnsPanel"
+                            Grid.Row="0"
+                            Visibility="Collapsed"
+                            Margin="0,0,0,8"
+                            AutomationProperties.Name="Queued messages">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="QueuedTurnsHeader"
+                                           Grid.Column="0"
+                                           Text="{x:Bind Composer.QueueHeaderText, Mode=OneWay}"
+                                           FontFamily="{StaticResource RuUiFontFamily}"
+                                           FontSize="{StaticResource RuFontSize11}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource RuMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <Button x:Name="QueuedTurnsSendButton"
+                                        Grid.Column="1"
+                                        Visibility="{x:Bind Composer.CanSendQueueNow, Mode=OneWay}"
+                                        Click="OnSendQueuedTurnsClick"
+                                        Style="{StaticResource RuToolbarButtonStyle}"
+                                        AutomationProperties.Name="Send queued messages">
+                                    <TextBlock Text="Send now"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize11}"
+                                               Foreground="{StaticResource RuAccentBrush}"
+                                               VerticalAlignment="Center" />
+                                </Button>
+                            </Grid>
+                            <ItemsControl x:Name="QueuedTurnsList">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical" Spacing="4" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="services:QueuedAgentTurn">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" MinHeight="32">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{x:Bind Label}"
+                                                       FontFamily="{StaticResource RuUiFontFamily}"
+                                                       FontSize="{StaticResource RuFontSize12}"
+                                                       Foreground="{StaticResource RuInkBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxLines="1"
+                                                       VerticalAlignment="Center" />
+                                            <Button Grid.Column="1"
+                                                    Width="28"
+                                                    Height="28"
+                                                    Padding="0"
+                                                    Style="{StaticResource RuQuietButtonStyle}"
+                                                    Foreground="{StaticResource RuMutedBrush}"
+                                                    BorderThickness="0"
+                                                    CornerRadius="{StaticResource AppPillCornerRadius}"
+                                                    Click="OnRemoveQueuedTurnClick"
+                                                    Tag="{x:Bind}"
+                                                    AutomationProperties.Name="Remove queued message">
+                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}" />
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Image Attachment Preview Strip -->
+                    <ScrollViewer x:Name="AttachmentPreviewContainer"
+                                  Grid.Row="1"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Enabled"
+                                  VerticalScrollMode="Disabled"
+                                  Margin="0,0,0,8"
+                                  Visibility="{x:Bind Composer.HasAttachments, Mode=OneWay}">
+                        <ItemsControl x:Name="AttachmentPreviewList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:ImageAttachmentItem">
+                                    <Grid Margin="0,0,4,0">
+                                        <!-- Image Thumbnail Box -->
+                                         <Grid Visibility="{x:Bind IsImage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Width="60" Height="60"
+                                              ToolTipService.ToolTip="{x:Bind FormattedSize, Mode=OneWay}">
+                                             <Border CornerRadius="{StaticResource AppControlCornerRadius}" Background="{StaticResource RuBackdropInsetBrush}"
+                                                     BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1">
+                                                 <HyperlinkButton Click="OnImageAttachmentClick" Tag="{x:Bind}"
+                                                                  AutomationProperties.Name="{x:Bind FileName, Mode=OneWay}"
+                                                                  Padding="0" Background="Transparent" BorderThickness="0"
+                                                                  HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                                                     <Image Source="{x:Bind PreviewImage, Mode=OneWay}" Stretch="UniformToFill"/>
+                                                 </HyperlinkButton>
+                                             </Border>
+                                            <Button HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                    Width="28" Height="28" Padding="0" Margin="2"
+                                                    Background="{StaticResource RuAccentBrush}" Foreground="{StaticResource RuOnAccentBrush}"
+                                                    BorderThickness="0" CornerRadius="{StaticResource AppPillCornerRadius}"
+                                                    Click="OnRemoveAttachmentClick" Tag="{x:Bind Id}"
+                                                    AutomationProperties.Name="Remove attachment">
+                                                <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}"/>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- Document / Code File Pill Badge -->
+                                         <Grid Visibility="{x:Bind IsDocument, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" Height="34">
+                                            <Border CornerRadius="{StaticResource AppControlCornerRadius}"
+                                                    Background="{StaticResource RuBackdropInsetBrush}"
+                                                    BorderBrush="{StaticResource RuHairlineBrush}" BorderThickness="1"
+                                                    Padding="8,4,4,4">
+                                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                    <FontIcon Glyph="{x:Bind FileIconGlyph, Mode=OneWay}" FontSize="{StaticResource RuFontSize13}" Foreground="{StaticResource RuAccentBrush}"/>
+                                                    <TextBlock Text="{x:Bind FileName, Mode=OneWay}" FontSize="{StaticResource RuFontSize12}" FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" MaxWidth="120" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{x:Bind FormattedSize, Mode=OneWay}" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" Margin="0,0,2,0"/>
+                                                    <Button Width="28" Height="28" Padding="0"
+                                                            Style="{StaticResource RuQuietButtonStyle}" Foreground="{StaticResource RuMutedBrush}"
+                                                            BorderThickness="0" CornerRadius="{StaticResource AppPillCornerRadius}"
+                                                            Click="OnRemoveAttachmentClick" Tag="{x:Bind Id}"
+                                                            AutomationProperties.Name="Remove attachment">
+                                                        <FontIcon Glyph="&#xE711;" FontSize="{StaticResource RuFontSize8}"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Session picker: the slash menu's compact card, anchored above the composer.
+                         The text box keeps focus; the caret's @query narrows the one-line list. -->
+                    <Popup x:Name="SessionReferencePopup" Grid.Row="2" IsLightDismissEnabled="False">
+                        <Border x:Name="SessionReferenceCard"
+                                Background="{StaticResource RuSurfaceBrush}"
+                                BorderBrush="{StaticResource RuHairlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource AppCardCornerRadius}"
+                                Translation="0,0,24"
+                                Shadow="{StaticResource RuRaisedShadow}"
+                                SizeChanged="OnSessionReferenceCardSizeChanged">
+                            <Grid RowDefinitions="Auto,Auto">
+                                <ListView x:Name="SessionReferenceList"
+                                          Padding="6,6,6,4"
+                                          SelectionMode="Single"
+                                          IsItemClickEnabled="True"
+                                          ItemClick="OnSessionReferenceClick"
+                                          AllowFocusOnInteraction="False"
+                                          IsTabStop="False"
+                                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                          AutomationProperties.Name="Chats to reference">
+                                    <ListView.Resources>
+                                        <x:Boolean x:Key="ListViewItemSelectionIndicatorVisualEnabled">False</x:Boolean>
+                                    </ListView.Resources>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="MinHeight" Value="32" />
+                                            <Setter Property="Height" Value="32" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="Padding" Value="10,0" />
+                                            <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="IsTabStop" Value="False" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="services:SessionReferenceCandidate">
+                                            <TextBlock Text="{x:Bind Title}"
+                                                       FontFamily="{StaticResource RuUiFontFamily}"
+                                                       FontSize="{StaticResource RuFontSize12}"
+                                                       Foreground="{StaticResource RuInkBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxLines="1"
+                                                       AutomationProperties.Name="{x:Bind AutomationName}" />
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                                <TextBlock x:Name="SessionReferenceEmptyText"
+                                           Grid.Row="0"
+                                           Visibility="Collapsed"
+                                           Margin="20,14,20,14"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           FontFamily="{StaticResource RuUiFontFamily}"
+                                           FontSize="{StaticResource RuFontSize12}"
+                                           Foreground="{StaticResource RuMutedBrush}" />
+                                <Border Grid.Row="1"
+                                        Height="30"
+                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                        BorderThickness="0,1,0,0"
+                                        Padding="16,0">
+                                    <TextBlock x:Name="SessionReferenceHintText"
+                                               Text="&#x2191;&#x2193; select  &#xB7;  Enter or Tab add  &#xB7;  Esc close"
+                                               VerticalAlignment="Center"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize11}"
+                                               Foreground="{StaticResource RuMutedBrush}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Popup>
+
+                    <!-- Slash menu: .ru/commands templates. A Popup keeps the keyboard in the text box.
+                         Same family as the command palette: raised card, one dense line per
+                         command, quiet group labels and the keys that drive it. -->
+                    <Popup x:Name="SlashCommandPopup" Grid.Row="3" IsLightDismissEnabled="False">
+                        <Border x:Name="SlashCommandCard"
+                                Background="{StaticResource RuSurfaceBrush}"
+                                BorderBrush="{StaticResource RuHairlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource AppCardCornerRadius}"
+                                Translation="0,0,24"
+                                Shadow="{StaticResource RuRaisedShadow}"
+                                SizeChanged="OnSlashCardSizeChanged">
+                            <Grid RowDefinitions="Auto,Auto">
+                                <ListView x:Name="SlashCommandList"
+                                          Padding="6,6,6,4"
+                                          SelectionMode="Single"
+                                          IsItemClickEnabled="True"
+                                          ItemClick="OnSlashCommandClick"
+                                          SelectionChanged="OnSlashSelectionChanged"
+                                          AllowFocusOnInteraction="False"
+                                          IsTabStop="False"
+                                          ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                                          AutomationProperties.Name="Slash commands">
+                                    <ListView.Resources>
+                                        <x:Boolean x:Key="ListViewItemSelectionIndicatorVisualEnabled">False</x:Boolean>
+                                    </ListView.Resources>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="MinHeight" Value="32" />
+                                            <Setter Property="Height" Value="32" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="Padding" Value="10,0" />
+                                            <Setter Property="CornerRadius" Value="{StaticResource AppControlCornerRadius}" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="IsTabStop" Value="False" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.GroupStyle>
+                                        <GroupStyle>
+                                            <GroupStyle.HeaderContainerStyle>
+                                                <Style TargetType="ListViewHeaderItem">
+                                                    <Setter Property="MinHeight" Value="0" />
+                                                    <Setter Property="Height" Value="26" />
+                                                    <Setter Property="Margin" Value="0" />
+                                                    <Setter Property="Padding" Value="10,8,10,0" />
+                                                    <Setter Property="IsTabStop" Value="False" />
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListViewHeaderItem">
+                                                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                                                  Content="{TemplateBinding Content}"
+                                                                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </GroupStyle.HeaderContainerStyle>
+                                            <GroupStyle.HeaderTemplate>
+                                                <DataTemplate x:DataType="services:ComposerSlashGroup">
+                                                    <TextBlock Text="{x:Bind Label}"
+                                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                                               FontSize="{StaticResource RuFontSize11}"
+                                                               Foreground="{StaticResource RuMutedBrush}" />
+                                                </DataTemplate>
+                                            </GroupStyle.HeaderTemplate>
+                                        </GroupStyle>
+                                    </ListView.GroupStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="services:ComposerSlashSuggestion">
+                                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                                  ColumnSpacing="12"
+                                                  AutomationProperties.Name="{x:Bind AutomationLabel}">
+                                                <TextBlock Grid.Column="0"
+                                                           MinWidth="104"
+                                                           VerticalAlignment="Center"
+                                                           FontFamily="{StaticResource RuMonoFontFamily}"
+                                                           FontSize="{StaticResource RuFontSize13}"
+                                                           MaxLines="1"><Run Text="{x:Bind MatchedText}"
+                                                                             FontWeight="SemiBold"
+                                                                             Foreground="{StaticResource RuInkBrush}" /><Run Text="{x:Bind RemainingText}"
+                                                                             Foreground="{StaticResource RuMutedBrush}" /></TextBlock>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{x:Bind Description}"
+                                                           VerticalAlignment="Center"
+                                                           FontFamily="{StaticResource RuUiFontFamily}"
+                                                           FontSize="{StaticResource RuFontSize12}"
+                                                           Foreground="{StaticResource RuMutedBrush}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           MaxLines="1" />
+                                                <Border Grid.Column="2"
+                                                        Visibility="{x:Bind TakesArguments}"
+                                                        VerticalAlignment="Center"
+                                                        Padding="5,0,5,1"
+                                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="{StaticResource AppMicroPillCornerRadius}">
+                                                    <TextBlock Text="args"
+                                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                                               FontSize="{StaticResource RuFontSize11}"
+                                                               Foreground="{StaticResource RuMutedBrush}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                                <!-- The keys that drive the menu; the text box keeps focus, so they are the only way in. -->
+                                <Border Grid.Row="1"
+                                        Height="30"
+                                        BorderBrush="{StaticResource RuHairlineBrush}"
+                                        BorderThickness="0,1,0,0"
+                                        Padding="16,0">
+                                    <TextBlock Text="&#x2191;&#x2193; select  &#xB7;  Tab complete  &#xB7;  Enter send  &#xB7;  Esc close"
+                                               VerticalAlignment="Center"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize11}"
+                                               Foreground="{StaticResource RuMutedBrush}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Popup>
+
+                    <!-- Ghost text: the highlighted command, behind the composer, laid out by the same
+                         control so its untyped rest sits exactly after the caret. UpdateSlashGhost keeps
+                         size in step and clips the typed part away. -->
+                    <TextBox x:Name="SlashGhostBox"
+                             Grid.Row="2"
+                             Visibility="Collapsed"
+                             IsReadOnly="True"
+                             IsSpellCheckEnabled="False"
+                             IsTabStop="False"
+                             IsHitTestVisible="False"
+                             AutomationProperties.AccessibilityView="Raw"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             MinHeight="56"
+                             MaxHeight="180"
+                             VerticalAlignment="Stretch"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             FontFamily="{StaticResource RuUiFontFamily}"
+                             Foreground="{StaticResource RuMutedBrush}"
+                             Padding="4,2,4,6" />
+
+                    <TextBox x:Name="ChatInputTextBox" services:RuTextMenu.Enabled="False"
+                              Grid.Row="2"
+                              AutomationProperties.AutomationId="ChatInput"
+                              AutomationProperties.Name="Message input"
+                              PlaceholderText="Message PixelForge…"
+                             GotFocus="OnComposerFocusChanged"
+                             LostFocus="OnComposerFocusChanged"
+                             PreviewKeyDown="OnChatInputPreviewKeyDown"
+                              AcceptsReturn="True"
+                              IsSpellCheckEnabled="False"
+                              TextWrapping="Wrap"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              MinHeight="56"
+                              MaxHeight="180"
+                             VerticalAlignment="Stretch"
+                             Background="Transparent"
+                             BorderThickness="0"
+                              FontFamily="{StaticResource RuUiFontFamily}"
+                              Padding="4,2,4,6"
+                             Foreground="{StaticResource RuInkBrush}">
+                        <TextBox.Resources>
+                            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource RuMutedColor}" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="{ThemeResource RuMutedColor}" />
+                            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="{ThemeResource RuMutedColor}" />
+                            <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                        </TextBox.Resources>
+                    </TextBox>
+
+                    <!-- Inline referenced chats: the TextBox itself holds the visible session titles,
+                         underlined here as links in place, with no separate row, capsule, badge or id.
+                         Only the title glyphs are overlaid; every other click reaches the text box. -->
+                    <Canvas x:Name="ComposerReferenceLayer"
+                            Grid.Row="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            IsHitTestVisible="True" />
+
+                    <Grid Grid.Row="3"
+                          ColumnDefinitions="Auto,Auto,*,Auto"
+                          Margin="0,4,0,0">
+                        <Button x:Name="AttachImageButton"
+                                Grid.Column="0"
+                                Click="OnAttachImageClick"
+                                Width="30"
+                                Height="30"
+                                Padding="0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                CornerRadius="{StaticResource AppControlCornerRadius}"
+                                Style="{StaticResource RuQuietButtonStyle}"
+                                BorderThickness="0"
+                                VerticalAlignment="Center"
+                                Margin="0"
+                                AutomationProperties.AutomationId="AttachImageButton"
+                                AutomationProperties.Name="Attach files or images">
+                            <FontIcon x:Name="AttachImageIcon"
+                                      Glyph="&#xE710;"
+                                      FontSize="{StaticResource RuFontSize14}"
+                                      Foreground="{StaticResource RuMutedBrush}" />
+                        </Button>
+
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                            <Button x:Name="ChatModelButton"
+                                    AutomationProperties.AutomationId="ChatModelButton"
+                                    AutomationProperties.Name="Select AI Model"
+                                    Padding="6,4"
+                                    Margin="0"
+                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                    Style="{StaticResource RuToolbarButtonStyle}"
+                                    VerticalAlignment="Center">
+
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ChatModelLabel"
+                                                Text="{x:Bind ModelSelection.ModelLabel, Mode=OneWay}"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize12}"
+                                               Foreground="{StaticResource RuInkBrush}"
+                                               MaxWidth="160"
+                                                TextTrimming="CharacterEllipsis"
+                                                VerticalAlignment="Center" />
+                                    <TextBlock x:Name="ChatModelSaveStatusText"
+                                               Text="{x:Bind ModelSelection.ModelSaveFailure, Mode=OneWay}"
+                                               Foreground="{StaticResource RuDangerBrush}"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize10}"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxWidth="120"
+                                               VerticalAlignment="Center"
+                                               Visibility="{x:Bind ModelSelection.HasModelSaveFailure, Mode=OneWay}" />
+                                    <FontIcon Glyph="&#xE70D;"
+                                               FontSize="{StaticResource RuFontSize9}"
+                                               Foreground="{StaticResource RuMutedBrush}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button.Flyout>
+                                    <Flyout x:Name="ChatModelFlyout" Placement="Top" AreOpenCloseAnimationsEnabled="False" Opened="OnChatModelFlyoutOpened" Closed="OnChatModelFlyoutClosed">
+                                        <Flyout.FlyoutPresenterStyle>
+                                            <Style TargetType="FlyoutPresenter">
+                                                <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
+                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
+                                                <Setter Property="Padding" Value="4" />
+                                                <Setter Property="Width" Value="352" />
+                                                <Setter Property="MinWidth" Value="352" />
+                                                <Setter Property="MaxWidth" Value="352" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled" />
+                                            </Style>
+                                        </Flyout.FlyoutPresenterStyle>
+                                        <views:ProviderModelPicker x:Name="ModelPicker"
+                                                                   Width="344"
+                                                                   SearchTextChanged="OnModelPickerSearchTextChanged"
+                                                                   ModelSelected="OnModelPickerModelSelected"
+                                                                   DismissRequested="OnModelPickerDismissRequested" />
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+<Border Width="1" Height="14" Background="{StaticResource RuHairlineBrush}" Margin="2,0" VerticalAlignment="Center"/>
+
+                            <Button x:Name="ChatReasoningButton"
+                                    AutomationProperties.AutomationId="ChatReasoningButton"
+                                    AutomationProperties.Name="{x:Bind ModelSelection.EffortAutomationName, Mode=OneWay}"
+                                    Padding="6,4"
+                                    Margin="0"
+                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                    Style="{StaticResource RuToolbarButtonStyle}"
+                                    VerticalAlignment="Center">
+
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ChatReasoningLabel"
+                                               Text="{x:Bind ModelSelection.EffortLabel, Mode=OneWay}"
+                                               FontFamily="{StaticResource RuUiFontFamily}"
+                                               FontSize="{StaticResource RuFontSize12}"
+                                               Foreground="{StaticResource RuInkBrush}"
+                                               MaxWidth="100"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                    <FontIcon Glyph="&#xE70D;"
+                                              FontSize="{StaticResource RuFontSize9}"
+                                              Foreground="{StaticResource RuMutedBrush}"
+                                              VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button.Flyout>
+                                    <Flyout x:Name="ChatReasoningFlyout" Placement="Top" AreOpenCloseAnimationsEnabled="False" Opened="OnChatReasoningFlyoutOpened" Closed="OnChatReasoningFlyoutClosed">
+                                        <Flyout.FlyoutPresenterStyle>
+                                            <Style TargetType="FlyoutPresenter">
+                                                <Setter Property="services:MenuMotion.GrowsFromPress" Value="True" />
+                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="CornerRadius" Value="{StaticResource AppModalCornerRadius}" />
+                                                <Setter Property="Padding" Value="12" />
+                                                <!-- The content sets its own width from the widest effort label
+                                                     (OnChatReasoningFlyoutOpened); these only bound it. -->
+                                                <Setter Property="MinWidth" Value="300" />
+                                                <Setter Property="MaxWidth" Value="480" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled" />
+                                            </Style>
+                                        </Flyout.FlyoutPresenterStyle>
+                                        <StackPanel x:Name="ReasoningOptionsContainer"
+                                                    Spacing="0"
+                                                    IsTabStop="True"
+                                                    KeyDown="OnReasoningContainerKeyDown" />
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button x:Name="ContextMeterButton"
+                                    AutomationProperties.AutomationId="ContextMeterButton"
+                                    AutomationProperties.Name="View Context Window capacity"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Style="{StaticResource RuQuietButtonStyle}"
+                                    BorderThickness="0"
+                                    CornerRadius="{StaticResource AppPillCornerRadius}"
+                                    VerticalAlignment="Center">
+                                <Button.Resources>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="CornerRadius" Value="{StaticResource AppPillCornerRadius}" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            CornerRadius="{StaticResource AppPillCornerRadius}"
+                                                            Width="28"
+                                                            Height="28">
+                                                        <ContentPresenter Content="{TemplateBinding Content}"
+                                                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                          HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Resources>
+                                <Grid Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ProgressRing x:Name="ContextProgressRing"
+                                                  IsIndeterminate="False"
+                                                  Value="0"
+                                                  Minimum="0"
+                                                  Maximum="100"
+                                                  Width="20"
+                                                  Height="20"
+                                                  Foreground="{StaticResource RuAccentBrush}"
+                                                  Background="{StaticResource RuLineBrush}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <Flyout x:Name="ContextWindowFlyout" Placement="Top" Opened="OnContextWindowFlyoutOpened" Closed="OnContextWindowFlyoutClosed">
+                                        <Flyout.FlyoutPresenterStyle>
+                                            <Style TargetType="FlyoutPresenter">
+                                                <Setter Property="Background" Value="{StaticResource RuSurfaceBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource RuHairlineBrush}" />
+                                                <Setter Property="BorderThickness" Value="1" />
+                                                <Setter Property="CornerRadius" Value="{StaticResource AppFlyoutCornerRadius}" />
+                                                <Setter Property="Padding" Value="12,10" />
+                                                <Setter Property="Width" Value="304" />
+                                                <Setter Property="MinWidth" Value="304" />
+                                                <Setter Property="MaxWidth" Value="304" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                                                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+                                            </Style>
+                                        </Flyout.FlyoutPresenterStyle>
+                                        <StackPanel x:Name="ContextPanelContent" Spacing="12" Width="276">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="FontFamily" Value="{StaticResource RuUiFontFamily}" />
+                                                    <Setter Property="FontSize" Value="{StaticResource RuFontSize11_5}" />
+                                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                                <TextBlock x:Name="ContextPercentLabel" Text="0% of context used"
+                                                           Foreground="{StaticResource RuInkBrush}" />
+                                                <TextBlock x:Name="ContextUsedLabel" Grid.Column="1" Text="~0 tokens"
+                                                           FontWeight="SemiBold" Foreground="{StaticResource RuInkBrush}" />
+                                                <Border x:Name="RetainedRunPinWell" Grid.Column="2" Visibility="Collapsed" VerticalAlignment="Center">
+                                                    <FontIcon Glyph="&#xE946;" FontSize="{StaticResource RuFontSize11}" Foreground="{StaticResource RuMutedBrush}" />
+                                                    <ToolTipService.ToolTip>
+                                                        <ToolTip MaxWidth="288">
+                                                            <TextBlock x:Name="RetainedRunIdentityText" Width="250" TextWrapping="Wrap"
+                                                                       FontFamily="{StaticResource RuUiFontFamily}" FontSize="{StaticResource RuFontSize11_5}" />
+                                                        </ToolTip>
+                                                    </ToolTipService.ToolTip>
+                                                </Border>
+                                            </Grid>
+                                            <Grid x:Name="ContextBreakdownBar" Height="4" ColumnDefinitions="0*,1*"
+                                                  Background="{StaticResource RuLineBrush}">
+                                                <Border x:Name="ContextBreakdownFill" Grid.Column="0">
+                                                    <Grid x:Name="ContextSegments" ColumnDefinitions="0*,0*,1*">
+                                                        <Border Grid.Column="0" Background="{StaticResource RuMutedBrush}" />
+                                                        <Border Grid.Column="1" Background="{StaticResource RuVioletBrush}" />
+                                                        <Border Grid.Column="2" Background="{StaticResource RuInfoBrush}" />
+                                                    </Grid>
+                                                </Border>
+                                            </Grid>
+                                            <StackPanel Spacing="8">
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="System prompt" Foreground="{StaticResource RuInkBrush}" />
+                                                    <TextBlock x:Name="ContextSystemLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                </Grid>
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuVioletBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="Tool definitions" Foreground="{StaticResource RuInkBrush}" />
+                                                    <TextBlock x:Name="ContextToolsLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                </Grid>
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                                    <Border Width="7" Height="7" CornerRadius="{StaticResource AppMicroPillCornerRadius}" Background="{StaticResource RuInfoBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="Messages" Foreground="{StaticResource RuInkBrush}" />
+                                                    <TextBlock x:Name="ContextMessagesLabel" Grid.Column="2" Text="-" FontFamily="{StaticResource RuMonoFontFamily}" Foreground="{StaticResource RuInkBrush}" />
+                                                </Grid>
+                                            </StackPanel>
+                                            <TextBlock x:Name="ContextEstimateNote" Text="Breakdown available after the next request"
+                                                       FontSize="{StaticResource RuFontSize10_5}" Foreground="{StaticResource RuMutedBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <Button x:Name="SendButton"
+                                    AutomationProperties.AutomationId="SendButton"
+                                    AutomationProperties.Name="{x:Bind SendFaceName}"
+                                    Click="OnSendClick"
+                                    Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    CornerRadius="{StaticResource AppControlCornerRadius}"
+                                    Style="{StaticResource RuPrimaryButtonStyle}"
+                                    VerticalAlignment="Center">
+                                <FontIcon x:Name="SendButtonIcon" Glyph="{x:Bind SendFaceGlyph}" FontSize="{StaticResource RuFontSize14}" Foreground="{StaticResource RuOnAccentBrush}" Margin="-1,1,0,0" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

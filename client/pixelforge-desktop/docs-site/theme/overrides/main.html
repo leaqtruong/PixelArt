@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{# The search title is separate from the visible chapter title. Pages without an explicit one fall
+   back to Material's usual pattern. #}
+{% block htmltitle %}<title>{% if page and page.meta.seo_title %}{{ page.meta.seo_title }}{% elif page and page.is_homepage %}{{ config.site_name }}{% elif page %}{{ page.title | striptags }} · {{ config.site_name }}{% else %}{{ config.site_name }}{% endif %}</title>{% endblock %}
+
+{#
+  Every page under a chapter opens with a plate line: "CHAPTER 2 · HOW IT WORKS ......... 2-1".
+  Chapters are the top-level sections of the navigation; the section number is the page's
+  position inside its chapter, the same numbers the chapter rail shows.
+#}
+{% block extrahead %}
+  {{ super() }}
+  {% include "seo.html" %}
+  {% if config.extra.adsense_client %}
+    <meta name="google-adsense-account" content="{{ config.extra.adsense_client }}">
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {{ super() }}
+  <p style="margin:0;padding:.6rem;text-align:center;font-size:.65rem"><a href="{{ 'docs/privacy/' | url }}">Website privacy policy</a></p>
+{% endblock %}
+
+{% block content %}
+  {% set ns = namespace(chapter=0, section=0, title="", counter=0) %}
+  {% if page and page.parent %}
+    {% for item in nav.items %}
+      {% if item.is_section %}
+        {% set ns.counter = ns.counter + 1 %}
+        {% if item == page.parent %}
+          {% set ns.chapter = ns.counter %}
+          {% set ns.title = item.title %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% for child in page.parent.children %}
+      {% if child == page %}{% set ns.section = loop.index %}{% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if ns.chapter %}
+    <div class="manual-head">
+      <span>Chapter {{ ns.chapter }} &middot; {{ ns.title }}</span>
+      <span class="manual-head__ref">{{ ns.chapter }}-{{ ns.section }}</span>
+    </div>
+  {% endif %}
+  {{ super() }}
+  {# Ads are for blog posts only: never the manual, the cover, the download page or the blog index. #}
+  {% set client = config.extra.adsense_client %}
+  {% if client and page and page.file.src_uri.startswith("docs/blog/") and not page.file.src_uri.endswith("/README.md") %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ client }}" crossorigin="anonymous"></script>
+    {% if config.extra.adsense_slot %}
+      <ins class="adsbygoogle" style="display:block;margin-top:2rem" data-ad-client="{{ client }}" data-ad-slot="{{ config.extra.adsense_slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    {% endif %}
+  {% endif %}
+{% endblock %}

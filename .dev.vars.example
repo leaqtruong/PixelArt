@@ -1,0 +1,2 @@
+# Used by `npx wrangler pages dev frontend` for the _worker.js API proxy.
+API_ORIGIN=http://127.0.0.1:4310

@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>RuApp</RootNamespace>
+    <AssemblyName>PixelForge</AssemblyName>
+    <AssemblyTitle>PixelForge</AssemblyTitle>
+    <Product>PixelForge</Product>
+    <Company>PixelForge</Company>
+    <Description>PixelForge AI pixel art studio client</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+    <PublishProfile Condition="Exists('Properties\PublishProfiles\win-$(Platform).pubxml')">win-$(Platform).pubxml</PublishProfile>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- CsWinRT1032 only matters for trimmed/AOT WinRT projections; this app is untrimmed. -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\backend-dotnet\RuAgent.Client\RuAgent.Client.csproj" />
+    <ProjectReference Include="..\backend-dotnet\RuAgent.Hosting\RuAgent.Hosting.csproj" />
+    <ProjectReference Include="..\backend-dotnet\RuAgent.Protocol\RuAgent.Protocol.csproj" />
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\Fonts\Inter-Variable.ttf" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\AppIcon.ico" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <!-- The interactive terminal's vendored browser assets (xterm.js, MIT):
+         loaded by WebView2 from the app directory, never from a CDN. -->
+    <Content Include="Assets\terminal\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The picture renderer's page and vendored libraries (Mermaid, MIT; MathJax,
+         Apache-2.0): loaded by a locked-down WebView2 from the app directory (ADR 0057). -->
+    <Content Include="Assets\render\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Ready-made plugins the Marketplace can add (ADR 0044): plain folders, no executable surface. -->
+    <Content Include="Assets\plugins\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!--
+    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
+    Tools extension to be activated for this project even if the Windows App SDK Nuget
+    package has not yet been restored.
+  -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+
+  <!--
+    Microsoft.Windows.SDK.BuildTools.WinApp adds first-class support for
+    `dotnet run` on packaged WinUI apps: it hooks the .NET CLI Run target to
+    register a debug identity via the winapp CLI and launch the app with
+    package identity (AUMID).
+    Set <EnableWinAppRunSupport>false</EnableWinAppRunSupport> in a
+    <PropertyGroup> above to opt out.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" />
+    <PackageReference Include="System.Drawing.Common" />
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- GPU renderer for the New Chat black hole easter egg (Controls/BlackHoleRenderer.cs). -->
+    <PackageReference Include="Vortice.Direct3D11" />
+    <PackageReference Include="Vortice.D3DCompiler" />
+  </ItemGroup>
+
+  <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <!-- Publish Properties -->
+  <PropertyGroup>
+    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
+    <!-- Release precompiles the assemblies to native code. This is the GUI the user
+         launches, so its startup path is the one that most benefits. -->
+    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+    <PublishTrimmed>False</PublishTrimmed>
+    <!--
+      Ship the Windows App Runtime inside the app instead of requiring it on the
+      machine. Without this the publish output carries only the bootstrap shim,
+      which fails at startup when no framework package is installed. Requires an
+      explicit Platform and RuntimeIdentifier, both of which the build supplies.
+    -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+</Project>

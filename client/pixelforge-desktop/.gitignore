@@ -1,0 +1,95 @@
+.venv/
+.venv311/
+gwen_env/
+omnivoice_env/
+# Dependencies
+node_modules/
+*.egg-info/
+
+# Build outputs
+*.bak
+*.restored
+gui-winui3.bak/
+gui-winui3.Tests/bin/
+gui-winui3.Tests/obj/
+gui-winui3.Harness/bin/
+gui-winui3.Harness/obj/
+backend-dotnet/*/bin/
+backend-dotnet/*/obj/
+tools/**/bin/
+tools/**/obj/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data/cache (large or generated)
+/.tmp/
+/.worktrees/
+/pip-cache/
+data/processed/
+data/conversations/
+
+# Local residue from the 2026-09-13 media/local-model teardown. The code, routes
+# and packages are gone, but these paths still exist on developer machines, so the
+# rules are still load-bearing. Delete the residue and the rules together.
+/models/
+/eval_results/
+/logs/
+*.db
+data/gui_settings.json
+data/voices/
+data/gui_diagnose_*/
+data/gwen/
+data/memory.db
+data/memory.db-wal
+data/memory.db-shm
+data/evaluations/
+/VBCABLE_Setup/
+/.minigpt/
+/pytest_v.log
+/f5.log
+vts_token.txt
+
+# Misc
+rustup-init.exe
+*.wav
+
+# Scratch/verification artifacts (root-only: a same-named source file deeper in
+# the tree must never be silently untracked)
+/artifacts/
+/resources.pri.xml
+*.lnk
+/test_settings.json
+
+# Local experiment scratch (untracked by design)
+/scythe_*.png
+
+# Superpowers agent state (local brainstorm/sdd scratch, never committed)
+.superpowers/
+/candidate_logos.png
+/render_candidates.py
+/test_concepts.py
+
+# Impeccable design-review scratch (local critique notes, never committed)
+.impeccable/
+
+# Claude agent state (local session scratch, never committed)
+/.claude/
+
+# Per-machine agent session log (personal notes, stays local to each checkout)
+/MEMORY.md
+
+# Documentation site build output
+/site/
+/docs-site/.build/
+.venv-docs/
+
+# Local scratch output (build logs, previews, staged docs) from agent sessions
+/TEMP/
+
+# Interactive cover bundle: built by `npm run build` in docs-site/web.
+/docs-site/web/dist/

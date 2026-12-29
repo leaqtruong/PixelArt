@@ -1,0 +1,30 @@
+import { Router } from 'express';
+import { healthRouter } from './health.js';
+import { modelsRouter } from './models.js';
+import { generateRouter } from './generate.js';
+import { jobsRouter } from './jobs.js';
+import { galleryRouter } from './gallery.js';
+import { toolsRouter } from './tools.js';
+import { downloadRouter } from './download.js';
+import { civitaiRouter } from './civitai.js';
+import { authRouter } from './auth.js';
+import { accountRouter } from './account.js';
+import { adminRouter } from './admin.js';
+import { clientRouter } from './client.js';
+import { syncRouter } from './sync.js';
+
+export const apiRouter = Router();
+
+apiRouter.use(clientRouter);
+apiRouter.use(syncRouter);
+apiRouter.use(authRouter);
+apiRouter.use(accountRouter);
+apiRouter.use(adminRouter);
+apiRouter.use(healthRouter);
+apiRouter.use(modelsRouter);
+apiRouter.use(generateRouter);
+apiRouter.use(civitaiRouter);
+apiRouter.use(toolsRouter);
+apiRouter.use(downloadRouter);
+apiRouter.use(jobsRouter);
+apiRouter.use(galleryRouter);
